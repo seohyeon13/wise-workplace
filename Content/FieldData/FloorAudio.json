@@ -1,0 +1,1455 @@
+{
+ "rate": 24000,
+ "drives": [
+  {
+   "key": "S14 · spindle",
+   "site": "Main",
+   "gain": 0.27,
+   "range": 2450,
+   "offset": 4,
+   "count": 120000
+  },
+  {
+   "key": "S20 · contact wheel -285.0",
+   "site": "Main",
+   "gain": 0.31,
+   "range": 2420,
+   "offset": 240004,
+   "count": 120000
+  },
+  {
+   "key": "S13 · forced ventilation",
+   "site": "Main",
+   "gain": 0.285,
+   "range": 1620,
+   "offset": 480004,
+   "count": 120000
+  },
+  {
+   "key": "S02 · magnetic drum 0",
+   "site": "Main",
+   "gain": 0.31,
+   "range": 2410,
+   "offset": 720004,
+   "count": 120000
+  },
+  {
+   "key": "S04 · moving screen box",
+   "site": "Main",
+   "gain": 0.319,
+   "range": 2620,
+   "offset": 960004,
+   "count": 120000
+  },
+  {
+   "key": "S12 · paddle 0",
+   "site": "Main",
+   "gain": 0.293,
+   "range": 2060,
+   "offset": 1200004,
+   "count": 120000
+  },
+  {
+   "key": "S15 · roller 0",
+   "site": "Main",
+   "gain": 0.29,
+   "range": 2300,
+   "offset": 1440004,
+   "count": 120000
+  },
+  {
+   "key": "F2 · KQ-1 · 교반 흐름",
+   "site": "Main",
+   "gain": 0.27,
+   "range": 1850,
+   "offset": 1680004,
+   "count": 120000
+  },
+  {
+   "key": "S22 · pump rotor",
+   "site": "Main",
+   "gain": 0.24,
+   "range": 1760,
+   "offset": 1920004,
+   "count": 120000
+  },
+  {
+   "key": "S08 · dosing rotor",
+   "site": "Main",
+   "gain": 0.32,
+   "range": 2110,
+   "offset": 1920004,
+   "count": 120000
+  },
+  {
+   "key": "S19 · return fan",
+   "site": "Main",
+   "gain": 0.213,
+   "range": 1540,
+   "offset": 480004,
+   "count": 120000
+  },
+  {
+   "key": "S09 · TR-04 외부 부하",
+   "site": "Main",
+   "gain": 0.214,
+   "range": 1170,
+   "offset": 2160004,
+   "count": 120000
+  },
+  {
+   "key": "S19 · auger drive",
+   "site": "Main",
+   "gain": 0.29,
+   "range": 2180,
+   "offset": 2400004,
+   "count": 120000
+  },
+  {
+   "key": "S24 · forced ventilation",
+   "site": "Port",
+   "gain": 0.33,
+   "range": 1860,
+   "offset": 29582404,
+   "count": 120000
+  }
+ ],
+ "cells": [
+  {
+   "key": "AS-07",
+   "site": "Main",
+   "gain": 0.302,
+   "range": 1820,
+   "offset": 2640004,
+   "count": 312000
+  },
+  {
+   "key": "IN-18",
+   "site": "Main",
+   "gain": 0.37,
+   "range": 1250,
+   "offset": 3264004,
+   "count": 312000
+  },
+  {
+   "key": "AC-23",
+   "site": "Main",
+   "gain": 0.37,
+   "range": 1250,
+   "offset": 3888004,
+   "count": 312000
+  },
+  {
+   "key": "QC-14",
+   "site": "Main",
+   "gain": 0.37,
+   "range": 1250,
+   "offset": 4512004,
+   "count": 312000
+  },
+  {
+   "key": "PI-13",
+   "site": "Main",
+   "gain": 0.37,
+   "range": 1250,
+   "offset": 5136004,
+   "count": 312000
+  },
+  {
+   "key": "WD-20",
+   "site": "Main",
+   "gain": 0.37,
+   "range": 1250,
+   "offset": 5760004,
+   "count": 312000
+  },
+  {
+   "key": "LB-03",
+   "site": "Main",
+   "gain": 0.37,
+   "range": 1250,
+   "offset": 6384004,
+   "count": 312000
+  },
+  {
+   "key": "QS-02",
+   "site": "Main",
+   "gain": 0.37,
+   "range": 1250,
+   "offset": 7008004,
+   "count": 312000
+  },
+  {
+   "key": "SC-04",
+   "site": "Main",
+   "gain": 0.37,
+   "range": 1250,
+   "offset": 7632004,
+   "count": 312000
+  },
+  {
+   "key": "FL-12",
+   "site": "Main",
+   "gain": 0.37,
+   "range": 1250,
+   "offset": 8256004,
+   "count": 312000
+  },
+  {
+   "key": "VI-11",
+   "site": "Main",
+   "gain": 0.302,
+   "range": 1820,
+   "offset": 8880004,
+   "count": 312000
+  },
+  {
+   "key": "RC-10",
+   "site": "Main",
+   "gain": 0.37,
+   "range": 1250,
+   "offset": 9504004,
+   "count": 312000
+  },
+  {
+   "key": "RM-15",
+   "site": "Main",
+   "gain": 0.302,
+   "range": 1820,
+   "offset": 10128004,
+   "count": 312000
+  },
+  {
+   "key": "KQ-22",
+   "site": "Main",
+   "gain": 0.37,
+   "range": 1250,
+   "offset": 10752004,
+   "count": 312000
+  },
+  {
+   "key": "PK-22",
+   "site": "Main",
+   "gain": 0.302,
+   "range": 1820,
+   "offset": 11376004,
+   "count": 312000
+  },
+  {
+   "key": "PV-16",
+   "site": "Main",
+   "gain": 0.37,
+   "range": 1250,
+   "offset": 12000004,
+   "count": 312000
+  },
+  {
+   "key": "PC-05",
+   "site": "Main",
+   "gain": 0.37,
+   "range": 1250,
+   "offset": 12624004,
+   "count": 312000
+  },
+  {
+   "key": "PB-19",
+   "site": "Main",
+   "gain": 0.37,
+   "range": 1250,
+   "offset": 13248004,
+   "count": 312000
+  },
+  {
+   "key": "PL-08",
+   "site": "Main",
+   "gain": 0.37,
+   "range": 1250,
+   "offset": 13872004,
+   "count": 312000
+  },
+  {
+   "key": "TH-09",
+   "site": "Main",
+   "gain": 0.37,
+   "range": 1250,
+   "offset": 14496004,
+   "count": 312000
+  },
+  {
+   "key": "MK-31",
+   "site": "Port",
+   "gain": 0.302,
+   "range": 1820,
+   "offset": 29822404,
+   "count": 312000
+  },
+  {
+   "key": "UT-04",
+   "site": "Port",
+   "gain": 0.302,
+   "range": 1820,
+   "offset": 30446404,
+   "count": 312000
+  },
+  {
+   "key": "FL-72",
+   "site": "Port",
+   "gain": 0.302,
+   "range": 1820,
+   "offset": 31070404,
+   "count": 312000
+  },
+  {
+   "key": "SP-12",
+   "site": "Port",
+   "gain": 0.302,
+   "range": 1820,
+   "offset": 31694404,
+   "count": 312000
+  },
+  {
+   "key": "IN-06",
+   "site": "Port",
+   "gain": 0.37,
+   "range": 1250,
+   "offset": 32318404,
+   "count": 312000
+  },
+  {
+   "key": "QC-18",
+   "site": "Port",
+   "gain": 0.37,
+   "range": 1250,
+   "offset": 32942404,
+   "count": 312000
+  },
+  {
+   "key": "WS-21",
+   "site": "Port",
+   "gain": 0.37,
+   "range": 1250,
+   "offset": 33566404,
+   "count": 312000
+  },
+  {
+   "key": "BJ-03",
+   "site": "Port",
+   "gain": 0.37,
+   "range": 1250,
+   "offset": 34190404,
+   "count": 312000
+  },
+  {
+   "key": "BJ-19",
+   "site": "Port",
+   "gain": 0.37,
+   "range": 1250,
+   "offset": 34814404,
+   "count": 312000
+  },
+  {
+   "key": "AH-02",
+   "site": "Port",
+   "gain": 0.302,
+   "range": 1820,
+   "offset": 35438404,
+   "count": 312000
+  },
+  {
+   "key": "ST-41",
+   "site": "Port",
+   "gain": 0.254,
+   "range": 461,
+   "offset": 36062404,
+   "count": 312000
+  },
+  {
+   "key": "BA-56",
+   "site": "Port",
+   "gain": 0.254,
+   "range": 461,
+   "offset": 36686404,
+   "count": 312000
+  },
+  {
+   "key": "BK-03",
+   "site": "Port",
+   "gain": 0.254,
+   "range": 461,
+   "offset": 37310404,
+   "count": 312000
+  },
+  {
+   "key": "DL-11",
+   "site": "Port",
+   "gain": 0.254,
+   "range": 461,
+   "offset": 37934404,
+   "count": 312000
+  },
+  {
+   "key": "DK-15",
+   "site": "Port",
+   "gain": 0.254,
+   "range": 461,
+   "offset": 38558404,
+   "count": 312000
+  },
+  {
+   "key": "DK-16",
+   "site": "Port",
+   "gain": 0.254,
+   "range": 461,
+   "offset": 39182404,
+   "count": 312000
+  },
+  {
+   "key": "PS-06",
+   "site": "Port",
+   "gain": 0.254,
+   "range": 461,
+   "offset": 39806404,
+   "count": 312000
+  },
+  {
+   "key": "HY-24",
+   "site": "Port",
+   "gain": 0.254,
+   "range": 461,
+   "offset": 40430404,
+   "count": 312000
+  }
+ ],
+ "actions": [
+  {
+   "no": 1,
+   "token": 0,
+   "gain": 0.51,
+   "offset": 15120004,
+   "count": 56000
+  },
+  {
+   "no": 1,
+   "token": 1,
+   "gain": 0.51,
+   "offset": 15232004,
+   "count": 56000
+  },
+  {
+   "no": 1,
+   "token": 2,
+   "gain": 0.51,
+   "offset": 15344004,
+   "count": 77600
+  },
+  {
+   "no": 1,
+   "token": 3,
+   "gain": 0.51,
+   "offset": 15499204,
+   "count": 75200
+  },
+  {
+   "no": 1,
+   "token": 4,
+   "gain": 0.51,
+   "offset": 15649604,
+   "count": 87200
+  },
+  {
+   "no": 18,
+   "token": 0,
+   "gain": 0.51,
+   "offset": 15824004,
+   "count": 78400
+  },
+  {
+   "no": 18,
+   "token": 1,
+   "gain": 0.51,
+   "offset": 15980804,
+   "count": 56000
+  },
+  {
+   "no": 18,
+   "token": 2,
+   "gain": 0.51,
+   "offset": 16092804,
+   "count": 199200
+  },
+  {
+   "no": 18,
+   "token": 3,
+   "gain": 0.51,
+   "offset": 16491204,
+   "count": 218400
+  },
+  {
+   "no": 7,
+   "token": 0,
+   "gain": 0.51,
+   "offset": 16928004,
+   "count": 64000
+  },
+  {
+   "no": 7,
+   "token": 1,
+   "gain": 0.51,
+   "offset": 17056004,
+   "count": 81600
+  },
+  {
+   "no": 7,
+   "token": 2,
+   "gain": 0.51,
+   "offset": 17219204,
+   "count": 56000
+  },
+  {
+   "no": 7,
+   "token": 3,
+   "gain": 0.51,
+   "offset": 17331204,
+   "count": 118400
+  },
+  {
+   "no": 7,
+   "token": 4,
+   "gain": 0.51,
+   "offset": 17568004,
+   "count": 180800
+  },
+  {
+   "no": 7,
+   "token": 5,
+   "gain": 0.51,
+   "offset": 17568004,
+   "count": 180800
+  },
+  {
+   "no": 7,
+   "token": 6,
+   "gain": 0.51,
+   "offset": 17929604,
+   "count": 56000
+  },
+  {
+   "no": 7,
+   "token": 7,
+   "gain": 0.51,
+   "offset": 18041604,
+   "count": 154400
+  },
+  {
+   "no": 23,
+   "token": 0,
+   "gain": 0.51,
+   "offset": 15120004,
+   "count": 56000
+  },
+  {
+   "no": 23,
+   "token": 1,
+   "gain": 0.51,
+   "offset": 18350404,
+   "count": 56000
+  },
+  {
+   "no": 23,
+   "token": 2,
+   "gain": 0.51,
+   "offset": 18462404,
+   "count": 56000
+  },
+  {
+   "no": 23,
+   "token": 3,
+   "gain": 0.51,
+   "offset": 18574404,
+   "count": 173600
+  },
+  {
+   "no": 23,
+   "token": 4,
+   "gain": 0.51,
+   "offset": 18921604,
+   "count": 144000
+  },
+  {
+   "no": 23,
+   "token": 5,
+   "gain": 0.51,
+   "offset": 19209604,
+   "count": 88800
+  },
+  {
+   "no": 23,
+   "token": 6,
+   "gain": 0.51,
+   "offset": 19387204,
+   "count": 120000
+  },
+  {
+   "no": 14,
+   "token": 0,
+   "gain": 0.51,
+   "offset": 15120004,
+   "count": 56000
+  },
+  {
+   "no": 14,
+   "token": 1,
+   "gain": 0.51,
+   "offset": 19627204,
+   "count": 56000
+  },
+  {
+   "no": 14,
+   "token": 2,
+   "gain": 0.51,
+   "offset": 19739204,
+   "count": 83200
+  },
+  {
+   "no": 14,
+   "token": 3,
+   "gain": 0.51,
+   "offset": 15499204,
+   "count": 75200
+  },
+  {
+   "no": 14,
+   "token": 4,
+   "gain": 0.51,
+   "offset": 19905604,
+   "count": 75200
+  },
+  {
+   "no": 20,
+   "token": 0,
+   "gain": 0.51,
+   "offset": 16928004,
+   "count": 64000
+  },
+  {
+   "no": 20,
+   "token": 1,
+   "gain": 0.51,
+   "offset": 17056004,
+   "count": 81600
+  },
+  {
+   "no": 20,
+   "token": 2,
+   "gain": 0.51,
+   "offset": 17568004,
+   "count": 180800
+  },
+  {
+   "no": 20,
+   "token": 3,
+   "gain": 0.51,
+   "offset": 17568004,
+   "count": 180800
+  },
+  {
+   "no": 20,
+   "token": 4,
+   "gain": 0.51,
+   "offset": 20056004,
+   "count": 56000
+  },
+  {
+   "no": 20,
+   "token": 5,
+   "gain": 0.51,
+   "offset": 20168004,
+   "count": 75200
+  },
+  {
+   "no": 20,
+   "token": 6,
+   "gain": 0.51,
+   "offset": 20318404,
+   "count": 56000
+  },
+  {
+   "no": 20,
+   "token": 7,
+   "gain": 0.51,
+   "offset": 20430404,
+   "count": 166400
+  },
+  {
+   "no": 13,
+   "token": 0,
+   "gain": 0.51,
+   "offset": 15120004,
+   "count": 56000
+  },
+  {
+   "no": 13,
+   "token": 1,
+   "gain": 0.51,
+   "offset": 20763204,
+   "count": 56000
+  },
+  {
+   "no": 13,
+   "token": 2,
+   "gain": 0.51,
+   "offset": 20875204,
+   "count": 56000
+  },
+  {
+   "no": 13,
+   "token": 3,
+   "gain": 0.51,
+   "offset": 20987204,
+   "count": 112800
+  },
+  {
+   "no": 13,
+   "token": 4,
+   "gain": 0.51,
+   "offset": 15499204,
+   "count": 75200
+  },
+  {
+   "no": 13,
+   "token": 5,
+   "gain": 0.51,
+   "offset": 21212804,
+   "count": 80800
+  },
+  {
+   "no": 13,
+   "token": 6,
+   "gain": 0.51,
+   "offset": 21374404,
+   "count": 85600
+  },
+  {
+   "no": 3,
+   "token": 0,
+   "gain": 0.51,
+   "offset": 21545604,
+   "count": 56000
+  },
+  {
+   "no": 3,
+   "token": 1,
+   "gain": 0.51,
+   "offset": 20318404,
+   "count": 56000
+  },
+  {
+   "no": 3,
+   "token": 2,
+   "gain": 0.51,
+   "offset": 21657604,
+   "count": 312000
+  },
+  {
+   "no": 3,
+   "token": 3,
+   "gain": 0.51,
+   "offset": 22281604,
+   "count": 312000
+  },
+  {
+   "no": 2,
+   "token": 0,
+   "gain": 0.51,
+   "offset": 15120004,
+   "count": 56000
+  },
+  {
+   "no": 2,
+   "token": 1,
+   "gain": 0.51,
+   "offset": 22905604,
+   "count": 69600
+  },
+  {
+   "no": 2,
+   "token": 2,
+   "gain": 0.51,
+   "offset": 23044804,
+   "count": 71200
+  },
+  {
+   "no": 2,
+   "token": 3,
+   "gain": 0.51,
+   "offset": 19739204,
+   "count": 83200
+  },
+  {
+   "no": 2,
+   "token": 4,
+   "gain": 0.51,
+   "offset": 15499204,
+   "count": 75200
+  },
+  {
+   "no": 2,
+   "token": 5,
+   "gain": 0.51,
+   "offset": 23187204,
+   "count": 262400
+  },
+  {
+   "no": 4,
+   "token": 0,
+   "gain": 0.51,
+   "offset": 23712004,
+   "count": 75200
+  },
+  {
+   "no": 4,
+   "token": 1,
+   "gain": 0.51,
+   "offset": 23862404,
+   "count": 68000
+  },
+  {
+   "no": 4,
+   "token": 2,
+   "gain": 0.51,
+   "offset": 23998404,
+   "count": 214400
+  },
+  {
+   "no": 4,
+   "token": 3,
+   "gain": 0.51,
+   "offset": 24427204,
+   "count": 115200
+  },
+  {
+   "no": 12,
+   "token": 0,
+   "gain": 0.51,
+   "offset": 15120004,
+   "count": 56000
+  },
+  {
+   "no": 12,
+   "token": 1,
+   "gain": 0.51,
+   "offset": 24657604,
+   "count": 56000
+  },
+  {
+   "no": 12,
+   "token": 2,
+   "gain": 0.51,
+   "offset": 24769604,
+   "count": 66400
+  },
+  {
+   "no": 12,
+   "token": 3,
+   "gain": 0.51,
+   "offset": 24902404,
+   "count": 66400
+  },
+  {
+   "no": 12,
+   "token": 4,
+   "gain": 0.51,
+   "offset": 19739204,
+   "count": 83200
+  },
+  {
+   "no": 12,
+   "token": 5,
+   "gain": 0.51,
+   "offset": 15499204,
+   "count": 75200
+  },
+  {
+   "no": 12,
+   "token": 6,
+   "gain": 0.51,
+   "offset": 25035204,
+   "count": 85600
+  },
+  {
+   "no": 12,
+   "token": 7,
+   "gain": 0.51,
+   "offset": 25206404,
+   "count": 148800
+  },
+  {
+   "no": 12,
+   "token": 8,
+   "gain": 0.51,
+   "offset": 25504004,
+   "count": 142400
+  },
+  {
+   "no": 11,
+   "token": 0,
+   "gain": 0.51,
+   "offset": 15232004,
+   "count": 56000
+  },
+  {
+   "no": 11,
+   "token": 1,
+   "gain": 0.51,
+   "offset": 25788804,
+   "count": 56000
+  },
+  {
+   "no": 11,
+   "token": 2,
+   "gain": 0.51,
+   "offset": 25900804,
+   "count": 56000
+  },
+  {
+   "no": 11,
+   "token": 3,
+   "gain": 0.51,
+   "offset": 23044804,
+   "count": 71200
+  },
+  {
+   "no": 11,
+   "token": 4,
+   "gain": 0.51,
+   "offset": 15649604,
+   "count": 87200
+  },
+  {
+   "no": 11,
+   "token": 5,
+   "gain": 0.51,
+   "offset": 19387204,
+   "count": 120000
+  },
+  {
+   "no": 11,
+   "token": 6,
+   "gain": 0.51,
+   "offset": 26012804,
+   "count": 80800
+  },
+  {
+   "no": 11,
+   "token": 7,
+   "gain": 0.51,
+   "offset": 25035204,
+   "count": 85600
+  },
+  {
+   "no": 10,
+   "token": 0,
+   "gain": 0.51,
+   "offset": 26174404,
+   "count": 310400
+  },
+  {
+   "no": 15,
+   "token": 0,
+   "gain": 0.51,
+   "offset": 15120004,
+   "count": 56000
+  },
+  {
+   "no": 15,
+   "token": 1,
+   "gain": 0.51,
+   "offset": 22905604,
+   "count": 69600
+  },
+  {
+   "no": 15,
+   "token": 2,
+   "gain": 0.51,
+   "offset": 19739204,
+   "count": 83200
+  },
+  {
+   "no": 15,
+   "token": 3,
+   "gain": 0.51,
+   "offset": 15499204,
+   "count": 75200
+  },
+  {
+   "no": 15,
+   "token": 4,
+   "gain": 0.51,
+   "offset": 26795204,
+   "count": 185600
+  },
+  {
+   "no": 22,
+   "token": 0,
+   "gain": 0.51,
+   "offset": 15120004,
+   "count": 56000
+  },
+  {
+   "no": 22,
+   "token": 1,
+   "gain": 0.51,
+   "offset": 24657604,
+   "count": 56000
+  },
+  {
+   "no": 22,
+   "token": 2,
+   "gain": 0.51,
+   "offset": 27166404,
+   "count": 56000
+  },
+  {
+   "no": 22,
+   "token": 3,
+   "gain": 0.51,
+   "offset": 27278404,
+   "count": 56000
+  },
+  {
+   "no": 22,
+   "token": 4,
+   "gain": 0.51,
+   "offset": 19739204,
+   "count": 83200
+  },
+  {
+   "no": 22,
+   "token": 5,
+   "gain": 0.51,
+   "offset": 15499204,
+   "count": 75200
+  },
+  {
+   "no": 22,
+   "token": 6,
+   "gain": 0.51,
+   "offset": 25035204,
+   "count": 85600
+  },
+  {
+   "no": 22,
+   "token": 7,
+   "gain": 0.51,
+   "offset": 27390404,
+   "count": 75200
+  },
+  {
+   "no": 22,
+   "token": 8,
+   "gain": 0.51,
+   "offset": 27540804,
+   "count": 75200
+  },
+  {
+   "no": 16,
+   "token": 0,
+   "gain": 0.51,
+   "offset": 27691204,
+   "count": 75200
+  },
+  {
+   "no": 16,
+   "token": 1,
+   "gain": 0.51,
+   "offset": 23862404,
+   "count": 68000
+  },
+  {
+   "no": 16,
+   "token": 2,
+   "gain": 0.51,
+   "offset": 23998404,
+   "count": 214400
+  },
+  {
+   "no": 16,
+   "token": 3,
+   "gain": 0.51,
+   "offset": 24427204,
+   "count": 115200
+  },
+  {
+   "no": 8,
+   "token": 0,
+   "gain": 0.51,
+   "offset": 15232004,
+   "count": 56000
+  },
+  {
+   "no": 8,
+   "token": 1,
+   "gain": 0.51,
+   "offset": 15120004,
+   "count": 56000
+  },
+  {
+   "no": 8,
+   "token": 2,
+   "gain": 0.51,
+   "offset": 27841604,
+   "count": 56000
+  },
+  {
+   "no": 8,
+   "token": 3,
+   "gain": 0.51,
+   "offset": 27953604,
+   "count": 56000
+  },
+  {
+   "no": 8,
+   "token": 4,
+   "gain": 0.51,
+   "offset": 19739204,
+   "count": 83200
+  },
+  {
+   "no": 8,
+   "token": 5,
+   "gain": 0.51,
+   "offset": 15649604,
+   "count": 87200
+  },
+  {
+   "no": 8,
+   "token": 6,
+   "gain": 0.51,
+   "offset": 20987204,
+   "count": 112800
+  },
+  {
+   "no": 8,
+   "token": 7,
+   "gain": 0.51,
+   "offset": 15499204,
+   "count": 75200
+  },
+  {
+   "no": 8,
+   "token": 8,
+   "gain": 0.51,
+   "offset": 28065604,
+   "count": 103200
+  },
+  {
+   "no": 8,
+   "token": 9,
+   "gain": 0.51,
+   "offset": 28272004,
+   "count": 100800
+  },
+  {
+   "no": 19,
+   "token": 0,
+   "gain": 0.51,
+   "offset": 15120004,
+   "count": 56000
+  },
+  {
+   "no": 19,
+   "token": 1,
+   "gain": 0.51,
+   "offset": 28473604,
+   "count": 56000
+  },
+  {
+   "no": 19,
+   "token": 2,
+   "gain": 0.51,
+   "offset": 19739204,
+   "count": 83200
+  },
+  {
+   "no": 19,
+   "token": 3,
+   "gain": 0.51,
+   "offset": 15499204,
+   "count": 75200
+  },
+  {
+   "no": 19,
+   "token": 4,
+   "gain": 0.51,
+   "offset": 26012804,
+   "count": 80800
+  },
+  {
+   "no": 19,
+   "token": 5,
+   "gain": 0.51,
+   "offset": 19387204,
+   "count": 120000
+  },
+  {
+   "no": 9,
+   "token": 0,
+   "gain": 0.51,
+   "offset": 15120004,
+   "count": 56000
+  },
+  {
+   "no": 9,
+   "token": 1,
+   "gain": 0.51,
+   "offset": 24657604,
+   "count": 56000
+  },
+  {
+   "no": 9,
+   "token": 2,
+   "gain": 0.51,
+   "offset": 15980804,
+   "count": 56000
+  },
+  {
+   "no": 9,
+   "token": 3,
+   "gain": 0.51,
+   "offset": 28585604,
+   "count": 56000
+  },
+  {
+   "no": 9,
+   "token": 4,
+   "gain": 0.51,
+   "offset": 19739204,
+   "count": 83200
+  },
+  {
+   "no": 9,
+   "token": 5,
+   "gain": 0.51,
+   "offset": 15499204,
+   "count": 75200
+  },
+  {
+   "no": 9,
+   "token": 6,
+   "gain": 0.51,
+   "offset": 25035204,
+   "count": 85600
+  },
+  {
+   "no": 9,
+   "token": 7,
+   "gain": 0.51,
+   "offset": 28697604,
+   "count": 148800
+  },
+  {
+   "no": 9,
+   "token": 8,
+   "gain": 0.51,
+   "offset": 20987204,
+   "count": 112800
+  },
+  {
+   "no": 9,
+   "token": 9,
+   "gain": 0.51,
+   "offset": 28995204,
+   "count": 75200
+  },
+  {
+   "no": 5,
+   "token": 0,
+   "gain": 0.51,
+   "offset": 29145604,
+   "count": 75200
+  },
+  {
+   "no": 5,
+   "token": 1,
+   "gain": 0.51,
+   "offset": 29296004,
+   "count": 56000
+  },
+  {
+   "no": 5,
+   "token": 2,
+   "gain": 0.51,
+   "offset": 23998404,
+   "count": 214400
+  },
+  {
+   "no": 5,
+   "token": 3,
+   "gain": 0.51,
+   "offset": 29408004,
+   "count": 87200
+  },
+  {
+   "no": 24,
+   "token": 0,
+   "gain": 0.51,
+   "offset": 41054404,
+   "count": 56000
+  },
+  {
+   "no": 24,
+   "token": 1,
+   "gain": 0.51,
+   "offset": 15232004,
+   "count": 56000
+  },
+  {
+   "no": 24,
+   "token": 2,
+   "gain": 0.51,
+   "offset": 20875204,
+   "count": 56000
+  },
+  {
+   "no": 24,
+   "token": 3,
+   "gain": 0.51,
+   "offset": 41166404,
+   "count": 56000
+  },
+  {
+   "no": 24,
+   "token": 4,
+   "gain": 0.51,
+   "offset": 41278404,
+   "count": 113600
+  },
+  {
+   "no": 24,
+   "token": 5,
+   "gain": 0.51,
+   "offset": 15649604,
+   "count": 87200
+  },
+  {
+   "no": 24,
+   "token": 6,
+   "gain": 0.51,
+   "offset": 41505604,
+   "count": 80800
+  },
+  {
+   "no": 24,
+   "token": 7,
+   "gain": 0.51,
+   "offset": 41667204,
+   "count": 101600
+  },
+  {
+   "no": 6,
+   "token": 0,
+   "gain": 0.51,
+   "offset": 41870404,
+   "count": 56000
+  },
+  {
+   "no": 6,
+   "token": 1,
+   "gain": 0.51,
+   "offset": 41982404,
+   "count": 123200
+  },
+  {
+   "no": 6,
+   "token": 2,
+   "gain": 0.51,
+   "offset": 41982404,
+   "count": 123200
+  },
+  {
+   "no": 21,
+   "token": 0,
+   "gain": 0.51,
+   "offset": 15120004,
+   "count": 56000
+  },
+  {
+   "no": 21,
+   "token": 1,
+   "gain": 0.51,
+   "offset": 15232004,
+   "count": 56000
+  },
+  {
+   "no": 21,
+   "token": 2,
+   "gain": 0.51,
+   "offset": 24657604,
+   "count": 56000
+  },
+  {
+   "no": 21,
+   "token": 3,
+   "gain": 0.51,
+   "offset": 19739204,
+   "count": 83200
+  },
+  {
+   "no": 21,
+   "token": 4,
+   "gain": 0.51,
+   "offset": 15499204,
+   "count": 75200
+  },
+  {
+   "no": 21,
+   "token": 5,
+   "gain": 0.51,
+   "offset": 15649604,
+   "count": 87200
+  },
+  {
+   "no": 21,
+   "token": 6,
+   "gain": 0.51,
+   "offset": 42228804,
+   "count": 85600
+  },
+  {
+   "no": 17,
+   "token": 0,
+   "gain": 0.51,
+   "offset": 42400004,
+   "count": 56000
+  },
+  {
+   "no": 17,
+   "token": 1,
+   "gain": 0.51,
+   "offset": 20318404,
+   "count": 56000
+  },
+  {
+   "no": 17,
+   "token": 2,
+   "gain": 0.51,
+   "offset": 42512004,
+   "count": 160800
+  },
+  {
+   "no": 17,
+   "token": 3,
+   "gain": 0.51,
+   "offset": 42833604,
+   "count": 101600
+  },
+  {
+   "no": 17,
+   "token": 4,
+   "gain": 0.51,
+   "offset": 43036804,
+   "count": 269600
+  }
+ ],
+ "length": 43576004
+}

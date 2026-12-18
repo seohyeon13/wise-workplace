@@ -1,0 +1,142 @@
+{
+ "Press": {
+  "files": {
+   "SK_ShiftPressU03": 12566683,
+   "SK_ShiftPressU03_Skeleton": 11556,
+   "SK_ShiftPressU03_Anim": 10323669
+  },
+  "bones": 49,
+  "seconds": 120.0,
+  "sounds": 80
+ },
+ "Runner": {
+  "files": {
+   "SK_ShiftRunnerU03": 13794555,
+   "SK_ShiftRunnerU03_Skeleton": 11565,
+   "SK_ShiftRunnerU03_Anim": 20958290
+  },
+  "bones": 49,
+  "seconds": 120.0,
+  "sounds": 158
+ },
+ "Quality": {
+  "files": {
+   "SK_ShiftQualityU03": 12108797,
+   "SK_ShiftQualityU03_Skeleton": 11574,
+   "SK_ShiftQualityU03_Anim": 9447592
+  },
+  "bones": 49,
+  "seconds": 120.0,
+  "sounds": 51
+ },
+ "Dispatch": {
+  "files": {
+   "SK_ShiftDispatchU03": 14455188,
+   "SK_ShiftDispatchU03_Skeleton": 11583,
+   "SK_ShiftDispatchU03_Anim": 20956713
+  },
+  "bones": 49,
+  "seconds": 120.0,
+  "sounds": 157
+ },
+ "Packing": {
+  "files": {
+   "SK_ShiftPackingU03": 12119879,
+   "SK_ShiftPackingU03_Skeleton": 11574,
+   "SK_ShiftPackingU03_Anim": 9489166
+  },
+  "bones": 49,
+  "seconds": 120.0,
+  "sounds": 77
+ },
+ "Service": {
+  "files": {
+   "SK_ShiftServiceU03": 14740153,
+   "SK_ShiftServiceU03_Skeleton": 11769,
+   "SK_ShiftServiceU03_Anim": 5400675
+  },
+  "bones": 50,
+  "seconds": 120.0,
+  "sounds": 0
+ },
+ "Assembly": {
+  "files": {
+   "SK_ShiftAssemblyU03": 12607363,
+   "SK_ShiftAssemblyU03_Skeleton": 11583,
+   "SK_ShiftAssemblyU03_Anim": 8810917
+  },
+  "bones": 49,
+  "seconds": 120.0,
+  "sounds": 0
+ },
+ "Line": {
+  "files": {
+   "SK_ShiftLineU03": 12132292,
+   "SK_ShiftLineU03_Skeleton": 11547,
+   "SK_ShiftLineU03_Anim": 10420647
+  },
+  "bones": 49,
+  "seconds": 120.0,
+  "sounds": 83
+ },
+ "First": {
+  "files": {
+   "SK_ShiftFirstU03": 13674501,
+   "SK_ShiftFirstU03_Skeleton": 11556,
+   "SK_ShiftFirstU03_Anim": 10318872
+  },
+  "bones": 49,
+  "seconds": 120.0,
+  "sounds": 77
+ },
+ "Signed": {
+  "files": {
+   "SK_ShiftSignedU03": 14739293,
+   "SK_ShiftSignedU03_Skeleton": 11760,
+   "SK_ShiftSignedU03_Anim": 5400664
+  },
+  "bones": 50,
+  "seconds": 120.0,
+  "sounds": 0
+ },
+ "Trace": {
+  "files": {
+   "SK_ShiftTraceU03B1": 11959592,
+   "SK_ShiftTraceU03B1_Skeleton": 14973,
+   "SK_ShiftTraceU03B1_Anim": 13675018
+  },
+  "bones": 46,
+  "seconds": 120.0,
+  "sounds": 42
+ },
+ "Feed": {
+  "files": {
+   "SK_ShiftFeedU03P1": 8256798,
+   "SK_ShiftFeedU03P1_Skeleton": 19529,
+   "SK_ShiftFeedU03P1_Anim": 14928975
+  },
+  "bones": 69,
+  "seconds": 120.0,
+  "sounds": 180
+ },
+ "Hydro": {
+  "files": {
+   "SK_ShiftHydroU03R2": 6626811,
+   "SK_ShiftHydroU03R2_Skeleton": 20101,
+   "SK_ShiftHydroU03R2_Anim": 11453828
+  },
+  "bones": 70,
+  "seconds": 120.0,
+  "sounds": 81
+ },
+ "Drive": {
+  "files": {
+   "SK_ShiftDriveD": 4845074,
+   "SK_ShiftDriveD_Skeleton": 15153,
+   "SK_ShiftDriveD_Anim": 6795073
+  },
+  "bones": 47,
+  "seconds": 120.0,
+  "sounds": 64
+ }
+}

@@ -1,0 +1,267 @@
+{
+ "version": "C",
+ "source": "CP-02",
+ "meshes": {
+  "Cabinet": {
+   "title": "CP–02 주전원 제어함",
+   "mesh": "SM_CabinetCabinetC",
+   "zone": "lesson",
+   "physics": "none",
+   "pos": [
+    -584.24,
+    -290.0,
+    128.0
+   ],
+   "bounds": [
+    [
+     -591.884,
+     -342.485,
+     84.879
+    ],
+    [
+     -582.99,
+     -274.44,
+     149.42
+    ]
+   ],
+   "sections": 2,
+   "quads": 18896,
+   "slots": [
+    "PanelCoat",
+    "PanelInk"
+   ]
+  },
+  "Live": {
+   "title": "전원 켬",
+   "mesh": "SM_CabinetLiveC",
+   "zone": "lesson",
+   "physics": "none",
+   "pos": [
+    -584.24,
+    -290.0,
+    128.0
+   ],
+   "bounds": [
+    [
+     -583.33,
+     -299.994,
+     123.11
+    ],
+    [
+     -575.654,
+     -285.475,
+     143.624
+    ]
+   ],
+   "sections": 1,
+   "quads": 2400,
+   "slots": [
+    "PanelCoat",
+    "PanelGlow"
+   ]
+  },
+  "Stop": {
+   "title": "전원 끔",
+   "mesh": "SM_CabinetStopC",
+   "zone": "lesson",
+   "physics": "none",
+   "pos": [
+    -584.24,
+    -290.0,
+    128.0
+   ],
+   "bounds": [
+    [
+     -589.722,
+     -341.097,
+     123.195
+    ],
+    [
+     -575.654,
+     -284.78,
+     143.624
+    ]
+   ],
+   "sections": 1,
+   "quads": 2426,
+   "slots": [
+    "PanelCoat"
+   ]
+  },
+  "Lock": {
+   "title": "개인용 잠금장치",
+   "mesh": "SM_CabinetLockC",
+   "zone": "lesson",
+   "physics": "none",
+   "pos": [
+    -584.24,
+    -290.0,
+    128.0
+   ],
+   "bounds": [
+    [
+     -577.909,
+     -286.196,
+     119.903
+    ],
+    [
+     -575.429,
+     -282.227,
+     129.382
+    ]
+   ],
+   "sections": 2,
+   "quads": 1754,
+   "slots": [
+    "PanelCoat",
+    "PanelInk"
+   ]
+  },
+  "Tag": {
+   "title": "개인용 정비 표찰",
+   "mesh": "SM_CabinetTagC",
+   "zone": "lesson",
+   "physics": "none",
+   "pos": [
+    -584.24,
+    -290.0,
+    128.0
+   ],
+   "bounds": [
+    [
+     -577.566,
+     -295.402,
+     109.387
+    ],
+    [
+     -573.311,
+     -284.41,
+     129.569
+    ]
+   ],
+   "sections": 2,
+   "quads": 1358,
+   "slots": [
+    "PanelCoat",
+    "PanelInk"
+   ]
+  },
+  "Badge1": {
+   "title": "CP–01 설비 번호와 표시창",
+   "mesh": "SM_CabinetBadge1C",
+   "zone": "lesson",
+   "physics": "none",
+   "pos": [
+    -584.24,
+    -290.0,
+    128.0
+   ],
+   "bounds": [
+    [
+     -590.093,
+     -340.938,
+     126.013
+    ],
+    [
+     -583.743,
+     -278.305,
+     144.275
+    ]
+   ],
+   "sections": 2,
+   "quads": 1145,
+   "slots": [
+    "PanelCoat",
+    "PanelInk"
+   ]
+  },
+  "Badge2": {
+   "title": "CP–02 설비 번호와 표시창",
+   "mesh": "SM_CabinetBadge2C",
+   "zone": "lesson",
+   "physics": "none",
+   "pos": [
+    -584.24,
+    -290.0,
+    128.0
+   ],
+   "bounds": [
+    [
+     -590.093,
+     -340.938,
+     126.013
+    ],
+    [
+     -583.743,
+     -278.305,
+     144.275
+    ]
+   ],
+   "sections": 2,
+   "quads": 1145,
+   "slots": [
+    "PanelCoat",
+    "PanelInk"
+   ]
+  },
+  "Badge3": {
+   "title": "CP–03 설비 번호와 표시창",
+   "mesh": "SM_CabinetBadge3C",
+   "zone": "lesson",
+   "physics": "none",
+   "pos": [
+    -584.24,
+    -290.0,
+    128.0
+   ],
+   "bounds": [
+    [
+     -590.093,
+     -340.938,
+     126.013
+    ],
+    [
+     -583.743,
+     -278.305,
+     144.275
+    ]
+   ],
+   "sections": 2,
+   "quads": 1145,
+   "slots": [
+    "PanelCoat",
+    "PanelInk"
+   ]
+  },
+  "Badge4": {
+   "title": "CP–04 설비 번호와 표시창",
+   "mesh": "SM_CabinetBadge4C",
+   "zone": "lesson",
+   "physics": "none",
+   "pos": [
+    -584.24,
+    -290.0,
+    128.0
+   ],
+   "bounds": [
+    [
+     -590.093,
+     -340.938,
+     126.013
+    ],
+    [
+     -583.743,
+     -278.305,
+     144.275
+    ]
+   ],
+   "sections": 2,
+   "quads": 1145,
+   "slots": [
+    "PanelCoat",
+    "PanelInk"
+   ]
+  }
+ },
+ "atlas": "T_CabinetC"
+}

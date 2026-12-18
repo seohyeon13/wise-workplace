@@ -1,0 +1,420 @@
+{
+ "radarNorth": {
+  "player": [
+   -328.0,
+   998.0,
+   90.15
+  ],
+  "camera": [
+   -284.0,
+   1316.2241,
+   156.1855
+  ],
+  "map": 0,
+  "hud": 1,
+  "first": false,
+  "viewYaw": -90.0,
+  "bodyYaw": -97.453,
+  "door": 0,
+  "hint": 0
+ },
+ "radarEast": {
+  "player": [
+   -328.0,
+   998.0,
+   90.15
+  ],
+  "camera": [
+   -646.2241,
+   1042.0,
+   156.1855
+  ],
+  "map": 0,
+  "hud": 1,
+  "first": false,
+  "viewYaw": 0.0,
+  "bodyYaw": -97.453,
+  "door": 0,
+  "hint": 0
+ },
+ "radarSouth": {
+  "player": [
+   -328.0,
+   998.0,
+   90.15
+  ],
+  "camera": [
+   -372.0,
+   679.7759,
+   156.1855
+  ],
+  "map": 0,
+  "hud": 1,
+  "first": false,
+  "viewYaw": 90.0,
+  "bodyYaw": -97.453,
+  "door": 0,
+  "hint": 0
+ },
+ "radarWest": {
+  "player": [
+   -328.0,
+   998.0,
+   90.15
+  ],
+  "camera": [
+   -9.7759,
+   954.0,
+   156.1855
+  ],
+  "map": 0,
+  "hud": 1,
+  "first": false,
+  "viewYaw": 180.0,
+  "bodyYaw": -97.453,
+  "door": 0,
+  "hint": 0
+ },
+ "radarTilt": {
+  "player": [
+   -328.0,
+   998.0,
+   90.15
+  ],
+  "camera": [
+   -284.0,
+   1219.8962,
+   352.7732
+  ],
+  "map": 0,
+  "hud": 1,
+  "first": false,
+  "viewYaw": -90.0,
+  "bodyYaw": -97.453,
+  "door": 0,
+  "hint": 0
+ },
+ "radarStrafe": {
+  "player": [
+   -506.1493,
+   998.0,
+   90.15
+  ],
+  "camera": [
+   -462.1493,
+   1316.2241,
+   156.1855
+  ],
+  "map": 0,
+  "hud": 1,
+  "first": false,
+  "viewYaw": -90.0,
+  "bodyYaw": 180.0,
+  "door": 0,
+  "hint": 0
+ },
+ "radarWestDoor": {
+  "player": [
+   -1055.0,
+   1100.0,
+   90.15
+  ],
+  "camera": [
+   -736.7759,
+   1056.0,
+   156.1855
+  ],
+  "map": 0,
+  "hud": 1,
+  "first": false,
+  "viewYaw": -180.0,
+  "bodyYaw": 180.0,
+  "door": 2,
+  "hint": 0
+ },
+ "radarReach": {
+  "player": [
+   -1160.2572,
+   1096.7778,
+   94.1031
+  ],
+  "camera": [
+   -1026.7142,
+   1010.251,
+   213.8138
+  ],
+  "map": 0,
+  "hud": 1,
+  "first": false,
+  "viewYaw": 164.616,
+  "bodyYaw": 180.0,
+  "door": 2,
+  "hint": 2
+ },
+ "radarEye": {
+  "player": [
+   -1160.2572,
+   1096.7778,
+   94.1031
+  ],
+  "camera": [
+   -1173.7572,
+   1096.793,
+   167.9531
+  ],
+  "map": 0,
+  "hud": 1,
+  "first": true,
+  "viewYaw": 179.936,
+  "bodyYaw": 179.936,
+  "door": 2,
+  "hint": 1
+ },
+ "radarOutside": {
+  "player": [
+   -1577.573,
+   1097.2463,
+   90.15
+  ],
+  "camera": [
+   -1591.073,
+   1097.2614,
+   164.0
+  ],
+  "map": 0,
+  "hud": 1,
+  "first": true,
+  "viewYaw": 179.936,
+  "bodyYaw": 179.936,
+  "door": 0,
+  "hint": 1
+ },
+ "radarHidden": {
+  "player": [
+   -1599.9413,
+   1097.2714,
+   90.15
+  ],
+  "camera": [
+   -1613.4413,
+   1097.2865,
+   164.0
+  ],
+  "map": 0,
+  "hud": 0,
+  "first": true,
+  "viewYaw": 179.936,
+  "bodyYaw": 179.936,
+  "door": 0,
+  "hint": 1
+ },
+ "radarFull": {
+  "player": [
+   -1599.9413,
+   1097.2714,
+   90.15
+  ],
+  "camera": [
+   -1613.4413,
+   1097.2865,
+   164.0
+  ],
+  "map": 1,
+  "hud": 0,
+  "first": true,
+  "viewYaw": 179.936,
+  "bodyYaw": 179.936,
+  "door": 0,
+  "hint": 1
+ },
+ "radarGate": {
+  "player": [
+   -738.0,
+   6885.0,
+   90.15
+  ],
+  "camera": [
+   -738.0,
+   6871.5,
+   164.0
+  ],
+  "map": 0,
+  "hud": 1,
+  "first": true,
+  "viewYaw": -90.0,
+  "bodyYaw": -90.0,
+  "door": 0,
+  "hint": 1
+ },
+ "radarPark": {
+  "player": [
+   -3074.0,
+   5560.0,
+   90.65
+  ],
+  "camera": [
+   -3087.154,
+   5556.9632,
+   164.5
+  ],
+  "map": 0,
+  "hud": 1,
+  "first": true,
+  "viewYaw": -167.0,
+  "bodyYaw": -167.0,
+  "door": 0,
+  "hint": 1
+ },
+ "radarDispatch": {
+  "player": [
+   3765.0,
+   -1983.0,
+   90.15
+  ],
+  "camera": [
+   3777.9101,
+   -1979.053,
+   164.0
+  ],
+  "map": 0,
+  "hud": 1,
+  "first": true,
+  "viewYaw": 17.0,
+  "bodyYaw": 17.0,
+  "door": 0,
+  "hint": 1
+ },
+ "radarCourtyard": {
+  "player": [
+   -558.0,
+   2955.0,
+   90.15
+  ],
+  "camera": [
+   -565.7433,
+   2943.9414,
+   164.0
+  ],
+  "map": 0,
+  "hud": 1,
+  "first": true,
+  "viewYaw": -125.0,
+  "bodyYaw": -125.0,
+  "door": 0,
+  "hint": 1
+ },
+ "radarB1": {
+  "player": [
+   -4410.0,
+   1100.0,
+   90.15
+  ],
+  "camera": [
+   -4413.7211,
+   1087.023,
+   164.0
+  ],
+  "map": 0,
+  "hud": 1,
+  "first": true,
+  "viewYaw": -106.0,
+  "bodyYaw": -106.0,
+  "door": 0,
+  "hint": 1
+ },
+ "radarC1": {
+  "player": [
+   4012.0,
+   1555.0,
+   90.15
+  ],
+  "camera": [
+   4024.977,
+   1558.7211,
+   164.0
+  ],
+  "map": 0,
+  "hud": 1,
+  "first": true,
+  "viewYaw": 16.0,
+  "bodyYaw": 16.0,
+  "door": 0,
+  "hint": 1
+ },
+ "radarD1": {
+  "player": [
+   402.0,
+   -2175.0,
+   90.15
+  ],
+  "camera": [
+   402.7065,
+   -2161.5185,
+   164.0
+  ],
+  "map": 0,
+  "hud": 1,
+  "first": true,
+  "viewYaw": 87.0,
+  "bodyYaw": 87.0,
+  "door": 0,
+  "hint": 1
+ },
+ "radarE1": {
+  "player": [
+   -1621.0,
+   -5230.0,
+   90.15
+  ],
+  "camera": [
+   -1617.9632,
+   -5243.154,
+   164.0
+  ],
+  "map": 0,
+  "hud": 1,
+  "first": true,
+  "viewYaw": -77.0,
+  "bodyYaw": -77.0,
+  "door": 0,
+  "hint": 1
+ },
+ "radarR1": {
+  "player": [
+   3892.0,
+   4743.0,
+   104.15
+  ],
+  "camera": [
+   3904.9101,
+   4746.947,
+   178.0
+  ],
+  "map": 0,
+  "hud": 1,
+  "first": true,
+  "viewYaw": 17.0,
+  "bodyYaw": 17.0,
+  "door": 0,
+  "hint": 1
+ },
+ "radarB2": {
+  "player": [
+   -4651.0,
+   -4031.0,
+   90.15
+  ],
+  "camera": [
+   -4664.4671,
+   -4031.9417,
+   164.0
+  ],
+  "map": 0,
+  "hud": 1,
+  "first": true,
+  "viewYaw": -176.0,
+  "bodyYaw": -176.0,
+  "door": 0,
+  "hint": 1
+ }
+}

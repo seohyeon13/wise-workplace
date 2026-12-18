@@ -1,0 +1,724 @@
+{
+ "SM_press_0": {
+  "name": "SM_Photo_press_0",
+  "bounds": [
+   [
+    -126.0,
+    -80.5,
+    -0.05
+   ],
+   [
+    92.0,
+    108.179,
+    280.06
+   ]
+  ],
+  "new_slots": [
+   "TrimJoint",
+   "TrimEnamel",
+   "TrimNickel",
+   "TrimOchre",
+   "TrimFrame",
+   "TrimPaper",
+   "TrimPipe",
+   "TrimSteel",
+   "TrimStrap",
+   "TrimBlue"
+  ]
+ },
+ "SM_exit_sign_1": {
+  "name": "SM_Photo_exit_sign_1",
+  "bounds": [
+   [
+    -24.0,
+    -1.5,
+    -10.0
+   ],
+   [
+    24.0,
+    8.65,
+    13.0
+   ]
+  ],
+  "new_slots": [
+   "TrimPaper",
+   "TrimJoint",
+   "TrimNickel",
+   "TrimEnamel"
+  ]
+ },
+ "SM_exit_sign_l_2": {
+  "name": "SM_Photo_exit_sign_l_2",
+  "bounds": [
+   [
+    -24.0,
+    -1.5,
+    -10.0
+   ],
+   [
+    24.0,
+    8.65,
+    13.0
+   ]
+  ],
+  "new_slots": [
+   "TrimPaper",
+   "TrimJoint",
+   "TrimNickel",
+   "TrimEnamel"
+  ]
+ },
+ "SM_bollard_3": {
+  "name": "SM_Photo_bollard_3",
+  "bounds": [
+   [
+    -12.5,
+    -12.5,
+    0.0
+   ],
+   [
+    12.5,
+    12.5,
+    110.21
+   ]
+  ],
+  "new_slots": [
+   "TrimNickel",
+   "TrimOchre",
+   "TrimPipe"
+  ]
+ },
+ "SM_hydrant_4": {
+  "name": "SM_Photo_hydrant_4",
+  "bounds": [
+   [
+    -37.5,
+    -0.0,
+    0.0
+   ],
+   [
+    37.5,
+    55.0,
+    233.0
+   ]
+  ],
+  "new_slots": [
+   "TrimNickel",
+   "TrimJoint",
+   "TrimSteel",
+   "TrimPipe",
+   "TrimPaper",
+   "TrimFrame"
+  ]
+ },
+ "SM_safety_board_5": {
+  "name": "SM_Photo_safety_board_5",
+  "bounds": [
+   [
+    -95.0,
+    -0.0,
+    96.5
+   ],
+   [
+    95.0,
+    5.6,
+    222.5
+   ]
+  ],
+  "new_slots": [
+   "TrimSteel",
+   "TrimBlue",
+   "TrimEnamel",
+   "TrimOrange",
+   "TrimNickel"
+  ]
+ },
+ "SM_trash_bins_6": {
+  "name": "SM_Photo_trash_bins_6",
+  "bounds": [
+   [
+    -56.5,
+    -26.5,
+    0.0
+   ],
+   [
+    56.5,
+    27.15,
+    86.41
+   ]
+  ],
+  "new_slots": [
+   "TrimSteel",
+   "TrimStrap",
+   "TrimNickel"
+  ]
+ },
+ "SM_sign_stand_7": {
+  "name": "SM_Photo_sign_stand_7",
+  "bounds": [
+   [
+    -36.5,
+    -21.0,
+    0.0
+   ],
+   [
+    36.5,
+    21.0,
+    161.8
+   ]
+  ],
+  "new_slots": [
+   "TrimFrame",
+   "TrimJoint",
+   "TrimNickel"
+  ]
+ },
+ "SM_wall_sign_8": {
+  "name": "SM_Photo_wall_sign_8",
+  "bounds": [
+   [
+    -25.0,
+    -0.0,
+    150.0
+   ],
+   [
+    25.0,
+    2.3,
+    210.0
+   ]
+  ],
+  "new_slots": [
+   "TrimJoint",
+   "TrimNickel",
+   "TrimBlue"
+  ]
+ },
+ "SM_fire_ext_9": {
+  "name": "SM_Photo_fire_ext_9",
+  "bounds": [
+   [
+    -25.0,
+    -15.0,
+    0.0
+   ],
+   [
+    25.0,
+    15.0,
+    130.0
+   ]
+  ],
+  "new_slots": [
+   "TrimPipe",
+   "TrimPaper",
+   "TrimJoint",
+   "TrimNickel",
+   "TrimStrap"
+  ]
+ },
+ "SM_pallet_jack_10": {
+  "name": "SM_Photo_pallet_jack_10",
+  "bounds": [
+   [
+    -33.6,
+    -76.993,
+    -0.0
+   ],
+   [
+    33.6,
+    76.0,
+    119.0
+   ]
+  ],
+  "new_slots": [
+   "TrimOrange",
+   "TrimStrap",
+   "TrimNickel",
+   "TrimSteel",
+   "TrimJoint",
+   "TrimPaper",
+   "TrimFrame"
+  ]
+ },
+ "SM_hand_cart_11": {
+  "name": "SM_Photo_hand_cart_11",
+  "bounds": [
+   [
+    -60.18,
+    -35.8,
+    0.0
+   ],
+   [
+    60.0,
+    35.8,
+    103.16
+   ]
+  ],
+  "new_slots": [
+   "TrimStrap",
+   "TrimNickel",
+   "TrimSteel",
+   "TrimJoint",
+   "TrimPaper",
+   "TrimFrame"
+  ]
+ },
+ "SM_crane_runway_12": {
+  "name": "SM_Photo_crane_runway_12",
+  "bounds": [
+   [
+    -1145.0,
+    -1960.0,
+    313.132
+   ],
+   [
+    1145.0,
+    1960.0,
+    490.0
+   ]
+  ],
+  "new_slots": [
+   "TrimFrame",
+   "TrimNickel"
+  ]
+ },
+ "SM_crane_bridge_13": {
+  "name": "SM_Photo_crane_bridge_13",
+  "bounds": [
+   [
+    -1115.5,
+    -122.5,
+    270.5
+   ],
+   [
+    1115.5,
+    122.5,
+    537.0
+   ]
+  ],
+  "new_slots": [
+   "TrimJoint",
+   "TrimSteel",
+   "TrimFrame",
+   "TrimOchre",
+   "TrimStrap",
+   "TrimNickel"
+  ]
+ },
+ "SM_press_14": {
+  "name": "SM_Photo_press_14",
+  "bounds": [
+   [
+    -126.0,
+    -80.5,
+    -0.05
+   ],
+   [
+    65.15,
+    64.5,
+    280.06
+   ]
+  ],
+  "new_slots": [
+   "TrimJoint",
+   "TrimEnamel",
+   "TrimNickel",
+   "TrimOchre",
+   "TrimFrame",
+   "TrimPaper",
+   "TrimPipe",
+   "TrimSteel",
+   "TrimStrap",
+   "TrimBlue"
+  ]
+ },
+ "SM_press_raw_15": {
+  "name": "SM_Photo_press_raw_15",
+  "bounds": [
+   [
+    -56.0,
+    -55.0,
+    0.0
+   ],
+   [
+    56.0,
+    55.0,
+    57.0
+   ]
+  ],
+  "new_slots": [
+   "TrimStrap",
+   "TrimSteel",
+   "TrimOrange",
+   "TrimFrame",
+   "TrimPaper",
+   "TrimJoint"
+  ]
+ },
+ "SM_press_done_16": {
+  "name": "SM_Photo_press_done_16",
+  "bounds": [
+   [
+    -41.594,
+    -33.0,
+    0.0
+   ],
+   [
+    41.594,
+    33.0,
+    65.0
+   ]
+  ],
+  "new_slots": [
+   "TrimBlue",
+   "TrimFrame",
+   "TrimSteel",
+   "TrimNickel",
+   "TrimPaper",
+   "TrimJoint"
+  ]
+ },
+ "SM_press_done_17": {
+  "name": "SM_Photo_press_done_17",
+  "bounds": [
+   [
+    -41.594,
+    -33.0,
+    0.0
+   ],
+   [
+    41.594,
+    33.0,
+    65.0
+   ]
+  ],
+  "new_slots": [
+   "TrimBlue",
+   "TrimFrame",
+   "TrimSteel",
+   "TrimNickel",
+   "TrimPaper",
+   "TrimJoint"
+  ]
+ },
+ "SM_press_raw_18": {
+  "name": "SM_Photo_press_raw_18",
+  "bounds": [
+   [
+    -56.0,
+    -55.0,
+    0.0
+   ],
+   [
+    56.0,
+    55.0,
+    57.0
+   ]
+  ],
+  "new_slots": [
+   "TrimStrap",
+   "TrimSteel",
+   "TrimOrange",
+   "TrimFrame",
+   "TrimPaper",
+   "TrimJoint"
+  ]
+ },
+ "SM_press_done_19": {
+  "name": "SM_Photo_press_done_19",
+  "bounds": [
+   [
+    -41.594,
+    -33.0,
+    0.0
+   ],
+   [
+    41.594,
+    33.0,
+    65.0
+   ]
+  ],
+  "new_slots": [
+   "TrimBlue",
+   "TrimFrame",
+   "TrimSteel",
+   "TrimNickel",
+   "TrimPaper",
+   "TrimJoint"
+  ]
+ },
+ "SM_press_raw_20": {
+  "name": "SM_Photo_press_raw_20",
+  "bounds": [
+   [
+    -56.0,
+    -55.0,
+    0.0
+   ],
+   [
+    56.0,
+    55.0,
+    57.0
+   ]
+  ],
+  "new_slots": [
+   "TrimStrap",
+   "TrimSteel",
+   "TrimOrange",
+   "TrimFrame",
+   "TrimPaper",
+   "TrimJoint"
+  ]
+ },
+ "SM_die_rack_21": {
+  "name": "SM_Photo_die_rack_21",
+  "bounds": [
+   [
+    -78.0,
+    -33.0,
+    0.0
+   ],
+   [
+    78.0,
+    35.15,
+    150.0
+   ]
+  ],
+  "new_slots": [
+   "TrimFrame",
+   "TrimSteel",
+   "TrimNickel",
+   "TrimJoint",
+   "TrimOchre",
+   "TrimBlue",
+   "TrimPaper"
+  ]
+ },
+ "SM_die_rack_22": {
+  "name": "SM_Photo_die_rack_22",
+  "bounds": [
+   [
+    -78.0,
+    -33.0,
+    0.0
+   ],
+   [
+    78.0,
+    35.15,
+    150.0
+   ]
+  ],
+  "new_slots": [
+   "TrimFrame",
+   "TrimSteel",
+   "TrimNickel",
+   "TrimJoint",
+   "TrimOchre",
+   "TrimBlue",
+   "TrimPaper"
+  ]
+ },
+ "SM_die_rack_23": {
+  "name": "SM_Photo_die_rack_23",
+  "bounds": [
+   [
+    -78.0,
+    -33.0,
+    0.0
+   ],
+   [
+    78.0,
+    35.15,
+    150.0
+   ]
+  ],
+  "new_slots": [
+   "TrimFrame",
+   "TrimSteel",
+   "TrimNickel",
+   "TrimJoint",
+   "TrimOchre",
+   "TrimBlue",
+   "TrimPaper"
+  ]
+ },
+ "SM_die_rack_24": {
+  "name": "SM_Photo_die_rack_24",
+  "bounds": [
+   [
+    -78.0,
+    -33.0,
+    0.0
+   ],
+   [
+    78.0,
+    35.15,
+    150.0
+   ]
+  ],
+  "new_slots": [
+   "TrimFrame",
+   "TrimSteel",
+   "TrimNickel",
+   "TrimJoint",
+   "TrimOchre",
+   "TrimBlue",
+   "TrimPaper"
+  ]
+ },
+ "SM_die_rack_25": {
+  "name": "SM_Photo_die_rack_25",
+  "bounds": [
+   [
+    -78.0,
+    -33.0,
+    0.0
+   ],
+   [
+    78.0,
+    35.15,
+    150.0
+   ]
+  ],
+  "new_slots": [
+   "TrimFrame",
+   "TrimSteel",
+   "TrimNickel",
+   "TrimJoint",
+   "TrimOchre",
+   "TrimBlue",
+   "TrimPaper"
+  ]
+ },
+ "SM_workbench_26": {
+  "name": "SM_Photo_workbench_26D",
+  "bounds": [
+   [
+    -90.0,
+    -37.5,
+    0.0
+   ],
+   [
+    90.0,
+    51.0,
+    181.0
+   ]
+  ],
+  "new_slots": [
+   "TrimFrame",
+   "TrimStrap",
+   "TrimNickel",
+   "TrimSteel",
+   "TrimBlue",
+   "TrimJoint",
+   "TrimPaper",
+   "TrimOrange"
+  ]
+ },
+ "SM_assy_raw_27": {
+  "name": "SM_Photo_assy_raw_27",
+  "bounds": [
+   [
+    -31.0,
+    -21.5,
+    0.0
+   ],
+   [
+    36.6,
+    21.5,
+    37.0
+   ]
+  ],
+  "new_slots": [
+   "TrimBlue",
+   "TrimSteel",
+   "TrimJoint"
+  ]
+ },
+ "SM_assy_done_28": {
+  "name": "SM_Photo_assy_done_28",
+  "bounds": [
+   [
+    -56.0,
+    -55.0,
+    -0.2
+   ],
+   [
+    56.0,
+    58.6,
+    77.2
+   ]
+  ],
+  "new_slots": [
+   "TrimPaper",
+   "TrimJoint",
+   "TrimFrame",
+   "TrimSteel"
+  ]
+ },
+ "SM_assy_done_29": {
+  "name": "SM_Photo_assy_done_29",
+  "bounds": [
+   [
+    -56.0,
+    -55.0,
+    -0.2
+   ],
+   [
+    56.0,
+    58.6,
+    77.2
+   ]
+  ],
+  "new_slots": [
+   "TrimPaper",
+   "TrimJoint",
+   "TrimFrame",
+   "TrimSteel"
+  ]
+ },
+ "SM_pallet_rack_30": {
+  "name": "SM_Photo_pallet_rack_30",
+  "bounds": [
+   [
+    -143.0,
+    -59.0,
+    0.0
+   ],
+   [
+    143.0,
+    63.0,
+    471.317
+   ]
+  ],
+  "new_slots": [
+   "TrimOrange",
+   "TrimJoint",
+   "TrimNickel",
+   "TrimPaper",
+   "TrimFrame"
+  ]
+ },
+ "SM_tool_cabinet_31": {
+  "name": "SM_Photo_tool_cabinet_31",
+  "bounds": [
+   [
+    -36.05,
+    -24.0,
+    0.0
+   ],
+   [
+    44.607,
+    27.1,
+    101.0
+   ]
+  ],
+  "new_slots": [
+   "TrimPipe",
+   "TrimJoint",
+   "TrimNickel",
+   "TrimStrap",
+   "TrimSteel",
+   "TrimFrame"
+  ]
+ }
+}

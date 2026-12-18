@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>프레스 라인과 지게차 작업 · Safe Factory</title>
+<style>
+:root{color-scheme:dark;--paper:#eef1ed;--grey:#b1bdbf;--steel:#66757a;--line:#33424a;--deck:#1c2931;--ink:#101a21;--warm:#ffac63;--signal:#7cddd3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--paper);font:15px/1.6 'Pretendard','Malgun Gothic','Apple SD Gothic Neo',sans-serif;word-break:keep-all;letter-spacing:-.02em}
+button,a{font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{text-decoration:none}
+a:hover{color:var(--warm)}
+button{background:transparent;border:0;text-align:left;padding:0}
+button:focus-visible,a:focus-visible,video:focus-visible{outline:3px solid var(--signal);outline-offset:2px}
+h1,h2,h3,p,figure{margin:0}h1,h2,h3{line-height:1.3}svg{display:block}
+.wrap{width:min(1400px,92%);margin:auto}
+.mono,time{font:600 12px/1.3 Consolas,'Courier New',monospace;letter-spacing:.045em;font-variant-numeric:tabular-nums}
+header{border-bottom:1px solid var(--line)}
+header>div,.brand,nav,.title,.tools,.eyebrow,.foot,.controls,.bar,.shotnav{display:flex;align-items:center;gap:14px}
+header>div,.foot,.title,.bar{justify-content:space-between}
+header>div{height:62px}
+.brand{font:bold 15px/1.3 'Segoe UI',sans-serif;letter-spacing:.08em;gap:10px}
+nav{gap:28px;color:var(--grey);font-size:14px}
+main{padding:36px 0 44px}
+.title{margin:0 0 21px;align-items:end}
+.eyebrow{font-size:12px;color:var(--warm);margin:0 0 8px;gap:10px}
+.eyebrow:before{content:'';width:22px;height:2px;background:currentColor}
+h1{font-weight:750;font-size:clamp(25px,2.3vw,38px);letter-spacing:-.055em}
+.subtitle{color:var(--grey);font-size:14px}
+h2{font-size:clamp(22px,2vw,30px);letter-spacing:-.045em}
+.viewer{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,29%);gap:16px}
+.play,.roll{border:1px solid var(--line);background:var(--deck);border-radius:8px;overflow:hidden}
+.play{display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+video{display:block;width:100%;background:#080e11;aspect-ratio:1016/552}
+.controls{padding:14px 19px 0;gap:10px;flex-wrap:wrap}
+#role{color:var(--warm);font-size:14px}
+#head{font-size:18px}
+#caption{color:var(--grey);padding:6px 19px 16px;font-size:14px;min-height:60px}
+.tools{gap:6px;flex-wrap:wrap;margin-left:auto}
+button.tool,.tool{font-size:13px;padding:6px 11px;border-radius:5px;border:1px solid #475964;color:var(--paper);display:inline-flex;align-items:center;gap:7px;justify-content:center}
+.tool:hover,.tool[aria-pressed=true]{color:var(--signal);background:#263e45;border-color:#54867e}
+.roll{display:flex;flex-direction:column;padding:4px 0}
+.bar{padding:10px 16px 12px;color:var(--grey);font-size:13px}
+.bar span{color:var(--signal)}
+#chapters{display:grid;grid-auto-rows:1fr;flex:1}
+#chapters button{position:relative;display:grid;grid-template-columns:54px 1fr auto;gap:8px;align-items:center;padding:8px 14px 8px 16px;border-top:1px solid var(--line);min-height:42px;font-size:14px}
+#chapters .mono{color:var(--grey)}
+#chapters time{color:var(--grey);font-weight:400}
+#chapters button:hover,.shotnav button:hover{background:#293a43}
+#chapters button[aria-current=true]{background:#30414a;box-shadow:inset 3px 0 0 var(--warm)}
+#chapters button[aria-current=true] .mono,#chapters button[aria-current=true] time{color:var(--warm)}
+.note a,.lift-links a{color:var(--signal);font-weight:600}
+.lift-links{display:flex;gap:7px 20px;flex-wrap:wrap;font-size:14px;align-items:center;margin-top:14px}
+.lift-links span{padding-right:2px;color:var(--grey);font-size:13px}
+.lift-links[hidden]{display:none}
+.note{color:var(--grey);margin:13px 2px 0;font-size:13px}
+section+section{border-top:1px solid var(--line);padding-top:35px;margin-top:40px}
+.shotnav{flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.shotnav button{padding:7px 16px;border:1px solid var(--line);border-radius:5px;color:var(--grey);font-size:14px}
+.shotnav button[aria-pressed=true]{background:var(--paper);color:var(--ink);font-weight:700}
+#stills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:23px 14px}
+.tile{display:block;width:100%;position:relative}
+.tile img{width:100%;display:block;border:1px solid var(--line);border-radius:5px;aspect-ratio:1015/552}
+.tile:hover img{border-color:var(--signal)}
+.tile:after{content:'↗';position:absolute;right:9px;top:9px;color:white;font-size:16px;text-align:center;line-height:27px;background:#0b1a23bb;width:28px;height:28px;border-radius:4px}
+figcaption{padding:7px 2px 0;font-size:14px;color:var(--grey)}
+figcaption .mono{display:inline-block;color:var(--warm);margin-right:8px}
+dialog{background:var(--deck);color:var(--paper);border:1px solid var(--line);border-radius:9px;padding:0;max-width:94vw;width:min(1200px,148vh);max-height:94vh}
+dialog::backdrop{background:#050c10dc}dialog img{display:block;width:100%;max-height:76vh;object-fit:contain}
+dialog .bar{gap:10px}#largeTitle{font-size:15px;color:var(--paper);margin-right:auto}
+.foot{color:var(--grey);font-size:13px;gap:8px 20px;padding:20px 0 38px;border-top:1px solid var(--line);flex-wrap:wrap}
+@media(min-width:1071px){#stills .count:nth-child(even){order:1}}
+@media(max-width:1070px){
+.viewer{grid-template-columns:1fr}.roll{padding:2px 0}#chapters{grid-template-columns:1fr 1fr}#chapters button:last-child:nth-child(odd){grid-column:1/-1}#chapters button:nth-child(2n){border-left:1px solid var(--line)}
+#stills{grid-template-columns:1fr 1fr}.title{flex-wrap:wrap;gap:8px}
+}
+@media(max-width:650px){
+header>div{height:52px}.brand{font-size:12px;gap:6px}nav{gap:12px;font-size:12px}nav a:last-child{display:none}
+main{padding:23px 0}.wrap{width:94%}.title{margin-bottom:15px}.subtitle{font-size:13px}
+.controls{padding:11px 12px 0}.tools{width:100%;margin:0;gap:6px}#caption{padding:10px 12px 14px;font-size:13px}
+#chapters button{grid-template-columns:1fr auto;min-height:60px;padding:8px 11px;gap:3px;font-size:13px}
+#chapters .mono{grid-column:1;grid-row:1}#chapters time{grid-column:2;grid-row:1;font-size:11px}#chapters strong{grid-column:span 2;font-weight:500}
+#stills{grid-template-columns:1fr;gap:15px}.shotnav{gap:6px}.shotnav button{padding:6px 11px;font-size:13px}
+dialog .bar{flex-wrap:wrap}#largeTitle{width:100%;font-size:14px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="index.html"><svg aria-hidden="true" width="30" height="24" viewBox="0 0 30 24"><path d="M0 23V10L9 5v6l9-6v6l5-2 1-8h5l1 22z" fill="#ffac63"/><path d="M5 16h5v4H5zm8 0h5v4h-5zm8 0h5v4h-5z" fill="#12232e"/></svg>SAFE FACTORY</a>
+<nav><a href="#photos">설비 사진</a><a href="Characters.html">캐릭터 비교</a><a href="index.html">공장 둘러보기</a></nav>
+</div></header>
+<main class="wrap">
+<section aria-labelledby="main">
+<div class="title"><div><div class="mono eyebrow">01 &nbsp; SHIFT FILM</div><h1 id="main">프레스 라인과 지게차 작업</h1></div><p class="subtitle">작업자 10명 · 프레스 6대 · 지게차 1대</p></div>
+<div class="viewer">
+<div class="play">
+<video id="film" controls playsinline preload="metadata" poster="Factory-Shift.jpg" src="Factory-Shift.mp4" aria-label="코일 이송부터 지게차 상하차까지 작업자 10명의 공정별 동작 영상"></video>
+<div>
+<div class="controls"><span id="role" class="mono"></span><h3 id="head"></h3>
+<div class="tools">
+<button id="again" class="tool">구간 처음부터</button>
+<button id="loop" class="tool" aria-pressed="false">구간 반복</button>
+<button id="slow" class="tool" aria-pressed="false">0.5배속</button>
+</div></div>
+<p id="caption"></p>
+</div></div>
+<aside class="roll" aria-label="영상의 장면을 선택하세요">
+<div class="bar"><b>장면 선택</b><span id="total" class="mono"></span></div><div id="chapters"></div>
+</aside>
+</div>
+<p class="note">브래킷 한 개의 이동 경로는 CP-03 → LG-01 → QC-01 → LG-02 → PK-01입니다. 게임에서 촬영한 전체 영상은 무음입니다.</p>
+<div class="lift-links"><a href="FL01-Route.mp4">물류동 찾아가기 ↗</a><a href="#FL-01">FL-01 운전 장면</a><a href="FL01-Delivery.mp4">소리와 함께 보기 ↗</a><a href="#forklift">상하차 사진 6장</a>
+<span>정면 통로 끝에서 오른쪽 ‘출하 물류동’으로 들어가세요.</span></div>
+</section>
+<section id="photos" aria-labelledby="photoTitle">
+<div class="title"><div><div class="mono eyebrow">02 &nbsp; SHOP FLOOR</div><h2 id="photoTitle">공정별 확대 사진</h2></div><p class="subtitle">사진을 누르면 크게 볼 수 있습니다.</p></div>
+<div id="groups" class="shotnav" aria-label="사진 주제"></div>
+<div id="stills"></div>
+</section>
+</main>
+<footer class="wrap foot"><p>모든 작업자가 남색 작업복과 주황 반사조끼, 흰 안전모를 착용합니다. 등판에서 담당 공정과 번호를 확인하세요.</p><a href="FL01-Delivery.mp4" download>지게차 운전 영상 ↓</a><a href="HP60-Delivery.mp4" download>성형품 회수 영상 ↓</a><a href="Factory-Shift.mp4" download>전체 영상 ↓</a></footer>
+<dialog id="photo" aria-labelledby="largeTitle">
+<img id="large" alt=""><div class="bar">
+<b id="largeTitle"></b><button class="tool" id="back" aria-label="이전 사진">←</button><button class="tool" id="next" aria-label="다음 사진">→</button>
+<a id="full" class="tool" target="_blank" rel="noopener">원본 ↗</a>
+<button id="close" class="tool">닫기</button></div></dialog>
+<script id="marks" type="application/json">[["P-05", "코일 이송", 0, 348], ["P-06", "성형품 적재와 회수", 348, 593], ["CP-01", "소재 투입", 941, 262], ["CP-03", "브래킷 성형", 1203, 382], ["LG-01", "검사대 이송", 1585, 390], ["QC-01", "외폭 측정과 기록", 1975, 365], ["LG-02", "포장대 이송", 2340, 358], ["PK-01", "스캔과 포장", 2698, 489], ["AS-03", "가이드 롤러 조립", 3187, 381], ["CP-04", "완성품과 수량 확인", 3568, 319], ["MT-02", "점검표 확인", 3887, 182], ["FL-01", "지게차 운전과 팔레트 상하차", 4069, 1800]]</script>
+<script>
+'use strict'
+const by=id=>document.getElementById(id)
+const film=by('film')
+const sections=JSON.parse(by('marks').textContent)
+const fps=30
+const start=j=>sections[j][2]/fps
+const end=j=>(sections[j][2]+sections[j][3])/fps
+const time=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0')
+const duties={
+ 'FL-01':'A 공급대에서 팔레트를 들어 올립니다. 후진할 때는 오른손으로 손잡이를 잡고 뒤를 확인합니다. B 출하대에 짐을 내려놓고 포크를 뺀 뒤 빈 차로 돌아옵니다.',
+ 'P-05':'코일이 풀리며 강판이 오른쪽으로 이동합니다. 프레스가 내려올 때는 공급된 강판이 앞쪽에 처졌다가 다음 이송 때 당겨집니다.',
+ 'P-06':'중앙에 구멍이 뚫린 성형품을 받침대가 한 장씩 내려놓습니다. 다섯 장을 채운 01번 트레이가 오른쪽에서 대기하고, 다음 트레이가 차면 회수함 안으로 들어갑니다.',
+ 'CP-01':'양손으로 평판을 들어 프레스에 올립니다. 성형한 부품은 옆 대차에 놓고 다음 소재를 확인합니다.',
+ 'CP-03':'평판을 올리고 두 버튼을 누릅니다. 성형한 U자형 브래킷 UB-2410을 꺼내 이송용 대차에 놓습니다.',
+ 'LG-01':'손목 단말기로 품번을 확인한 뒤 CP-03에서 나온 브래킷을 두 손으로 들고 품질검사대까지 이동합니다.',
+ 'QC-01':'게이지로 브래킷의 바깥 폭을 잽니다. 160.0 mm 합격 표시를 확인한 뒤 왼손으로 검사표를 누르고 오른손으로 표시합니다.',
+ 'LG-02':'손목 단말기로 이송 지시를 확인하고 검사를 마친 부품을 포장대로 옮깁니다.',
+ 'PK-01':'출하 상자의 바코드를 읽습니다. 검사한 브래킷을 담은 상자의 덮개를 접고 이송대 쪽으로 밀어 보냅니다.',
+ 'AS-03':'왼손으로 지그 손잡이를 잡고 오른손으로 가이드 롤러의 고정 나사 두 개를 차례로 조입니다. 노란 표시에서 나사의 회전을 볼 수 있습니다.',
+ 'CP-04':'별도 프레스에서 소재를 성형하고 완성품을 대차에 놓습니다. 표시창의 생산 수량이 002558에서 002559로 바뀐 뒤 작업자가 확인합니다.',
+ 'MT-02':'CP-02 앞에서 태블릿의 점검 항목을 짚어 봅니다. 플레이어가 실습을 마치면 확인 완료 화면으로 바뀝니다.'
+}
+let active=-1,repeat=false,raf=0
+function select(j){
+ if(active===j)return
+ active=j
+ const [id,title]=sections[j]
+ by('role').textContent=id
+ by('head').textContent=title
+ by('caption').textContent=duties[id]
+ Array.from(by('chapters').children).forEach((b,i)=>b.setAttribute('aria-current',String(j===i)))
+}
+function cue(j,play=true){
+ select(j)
+ film.currentTime=start(j)+.002
+ if(play)film.play().catch(()=>{})
+}
+function follow(){
+ if(film.seeking)return
+ const t=film.currentTime
+ if(repeat && !film.paused && t>=end(active)-.008){cue(active);return}
+ let j=0
+ while(j+1<sections.length && t>=start(j+1))++j
+ select(j)
+}
+function frame(){follow();if(!film.paused)raf=requestAnimationFrame(frame)}
+film.addEventListener('play',()=>{cancelAnimationFrame(raf);frame()})
+film.addEventListener('pause',()=>cancelAnimationFrame(raf))
+film.addEventListener('seeked',follow)
+film.addEventListener('ended',()=>{if(repeat)cue(active)})
+by('total').textContent=time(end(sections.length-1))+' / 30 FPS'
+sections.forEach(([code,title],j)=>{
+ const b=document.createElement('button')
+ b.innerHTML='<span class="mono">'+code+'</span><strong>'+title+'</strong><time>'+time(start(j))+'</time>'
+ b.onclick=()=>{cue(j);if(matchMedia('(max-width:1070px)').matches)film.scrollIntoView({block:'start',behavior:'smooth'})}
+ by('chapters').append(b)
+})
+by('loop').onclick=e=>e.currentTarget.setAttribute('aria-pressed',String(repeat=!repeat))
+by('slow').onclick=e=>{film.playbackRate=film.playbackRate===.5?1:.5}
+film.onratechange=()=>by('slow').setAttribute('aria-pressed',String(film.playbackRate===.5))
+by('again').onclick=()=>cue(active)
+const initial=sections.findIndex(row=>row[0]===location.hash.slice(1))
+select(Math.max(0,initial))
+if(initial>0){
+ film.removeAttribute('poster')
+ if(film.readyState>0)cue(initial,false)
+ else film.addEventListener('loadedmetadata',()=>cue(initial,false),{once:true})
+}
+const groups={
+ '프레스 도색':[
+ ['press01','CP-01','단발 프레스 · 소재 투입'],
+ ['press02','CP-02','정비 실습 설비'],
+ ['press03','CP-03','단발 프레스 · 브래킷 성형'],
+ ['press04','CP-04','단발 프레스 · 별도 생산'],
+ ['press05','P-05','코일 자동 공급'],
+ ['press06','P-06','2차 성형']],
+ '성형 수량':[
+ ['Count010','CP-01','성형 직전 · 009372'],
+ ['Count011','CP-01','성형 직후 · 009373'],
+ ['Count030','CP-03','성형 직전 · 016829'],
+ ['Count031','CP-03','성형 직후 · 016830'],
+ ['Count040','CP-04','성형 직전 · 002558'],
+ ['Count041','CP-04','성형 직후 · 002559']],
+ '성형품 회수':[
+ ['hpDown1','01','받침대가 성형품을 한 장씩 내립니다'],
+ ['hpTray5','02','01번 트레이에 다섯 장 적재'],
+ ['hpFlow1','03','빈 트레이가 왼쪽에서 들어옵니다'],
+ ['hpFlow2','04','첫 트레이는 오른쪽에서 회수 대기'],
+ ['hpStore2','05','다음 다섯 장이 쌓이면 첫 트레이가 회수함으로 이동'],
+ ['hpStore3','06','회수함이 닫히고 02번 트레이가 대기합니다']],
+ '부품 인계':[
+ ['handoff_loadFirst','CP-01','소재를 프레스에 올리는 동작'],
+ ['handoff_stack','CP-04','별도 작업대에 성형품 정리'],
+ ['handoff_inbox','LG-01','CP-03의 브래킷을 검사 전 위치에 놓기'],
+ ['handoff_collect','LG-02','판정을 마친 브래킷을 꺼내기'],
+ ['handoff_deliver','LG-02','포장대 앞에서 부품 인계'],
+ ['handoff_place','PK-01','브래킷을 담을 상자로 옮기기']],
+ '작업복과 이동':[
+ ['lineup','01','남색 작업복과 흰 안전모'],
+ ['family','02','공정별 등판 표기'],
+ ['runnerID1','LG-01','손목 단말기 확인'],
+ ['leftWrist','LG-01','작업 지시 선택'],
+ ['dispatchWalk','LG-02','양손으로 부품 운반'],
+ ['rightWrist','LG-02','포장 이송 확인']],
+ '조립':[
+ ['workbench','01','바이스와 드릴이 놓인 부품 조립대'],
+ ['rollerCell','02','가이드 롤러 조립대'],
+ ['driver1','AS-03','지그를 잡고 공구 정렬'],
+ ['screwHead0','04.74 s','회전 중인 첫 나사'],
+ ['screwHead1','04.86 s','노란 표시가 앞쪽으로 회전'],
+ ['spindle2','08.51 s','두 번째 나사 체결']],
+ '품질검사':[
+ ['readout3','01','부품 도착 후 대기'],
+ ['height1','02','게이지 손잡이 이동'],
+ ['readout5','03','바깥 폭 측정 중'],
+ ['readout7','04','외폭 합격'],
+ ['writing3','05','검사 결과 기입'],
+ ['page1','06','펜 끝을 따라 표시되는 체크']],
+ '강판 이송':[
+ ['payoff0','00.18 s','코일과 롤러'],
+ ['payoff1','01.41 s','공급된 강판을 당기는 단계'],
+ ['loop2','02.25 s','굽어진 구간의 이송 표시'],
+ ['loop3','03.76 s','성형 중 쌓이는 여유 길이'],
+ ['uniform05','P-05','자동 성형'],
+ ['outfeed','P-05','롤러를 지난 완성품 배출']],
+ '포장과 점검':[
+ ['barcode0','PK-01','출하 상자 바코드 판독'],
+ ['scangun1','PK-01','스캐너와 표시등 확인'],
+ ['casePush','PK-01','상자를 이송대로 밀기'],
+ ['panelCP04','CP-04','생산 수량 확인'],
+ ['tablet1','MT-02','태블릿 점검'],
+ ['meterMT2','MT-02','항목별 손끝 위치']],
+ '지게차 운전':[
+ ['FL-A','01','공급대 앞에서 팔레트와 정렬'],
+ ['FL-tines','02','팔레트 아래로 포크를 밀어 넣기'],
+ ['FL-lever','03','오른손으로 레버를 당겨 짐 들기'],
+ ['FL-check','04','뒷손잡이를 짚고 후진 방향 확인'],
+ ['FL-steer','05','왼손으로 핸들을 돌려 출하대 진입'],
+ ['FL-dispatch','06','포크를 뺀 뒤 롤러가 짐을 출하구로 이송']]
+}
+const topics=['paint','counts','recovery','handoff','uniform','assembly','quality','steel','dispatch','forklift']
+const topicName=slug=>Object.keys(groups)[topics.indexOf(slug)]
+let showing=[],page=0
+const photo=by('photo')
+const stillPath=key=>(key.startsWith('FL-')?'Dock-F02/':'Workcells-U03/')+key+'.png'
+function show(i){
+ page=(i+showing.length)%showing.length
+ const [path,tag,caption]=showing[page]
+ by('large').src=by('full').href=stillPath(path)
+ by('large').alt=caption
+ by('largeTitle').textContent=tag+' · '+caption
+ if(!photo.open){film.pause();photo.showModal()}
+}
+function gallery(name){
+ showing=groups[name]
+ Array.from(by('groups').children).forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===name)))
+ by('stills').replaceChildren()
+ showing.forEach(([key,tag,text],i)=>{
+    const fig=document.createElement('figure')
+    if(name==='성형 수량')fig.className='count'
+    fig.innerHTML='<button class="tile"><img src="'+stillPath(key)+'" loading="lazy" alt="'+text+'"></button><figcaption><span class="mono">'+tag+'</span>'+text+'</figcaption>'
+    fig.querySelector('button').onclick=()=>show(i)
+    by('stills').append(fig)
+ })
+}
+for(const name of Object.keys(groups)){
+ const b=document.createElement('button')
+ b.textContent=name
+ b.onclick=()=>{
+   gallery(name)
+   film.pause()
+   history.replaceState(null,'','#'+topics[Object.keys(groups).indexOf(name)])
+ }
+ by('groups').append(b)
+}
+by('close').onclick=()=>photo.close()
+by('back').onclick=()=>show(page-1)
+by('next').onclick=()=>show(page+1)
+photo.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(page+1);if(e.key==='ArrowLeft')show(page-1)})
+photo.addEventListener('click',e=>{if(e.target===photo)photo.close()})
+function openTopic(){
+ const name=topicName(location.hash.slice(1))
+ gallery(name||topicName('paint'))
+ if(name){film.pause();requestAnimationFrame(()=>by('photos').scrollIntoView())}
+}
+openTopic()
+window.addEventListener('hashchange',()=>{
+ const i=sections.findIndex(row=>row[0]===location.hash.slice(1))
+ if(i>=0){cue(i,false);by('main').scrollIntoView()}
+ else if(location.hash==='#photos'||topicName(location.hash.slice(1)))openTopic()
+})
+</script>
+</body>
+</html>

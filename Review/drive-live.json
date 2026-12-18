@@ -1,0 +1,230 @@
+{
+ "elapsed": 246.012,
+ "timeline": [
+  60.8829,
+  115.44343,
+  121.50565
+ ],
+ "time_start": 0.258292,
+ "time_end": 121.505653,
+ "wrap_verified": true,
+ "samples": 2911,
+ "version": "D",
+ "fixed": [
+  "Hazard_SM_press_0",
+  "Prop_027_SM_press_14",
+  "Flow_Crown",
+  "Flow_Fixture",
+  "Flow_Packing",
+  "Station_Collector"
+ ],
+ "maximum_clock_difference_s": {
+  "Press": 0.0,
+  "Runner": 0.0,
+  "Quality": 0.0,
+  "Dispatch": 0.0,
+  "Packing": 0.0,
+  "Service": 0.0,
+  "Assembly": 0.0,
+  "Line": 0.0,
+  "Signed": 0.0,
+  "Trace": 0.0,
+  "First": 0.0,
+  "Feed": 0.0,
+  "Drive": 0.0,
+  "Hydro": 0.0
+ },
+ "strokes": {
+  "slide05": {
+   "events": 30,
+   "range_cm": 14.7774,
+   "target": 30
+  },
+  "slide06": {
+   "events": 15,
+   "range_cm": 29.234,
+   "target": 15
+  },
+  "strapHead": {
+   "events": 12,
+   "range_cm": 43.3237,
+   "target": 12
+  },
+  "shoe": {
+   "events": 1,
+   "range_cm": 13.3448,
+   "target": 1
+  },
+  "shoe01": {
+   "events": 1,
+   "range_cm": 13.34,
+   "target": 1
+  },
+  "shoe04": {
+   "events": 1,
+   "range_cm": 13.3414,
+   "target": 1
+  }
+ },
+ "axis": {
+  "mandrel": {
+   "angle_swept_deg": 1091.29,
+   "max_sample_deg": 0.62
+  },
+  "feedUpper": {
+   "angle_swept_deg": 8557.83,
+   "max_sample_deg": 13.29
+  },
+  "slope5": {
+   "angle_swept_deg": 31281.81,
+   "max_sample_deg": 10.99
+  },
+  "strapReel": {
+   "angle_swept_deg": 4681.55,
+   "max_sample_deg": 40.1
+  },
+  "bandRoll12": {
+   "angle_swept_deg": 26311.41,
+   "max_sample_deg": 74.59
+  },
+  "SideFanRotor": {
+   "angle_swept_deg": 77840.94,
+   "max_sample_deg": 27.13
+  },
+  "PressFanRotor": {
+   "angle_swept_deg": 65109.85,
+   "max_sample_deg": 22.61
+  }
+ },
+ "readouts": {
+  "Feed": {
+   "samples": 2911,
+   "count": 30,
+   "resets": 1,
+   "p95_lag_ms": 0.0,
+   "max_lag_ms": 0.0
+  },
+  "Hydro": {
+   "samples": 2911,
+   "count": 15,
+   "resets": 1,
+   "p95_lag_ms": 0.0,
+   "max_lag_ms": 0.0
+  },
+  "QC": {
+   "samples": 2911,
+   "p95_lag_ms": 0.0,
+   "max_lag_ms": 0.0
+  },
+  "Band": {
+   "samples": 2911,
+   "p95_lag_ms": 0.0,
+   "max_lag_ms": 0.0
+  },
+  "Count01": {
+   "samples": 2911,
+   "p95_lag_ms": 0.0,
+   "max_lag_ms": 0.0,
+   "before": 9372,
+   "after": 9373,
+   "strokes": 1,
+   "formTime_s": 10.092,
+   "displayTime_s": 10.133296,
+   "shoeZ_cm": 97.59
+  },
+  "Count03": {
+   "samples": 2911,
+   "p95_lag_ms": 0.0,
+   "max_lag_ms": 0.0,
+   "before": 16829,
+   "after": 16830,
+   "strokes": 1,
+   "formTime_s": 10.305,
+   "displayTime_s": 10.341631,
+   "shoeZ_cm": 97.59
+  },
+  "Count04": {
+   "samples": 2911,
+   "p95_lag_ms": 0.0,
+   "max_lag_ms": 0.0,
+   "before": 2558,
+   "after": 2559,
+   "strokes": 1,
+   "formTime_s": 20.545,
+   "displayTime_s": 20.549938,
+   "shoeZ_cm": 97.59
+  }
+ },
+ "castRevision": "U03",
+ "cells": {
+  "scanner_reads": 4,
+  "scanner_samples": 82,
+  "line_margin_mm": 4.2643,
+  "jig_positions": 7.9996,
+  "payoff_deg_s": -9.0006
+ },
+ "collector": {
+  "revision": "U03R2",
+  "checked_plates": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15
+  ],
+  "trays": 3,
+  "plates_per_tray": 5,
+  "waiting_slot_y_cm": 611.0,
+  "recovery_y_cm": 691.0,
+  "register": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   1,
+   2,
+   3,
+   4,
+   5,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "all_plates_full_scale": true,
+  "shutters_clear": true,
+  "landing_z_cm": [
+   70.0,
+   71.413,
+   72.828,
+   74.246,
+   75.661,
+   70.0,
+   71.413,
+   72.828,
+   74.246,
+   75.661,
+   70.0,
+   71.413,
+   72.828,
+   74.247,
+   75.661
+  ],
+  "max_stack_error_mm": 0.1636,
+  "max_fork_error_mm": 0.0955
+ },
+ "step_hz": 24,
+ "dock_revision": "F02"
+}

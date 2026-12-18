@@ -1,0 +1,98 @@
+{
+ "Trace": {
+  "orientations": 1394,
+  "active": 1004,
+  "angle_deg": [
+   0.00257,
+   0.01116,
+   0.12708
+  ],
+  "scale": [
+   0.0,
+   0.0,
+   5e-05
+  ],
+  "worst_angle": [
+   "screw1",
+   "blank01"
+  ],
+  "worst_scale": [
+   "screw2",
+   "lamp"
+  ],
+  "parked_angle_deg": [
+   1.03174,
+   1.92206,
+   88.16182
+  ],
+  "parked_displacement_cm": [
+   0.00018,
+   0.00035,
+   0.01448
+  ]
+ },
+ "Feed": {
+  "orientations": 3034,
+  "active": 2984,
+  "angle_deg": [
+   0.01657,
+   0.09009,
+   0.18035
+  ],
+  "scale": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "worst_angle": [
+   "gauge2",
+   "beltEnd0"
+  ],
+  "worst_scale": [
+   "reach",
+   "streak4"
+  ],
+  "parked_angle_deg": [
+   0.20485,
+   1.77642,
+   2.05646
+  ],
+  "parked_displacement_cm": [
+   6e-05,
+   0.00051,
+   0.0006
+  ]
+ },
+ "Drive": {
+  "orientations": 2132,
+  "active": 1956,
+  "angle_deg": [
+   0.01445,
+   0.07406,
+   0.18061
+  ],
+  "scale": [
+   2e-05,
+   0.0,
+   0.00261
+  ],
+  "worst_angle": [
+   "boxclose",
+   "PressFanRotor"
+  ],
+  "worst_scale": [
+   "hip",
+   "rod06"
+  ],
+  "parked_angle_deg": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "parked_displacement_cm": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ }
+}

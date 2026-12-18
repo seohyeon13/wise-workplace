@@ -1,0 +1,715 @@
+[
+ {
+  "names": [
+   "crewDrive1_reel",
+   "crewDrive2_reel"
+  ],
+  "seconds": 1.4,
+  "fov": 56,
+  "matched": true,
+  "changed": true,
+  "pose": [
+   -243.0,
+   -1090.0,
+   128.0,
+   -5.002,
+   26.789,
+   0.0,
+   56.0
+  ],
+  "sha256": [
+   "e528c0555e22ea2a72bf5f1d670827ae2e9ee11e1753dc25fe196359b39bd781",
+   "815d60565af7161801dcf5429d53121b230e339cb378334b1ae0fe3a35519010"
+  ]
+ },
+ {
+  "names": [
+   "crewDrive1_strip",
+   "crewDrive2_strip"
+  ],
+  "seconds": 1.4,
+  "fov": 64,
+  "matched": true,
+  "changed": true,
+  "pose": [
+   -187.0,
+   -961.0,
+   183.0,
+   -20.637,
+   36.119,
+   0.0,
+   64.0
+  ],
+  "sha256": [
+   "c78c4dcdf073ca20d6cdf9fb86ba0a51cb93d96d5055a83fadd23089457f821a",
+   "3814171e00b5feb39c559055698bd09611e6236d6741d5c5cf77e6135eae302c"
+  ]
+ },
+ {
+  "names": [
+   "crewDrive1_level",
+   "crewDrive2_level"
+  ],
+  "seconds": 2.4,
+  "fov": 52,
+  "matched": true,
+  "changed": true,
+  "pose": [
+   -186.0,
+   -846.0,
+   143.0,
+   -8.605,
+   36.798,
+   0.0,
+   52.0
+  ],
+  "sha256": [
+   "85e9f9a40f27ad97c3c9f6431b3c799b8e4e812e8d78aafb5fc0828c0334764e",
+   "2897d58aea58cf4c5fb58b1ec85117ab5f9d38eab80ff08831643894e0d44887"
+  ]
+ },
+ {
+  "names": [
+   "crewDrive1_feed",
+   "crewDrive2_feed"
+  ],
+  "seconds": 1.25,
+  "fov": 56,
+  "matched": true,
+  "changed": true,
+  "pose": [
+   -188.0,
+   -690.0,
+   156.0,
+   -11.784,
+   32.217,
+   0.0,
+   56.0
+  ],
+  "sha256": [
+   "50f647fcfaee64680d4e36b7d9cd7bd775f2a75730b49e91d721089e0b541d90",
+   "352b205001f0552331b7ca7f5a9e1f7aa9c011d341e123813917b8a52a1a6866"
+  ]
+ },
+ {
+  "names": [
+   "crewDrive1_power",
+   "crewDrive2_power"
+  ],
+  "seconds": 2.18,
+  "fov": 72,
+  "matched": true,
+  "changed": true,
+  "pose": [
+   -312.0,
+   -510.0,
+   159.0,
+   2.266,
+   13.736,
+   -0.0,
+   72.0
+  ],
+  "sha256": [
+   "0cbb54d4dbf92f8c19fe85e82eda266afadc245ead5c9a08b8dca005e80b6b7e",
+   "8f349354a15af65db706fd60113e6e45ebc4e853a54fd1d8886e126905f9ab64"
+  ]
+ },
+ {
+  "names": [
+   "crewDrive1_p5up",
+   "crewDrive2_p5up"
+  ],
+  "seconds": 0.21,
+  "fov": 62,
+  "matched": true,
+  "changed": true,
+  "pose": [
+   -226.0,
+   -469.0,
+   148.0,
+   -4.054,
+   9.518,
+   0.0,
+   62.0
+  ],
+  "sha256": [
+   "d5848f49ff66dff14a6c4fff2abdd0739fbe0f3319bc4bc087dc708e7d12417e",
+   "7b068d4d121135ab59b7928953f8886fc0728a2cd08650c675fbdeee36e5c4b9"
+  ]
+ },
+ {
+  "names": [
+   "crewDrive1_p5down",
+   "crewDrive2_p5down"
+  ],
+  "seconds": 2.18,
+  "fov": 62,
+  "matched": true,
+  "changed": true,
+  "pose": [
+   -226.0,
+   -469.0,
+   148.0,
+   -4.054,
+   9.518,
+   0.0,
+   62.0
+  ],
+  "sha256": [
+   "73f45d89ebd4fbb697b167f46791deed6511a24fdbcc06963d8223d6d9e0dcf6",
+   "370141d382d46e20805db1dd6e832e88692aa8ded7aae02830dcce26805836b4"
+  ]
+ },
+ {
+  "names": [
+   "crewDrive1_roller",
+   "crewDrive2_roller"
+  ],
+  "seconds": 3.35,
+  "fov": 53,
+  "matched": true,
+  "changed": true,
+  "pose": [
+   -164.0,
+   -207.0,
+   154.0,
+   -17.997,
+   -40.521,
+   -0.0,
+   53.0
+  ],
+  "sha256": [
+   "7a6f2a67d47da3932fb09ddaa045063d2c3659121843e6492e1d00b9b6bf3fae",
+   "0d85a1431ac924db6ce18df5a55a73959dc70607074e59f39ffe2a5f72fbf9e6"
+  ]
+ },
+ {
+  "names": [
+   "crewDrive1_belt",
+   "crewDrive2_belt"
+  ],
+  "seconds": 1.6,
+  "fov": 63,
+  "matched": true,
+  "changed": true,
+  "pose": [
+   -196.0,
+   -284.0,
+   165.0,
+   -20.686,
+   32.144,
+   0.0,
+   63.0
+  ],
+  "sha256": [
+   "5a6daee2985d29c7e56be5ad65d56effb1b587685a5cf58433155a6c94d779c2",
+   "a9e25c780c9162c76bfca474b633b232d93dc7dccee2cdef028b36014148e12c"
+  ]
+ },
+ {
+  "names": [
+   "crewDrive1_belt2",
+   "crewDrive2_belt2"
+  ],
+  "seconds": 3.8,
+  "fov": 57,
+  "matched": true,
+  "changed": true,
+  "pose": [
+   -179.0,
+   -81.0,
+   147.0,
+   -16.483,
+   -37.147,
+   -0.0,
+   57.0
+  ],
+  "sha256": [
+   "489df549897a5538261022e6b191db95fade6ca42d4a07a9050069690fe0521e",
+   "a5388436afa3d2b7204d38ee9dcff47d14bf7a4e448418287f1044132da43384"
+  ]
+ },
+ {
+  "names": [
+   "crewDrive1_hydro",
+   "crewDrive2_hydro"
+  ],
+  "seconds": 3.5,
+  "fov": 75,
+  "matched": true,
+  "changed": true,
+  "pose": [
+   -277.0,
+   415.0,
+   167.0,
+   -3.565,
+   27.504,
+   0.0,
+   75.0
+  ],
+  "sha256": [
+   "74d47e42bc56c604dd767b0452505a64faa7d8a76e98968b308d01fcd70e63e4",
+   "2fc3b408ea5344aaabcb75c86a1d216dd5da66f3d25c25aaae3a01cdee4691ac"
+  ]
+ },
+ {
+  "names": [
+   "crewDrive1_p6up",
+   "crewDrive2_p6up"
+  ],
+  "seconds": 0.29,
+  "fov": 64,
+  "matched": true,
+  "changed": true,
+  "pose": [
+   -219.0,
+   550.0,
+   155.0,
+   0.638,
+   -7.363,
+   0.0,
+   64.0
+  ],
+  "sha256": [
+   "719d558d1272d32e90a1f53bfce52bedd66de60c417a5ba4f7eea5b6263caa89",
+   "ec4fe183daf4d138cf3362e43814ea70990dbb957247ba2604955329c6383cbc"
+  ]
+ },
+ {
+  "names": [
+   "crewDrive1_p6down",
+   "crewDrive2_p6down"
+  ],
+  "seconds": 3.57,
+  "fov": 64,
+  "matched": true,
+  "changed": true,
+  "pose": [
+   -219.0,
+   550.0,
+   155.0,
+   0.638,
+   -7.363,
+   0.0,
+   64.0
+  ],
+  "sha256": [
+   "f7383bc818d62ce44219eee2b498654a051f2c5b7b7e9c7b5a9f66c8355e6783",
+   "f8fd1603eef8e56c8fffc2046b100f4c6ba119b1ce42a7525cb7fb546b99ad45"
+  ]
+ },
+ {
+  "names": [
+   "crewDrive1_cp1",
+   "crewDrive2_cp1"
+  ],
+  "seconds": 3.21,
+  "fov": 70,
+  "matched": true,
+  "changed": true,
+  "pose": [
+   -370.0,
+   -987.0,
+   150.0,
+   -8.641,
+   158.552,
+   0.0,
+   70.0
+  ],
+  "sha256": [
+   "f0b3bf9d2bf2e47064fdcb674a1b397328cb83b99ace27ca4dce6c21bf7d1c95",
+   "5006efc51610e404aa7c7da2580b107281ccb7ea871b1b0056eda104207e3959"
+  ]
+ },
+ {
+  "names": [
+   "crewDrive1_cp1close",
+   "crewDrive2_cp1close"
+  ],
+  "seconds": 10.3,
+  "fov": 60,
+  "matched": true,
+  "changed": true,
+  "pose": [
+   -461.0,
+   -826.0,
+   126.0,
+   -6.943,
+   -138.775,
+   -0.0,
+   60.0
+  ],
+  "sha256": [
+   "24506f844a06d43945aad26887fc7409f0730de2353d4fb1ae2faa3f28fb5fa7",
+   "68214f950d377a20d9de203cf0750979105350a5ef54e70f82f6367df5e88c09"
+  ]
+ },
+ {
+  "names": [
+   "crewDrive1_cp2",
+   "crewDrive2_cp2"
+  ],
+  "seconds": 14.9,
+  "fov": 67,
+  "matched": true,
+  "changed": true,
+  "pose": [
+   -314.0,
+   -467.0,
+   155.0,
+   -4.485,
+   157.297,
+   0.0,
+   67.0
+  ],
+  "sha256": [
+   "97b4b05727115cc9c13c90d5e84bb52b2745abfa56831ebbc61ffbf20443d87a",
+   "9756dd1102a6a1dea58c80c47ac2852c862abc8ebd0ce29c9b515ed2559dd494"
+  ]
+ },
+ {
+  "names": [
+   "crewDrive1_cp3",
+   "crewDrive2_cp3"
+  ],
+  "seconds": 10.25,
+  "fov": 48,
+  "matched": true,
+  "changed": true,
+  "pose": [
+   -486.0,
+   31.0,
+   127.0,
+   -11.469,
+   137.847,
+   0.0,
+   48.0
+  ],
+  "sha256": [
+   "326a931cf96a124e7cdc2a9a0ba85a3506621b27df531848fba09a16a5196a9f",
+   "aacd07040e1ffd8c75cc39a1c279db2d8f7fcb816d688220c690f85d09873e96"
+  ]
+ },
+ {
+  "names": [
+   "crewDrive1_cp3open",
+   "crewDrive2_cp3open"
+  ],
+  "seconds": 6.943,
+  "fov": 48,
+  "matched": true,
+  "changed": true,
+  "pose": [
+   -486.0,
+   31.0,
+   127.0,
+   -11.469,
+   137.847,
+   0.0,
+   48.0
+  ],
+  "sha256": [
+   "69dc7be6f55dfa23cc1aa449828abaf3270c800338011016a573c472fcf8ee31",
+   "df137c563041a775456bc2bb6b1b5b122eb1cd1cb6638917e868205af53fe602"
+  ]
+ },
+ {
+  "names": [
+   "crewDrive1_cp3wide",
+   "crewDrive2_cp3wide"
+  ],
+  "seconds": 10.251,
+  "fov": 69,
+  "matched": true,
+  "changed": true,
+  "pose": [
+   -355.0,
+   77.0,
+   163.0,
+   -12.529,
+   165.018,
+   0.0,
+   69.0
+  ],
+  "sha256": [
+   "50117c001c6e419af9c011ae4e1f5a66551ca0152b5407506ffec7e1d510e923",
+   "31c816a55346b4054b4924ee1295e2bbc7a6296dbfb9dd8ac85302eaa74fbb82"
+  ]
+ },
+ {
+  "names": [
+   "crewDrive1_cp4",
+   "crewDrive2_cp4"
+  ],
+  "seconds": 20.509,
+  "fov": 63,
+  "matched": true,
+  "changed": true,
+  "pose": [
+   -373.0,
+   528.0,
+   146.0,
+   -7.863,
+   152.218,
+   0.0,
+   63.0
+  ],
+  "sha256": [
+   "641dee8d832b336708a173ed0f05dbe54fd8910988d177d7fa1dc90abf877446",
+   "1e9f1b983d2900f76e6831dd5f44f3456bcd00c2b545ef3068b40adbd322c3f0"
+  ]
+ },
+ {
+  "names": [
+   "crewDrive1_cp4close",
+   "crewDrive2_cp4close"
+  ],
+  "seconds": 21.54,
+  "fov": 53,
+  "matched": true,
+  "changed": true,
+  "pose": [
+   -470.0,
+   532.0,
+   133.0,
+   -7.203,
+   138.701,
+   0.0,
+   53.0
+  ],
+  "sha256": [
+   "ac94b2c789f4d00cba3e0c8e3be47e9bc0bc24c5a72a40bcff40741f71d900bb",
+   "b4086592793ef70b0ffe110df54a015e85f44cc54681e9ab85d9a29d7cf9d197"
+  ]
+ },
+ {
+  "names": [
+   "crewDrive1_fan",
+   "crewDrive2_fan"
+  ],
+  "seconds": 8.361,
+  "fov": 63,
+  "matched": true,
+  "changed": true,
+  "pose": [
+   -553.0,
+   388.0,
+   124.0,
+   -6.663,
+   -160.374,
+   -0.0,
+   63.0
+  ],
+  "sha256": [
+   "bdb5664e8be90e34c9ff1a191b46e3bf606088d830780798a223fcda78b44e91",
+   "17689affb15d34477f8df1a5436edcded306f8ca5d40ed544d59a773b00d2d86"
+  ]
+ },
+ {
+  "names": [
+   "crewDrive1_fan2",
+   "crewDrive2_fan2"
+  ],
+  "seconds": 1.05,
+  "fov": 70,
+  "matched": true,
+  "changed": true,
+  "pose": [
+   530.0,
+   -11.0,
+   151.0,
+   -26.189,
+   -58.158,
+   -0.0,
+   70.0
+  ],
+  "sha256": [
+   "67cc250b31350590ad64d1fb7ae7503d426cdefcf3dba9e20b25ddbcc893441d",
+   "0d30dd95f93b1f9a5ddbcc3eaf561eeaf650b287d833c69d63457e320173154b"
+  ]
+ },
+ {
+  "names": [
+   "crewDrive1_pack",
+   "crewDrive2_pack"
+  ],
+  "seconds": 6.375,
+  "fov": 74,
+  "matched": true,
+  "changed": true,
+  "pose": [
+   628.0,
+   -1173.0,
+   176.0,
+   -14.048,
+   49.574,
+   0.0,
+   74.0
+  ],
+  "sha256": [
+   "21990b9bacc143c93eff7a55887322bcac4abd541d6b2bac96c4ca405de82e5a",
+   "996278ace4d0cad2d82bccaadac0e2a9b397fdce978dd590f42a0c655c11890c"
+  ]
+ },
+ {
+  "names": [
+   "crewDrive1_tie",
+   "crewDrive2_tie"
+  ],
+  "seconds": 6.461,
+  "fov": 56,
+  "matched": true,
+  "changed": true,
+  "pose": [
+   673.0,
+   -1052.0,
+   153.0,
+   -9.317,
+   15.461,
+   0.0,
+   56.0
+  ],
+  "sha256": [
+   "c19c8298994ace4ef1d381d985b16490abbd92b872171a37251ada64adbd61c2",
+   "ea67ff1af5cd264c30026c68886e9e3607a8f52cfc6afcd66980042ad17fb808"
+  ]
+ },
+ {
+  "names": [
+   "crewDrive1_inbound",
+   "crewDrive2_inbound"
+  ],
+  "seconds": 10.238,
+  "fov": 55,
+  "matched": true,
+  "changed": true,
+  "pose": [
+   826.0,
+   -733.0,
+   171.0,
+   -18.708,
+   -95.143,
+   -0.0,
+   55.0
+  ],
+  "sha256": [
+   "26800d0f1530b1c4aef8aa78ec412daeea7e6a63a1f213c10ebda55b8b3a4c9f",
+   "fa830476251e631ddcba22b51b175d593a2075d1c1e383f3bcbe72f91fd554b3"
+  ]
+ },
+ {
+  "names": [
+   "crewDrive1_station",
+   "crewDrive2_station"
+  ],
+  "seconds": 18.02,
+  "fov": 58,
+  "matched": true,
+  "changed": true,
+  "pose": [
+   -428.0,
+   73.0,
+   143.0,
+   -18.918,
+   -115.367,
+   -0.0,
+   58.0
+  ],
+  "sha256": [
+   "7db10a29b9f1b187ec6ef98b8400a65ae6c4976901a959032e04f4deb26d0afa",
+   "b3c9a748b28ed2811bdcb0f43d32497add49c15d95c0841e38acb9686338a94c"
+  ]
+ },
+ {
+  "names": [
+   "crewDrive1_side",
+   "crewDrive2_side"
+  ],
+  "seconds": 16.24,
+  "fov": 76,
+  "matched": true,
+  "changed": true,
+  "pose": [
+   -380.0,
+   975.0,
+   158.0,
+   -4.825,
+   -103.89,
+   -0.0,
+   76.0
+  ],
+  "sha256": [
+   "756de1e2b61de60a61eae47a9e9778c7f874ee7e2c9f49286a74efff56993247",
+   "22a6497a2987e678989c059e7f0c3daed002287ea13e2a50b1a59cd2d80e5080"
+  ]
+ },
+ {
+  "names": [
+   "crewDrive1_crosscell",
+   "crewDrive2_crosscell"
+  ],
+  "seconds": 37.09,
+  "fov": 67,
+  "matched": true,
+  "changed": true,
+  "pose": [
+   10.0,
+   1145.0,
+   164.0,
+   -4.646,
+   -81.283,
+   -0.0,
+   67.0
+  ],
+  "sha256": [
+   "ec5d0a6abdc6e9e13a9dcf505af364dbb17a01072f9a3c6ed7683af3aa03876d",
+   "cdc0ddcd50d243d800b1f8aeda076cac5a725e3b2dd30f4bfddbdd12a0c85dec"
+  ]
+ },
+ {
+  "names": [
+   "crewDrive1_quality",
+   "crewDrive2_quality"
+  ],
+  "seconds": 55.88,
+  "fov": 49,
+  "matched": true,
+  "changed": true,
+  "pose": [
+   650.0,
+   785.0,
+   136.0,
+   -19.954,
+   53.011,
+   0.0,
+   49.0
+  ],
+  "sha256": [
+   "a3a56f96fa38940704563f3dea2704eb0ee01dee7e776f08289c570e564e8f22",
+   "fde3a937880d2def58d420a522768746074f12ba9069fd09104eba45aa93e062"
+  ]
+ },
+ {
+  "names": [
+   "crewDrive1_tool",
+   "crewDrive2_tool"
+  ],
+  "seconds": 4.326,
+  "fov": 47,
+  "matched": true,
+  "changed": true,
+  "pose": [
+   678.0,
+   667.0,
+   135.0,
+   -13.027,
+   -60.698,
+   -0.0,
+   47.0
+  ],
+  "sha256": [
+   "4772da22d0f2ba072b03f17dfdcc0d570fafe1e77997c5a7fc391c6d664fce94",
+   "6122bc928968dbd179235bee57a001c590874274064668620badae404974c2ce"
+  ]
+ }
+]

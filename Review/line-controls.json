@@ -1,0 +1,706 @@
+{
+ "version": "D",
+ "keys": [
+  "E",
+  "H",
+  "R"
+ ],
+ "fields": [
+  "P05",
+  "P06",
+  "hide",
+  "lesson"
+ ],
+ "states": [
+  "running",
+  "pending",
+  "stopped"
+ ],
+ "samples": [
+  {
+   "action": "out-of-range",
+   "state": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "rate": [
+    1.0,
+    1.0
+   ],
+   "time": {
+    "Press": 1.984688,
+    "Runner": 1.984688,
+    "Quality": 1.984688,
+    "Dispatch": 1.984688,
+    "Packing": 1.984688,
+    "Service": 1.984688,
+    "Assembly": 1.984688,
+    "Line": 1.984688,
+    "Signed": 1.984688,
+    "Trace": 1.984688,
+    "First": 1.984688,
+    "Feed": 1.984688,
+    "Drive": 1.984688,
+    "Hydro": 1.984688
+   },
+   "p05_z": 172.42108,
+   "p06_z": 200.0,
+   "display": [
+    {
+     "mode": 0.0,
+     "clock": 1.984688,
+     "difference_s": 0.0
+    },
+    {
+     "mode": 0.0,
+     "clock": 1.984688,
+     "difference_s": 0.0
+    }
+   ]
+  },
+  {
+   "action": "hide",
+   "state": [
+    0,
+    0,
+    1,
+    0
+   ],
+   "rate": [
+    1.0,
+    1.0
+   ],
+   "time": {
+    "Press": 2.172188,
+    "Runner": 2.172188,
+    "Quality": 2.172188,
+    "Dispatch": 2.172188,
+    "Packing": 2.172188,
+    "Service": 2.172188,
+    "Assembly": 2.172188,
+    "Line": 2.172188,
+    "Signed": 2.172188,
+    "Trace": 2.172188,
+    "First": 2.172188,
+    "Feed": 2.172188,
+    "Drive": 2.172188,
+    "Hydro": 2.172188
+   },
+   "p05_z": 168.03366,
+   "p06_z": 199.6604,
+   "display": [
+    {
+     "mode": 0.0,
+     "clock": 2.172188,
+     "difference_s": 0.0
+    },
+    {
+     "mode": 0.0,
+     "clock": 2.172188,
+     "difference_s": 0.0
+    }
+   ]
+  },
+  {
+   "action": "show",
+   "state": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "rate": [
+    1.0,
+    1.0
+   ],
+   "time": {
+    "Press": 2.359688,
+    "Runner": 2.359688,
+    "Quality": 2.359688,
+    "Dispatch": 2.359688,
+    "Packing": 2.359688,
+    "Service": 2.359688,
+    "Assembly": 2.359688,
+    "Line": 2.359688,
+    "Signed": 2.359688,
+    "Trace": 2.359688,
+    "First": 2.359688,
+    "Feed": 2.359688,
+    "Drive": 2.359688,
+    "Hydro": 2.359688
+   },
+   "p05_z": 167.95799,
+   "p06_z": 197.05833,
+   "display": [
+    {
+     "mode": 0.0,
+     "clock": 2.359688,
+     "difference_s": 0.0
+    },
+    {
+     "mode": 0.0,
+     "clock": 2.359688,
+     "difference_s": 0.0
+    }
+   ]
+  },
+  {
+   "action": "queue5",
+   "state": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "rate": [
+    1.0,
+    1.0
+   ],
+   "time": {
+    "Press": 4.547219,
+    "Runner": 4.547219,
+    "Quality": 4.547219,
+    "Dispatch": 4.547219,
+    "Packing": 4.547219,
+    "Service": 4.547219,
+    "Assembly": 4.547219,
+    "Line": 4.547219,
+    "Signed": 4.547219,
+    "Trace": 4.547219,
+    "First": 4.547219,
+    "Feed": 4.547219,
+    "Drive": 4.547219,
+    "Hydro": 4.547219
+   },
+   "p05_z": 182.73,
+   "p06_z": 176.70822,
+   "display": [
+    {
+     "mode": 1.0,
+     "clock": 4.547219,
+     "difference_s": 0.0
+    },
+    {
+     "mode": 0.0,
+     "clock": 4.547219,
+     "difference_s": 0.0
+    }
+   ]
+  },
+  {
+   "action": "cancel5",
+   "state": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "rate": [
+    1.0,
+    1.0
+   ],
+   "time": {
+    "Press": 4.734719,
+    "Runner": 4.734719,
+    "Quality": 4.734719,
+    "Dispatch": 4.734719,
+    "Packing": 4.734719,
+    "Service": 4.734719,
+    "Assembly": 4.734719,
+    "Line": 4.734719,
+    "Signed": 4.734719,
+    "Trace": 4.734719,
+    "First": 4.734719,
+    "Feed": 4.734719,
+    "Drive": 4.734719,
+    "Hydro": 4.734719
+   },
+   "p05_z": 182.73,
+   "p06_z": 181.34586,
+   "display": [
+    {
+     "mode": 0.0,
+     "clock": 4.734719,
+     "difference_s": 0.0
+    },
+    {
+     "mode": 0.0,
+     "clock": 4.734719,
+     "difference_s": 0.0
+    }
+   ]
+  },
+  {
+   "action": "hold5",
+   "state": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "rate": [
+    0.0,
+    1.0
+   ],
+   "time": {
+    "Press": 7.359816,
+    "Runner": 7.359816,
+    "Quality": 7.359816,
+    "Dispatch": 7.359816,
+    "Packing": 7.359816,
+    "Service": 7.359816,
+    "Assembly": 7.359816,
+    "Line": 7.359816,
+    "Signed": 7.359816,
+    "Trace": 7.359816,
+    "First": 7.359816,
+    "Feed": 7.359816,
+    "Drive": 7.359816,
+    "Hydro": 7.359816
+   },
+   "p05_z": 182.72772,
+   "p06_z": 200.0,
+   "display": [
+    {
+     "mode": 2.0,
+     "clock": 7.359816,
+     "difference_s": 0.0
+    },
+    {
+     "mode": 0.0,
+     "clock": 7.359816,
+     "difference_s": 0.0
+    }
+   ]
+  },
+  {
+   "action": "cannot_resume_from_aisle",
+   "state": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "rate": [
+    0.0,
+    1.0
+   ],
+   "time": {
+    "Press": 9.234828,
+    "Runner": 9.234828,
+    "Quality": 9.234828,
+    "Dispatch": 9.234828,
+    "Packing": 9.234828,
+    "Service": 9.234828,
+    "Assembly": 9.234828,
+    "Line": 9.234828,
+    "Signed": 9.234828,
+    "Trace": 9.234828,
+    "First": 9.234828,
+    "Feed": 7.359816,
+    "Drive": 9.234828,
+    "Hydro": 9.234828
+   },
+   "p05_z": 182.72772,
+   "p06_z": 200.0,
+   "display": [
+    {
+     "mode": 2.0,
+     "clock": 7.359816,
+     "difference_s": 0.0
+    },
+    {
+     "mode": 0.0,
+     "clock": 9.234828,
+     "difference_s": 0.0
+    }
+   ]
+  },
+  {
+   "action": "queue6",
+   "state": [
+    2,
+    1,
+    0,
+    0
+   ],
+   "rate": [
+    0.0,
+    1.0
+   ],
+   "time": {
+    "Press": 9.422328,
+    "Runner": 9.422328,
+    "Quality": 9.422328,
+    "Dispatch": 9.422328,
+    "Packing": 9.422328,
+    "Service": 9.422328,
+    "Assembly": 9.422328,
+    "Line": 9.422328,
+    "Signed": 9.422328,
+    "Trace": 9.422328,
+    "First": 9.422328,
+    "Feed": 7.359816,
+    "Drive": 9.422328,
+    "Hydro": 9.422328
+   },
+   "p05_z": 182.72772,
+   "p06_z": 200.0,
+   "display": [
+    {
+     "mode": 2.0,
+     "clock": 7.359816,
+     "difference_s": 0.0
+    },
+    {
+     "mode": 1.0,
+     "clock": 9.422328,
+     "difference_s": 0.0
+    }
+   ]
+  },
+  {
+   "action": "cancel6",
+   "state": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "rate": [
+    0.0,
+    1.0
+   ],
+   "time": {
+    "Press": 9.609828,
+    "Runner": 9.609828,
+    "Quality": 9.609828,
+    "Dispatch": 9.609828,
+    "Packing": 9.609828,
+    "Service": 9.609828,
+    "Assembly": 9.609828,
+    "Line": 9.609828,
+    "Signed": 9.609828,
+    "Trace": 9.609828,
+    "First": 9.609828,
+    "Feed": 7.359816,
+    "Drive": 9.609828,
+    "Hydro": 9.609828
+   },
+   "p05_z": 182.72772,
+   "p06_z": 200.0,
+   "display": [
+    {
+     "mode": 2.0,
+     "clock": 7.359816,
+     "difference_s": 0.0
+    },
+    {
+     "mode": 0.0,
+     "clock": 9.609828,
+     "difference_s": 0.0
+    }
+   ]
+  },
+  {
+   "action": "hold_both",
+   "state": [
+    2,
+    2,
+    0,
+    0
+   ],
+   "rate": [
+    0.0,
+    0.0
+   ],
+   "time": {
+    "Press": 16.04759,
+    "Runner": 16.04759,
+    "Quality": 16.04759,
+    "Dispatch": 16.04759,
+    "Packing": 16.04759,
+    "Service": 16.04759,
+    "Assembly": 16.04759,
+    "Line": 16.04759,
+    "Signed": 16.04759,
+    "Trace": 16.04759,
+    "First": 16.04759,
+    "Feed": 7.359816,
+    "Drive": 16.04759,
+    "Hydro": 16.04759
+   },
+   "p05_z": 182.72772,
+   "p06_z": 200.0,
+   "display": [
+    {
+     "mode": 2.0,
+     "clock": 7.359816,
+     "difference_s": 0.0
+    },
+    {
+     "mode": 2.0,
+     "clock": 16.04759,
+     "difference_s": 0.0
+    }
+   ]
+  },
+  {
+   "action": "restart5",
+   "state": [
+    0,
+    2,
+    0,
+    0
+   ],
+   "rate": [
+    1.0,
+    0.0
+   ],
+   "time": {
+    "Press": 17.922613,
+    "Runner": 17.922613,
+    "Quality": 17.922613,
+    "Dispatch": 17.922613,
+    "Packing": 17.922613,
+    "Service": 17.922613,
+    "Assembly": 17.922613,
+    "Line": 17.922613,
+    "Signed": 17.922613,
+    "Trace": 17.922613,
+    "First": 17.922613,
+    "Feed": 7.484835,
+    "Drive": 17.922613,
+    "Hydro": 16.04759
+   },
+   "p05_z": 182.72772,
+   "p06_z": 200.0,
+   "display": [
+    {
+     "mode": 0.0,
+     "clock": 7.484835,
+     "difference_s": 0.0
+    },
+    {
+     "mode": 2.0,
+     "clock": 16.04759,
+     "difference_s": 0.0
+    }
+   ]
+  },
+  {
+   "action": "restart6",
+   "state": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "rate": [
+    1.0,
+    1.0
+   ],
+   "time": {
+    "Press": 22.611439,
+    "Runner": 22.611439,
+    "Quality": 22.611439,
+    "Dispatch": 22.611439,
+    "Packing": 22.611439,
+    "Service": 22.611439,
+    "Assembly": 22.611439,
+    "Line": 22.611439,
+    "Signed": 22.611439,
+    "Trace": 22.611439,
+    "First": 22.611439,
+    "Feed": 12.173661,
+    "Drive": 22.611439,
+    "Hydro": 16.172749
+   },
+   "p05_z": 182.73,
+   "p06_z": 200.0,
+   "display": [
+    {
+     "mode": 0.0,
+     "clock": 12.173661,
+     "difference_s": 0.0
+    },
+    {
+     "mode": 0.0,
+     "clock": 16.172749,
+     "difference_s": 0.0
+    }
+   ]
+  },
+  {
+   "action": "stop6_again",
+   "state": [
+    0,
+    2,
+    0,
+    0
+   ],
+   "rate": [
+    1.0,
+    0.0
+   ],
+   "time": {
+    "Press": 30.449001,
+    "Runner": 30.449001,
+    "Quality": 30.449001,
+    "Dispatch": 30.449001,
+    "Packing": 30.449001,
+    "Service": 30.449001,
+    "Assembly": 30.449001,
+    "Line": 30.449001,
+    "Signed": 30.449001,
+    "Trace": 30.449001,
+    "First": 30.449001,
+    "Feed": 20.011225,
+    "Drive": 30.449001,
+    "Hydro": 24.010311
+   },
+   "p05_z": 182.73,
+   "p06_z": 200.0,
+   "display": [
+    {
+     "mode": 0.0,
+     "clock": 20.011225,
+     "difference_s": 0.0
+    },
+    {
+     "mode": 2.0,
+     "clock": 24.010311,
+     "difference_s": 0.0
+    }
+   ]
+  },
+  {
+   "action": "reset",
+   "state": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "rate": [
+    1.0,
+    1.0
+   ],
+   "time": {
+    "Press": 30.636501,
+    "Runner": 30.636501,
+    "Quality": 30.636501,
+    "Dispatch": 30.636501,
+    "Packing": 30.636501,
+    "Service": 30.636501,
+    "Assembly": 30.636501,
+    "Line": 30.636501,
+    "Signed": 30.636501,
+    "Trace": 30.636501,
+    "First": 30.636501,
+    "Feed": 20.198725,
+    "Drive": 30.636501,
+    "Hydro": 24.135311
+   },
+   "p05_z": 182.73,
+   "p06_z": 200.0,
+   "display": [
+    {
+     "mode": 0.0,
+     "clock": 20.198725,
+     "difference_s": 0.0
+    },
+    {
+     "mode": 0.0,
+     "clock": 24.135311,
+     "difference_s": 0.0
+    }
+   ]
+  }
+ ],
+ "observation": {
+  "feed_stopped": {
+   "samples": 27,
+   "elapsed": {
+    "Hydro": 1.68751,
+    "Drive": 1.68751,
+    "Trace": 1.68751,
+    "Assembly": 1.68751,
+    "Dispatch": 1.68751,
+    "Press": 1.68751
+   },
+   "stopped_bones": 3,
+   "fan_rotation_change": {
+    "PressFanRotor": 1.1161400000000001,
+    "SideFanRotor": 1.29167
+   }
+  },
+  "both_stopped": {
+   "samples": 27,
+   "elapsed": {
+    "Drive": 1.68751,
+    "Trace": 1.68751,
+    "Assembly": 1.68751,
+    "Dispatch": 1.68751,
+    "Press": 1.68751
+   },
+   "stopped_bones": 29,
+   "fan_rotation_change": {
+    "PressFanRotor": 1.14795,
+    "SideFanRotor": 1.83667
+   }
+  },
+  "hydro_stopped": {
+   "samples": 72,
+   "elapsed": {
+    "Feed": 4.50117,
+    "Drive": 4.50117,
+    "Trace": 4.50117,
+    "Assembly": 4.50117,
+    "Dispatch": 4.50117,
+    "Press": 4.50117
+   },
+   "stopped_bones": 26,
+   "fan_rotation_change": {
+    "PressFanRotor": 1.6726100000000002,
+    "SideFanRotor": 1.11929
+   }
+  },
+  "both_resumed": {
+   "samples": 54,
+   "elapsed": {
+    "Feed": 3.71252,
+    "Hydro": 3.71251,
+    "Drive": 3.71251,
+    "Trace": 3.71251,
+    "Assembly": 3.71251,
+    "Dispatch": 3.71251,
+    "Press": 3.71251
+   },
+   "stopped_bones": 0,
+   "fan_rotation_change": {
+    "PressFanRotor": 1.68476,
+    "SideFanRotor": 1.74852
+   }
+  },
+  "reset": {
+   "samples": 27,
+   "elapsed": {
+    "Feed": 1.68782,
+    "Hydro": 1.68782,
+    "Drive": 1.68782,
+    "Trace": 1.68782,
+    "Assembly": 1.68782,
+    "Dispatch": 1.68782,
+    "Press": 1.68782
+   },
+   "stopped_bones": 0,
+   "fan_rotation_change": {
+    "PressFanRotor": 1.7359,
+    "SideFanRotor": 1.8143699999999998
+   }
+  }
+ }
+}

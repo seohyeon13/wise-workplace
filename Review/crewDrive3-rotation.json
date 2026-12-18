@@ -1,0 +1,98 @@
+{
+ "Trace": {
+  "orientations": 1054,
+  "active": 757,
+  "angle_deg": [
+   0.00177,
+   0.00188,
+   0.14468
+  ],
+  "scale": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "worst_angle": [
+   "crosscell",
+   "driverBit"
+  ],
+  "worst_scale": [
+   "cp1close",
+   "formed"
+  ],
+  "parked_angle_deg": [
+   1.09441,
+   3.32643,
+   88.07334
+  ],
+  "parked_displacement_cm": [
+   0.00021,
+   0.0006,
+   0.01447
+  ]
+ },
+ "Feed": {
+  "orientations": 2294,
+  "active": 2252,
+  "angle_deg": [
+   0.01649,
+   0.0943,
+   0.17865
+  ],
+  "scale": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "worst_angle": [
+   "roller",
+   "bp00"
+  ],
+  "worst_scale": [
+   "reel",
+   "streak5"
+  ],
+  "parked_angle_deg": [
+   0.2955,
+   1.43415,
+   2.26295
+  ],
+  "parked_displacement_cm": [
+   8e-05,
+   0.00042,
+   0.0006
+  ]
+ },
+ "Drive": {
+  "orientations": 1612,
+  "active": 1473,
+  "angle_deg": [
+   0.01635,
+   0.12999,
+   0.14017
+  ],
+  "scale": [
+   1e-05,
+   0.0,
+   0.00261
+  ],
+  "worst_angle": [
+   "feed",
+   "bandRoll24"
+  ],
+  "worst_scale": [
+   "belt2",
+   "rod06"
+  ],
+  "parked_angle_deg": [
+   0.0,
+   0.0,
+   2e-05
+  ],
+  "parked_displacement_cm": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ }
+}

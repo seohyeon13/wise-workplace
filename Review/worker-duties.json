@@ -1,0 +1,185 @@
+{
+ "revision": "U03",
+ "performers": {
+  "CP-01": {
+   "stock": {
+    "positions": 4,
+    "stack_error_mm": [
+     1.04069,
+     1.0408,
+     1.0408
+    ],
+    "rail_error_mm": [
+     1.26261,
+     1.26261,
+     1.26261
+    ],
+    "cart_error_mm": [
+     1.19732,
+     1.19732,
+     1.19732
+    ]
+   },
+   "count": {
+    "checks": 2,
+    "lens_gap_cm": [
+     4.99394,
+     5.00427,
+     5.00427
+    ],
+    "extreme_digit_cm": 5.16
+   }
+  },
+  "CP-03": {
+   "stock": {
+    "positions": 4,
+    "stack_error_mm": [
+     1.04913,
+     1.04915,
+     1.04915
+    ],
+    "rail_error_mm": [
+     1.27277,
+     1.27277,
+     1.27277
+    ],
+    "cart_error_mm": [
+     1.20603,
+     1.20603,
+     1.20603
+    ]
+   },
+   "count": {
+    "checks": 2,
+    "lens_gap_cm": [
+     4.99375,
+     5.00432,
+     5.00433
+    ],
+    "extreme_digit_cm": 5.179
+   }
+  },
+  "CP-04": {
+   "stock": {
+    "positions": 6,
+    "stack_error_mm": [
+     1.06901,
+     1.06937,
+     1.06937
+    ],
+    "rail_error_mm": [
+     1.29671,
+     1.29671,
+     1.29671
+    ],
+    "cart_error_mm": [
+     1.22901,
+     1.22901,
+     1.22901
+    ]
+   },
+   "count": {
+    "checks": 2,
+    "lens_gap_cm": [
+     4.99345,
+     5.00415,
+     5.00415
+    ],
+    "extreme_digit_cm": 5.177
+   }
+  },
+  "LG-01": {
+   "cuff": {
+    "visits": 7,
+    "confirmations": 9,
+    "pad_gap_mm": [
+     0.65241,
+     0.68128,
+     0.68387
+    ],
+    "case_clearance_mm": 1.132,
+    "other_min_mm": null
+   }
+  },
+  "LG-02": {
+   "cuff": {
+    "visits": 7,
+    "confirmations": 9,
+    "pad_gap_mm": [
+     0.65954,
+     0.67563,
+     0.67713
+    ],
+    "case_clearance_mm": 1.107,
+    "other_min_mm": null
+   }
+  },
+  "MT-02": {
+   "tablet": {
+    "row_touches": 27,
+    "ordered": true,
+    "index_gap_mm": [
+     0.04509,
+     0.04525,
+     0.04532
+    ],
+    "bezel_clearance_mm": 10.634
+   }
+  },
+  "AS-03": {
+   "support": {
+    "operations": 16,
+    "abs_gap_mm": [
+     0.47584,
+     0.67777,
+     0.67777
+    ]
+   }
+  },
+  "QC-01": {
+   "pen": {
+    "tick_marks": 9,
+    "stroke_error_mm": [
+     0.14297,
+     0.54922,
+     0.61263
+    ],
+    "finger_offsets_mm": [
+     0.10023,
+     0.11889,
+     0.11902
+    ]
+   },
+   "caliper": {
+    "width_mm": [
+     160.0,
+     160.0,
+     160.0
+    ],
+    "grasp_error_mm": [
+     0.30396,
+     0.39299,
+     0.39315
+    ]
+   }
+  },
+  "PK-01": {
+   "reader": {
+    "scans": 4,
+    "scan_frames": 82,
+    "bar_margin_mm": 4.2353,
+    "drift_cm": [
+     0.104,
+     0.0,
+     0.8824
+    ],
+    "grip_error_mm": [
+     0.69062,
+     0.91411,
+     0.91472
+    ],
+    "returned": true
+   }
+  }
+ }
+}

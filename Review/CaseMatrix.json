@@ -1,0 +1,371 @@
+{
+ "sites": [
+  {
+   "code": "A1",
+   "title": "자동차 부품 공장",
+   "route": "코일 → 프레스 → 조립·표면처리",
+   "choices": [
+    18,
+    1,
+    7,
+    23
+   ]
+  },
+  {
+   "code": "B2",
+   "title": "산업기계·수출 공장",
+   "route": "선반 가공 → 배관 검사 → 목재 포장 → 출하",
+   "choices": [
+    14,
+    13,
+    20,
+    3
+   ]
+  },
+  {
+   "code": "F1",
+   "title": "자원 재활용 공장",
+   "route": "폐자원 선별·재생 및 금속용기 처리",
+   "choices": [
+    2,
+    4,
+    12,
+    11
+   ]
+  },
+  {
+   "code": "F2",
+   "title": "곡물 가공 공장",
+   "route": "곡물 저장 → 롤러 → 팥앙금 가공",
+   "choices": [
+    10,
+    15,
+    22,
+    16
+   ]
+  },
+  {
+   "code": "F3",
+   "title": "화학소재 공장",
+   "route": "분말·액상 독립 생산동과 공용 설비",
+   "choices": [
+    8,
+    19,
+    5,
+    9
+   ]
+  },
+  {
+   "code": "Y1",
+   "title": "해진조선",
+   "route": "자재창고 → 선각 공장 → 대조립 → 의장 안벽",
+   "choices": [
+    6,
+    21,
+    17,
+    24
+   ]
+  }
+ ],
+ "actions": [
+  {
+   "id": "s01",
+   "facility": 0,
+   "category": "기계",
+   "ordered": true,
+   "actions": [
+    "power_off",
+    "lock",
+    "tag"
+   ]
+  },
+  {
+   "id": "s02",
+   "facility": 2,
+   "category": "기계",
+   "ordered": true,
+   "actions": [
+    "power_off",
+    "lock",
+    "install"
+   ]
+  },
+  {
+   "id": "s03",
+   "facility": 1,
+   "category": "운반",
+   "ordered": false,
+   "actions": [
+    "tag",
+    "install"
+   ]
+  },
+  {
+   "id": "s04",
+   "facility": 2,
+   "category": "추락",
+   "ordered": true,
+   "actions": [
+    "install",
+    "lock"
+   ]
+  },
+  {
+   "id": "s05",
+   "facility": 4,
+   "category": "추락",
+   "ordered": true,
+   "actions": [
+    "install",
+    "tag"
+   ]
+  },
+  {
+   "id": "s06",
+   "facility": 5,
+   "category": "추락",
+   "ordered": false,
+   "actions": [
+    "install"
+   ]
+  },
+  {
+   "id": "s07",
+   "facility": 0,
+   "category": "화재·폭발",
+   "ordered": true,
+   "actions": [
+    "remove",
+    "install"
+   ]
+  },
+  {
+   "id": "s08",
+   "facility": 4,
+   "category": "화학",
+   "ordered": true,
+   "actions": [
+    "power_off",
+    "install",
+    "replace"
+   ]
+  },
+  {
+   "id": "s09",
+   "facility": 4,
+   "category": "전기",
+   "ordered": false,
+   "actions": [
+    "lock",
+    "remove"
+   ]
+  },
+  {
+   "id": "s10",
+   "facility": 3,
+   "category": "운반",
+   "ordered": false,
+   "actions": [
+    "remove"
+   ]
+  },
+  {
+   "id": "s11",
+   "facility": 2,
+   "category": "화재·폭발",
+   "ordered": true,
+   "actions": [
+    "power_off",
+    "clean_purge",
+    "gas_check"
+   ]
+  },
+  {
+   "id": "s12",
+   "facility": 2,
+   "category": "전기",
+   "ordered": true,
+   "actions": [
+    "power_off",
+    "replace",
+    "install"
+   ]
+  },
+  {
+   "id": "s13",
+   "facility": 1,
+   "category": "화학",
+   "ordered": true,
+   "actions": [
+    "lock",
+    "install",
+    "gas_check"
+   ]
+  },
+  {
+   "id": "s14",
+   "facility": 1,
+   "category": "기계",
+   "ordered": true,
+   "actions": [
+    "power_off",
+    "lock",
+    "replace"
+   ]
+  },
+  {
+   "id": "s15",
+   "facility": 3,
+   "category": "기계",
+   "ordered": true,
+   "actions": [
+    "power_off",
+    "lock",
+    "install"
+   ]
+  },
+  {
+   "id": "s16",
+   "facility": 3,
+   "category": "추락",
+   "ordered": true,
+   "actions": [
+    "install",
+    "lock"
+   ]
+  },
+  {
+   "id": "s17",
+   "facility": 5,
+   "category": "운반",
+   "ordered": true,
+   "actions": [
+    "replace",
+    "install"
+   ]
+  },
+  {
+   "id": "s18",
+   "facility": 0,
+   "category": "운반",
+   "ordered": true,
+   "actions": [
+    "install",
+    "tag"
+   ]
+  },
+  {
+   "id": "s19",
+   "facility": 4,
+   "category": "화재·폭발",
+   "ordered": true,
+   "actions": [
+    "power_off",
+    "replace",
+    "gas_check"
+   ]
+  },
+  {
+   "id": "s20",
+   "facility": 1,
+   "category": "화재·폭발",
+   "ordered": true,
+   "actions": [
+    "remove",
+    "replace"
+   ]
+  },
+  {
+   "id": "s21",
+   "facility": 5,
+   "category": "전기",
+   "ordered": true,
+   "actions": [
+    "power_off",
+    "lock",
+    "gas_check"
+   ]
+  },
+  {
+   "id": "s22",
+   "facility": 3,
+   "category": "전기",
+   "ordered": true,
+   "actions": [
+    "power_off",
+    "replace",
+    "install"
+   ]
+  },
+  {
+   "id": "s23",
+   "facility": 0,
+   "category": "화학",
+   "ordered": true,
+   "actions": [
+    "lock",
+    "clean_purge",
+    "gas_check"
+   ]
+  },
+  {
+   "id": "s24",
+   "facility": 5,
+   "category": "화학",
+   "ordered": true,
+   "actions": [
+    "lock",
+    "install",
+    "gas_check"
+   ]
+  }
+ ],
+ "checks": 880,
+ "types": [
+  "기계 사고",
+  "추락 사고",
+  "운반 사고",
+  "화재·폭발 사고",
+  "전기 사고",
+  "화학 사고"
+ ],
+ "papers": 80,
+ "cycles": 176,
+ "quizCount": 6,
+ "score": 42,
+ "example": [
+  [
+   18,
+   14,
+   4,
+   22,
+   19,
+   24
+  ],
+  [
+   1,
+   13,
+   11,
+   10,
+   5,
+   21
+  ],
+  [
+   7,
+   3,
+   12,
+   15,
+   8,
+   6
+  ],
+  [
+   23,
+   20,
+   2,
+   16,
+   9,
+   17
+  ]
+ ],
+ "stepCount": 64
+}

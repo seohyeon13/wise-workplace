@@ -1,0 +1,33 @@
+{
+ "seconds": 35.233333333333334,
+ "frames": 1057,
+ "sequence": {
+  "start": 0,
+  "aisle": 23,
+  "right": 254,
+  "cross": 289,
+  "door": 414,
+  "view": 448,
+  "enter": 460,
+  "watch": 642,
+  "out": 1033
+ },
+ "spawn": [
+  -328.0,
+  998.0,
+  90.15
+ ],
+ "last": [
+  300.0013,
+  -2201.3647,
+  90.15
+ ],
+ "maxSpeedCmS": 308.0,
+ "viewSwitches": 1,
+ "observed": [
+  23.46752,
+  37.26731
+ ],
+ "captions": "ko",
+ "audio": false
+}

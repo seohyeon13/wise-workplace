@@ -1,0 +1,152 @@
+{
+ "series": "castU03",
+ "version": "D",
+ "coordinate_errors_cm": {
+  "Press": [
+   0.00903,
+   0.03971,
+   0.19116
+  ],
+  "First": [
+   0.0109,
+   0.04165,
+   0.26045
+  ],
+  "Line": [
+   0.00364,
+   0.0083,
+   0.04846
+  ],
+  "Assembly": [
+   0.00427,
+   0.01519,
+   0.0238
+  ],
+  "Service": [
+   0.00299,
+   0.00595,
+   0.00759
+  ],
+  "Dispatch": [
+   0.00675,
+   0.01951,
+   0.05547
+  ],
+  "Runner": [
+   0.0158,
+   0.08462,
+   0.11687
+  ],
+  "Quality": [
+   0.00289,
+   0.00573,
+   0.01233
+  ],
+  "Packing": [
+   0.00486,
+   0.01764,
+   0.03648
+  ],
+  "Trace": [
+   0.00064,
+   0.0048,
+   0.0094
+  ]
+ },
+ "push": {
+  "button": {
+   "bone": "Index3R",
+   "offset_mm": 0.0148,
+   "pad_radius_mm": 1.0763
+  },
+  "hold": {
+   "bone": "Index3L",
+   "offset_mm": -0.0005,
+   "pad_radius_mm": 1.0964
+  }
+ },
+ "assembly": {
+  "Thumb": [
+   0.43426,
+   0.44082,
+   0.44246
+  ],
+  "Index": [
+   0.57037,
+   0.57919,
+   0.57919
+  ],
+  "Middle": [
+   0.68388,
+   0.69288,
+   0.69288
+  ],
+  "Ring": [
+   0.63121,
+   0.64022,
+   0.64022
+  ],
+  "Little": [
+   -0.05097,
+   -0.04324,
+   -0.04324
+  ]
+ },
+ "tablet": {
+  "L": {
+   "inside": 0,
+   "above_max_vertices": 0
+  },
+  "R": {
+   "inside": 0,
+   "above_max_vertices": 1658
+  }
+ },
+ "tested_views": 18,
+ "carton": {
+  "R": {
+   "foldStart": {
+    "bone": "Middle3R",
+    "offset_mm": 0.6838
+   },
+   "foldSide": {
+    "bone": "Middle3R",
+    "offset_mm": 0.4372
+   },
+   "foldEnd": {
+    "bone": "Middle3R",
+    "offset_mm": 0.6041
+   },
+   "withdraw": {
+    "bone": "Middle3R",
+    "offset_mm": 24.164
+   },
+   "send": {
+    "bone": "Middle3R",
+    "offset_mm": 0.0026
+   }
+  },
+  "L": {
+   "foldStart": {
+    "bone": "Middle3L",
+    "offset_mm": 0.4007
+   },
+   "foldSide": {
+    "bone": "Middle3L",
+    "offset_mm": 0.45
+   },
+   "foldEnd": {
+    "bone": "Middle3L",
+    "offset_mm": 0.5736
+   },
+   "withdraw": {
+    "bone": "Index3L",
+    "offset_mm": 36.7135
+   },
+   "send": {
+    "bone": "Middle3L",
+    "offset_mm": -0.0004
+   }
+  }
+ }
+}

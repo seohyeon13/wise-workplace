@@ -1,0 +1,97 @@
+import { chromium } from 'playwright-core'
+import fs from 'node:fs'
+import {resolve} from 'node:path'
+import assert from 'node:assert/strict'
+const dir=resolve('../runtime/proofs')
+fs.mkdirSync(dir,{recursive:true})
+const data=JSON.parse(fs.readFileSync('../academy/data/book.json','utf8'))
+const catalogue={
+ plants:data.floors.map((p,i)=>({...p,id:i})),
+ cases:data.cases.map(r=>Object.fromEntries(['id','number','name','category','typeId','facility','area','caseTitle'].map(k=>[k,r[k]]))),
+ limit:data.pass
+}
+const path=process.env.SF_CHROME||['C:/Program Files/Google/Chrome/Application/chrome.exe','C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe','/usr/bin/google-chrome','/usr/bin/chromium'].find(x=>fs.existsSync(x))
+const b=await chromium.launch({executablePath:path,headless:true,args:['--disable-background-networking']})
+try{
+ const p=await b.newPage({viewport:{width:1280,height:720},locale:'ko-KR',reducedMotion:'reduce'})
+ const errors=[],actions=[]
+ p.setDefaultTimeout(8000)
+ p.on('pageerror',e=>errors.push(e.message.slice(0,160)))
+ await p.route('**/api/session',r=>r.fulfill({json:{catalogue,native:{enabled:true,running:false},entries:[],ai:false}}))
+ // Intercept every launch here, including unexpected ones. This test verifies
+ // button routing without opening the engine or creating an attempt.
+ await p.route('**/api/native',r=>{
+   actions.push(r.request().postDataJSON())
+   return r.fulfill({status:400,json:{error:'테스트 응답'}})
+ })
+ const click=label=>p.getByRole('button',{name:label,exact:true}).click()
+ const snap=async name=>p.screenshot({path:resolve(dir,'SiteUI-'+name+'.jpg'),quality:90})
+ async function selection(btn,mode,n){
+   await btn.click()
+   await p.locator('.global-error').waitFor()
+   assert.deepEqual(actions.at(-1),{mode,case:n})
+   await p.locator('.global-error button').click()
+ }
+ await p.goto(process.env.SF_QA_URL||'http://127.0.0.1:8788/')
+ await click('설정')
+ await click('사업장별 연습')
+ const groups=p.locator('.practice-type')
+ assert.equal(await groups.count(),6)
+ await p.evaluate(()=>document.fonts.ready)
+ await snap('practice')
+ for(let i=0;i<6;i++){
+   const panel=groups.nth(i),plant=catalogue.plants[i],expected=catalogue.cases.filter(r=>r.facility===i)
+   assert.equal(expected.length,4)
+   assert.ok((await panel.innerText()).includes(plant.title))
+   if(i)await panel.locator('.practice-head').click()
+   const jobs=panel.locator('.practice-cases button')
+   assert.equal(await jobs.count(),4)
+   for(const [idx,r] of expected.entries()){
+     const text=await jobs.nth(idx).innerText()
+     for(const part of [r.name,r.id.toUpperCase(),r.area,r.category])assert.ok(text.includes(part),text)
+     await selection(jobs.nth(idx),'practice',r.number)
+   }
+ }
+ await snap('yard')
+ await p.locator('.panel-practice .title-panel-exam').click()
+ assert.equal(await p.locator('.route-list>div').count(),6)
+ await p.keyboard.press('Escape')
+ await click('관리자 화면')
+ const rows=p.locator('.admin-row')
+ const select=p.getByLabel('사업장 선택')
+ const search=p.getByLabel('시나리오 검색')
+ assert.equal(await rows.count(),24)
+ await snap('manage')
+ for(let i=0;i<6;i++){
+   await select.selectOption(String(i))
+   assert.equal(await rows.count(),4)
+   for(const [j,r] of catalogue.cases.filter(r=>r.facility===i).entries()){
+     const row=rows.nth(j)
+     const text=await row.innerText()
+     for(const part of [r.name,r.area,r.category,catalogue.plants[i].code])assert.ok(text.includes(part),text)
+     await selection(row.locator('button').first(),'film',r.number)
+     await selection(row.locator('.primary'),'field',r.number)
+   }
+ }
+ await click('화학')
+ await search.fill('CO2 선박')
+ assert.equal(await rows.count(),1)
+ assert.ok((await rows.first().innerText()).includes('S24'))
+ await snap('filter')
+ await search.fill('S01')
+ assert.equal(await rows.count(),0)
+ await click('조건 초기화')
+ assert.equal(await rows.count(),24)
+ await search.fill('F1 분쇄')
+ assert.equal(await rows.count(),2)
+ await click('조건 초기화')
+ for(const [w,h] of [[1920,1080],[1024,768],[920,735],[768,1024],[390,844],[360,630]]){
+    await p.setViewportSize({width:w,height:h})
+    const overflow=await p.locator('.panel-admin,.admin-controls,.admin-row,.admin-list').evaluateAll(rows=>rows.filter(r=>r.scrollWidth-r.clientWidth>2).map(r=>r.className))
+    assert.deepEqual(overflow,[],w+' overflow')
+    if(w===390)await snap('compact')
+ }
+ assert.equal(actions.length,72)
+ assert.deepEqual(errors,[])
+ console.log('6 sites, 24 practice jobs, 48 direct launch routes, combined filter/search, 6 screen sizes OK')
+}finally{await b.close()}

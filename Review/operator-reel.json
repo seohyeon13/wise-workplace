@@ -1,0 +1,73 @@
+{
+  "fps": 30,
+  "frames": 1278,
+  "durationSeconds": 42.6,
+  "audio": false,
+  "scenes": [
+    {
+      "scene": "greeting",
+      "first": 0,
+      "frames": 77
+    },
+    {
+      "scene": "walk",
+      "first": 77,
+      "frames": 84
+    },
+    {
+      "scene": "run",
+      "first": 161,
+      "frames": 128
+    },
+    {
+      "scene": "view",
+      "first": 289,
+      "frames": 93
+    },
+    {
+      "scene": "lookdown",
+      "first": 382,
+      "frames": 61
+    },
+    {
+      "scene": "panel",
+      "first": 443,
+      "frames": 141
+    },
+    {
+      "scene": "carry",
+      "first": 584,
+      "frames": 90
+    },
+    {
+      "scene": "corner",
+      "first": 674,
+      "frames": 90
+    },
+    {
+      "scene": "assembly",
+      "first": 764,
+      "frames": 105
+    },
+    {
+      "scene": "inspection",
+      "first": 869,
+      "frames": 78
+    },
+    {
+      "scene": "packing",
+      "first": 947,
+      "frames": 85
+    },
+    {
+      "scene": "reversal",
+      "first": 1032,
+      "frames": 108
+    },
+    {
+      "scene": "passing",
+      "first": 1140,
+      "frames": 138
+    }
+  ]
+}

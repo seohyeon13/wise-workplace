@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-16",
+  "source": "Mapzen Terrain Tiles",
+  "data": "USGS SRTM, GMTED2010",
+  "tiles": [
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3511/1623.png",
+      "source": "relief-12-3511-1623.png",
+      "sha256": "bfddffc492915171129995e0197823b44939ff02e5852037cba11ae18ed9dbfd"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3512/1623.png",
+      "source": "relief-12-3512-1623.png",
+      "sha256": "b5248f2886b2ce66db2e964b721122deb099293c865d5c12ab73ac3e51b609ff"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3513/1623.png",
+      "source": "relief-12-3513-1623.png",
+      "sha256": "be64083c77dc7a67ec78852e2d6ae4f43baacd26ca151a75a330fc5ec43fd077"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3511/1624.png",
+      "source": "relief-12-3511-1624.png",
+      "sha256": "139945e33610758a11f12319a2668e910db146d876c2b638cb712219b842964a"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3512/1624.png",
+      "source": "relief-12-3512-1624.png",
+      "sha256": "bdc2c369820968ce4934c17a542c55be958faa2596bcbf548c614346a5b1c379"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3513/1624.png",
+      "source": "relief-12-3513-1624.png",
+      "sha256": "6974314368ef777abdc33f34a2f2906ac9efb730668a2daa70d380299114f61d"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3511/1625.png",
+      "source": "relief-12-3511-1625.png",
+      "sha256": "9275ebadbe42c06228157c64cf9e23b06fac3a87c5c8d4c3ea05db8aca00687b"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3512/1625.png",
+      "source": "relief-12-3512-1625.png",
+      "sha256": "c348edec3c3180d6c4fd91a5f8e99336d96f4b35c7be51061e54fd1443d72f5c"
+    },
+    {
+      "url": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3513/1625.png",
+      "source": "relief-12-3513-1625.png",
+      "sha256": "4fcfdd8fbc702879e491242fc08d77e6305ca6c6847fb360c6e0994e40adf9bc"
+    }
+  ]
+}

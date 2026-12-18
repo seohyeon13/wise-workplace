@@ -1,0 +1,32 @@
+{
+  "id": "s16",
+  "title": "태양광 구조물 자재 운반",
+  "camera": [
+    700,
+    400,
+    670.0
+  ],
+  "target": [
+    0,
+    -400,
+    300
+  ],
+  "actors": [
+    {
+      "key": "Hazard",
+      "model": "hazards/case_roof.glb",
+      "available": true,
+      "xyz": [
+        0,
+        -400,
+        0
+      ],
+      "yaw": 0,
+      "state": {
+        "walkway": false,
+        "lifeline": false
+      },
+      "program": "roof"
+    }
+  ]
+}

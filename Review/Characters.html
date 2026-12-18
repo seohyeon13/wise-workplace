@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>플레이어와 작업자 · SafeFactory</title>
+<style>
+:root{color-scheme:dark;--text:#edf3f0;--dim:#a5b8b3;--mint:#7de4c7;--edge:#34433f;--panel:#172320}
+*{box-sizing:border-box}
+body{background:#101815;color:var(--text);margin:0;font:15px/1.65 "Malgun Gothic","Apple SD Gothic Neo",sans-serif}
+main{max-width:1400px;margin:auto;padding:clamp(18px,3vw,46px)}
+header,.tools,.bar,nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{padding-bottom:20px;border-bottom:1px solid var(--edge)}
+.brand{display:flex;align-items:center;gap:10px;letter-spacing:.1em;font:700 14px/1.2 Arial,sans-serif;color:var(--mint)}
+.brand svg{width:26px;height:26px}
+nav{gap:8px}
+button,a{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+a{color:var(--mint);text-decoration-thickness:1px;text-underline-offset:4px}
+button{border:1px solid transparent;background:none;color:var(--dim);padding:7px 14px;border-radius:7px;font-size:14px;font-weight:600}
+button:focus-visible,a:focus-visible,#frame:has(input:focus-visible){outline:2px solid var(--mint);outline-offset:3px}
+button:hover{background:#243d35;color:white}
+nav button[aria-pressed=true]{background:var(--mint);color:#0c2922}
+h1{margin:0;font-size:clamp(25px,3vw,39px);letter-spacing:-.054em;line-height:1.32}
+h2{font-size:20px;margin:0;letter-spacing:-.04em}
+.tools{margin:24px 0 20px}
+.modes{display:flex;background:var(--panel);padding:4px;border-radius:9px}
+.modes button[aria-pressed=true]{color:white;background:#364e47}
+.playback{display:flex;align-items:center;gap:16px;font-size:14px}
+.playback button{padding:4px 12px}
+.deck{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,234px);align-items:start;gap:24px}
+#frame,video{width:100%;aspect-ratio:1015/552;background:#070c0a center/cover no-repeat;border-radius:10px;overflow:hidden;display:block}
+#frame{position:relative;--split:0%}
+img{display:block}
+#frame>img{position:absolute;inset:0;width:100%;height:100%}
+#now{clip-path:inset(0 0 0 var(--split))}
+#frame span{position:absolute;top:16px;line-height:27px;padding:0 10px;font-size:13px;font-weight:700;border-radius:5px;pointer-events:none}
+#left{left:16px;background:#13201ddd}#right{right:16px;color:#0c2922;background:#97f1d6ef}
+#cut{position:absolute;inset:0 auto 0 var(--split);border-left:2px solid white;pointer-events:none}
+#cut:after{position:absolute;content:"‹  ›";top:50%;left:-1px;transform:translate(-50%,-50%);text-align:center;font:bold 24px/38px Arial,sans-serif;white-space:pre;color:#122d23;background:#fff;border-radius:50%;width:38px;height:38px;box-shadow:0 1px 12px #0008}
+input{position:absolute;inset:0;cursor:ew-resize;width:100%;height:100%;margin:0;opacity:0;touch-action:pan-y}
+.bar{margin:16px 0 0;gap:10px}
+p{margin:3px 0;color:var(--dim);word-break:keep-all}
+#help{font-size:13px;color:#9eb0ac;margin-top:10px}
+#list{display:grid;gap:7px}
+#list button{display:flex;align-items:center;gap:12px;text-align:left;font-size:14px;padding:6px 9px;border:1px solid var(--edge);border-radius:8px}
+#list button[aria-pressed=true]{color:var(--mint);border-color:#5db69e;background:#203d34}
+#list img{width:70px;aspect-ratio:1.75;object-fit:cover;border-radius:4px}
+time{font:13px/27px Consolas,monospace;color:var(--mint);padding-right:6px}
+#count{color:var(--mint);font:14px Consolas,monospace}
+footer{border-top:1px solid var(--edge);margin-top:24px;padding-top:14px;display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--dim)}
+[hidden]{display:none!important}
+@media(min-width:921px){
+ main{max-width:clamp(1010px,calc(184vh - 105px),1350px);padding-block:20px}
+ header{padding-bottom:12px}.tools{margin:13px 0 16px}
+ h1{font-size:32px}.bar{margin-top:10px}
+ #help{margin-top:4px}
+}
+@media(min-width:921px) and (max-height:775px){#list{gap:5px}#list button{padding-block:4px}#list img{width:61px}}
+@media(max-width:920px){.deck{grid-template-columns:1fr;gap:16px}#list{display:flex;overflow:auto;padding:5px 2px 9px}#list button{flex-shrink:0}#list img{width:49px}.tools{gap:10px;margin:18px 0 14px}}
+@media(max-width:520px){main{padding:14px}.brand{font-size:12px}button{font-size:13px;padding:6px 9px}header{gap:8px}nav{gap:4px}#frame span{font-size:11px;top:6px;line-height:22px}#left{left:6px}#right{right:6px}h2{font-size:18px}p{font-size:14px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg aria-hidden="true" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 24V11l7 4v-5l7 4 1-10h5l2 20Z"/><path d="M7 19h3m3 0h3m3 0h3"/></svg>SAFEFACTORY</div>
+<nav aria-label="살펴보기"><button id="stills" aria-pressed="true">작업자 비교</button><button id="paired" aria-pressed="false">플레이어 비교</button><button id="motion" aria-pressed="false">동작 영상</button></nav>
+</header>
+<div class="tools">
+<h1 id="heading">프레스 작업장</h1>
+<div class="modes" id="modes" role="group" aria-label="비교 방식"><button data-mode="before">이전</button><button data-mode="split">나란히</button><button data-mode="after">변경 후</button></div>
+<div id="playback" class="playback" hidden>
+<div id="rates" class="modes" role="group" aria-label="재생 속도"><button data-rate="0.5" aria-pressed="false">0.5×</button><button data-rate="1" aria-pressed="true">1×</button></div>
+<a id="download" href="Operator-Motion.mp4">영상 파일 열기 ↗</a>
+</div>
+</div>
+<div class="deck">
+<section aria-label="게임 화면">
+<div id="frame">
+<img id="old" alt=""><img id="now" alt="">
+<span id="left">이전</span><span id="right">변경 후</span>
+<div id="cut"></div>
+<input id="compare" type="range" min="0" max="100" value="50" aria-label="전후 경계선 위치">
+</div>
+<video id="video" hidden src="Operator-Motion.mp4" poster="Operator-Motion.jpg" aria-label="플레이어와 작업자 동작" preload="metadata" controls playsinline></video>
+<div class="bar"><h2 id="place" aria-live="polite"></h2><span id="count"></span></div>
+<p id="description"></p><p id="help"></p>
+</section>
+<aside id="list" aria-label="장면 선택"></aside>
+</div>
+<footer><a href="Workcells.html">9명 작업 영상과 프레스 도색 ↗</a><a href="Operator-Compare.mp4">플레이어 동작 전후 비교 ↗</a><a href="Operator-PIE/entry.png">플레이 시작 화면 ↗</a></footer>
+</main>
+<script>
+const scenes=[
+ ['runner','LG-01 검사대 이송','CP-03의 브래킷을 양손으로 들어 품질검사대까지 운반합니다.'],
+ ['first','CP-01 소재 투입','평판을 양손으로 집어 올립니다. 뒤쪽 조끼에는 성형 공정과 설비 번호가 적혀 있습니다.'],
+ ['press','CP-03 성형','성형 위치에 도착하면 양손을 조작부의 두 버튼에 맞춥니다.'],
+ ['line','CP-04 생산','옆 프레스와 시차를 두고 평판을 투입하고 성형품을 정리합니다.'],
+ ['inspectDesk','QC-01 품질검사','게이지를 움직여 브래킷의 외폭을 측정합니다. 검사 결과에 따라 화면도 바뀝니다.'],
+ ['south','LG-02 포장대 이송','검사가 끝난 부품을 포장대로 운반합니다. 등판과 손목 단말기에서 담당 공정을 구분합니다.'],
+ ['packing','PK-01 포장','양손을 덮개 회전축에 맞춰 상자를 닫은 뒤 손을 들어 올립니다.'],
+ ['bench','AS-03 조립','왼손으로 지그 손잡이를 잡고 오른손으로 가이드 롤러의 두 고정 나사를 차례로 조입니다.'],
+ ['inspection','MT-02 정비','왼손으로 받친 태블릿에서 세 가지 점검 항목을 순서대로 짚습니다.']
+];
+const chapters=[
+ [0,'인사','F를 눌러 인사합니다.'],
+ [77,'평지 걷기','옆에서 출발과 정지, 발뒤꿈치와 앞꿈치의 움직임을 보여 줍니다.'],
+ [161,'앉기와 점프','C로 앉았다가 Shift로 일어서서 달리고 Space로 점프합니다.'],
+ [289,'시점과 손짓','V로 1인칭으로 바꾼 뒤 Q를 길게 눌러 가리킵니다.'],
+ [382,'1인칭 몸 확인','시선을 아래로 내려 몸과 안전화를 확인합니다.'],
+ [443,'조작부에 손 뻗기','1, 2, 3을 차례로 눌러 조작부에 손을 뻗습니다.'],
+ [584,'통로 운반','운반 작업자가 이동하는 속도에 맞춰 카메라가 따라갑니다.'],
+ [674,'방향 전환','운반 중 모퉁이를 돌 때 보폭과 발끝 방향이 달라집니다.'],
+ [764,'조립대','손에 쥔 공구를 다음 체결 위치로 옮깁니다.'],
+ [869,'태블릿 점검','점검 작업자가 기록 화면에 손을 뻗습니다.'],
+ [947,'상자 포장','양쪽 덮개를 닫은 뒤 손을 거둡니다.'],
+ [1032,'돌아서기','3인칭으로 걷다가 W에서 S로 바꾸면 속도를 줄이고 돌아선 뒤 다시 걸어갑니다.'],
+ [1140,'통로에서 비켜가기','부품을 든 작업자가 플레이어를 보고 옆으로 비켜간 뒤 원래 동선으로 돌아옵니다.']
+];
+const pairs=[
+ [0,'손 흔들기','손을 들었다 내릴 때 팔꿈치와 손목이 움직이는 순서를 보세요.'],
+ [77,'걷기','같은 시간 동안 이동 키를 누릅니다. 보폭과 걸음의 속도가 바뀌어 뒤에 보이는 위치가 조금씩 달라집니다.'],
+ [161,'앉은 자세로 출발','C로 낮춘 뒤 앞으로 움직입니다. 발을 디딜 때와 일어날 때 양쪽 무릎을 따로 맞춥니다.'],
+ [201,'달리기 전환','Shift를 누르면 몸을 일으켜 달리기 시작합니다. 발이 지면에서 떨어지는 순간을 비교해 보세요.'],
+ [229,'점프와 착지','뛰어오를 때의 보폭에 맞춰 앞에 나갈 무릎을 정합니다. 착지할 때는 같은 쪽 발로 체중을 받습니다.']
+];
+const el=id=>document.getElementById(id);
+const video=el('video'),range=el('compare'),list=el('list');
+let movie=false,scene=0,chapter=0,mode='after',timeline=chapters;
+const stamp=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t)%60).padStart(2,'0');
+function divide(){
+ const x=mode==='before'?100:mode==='after'?0:Number(range.value);
+ el('frame').style.setProperty('--split',x+'%');
+ el('left').hidden=x<18;el('right').hidden=x>82;
+ el('cut').hidden=range.hidden=mode!=='split';
+ range.setAttribute('aria-valuetext','이전 화면 '+x+'퍼센트');
+}
+function view(key){
+ mode=key;
+ for(const b of el('modes').children)b.setAttribute('aria-pressed',b.dataset.mode===key);
+ el('help').textContent=mode==='split'?'경계선을 좌우로 드래그하거나 선택한 뒤 방향키로 움직여 보세요.':'같은 카메라 위치와 작업 시점에서 촬영했습니다. ‘나란히’를 누르면 두 화면을 겹쳐 볼 수 있습니다.';
+ if(mode==='split'&&(+range.value<5||+range.value>95))range.value=50;
+ divide();
+}
+function select(i,seek=false){
+ const data=movie?timeline:scenes;
+ const [source,label,desc]=data[i];
+ el('place').textContent=label;el('description').textContent=desc;
+ el('count').textContent=String(i+1).padStart(2,'0')+' / '+String(data.length).padStart(2,'0');
+ for(const b of list.children)b.setAttribute('aria-pressed',b===list.children[i]);
+ if(movie){
+   chapter=i;
+   if(seek){video.currentTime=source/30;video.play().catch(()=>{});}
+ }else{
+   scene=i;
+   el('old').src='Crew-E02/'+source+'.png';el('now').src='Crew-U03/'+source+'.png';
+   el('old').alt=label+' 이전 모습';el('now').alt=label+' 변경 후 모습';
+ }
+}
+function show(tab){
+ const clip=tab!=='stills',paired=tab==='paired';
+ movie=clip;
+ for(const key of ['motion','paired','stills'])el(key).setAttribute('aria-pressed',tab===key);
+ el('heading').textContent=paired?'플레이어 동작 전후 비교':clip?'플레이어와 작업자 동작':'프레스 작업장';
+ if(clip){
+   timeline=paired?pairs:chapters;
+   const file=paired?'Operator-Compare.mp4':'Operator-Motion.mp4';
+   if(video.getAttribute('src')!==file){
+     video.pause();chapter=0;video.style.backgroundImage='';video.poster=file.replace('.mp4','.jpg');
+     video.src=file;video.playbackRate=video.defaultPlaybackRate;
+   }
+   video.setAttribute('aria-label',el('heading').textContent);
+   el('download').href=file;
+ }
+ video.hidden=el('playback').hidden=!clip;
+ el('frame').hidden=el('modes').hidden=clip;
+ list.replaceChildren();
+ (clip?timeline:scenes).forEach(([src,name],i)=>{
+   const button=document.createElement('button');
+   const icon=document.createElement(clip?'time':'img');
+   if(clip){icon.textContent=stamp(src/30);icon.dateTime='PT'+(src/30).toFixed(3)+'S';}
+   else{icon.alt='';icon.src='Crew-U03/'+src+'.png';}
+   button.append(icon,name);button.onclick=()=>select(i,true);list.append(button);
+ });
+ if(clip)el('help').textContent=paired?'시작 위치와 키를 누르는 시점이 같습니다. 왼쪽은 이전 버전, 오른쪽은 변경 후입니다. 0.5×를 누르면 천천히 볼 수 있습니다.':'게임 내 시간 기준 초당 30프레임으로 녹화한 무음 영상입니다. 장면 사이에 카메라와 작업 시점을 옮겼습니다.';
+ else {video.pause();view(mode);}
+ select(clip?chapter:scene);
+}
+video.addEventListener('timeupdate',()=>{
+ if(!movie)return;
+ let i=0;
+ while(i+1<timeline.length&&timeline[i+1][0]<=video.currentTime*30+.05)i++;
+ if(i!==chapter)select(i);
+});
+for(const key of ['motion','paired','stills'])el(key).onclick=()=>show(key);
+for(const b of el('rates').children)b.onclick=()=>{video.defaultPlaybackRate=video.playbackRate=Number(b.dataset.rate)};
+video.addEventListener('ratechange',()=>{
+ for(const b of el('rates').children)b.setAttribute('aria-pressed',video.playbackRate===Number(b.dataset.rate));
+});
+for(const b of el('modes').children)b.onclick=()=>view(b.dataset.mode);
+range.oninput=divide;
+function openSection(){
+ const key=location.hash.slice(1);
+ if(key==='paired'||key==='motion'){show(key);return;}
+ const frame=key==='passing'?1140:key==='reversal'?1032:null;
+ if(frame===null){show('stills');return;}
+ show('motion');
+ const i=chapters.findIndex(([n])=>n===frame);
+ if(i<0)return;
+ video.pause();
+ select(i);
+ const preview=key==='passing'?'Operator-Passing.jpg':'Operator-Reversal.jpg';
+ video.poster=preview;
+ video.style.backgroundImage='url("'+preview+'")';
+ if(list.scrollWidth>list.clientWidth)list.scrollLeft=list.children[i].offsetLeft-list.offsetLeft;
+ const cue=()=>{
+   if(movie&&timeline===chapters&&chapter===i){
+     video.currentTime=frame/30;
+   }
+ };
+ if(video.readyState>=1)cue();
+ else video.addEventListener('loadedmetadata',cue,{once:true});
+}
+window.addEventListener('hashchange',openSection);
+openSection();
+</script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{
+ "name": "T_ServiceWearC",
+ "size": 4096,
+ "density": 1.2755,
+ "charts": 8224,
+ "machines": [
+  "Reel",
+  "Strip",
+  "Leveler",
+  "Crown",
+  "Transfer",
+  "Fixture",
+  "BenchDress1",
+  "BenchDress2",
+  "BenchDress3",
+  "Metrology",
+  "TrolleyA",
+  "TrolleyB",
+  "GaugeCart",
+  "Bins",
+  "Packing",
+  "Weight",
+  "ShippingDesk",
+  "Lift",
+  "SideDoorWest",
+  "SideDoorEast",
+  "OilStore",
+  "Hardhats"
+ ],
+ "uv_channel": 4
+}

@@ -1,0 +1,50 @@
+{
+ "closeL": {
+  "samples": 177,
+  "minCm": 0.052537733839421064,
+  "timeMin": 105.08333333333333,
+  "contactMinCm": 0.052537733839421064,
+  "contactMaxCm": 0.05273506161581282,
+  "wristDeg": 47.57521057128906,
+  "timeBend": 106.875,
+  "closest": [
+   "Middle3L"
+  ]
+ },
+ "sendL": {
+  "samples": 25,
+  "minCm": 0.000570704553163992,
+  "timeMin": 109.79166666666666,
+  "contactMinCm": 0.000570704553163992,
+  "contactMaxCm": 0.00063010740152869,
+  "wristDeg": 49.966346740722656,
+  "timeBend": 109.54166666666666,
+  "closest": [
+   "Middle3L"
+  ]
+ },
+ "closeR": {
+  "samples": 100,
+  "minCm": 0.052537733839421064,
+  "timeMin": 105.08333333333333,
+  "contactMinCm": 0.052537733839421064,
+  "contactMaxCm": 0.052727750317468514,
+  "wristDeg": 48.357666015625,
+  "timeBend": 106.875,
+  "closest": [
+   "Middle3R"
+  ]
+ },
+ "sendR": {
+  "samples": 25,
+  "minCm": 0.000570704553163992,
+  "timeMin": 109.79166666666666,
+  "contactMinCm": 0.000570704553163992,
+  "contactMaxCm": 0.00063010740152869,
+  "wristDeg": 50.143863677978516,
+  "timeBend": 109.625,
+  "closest": [
+   "Middle3R"
+  ]
+ }
+}

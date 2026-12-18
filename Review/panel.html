@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CP–02 · 주전원 제어함</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0d1415;color:#ecf3ef;font:16px/1.58 "Malgun Gothic","Segoe UI",sans-serif;word-break:keep-all}
+main{max-width:1360px;margin:0 auto;padding:0 4vw 45px}header,nav,.title,footer,.text,.actions{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}a{color:#a4dac8;text-decoration:none}a:hover{text-decoration:underline}
+header{padding:19px 0;border-bottom:1px solid #2f4042;font-size:14px}header strong{font-size:15px;font-family:Arial;letter-spacing:.06em}
+.title{margin:28px 0 20px}.title small,aside small{color:#8cd9bc;letter-spacing:.14em;text-transform:uppercase;font:600 12px Arial}
+h1,h2,p,figure{margin:0}h1{font-size:clamp(27px,3.1vw,41px);line-height:1.3;margin:5px 0 0;letter-spacing:-.055em}
+button{border:1px solid #34484b;background:#142023;color:#d8e4e4;font:inherit;font-size:14px;border-radius:6px;padding:9px 14px;cursor:pointer;transition:background .12s}
+button[aria-pressed=true]{background:#9bdec2;color:#0e2d26;border-color:#9bdec2;font-weight:700}
+button:hover{border-color:#94cebd}button:focus-visible,a:focus-visible,.canvas:focus-within{outline:2px solid #ffcf74;outline-offset:3px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 235px;gap:25px}
+.canvas{position:relative;aspect-ratio:1015 / 552;background:black;overflow:hidden;border-radius:8px;--pct:29%}
+.canvas img{display:block;position:absolute;width:100%;height:100%;inset:0;object-fit:contain}
+#post{clip-path:inset(0 0 0 var(--pct))}
+#scrub{position:absolute;inset:0;opacity:0;cursor:ew-resize;margin:0;width:100%;height:100%}
+#edge{position:absolute;background:white;left:var(--pct);height:100%;width:2px}
+#edge:after{content:"‹ ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);padding:4px 9px 8px;border-radius:25px;background:#f9f8ea;color:#1c2e2b;font:600 20px Arial;white-space:nowrap}
+figcaption{font-size:14px;color:#becdcc;line-height:1.7}
+#caption{margin:10px 0 0;min-height:2.9em}.actions{margin-top:14px;justify-content:flex-start;gap:7px}.actions a{margin-left:auto}
+aside{display:flex;gap:9px;flex-direction:column}
+aside button{padding:10px 12px;text-align:left}aside button span{font:600 12px Arial;margin-right:13px;opacity:.75}
+aside small{margin-top:6px}.text{margin-top:19px;border-top:1px solid #314244;padding-top:19px}
+.collection{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:14px 0 27px}
+.collection button{text-align:left;padding:7px;font-size:13px}.collection img{display:block;margin-bottom:5px;width:100%;border-radius:3px;aspect-ratio:1015/552}
+footer{border-top:1px solid #314244;padding-top:17px;color:#95a8a9;font-size:13px}
+h2{font-size:19px;letter-spacing:-.02em}#topic{color:#f4dd98;font-size:15px}
+@media(max-width:880px){.grid{grid-template-columns:1fr;gap:8px}aside{display:grid;grid-template-columns:repeat(2,1fr)}aside small{display:none}.collection{grid-template-columns:repeat(3,1fr)}.title{margin:15px 0}#caption{min-height:auto}button{padding:6px 10px}main{padding:0 14px 28px}.actions{gap:6px}.actions a{font-size:13px}}
+@media(max-width:475px){.collection{grid-template-columns:repeat(2,1fr)}aside button{padding:10px;font-size:13px}aside button span{margin-right:6px}}
+</style>
+<main>
+<header><strong>SAFEFACTORY　/　S01</strong><nav><a href="layout.html">작업장 배치도</a><a href="index.html">전체 비교</a><a href="sources.html">참고 사진</a></nav></header>
+<div class="title"><div><small>Training press　 /　 CP–02</small><h1>주전원 제어함</h1></div><p id="topic" aria-live="polite"></p></div>
+<div class="grid">
+<figure>
+<div class="canvas" id="canvas"><img id="pre" src="panel0_detail.png" alt="교체 전 손잡이"><img id="post" src="panel4_detail.png" alt="회전식 손잡이"><span id="edge"></span><input type="range" min="0" max="100" value="0" id="scrub" aria-label="변경 전 화면의 비율"></div>
+<figcaption>
+<div class="actions"><button data-pct="100">변경 전</button><button data-pct="50">겹쳐 보기</button><button data-pct="0">변경 후</button><a id="full" href="panel4_detail.png">원본 크기 ↗</a></div>
+<p id="caption"></p>
+</figcaption></figure>
+<aside id="steps"><small>입력별 화면</small></aside></div>
+<div class="text"><h2>작업장 기계별 비교</h2><a href="panel-check.json">카메라와 상태 기록 ↗</a></div>
+<div class="collection" id="row"></div>
+<footer><span>UE 5.9 플레이 화면 · 1015 × 552 · 모든 비교는 동일한 카메라 위치와 화각을 사용합니다.</span><span>게임 속 시나리오를 보여 주는 자료입니다.</span></footer>
+</main>
+<script>
+const states=[
+ ['detail','초기 상태','각진 손잡이를 둥근 회전축과 손으로 잡는 부분으로 나누고 녹색 표시등을 옆으로 옮겼습니다.'],
+ ['off','전원 표시 전환','손잡이가 수평으로 돌아간 상태입니다. 표시등과 오른쪽 계수기가 꺼졌습니다.'],
+ ['lock','잠금장치','수지 케이스, 금속 고리와 앞면의 식별 라벨을 확인할 수 있습니다.'],
+ ['tag','정비 표찰','정비 표찰은 위쪽 고리를 통과한 끈에 매달려 있습니다.'],
+ ['oblique','옆에서 보기','손잡이의 두께와 측면 곡률, 표시등의 돌출 높이를 옆에서 비교합니다.'],
+ ['bay','기계 전체','프레스와 제어함, 가공품 상자와 바닥의 정비 표지를 한 화면에서 볼 수 있습니다.'],
+ ['wrong','순서 오류','표찰을 먼저 선택한 경우입니다. 실수 횟수만 바뀌고 기계는 초기 상태를 유지합니다.'],
+ ['reset','진행 초기화','R을 눌러 잠금장치와 표찰이 사라지고 기계가 초기 상태로 복귀한 모습입니다.']
+];
+const row=[['cp01','CP–01'],['cp03','CP–03'],['cp04','CP–04'],['screen','표시창과 버튼'],['screenOff','계수기 소등']];
+const $=id=>document.getElementById(id), choices=[],buttons=[...document.querySelectorAll('[data-pct]')];
+function move(value){
+ const v=Number(value);
+ $('scrub').value=v;$('canvas').style.setProperty('--pct',v+'%');$('edge').hidden=v===0||v===100;
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.pct===v)));
+ $('full').href=v===100?$('pre').src:$('post').src;
+}
+function select(index){
+ const [key,title,caption]=[...states,...row][index];
+ const extra=index>=states.length;
+ const file=(extra?'panelRow':'panel');
+ $('pre').src=file+(extra?'1':'0')+'_'+key+'.png';$('post').src=file+'4_'+key+'.png';
+ $('pre').alt=title+' 변경 전';$('post').alt=title+' 변경 후';
+ $('topic').textContent=title;
+ $('caption').textContent=caption||'버튼 테두리와 한글 명판, 표시창과 손잡이 형상이 어떻게 달라졌는지 확인해 보세요.';
+ choices.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+ move(0);
+}
+[...states,...row].forEach(([key,title],i)=>{
+ const b=document.createElement('button'),extra=i>=states.length;
+ b.innerHTML=(extra?'<img loading="lazy" alt="" src="panelRow4_'+key+'.png">':'<span>'+String(i+1).padStart(2,'0')+'</span>')+title;
+ choices.push(b);$(extra?'row':'steps').append(b);b.onclick=()=>select(i);
+});
+buttons.forEach(b=>b.onclick=()=>move(+b.dataset.pct));
+$('scrub').oninput=e=>move(e.target.value);
+select(0);
+</script></html>

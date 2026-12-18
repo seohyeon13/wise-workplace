@@ -1,0 +1,90 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UB-2410 · 소재에서 성형품까지</title>
+<style>
+:root{color-scheme:dark;--bg:#0e161b;--card:#162128;--line:#34454e;--mint:#78e8c2;--sub:#abc0c8;--gold:#ebbd7e}
+*{box-sizing:border-box}body{margin:0 auto;padding:2rem 3vw 4.4rem;max-width:1550px;font:16px/1.65 'Malgun Gothic','Segoe UI',sans-serif;background:var(--bg);color:#f2f6f6;word-break:keep-all}
+header,nav,.row{display:flex;flex-wrap:wrap;align-items:center;gap:.9rem}header{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:1rem}a,small{color:var(--mint);text-decoration:none}
+small,.mono{font-family:Consolas,monospace;letter-spacing:.06em}main{display:grid;grid-template-columns:minmax(285px,5fr) 7fr;gap:2rem;align-items:center;margin:2rem 0}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(1.9rem,3.28vw,3.51rem);line-height:1.22;letter-spacing:-.065em;margin:.62rem 0 1rem}
+h2{font-size:1.67rem;letter-spacing:-.035em}p,li{color:var(--sub)}section{border-top:1px solid var(--line);padding-top:1.7rem;margin-top:2rem}
+article,.photo{background:var(--card);padding:1.2rem;border:1px solid #283943;border-radius:12px}
+button{cursor:pointer;font:inherit;color:inherit;background:transparent;border-radius:6px;border:1px solid #42606f;padding:.39rem 1rem}
+button[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:var(--bg);font-weight:700}button:hover{border-color:var(--mint)}
+input{accent-color:var(--mint);width:100%;cursor:pointer}output{color:var(--gold);font-weight:700}
+svg{width:100%;display:block;overflow:visible}.split{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin:1.4rem 0}img{width:100%;display:block;aspect-ratio:1015/552}
+figure{margin:0;position:relative}.photo figcaption{padding-top:.8rem;font-size:.95rem}figcaption b{color:var(--mint);margin-right:.6rem}
+figure#same{overflow:hidden;border-radius:7px}#same div,#line{position:absolute;inset:0}#line{width:2px;background:var(--mint);left:50%;pointer-events:none}
+.stage{position:absolute;top:1rem;left:1rem;font-weight:700;background:#10242edc;padding:.26rem .82rem;font-size:.86rem;border-radius:5px}
+.stage.right{left:auto;right:1rem}.score{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:1.14rem}.score div{border:1px solid var(--line);padding:.7rem;border-radius:.5rem}
+.score b{display:block;font-size:1.13rem;white-space:nowrap;font-variant-numeric:tabular-nums}.score span,.sub{color:var(--sub);font-size:.9rem}
+#filters,#modes{margin-top:1rem;gap:.48rem}#compare{display:grid;gap:.74rem;margin-top:1rem}#compare p{min-height:1.7rem}li+li{margin-top:.4rem}
+details summary{cursor:pointer;color:var(--mint);font-size:1.08rem}details{margin-top:1rem;padding:1.3rem;background:var(--card);border-radius:.64rem}
+@media(max-width:855px){main,.split{grid-template-columns:1fr}.photo{padding:.65rem}button{font-size:.91rem;padding:.33rem .59rem}}
+</style>
+<header><small>SAFEFACTORY &nbsp; / &nbsp; S01 &nbsp; / &nbsp; UB–2410</small><nav><a href="index.html">전후 기록</a><a href="layout.html">공장 배치</a><a href="panel.html">제어함</a><a href="sources.html">참고 자료</a></nav></header>
+<main><div><small>CP–01  /  02  /  03  /  04</small>
+<h1>판재 한 장이<br>브래킷 하나가 되기까지</h1>
+<p>입고한 큰 강판은 별도 공정에서 작게 자르고 구멍을 미리 뚫는다고 가정했습니다. 프레스 옆에는 양쪽을 접을 수 있는 소재만 놓았습니다.</p>
+<div class="score"><div><span>절단 소재 · mm</span><b>240 × 100 × 2</b></div><div><span>성형품 외형 · mm</span><b>160 × 100 × 44</b></div><div><span>구멍</span><b>바닥 2 + 날개 4</b></div><div><span>한 장의 추정 질량</span><b>약 368 g</b></div></div></div>
+<article>
+<div class="row" style="justify-content:space-between"><b>절곡 단면</b><output id="deg" for="fold"></output></div>
+<svg viewBox="0 0 600 240" aria-label="절곡 각도에 따른 소재 옆면과 구멍 위치">
+<defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0 H0 V20" fill="none" stroke="#26343f"/></pattern></defs>
+<rect width="600" height="240" fill="url(#grid)"/><g stroke="#8da1ad" stroke-width="1"><path d="M300 31V221" stroke-dasharray="5 6"/><path d="M42 190H558" opacity=".52"/></g>
+<g id="metal" stroke-width="4.5" stroke-linejoin="round" fill="none"><path d="M150 186H450" stroke="#bfd0d8"/><path id="arc" stroke="#7ae5c4"/><path id="wings" stroke="#edbf81"/></g>
+<g id="holes" fill="#132028" stroke="#c9e0e8" stroke-width="1.9"><circle cx="210" cy="186" r="6"/><circle cx="390" cy="186" r="6"/><circle id="left" r="6"/><circle id="right" r="6"/></g>
+<g font-family="Consolas, monospace" font-size="15" fill="#c8d6dc" text-anchor="middle"><text x="300" y="218">150 mm</text><text id="span" x="300" y="42"></text></g></svg>
+<label class="row" for="fold" style="justify-content:space-between"><span>평판</span><span>U형</span></label>
+<input type="range" min="0" max="90" value="90" id="fold" aria-label="절곡 각도"><div class="row" style="justify-content:space-between;margin-top:.8rem"><button id="flat">펴기</button><button id="folded">접기</button><small>240 mm &nbsp; / &nbsp; 1 EA</small></div>
+<p class="sub" style="margin-top:1rem">중립축 길이를 유지한 설명용 단면입니다. 원은 구멍의 위치를 나타내며 양쪽 날개의 구멍은 각각 두 개씩 겹쳐 보입니다.</p>
+</article></main>
+<section>
+<div class="row" style="justify-content:space-between"><h2>작업대에 놓인 실제 게임 모델</h2><div class="row" id="cells"></div></div>
+<div class="split">
+<figure class="photo"><a id="rawLink"><img id="raw" alt="절단 판재 공급대"></a><figcaption><b>공급대</b><span id="rawCaption"></span></figcaption></figure>
+<figure class="photo"><a id="formedLink"><img id="formed" alt="성형품을 놓는 대차"></a><figcaption><b>성형품 대차</b><span id="binCaption"></span></figcaption></figure></div>
+<p class="sub">사진을 누르면 원본 크기로 열립니다. 수량은 작업장에 놓인 고정 재고를 기준으로 하며 운반 중인 부품은 제외했습니다.</p>
+</section>
+<section><h2>같은 카메라로 확인한 변화</h2><nav id="modes"></nav>
+<div id="compare"><figure id="same"><img id="before" alt="수정 전"><div id="clip"><img id="after" alt="수정 후"></div><i id="line"></i><b class="stage">이전</b><b class="stage right">변경 후</b></figure>
+<input type="range" min="0" max="100" value="50" id="slider" aria-label="전후 사진 구분선"><div class="row" style="justify-content:space-between"><p id="note"></p><nav><a id="old">이전 원본 ↗</a><a id="new">변경 후 원본 ↗</a></nav></div></div></section>
+<details><summary>치수와 수량은 어떻게 정했나요</summary>
+<ul><li>입고 강판은 1,660 × 1,100 mm입니다. 한 묶음 24장씩 5묶음을 두었습니다. 절단, 타공, 남은 자투리 처리 설비는 이번 작업 범위에서 제외했습니다.</li>
+<li>안쪽 굽힘 반경 3 mm와 K 계수 0.42를 가정했습니다. 두 굽힘부의 중립축 길이는 각각 약 6.03 mm입니다. 바닥 직선 150 mm와 양쪽 직선 각 38.97 mm를 더하면 원래 길이 240 mm가 됩니다.</li>
+<li>판의 두께는 2 mm입니다. 양쪽 날개가 90°가 되면 높이 43.97 mm를 외형 표기에 맞춰 44 mm로 반올림합니다. 질량에는 구멍 여섯 개를 제외했습니다.</li>
+<li>게임 내 제품의 치수는 제작 가정입니다. 실제 발주 도면이나 설비 운전 지침으로 사용할 수 없습니다.</li></ul></details>
+<script>
+const items=/*INVENTORY*/,by=id=>document.getElementById(id);
+function draw(){
+ const deg=+by('fold').value,t=deg*Math.PI/180,b=6.031857895,leg=38.968142105,arcs=[],lines=[]
+ for(const s of [-1,1]){
+  let x=0,y=0,points=[]
+  for(let n=0;n<=24;n++){const a=t*n/24;x=t?b*Math.sin(a)/t:b*n/24;y=t?b*(1-Math.cos(a))/t:0;points.push((n?'L':'M')+(300+s*(150+2*x))+' '+(186-2*y))}
+  arcs.push(points.join(' '));const mx=300+s*(150+2*x),my=186-2*y,dx=2*s*leg*Math.cos(t),dy=-2*leg*Math.sin(t)
+  lines.push('M'+mx+' '+my+'l'+dx+' '+dy)
+  const dot=by(s<0?'left':'right');dot.setAttribute('cx',mx+dx/2);dot.setAttribute('cy',my+dy/2)
+ }
+ by('arc').setAttribute('d',arcs.join(' '));by('wings').setAttribute('d',lines.join(' '));
+ by('span').textContent=deg===90?'160 × 44 mm':deg===0?'240 × 2 mm':'UB–2410'
+ by('deg').textContent=deg+'°'
+}
+by('fold').oninput=draw;by('flat').onclick=()=>{by('fold').value=0;draw()};by('folded').onclick=()=>{by('fold').value=90;draw()};draw()
+function group(id,values,select,def){
+ let nodes=[]
+ values.forEach((entry,i)=>{let b=document.createElement('button');b.textContent=entry[0];b.onclick=()=>{nodes.forEach((n,j)=>n.setAttribute('aria-pressed',i===j));select(entry,i)};by(id).append(b);nodes.push(b)})
+ nodes[def].onclick()
+}
+group('cells',items,(r,i)=>{
+ const n=i+1;by('rawLink').href=by('raw').src='stockBench2_flat'+n+'.png';by('formedLink').href=by('formed').src='stockBench2_formed'+n+'.png';
+ by('rawCaption').textContent=r[1]+'장 · '+r[3];by('binCaption').textContent=r[2]+'개 / 16칸'+(n===2?' · 정비 중':'');
+},2)
+function slide(){const p=by('slider').value+'%';by('line').style.left=p;by('clip').style.clipPath='inset(0 0 0 '+p+')'}
+by('slider').oninput=slide;
+group('modes',[
+ ['입고 강판','stock0_source','stock1_source','강판의 두께, 묶음 단위와 결속띠를 조정했습니다.'],
+ ['절단 소재','stockBench0_intake','stockBench1_intake','프레스 한 번에 다룰 수 있도록 준비된 판재 한 장을 표현했습니다.'],
+ ['성형품','stockBench0_dispatch','stockBench1_dispatch','양쪽 날개를 접어 가공한 제품을 대차의 16개 칸에 나눠 놓았습니다.'],
+ ['작업 위치','stock1_side','stock2_side','작업자 앞에 서 있던 선풍기를 뒤쪽으로 옮겼습니다.'],
+ ['수납 공간','stock1_formed3','stock2_formed3','이전 모델의 잔여 부품을 치우고 빈 트레이를 아래 칸에 넣었습니다.']
+],r=>{by('old').href=by('before').src=r[1]+'.png';by('new').href=by('after').src=r[2]+'.png';by('note').textContent=r[3];slide()},1)
+</script></html>

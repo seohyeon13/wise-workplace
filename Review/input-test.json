@@ -1,0 +1,72 @@
+[
+  {
+    "frame": 77,
+    "key": "One",
+    "step": 0,
+    "mistakes": 0,
+    "notice": 1
+  },
+  {
+    "frame": 102,
+    "key": "Three",
+    "step": 0,
+    "mistakes": 1,
+    "notice": 2
+  },
+  {
+    "frame": 128,
+    "key": "One",
+    "step": 1,
+    "mistakes": 1,
+    "notice": 0
+  },
+  {
+    "frame": 141,
+    "key": "Two",
+    "step": 2,
+    "mistakes": 1,
+    "notice": 0
+  },
+  {
+    "frame": 154,
+    "key": "Three",
+    "step": 3,
+    "mistakes": 1,
+    "notice": 0
+  },
+  {
+    "frame": 182,
+    "key": "R",
+    "step": 0,
+    "mistakes": 0,
+    "notice": 0
+  },
+  {
+    "frame": 195,
+    "key": "One",
+    "step": 1,
+    "mistakes": 0,
+    "notice": 0
+  },
+  {
+    "frame": 210,
+    "key": "Two",
+    "step": 2,
+    "mistakes": 0,
+    "notice": 0
+  },
+  {
+    "frame": 225,
+    "key": "Three",
+    "step": 3,
+    "mistakes": 0,
+    "notice": 0
+  },
+  {
+    "frame": 245,
+    "key": "R",
+    "step": 0,
+    "mistakes": 0,
+    "notice": 0
+  }
+]

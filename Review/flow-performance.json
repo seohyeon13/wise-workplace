@@ -1,0 +1,172 @@
+{
+  "build": "20261214-152301",
+  "device": "Intel Iris Xe",
+  "api": "D3D12",
+  "window": [
+    1280,
+    720
+  ],
+  "scope": "Stationary spawn, 60 fps cap. From frame 90-92 until UE requests timed exit. Frame counter modulo 1000. Samples with screenshots include capture stalls. Background load varies.",
+  "launcher": {
+    "r.AntiAliasingMethod": 2,
+    "r.TemporalAA.Quality": 2,
+    "r.Tonemapper.Sharpen": 0.38
+  },
+  "runs": [
+    {
+      "log": "FlowA1.log",
+      "mode": "TAA",
+      "capture": false,
+      "elapsed_s": 28.38,
+      "frames": 686,
+      "fps": 24.2,
+      "markers": [
+        [
+          "warm",
+          "2026-12-14T06:32:15.251",
+          91
+        ],
+        [
+          "marker",
+          "2026-12-14T06:32:25.473",
+          376
+        ],
+        [
+          "exit",
+          "2026-12-14T06:32:43.631",
+          777
+        ]
+      ]
+    },
+    {
+      "log": "FlowB1.log",
+      "mode": "TSR",
+      "capture": false,
+      "elapsed_s": 14.129,
+      "frames": 107,
+      "fps": 7.6,
+      "markers": [
+        [
+          "warm",
+          "2026-12-14T06:33:17.341",
+          90
+        ],
+        [
+          "exit",
+          "2026-12-14T06:33:31.470",
+          197
+        ]
+      ]
+    },
+    {
+      "log": "FlowA2.log",
+      "mode": "TAA",
+      "capture": false,
+      "elapsed_s": 28.983,
+      "frames": 701,
+      "fps": 24.2,
+      "markers": [
+        [
+          "warm",
+          "2026-12-14T06:33:52.115",
+          90
+        ],
+        [
+          "marker",
+          "2026-12-14T06:34:02.241",
+          375
+        ],
+        [
+          "exit",
+          "2026-12-14T06:34:21.098",
+          791
+        ]
+      ]
+    },
+    {
+      "log": "FlowRelease.log",
+      "mode": "TAA",
+      "capture": false,
+      "elapsed_s": 27.404,
+      "frames": 431,
+      "fps": 15.7,
+      "markers": [
+        [
+          "warm",
+          "2026-12-14T06:39:23.504",
+          90
+        ],
+        [
+          "marker",
+          "2026-12-14T06:39:43.922",
+          375
+        ],
+        [
+          "exit",
+          "2026-12-14T06:39:50.908",
+          521
+        ]
+      ]
+    },
+    {
+      "log": "winFlowTSR.log",
+      "mode": "TSR",
+      "capture": true,
+      "elapsed_s": 30.004,
+      "frames": 239,
+      "fps": 8.0,
+      "markers": [
+        [
+          "warm",
+          "2026-12-14T06:29:55.522",
+          91
+        ],
+        [
+          "exit",
+          "2026-12-14T06:30:25.526",
+          330
+        ]
+      ]
+    },
+    {
+      "log": "winFlowNative.log",
+      "mode": "TAA",
+      "capture": true,
+      "elapsed_s": 42.266,
+      "frames": 951,
+      "fps": 22.5,
+      "markers": [
+        [
+          "warm",
+          "2026-12-14T06:30:45.660",
+          91
+        ],
+        [
+          "exit",
+          "2026-12-14T06:31:27.926",
+          42
+        ]
+      ]
+    },
+    {
+      "log": "winFlowRelease.log",
+      "mode": "TAA",
+      "capture": true,
+      "elapsed_s": 35.62,
+      "frames": 170,
+      "fps": 4.8,
+      "markers": [
+        [
+          "warm",
+          "2026-12-14T06:38:19.292",
+          92
+        ],
+        [
+          "exit",
+          "2026-12-14T06:38:54.912",
+          262
+        ]
+      ]
+    }
+  ]
+}

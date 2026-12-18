@@ -1,0 +1,35 @@
+{
+ "controller": "BP_FloorOperator_C",
+ "length_m": 12.91,
+ "start_cm": [
+  -328.0,
+  998.0,
+  90.15
+ ],
+ "stop_cm": [
+  -345.036,
+  -293.035,
+  90.15
+ ],
+ "height_range_cm": [
+  90.15,
+  90.15
+ ],
+ "max_speed_cm_s": {
+  "normal": 172.0,
+  "faster": 308.0,
+  "arrow": 172.0
+ },
+ "keys": [
+  "W",
+  "LeftShift",
+  "Up",
+  "One",
+  "R"
+ ],
+ "after_reset": 0,
+ "pitch_deg": [
+  21,
+  -19
+ ]
+}

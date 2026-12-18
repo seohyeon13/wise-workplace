@@ -1,0 +1,216 @@
+{
+ "version": "D",
+ "seconds": 120,
+ "fps": 24,
+ "frames": 2881,
+ "orders": {
+  "payoff": {
+   "continuous": true,
+   "mm_per_second": 85.6084,
+   "slack_mm": [
+    32.646,
+    269.241
+   ],
+   "section_error_mm": 0.0542
+  },
+  "bander": {
+   "cartons": 6,
+   "bands": 12,
+   "stroke_cm": 43.317
+  },
+  "PressFanRotor": {
+   "turns": 179.0
+  },
+  "SideFanRotor": {
+   "turns": 214.0
+  },
+  "assembly": {
+   "operations": 16,
+   "fasteners": 2,
+   "turns_per_operation": 4,
+   "units": 8,
+   "total_turns": 64,
+   "travel_mm": [
+    10.80001,
+    10.80002,
+    10.80002
+   ],
+   "grip_finger_offsets_cm": {
+    "Thumb": [
+     0.04577,
+     0.04582,
+     0.04584
+    ],
+    "Little": [
+     -0.00501,
+     -0.00498,
+     -0.00496
+    ],
+    "Ring": [
+     0.06351,
+     0.06355,
+     0.06356
+    ],
+    "Middle": [
+     0.06776,
+     0.06779,
+     0.06779
+    ],
+    "Index": [
+     0.05582,
+     0.05586,
+     0.05586
+    ]
+   },
+   "axis_error_cm": 0.0,
+   "phase_error_deg": 0.0
+  }
+ },
+ "presses": {
+  "P05": {
+   "strokes": 30,
+   "feed_events": 30,
+   "mm_per_feed": 342.434,
+   "coil_turns": 3.0,
+   "stroke_cm": 14.772,
+   "discharged": 30
+  },
+  "P06": {
+   "strokes": 15,
+   "stroke_cm": 29.234,
+   "collector": {
+    "revision": "U03R2",
+    "checked_plates": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "trays": 3,
+    "plates_per_tray": 5,
+    "waiting_slot_y_cm": 611.0,
+    "recovery_y_cm": 691.0,
+    "register": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     1,
+     2,
+     3,
+     4,
+     5,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "all_plates_full_scale": true,
+    "shutters_clear": true,
+    "landing_z_cm": [
+     70.0,
+     71.415,
+     72.83,
+     74.245,
+     75.66,
+     70.0,
+     71.415,
+     72.83,
+     74.245,
+     75.66,
+     70.0,
+     71.415,
+     72.83,
+     74.245,
+     75.66
+    ],
+    "max_stack_error_mm": 0.0,
+    "max_fork_error_mm": 0.0,
+    "max_step_cm": 6.3636,
+    "min_separation_mm": -0.0,
+    "trajectory_samples": 43215,
+    "continuous_wrap": true
+   }
+  },
+  "CP01": {
+   "operator": "First",
+   "strokes": 1,
+   "bent_at": 10.092,
+   "stroke_cm": 13.34,
+   "travel_cm": 60.4,
+   "minimum_hand_to_screen_cm": 27.94,
+   "button_gap_cm": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  "CP03": {
+   "operator": "Press",
+   "strokes": 1,
+   "bent_at": 10.305,
+   "stroke_cm": 13.34,
+   "travel_cm": 60.4,
+   "minimum_hand_to_screen_cm": 27.933,
+   "button_gap_cm": [
+    [
+     4e-05,
+     4e-05,
+     4e-05
+    ],
+    [
+     4e-05,
+     4e-05,
+     4e-05
+    ]
+   ]
+  },
+  "CP04": {
+   "operator": "Line",
+   "strokes": 1,
+   "bent_at": 20.545,
+   "stroke_cm": 13.34,
+   "travel_cm": 60.4,
+   "minimum_hand_to_screen_cm": 27.917,
+   "button_gap_cm": [
+    [
+     0.00012,
+     0.00012,
+     0.00012
+    ],
+    [
+     0.00012,
+     0.00012,
+     0.00012
+    ]
+   ]
+  },
+  "CP02": {
+   "strokes": 0,
+   "operator": "Service"
+  }
+ },
+ "actors": 9,
+ "mechanical_bones": 228,
+ "members": 71
+}

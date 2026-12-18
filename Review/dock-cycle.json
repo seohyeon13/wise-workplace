@@ -1,0 +1,68 @@
+{
+ "stepHz": 24,
+ "samples": 2911,
+ "clockStart": 0.258292,
+ "clockEnd": 121.505653,
+ "maxClockErrorMs": 0.0,
+ "revision": "F02",
+ "positionCm": {
+  "truck": {
+   "truck": 0.009498,
+   "steering": 0.00954,
+   "lever": 0.009346,
+   "slide": 0.009194,
+   "cargo1": 0.009635,
+   "cargo2": 0.009604,
+   "rearL": 0.0094,
+   "rearR": 0.009669,
+   "gateA": 0.008835,
+   "gateB": 0.005867
+  },
+  "driver": {
+   "belt": 0.007013,
+   "head": 0.007378,
+   "gloveL": 0.021565,
+   "gloveR": 0.076793,
+   "bootL": 0.025098,
+   "bootR": 0.026638
+  }
+ },
+ "lots": {
+  "A-07": {
+   "loadedSamples": 661,
+   "cargoErrorMm": 1.294017,
+   "maxStepCm": 9.65741,
+   "deckErrorCm": [
+    0.005675,
+    0.003743
+   ]
+  },
+  "A-08": {
+   "loadedSamples": 661,
+   "cargoErrorMm": 1.291805,
+   "maxStepCm": 9.65747,
+   "deckErrorCm": [
+    0.005675,
+    0.003743
+   ]
+  }
+ },
+ "grips": {
+  "wheel": {
+   "samples": 2911,
+   "maxMm": 0.60631,
+   "p95Mm": 0.2381
+  },
+  "lever": {
+   "samples": 2527,
+   "maxMm": 0.558904,
+   "p95Mm": 0.2517
+  },
+  "rail": {
+   "samples": 222,
+   "maxMm": 2.624166,
+   "p95Mm": 1.1237
+  }
+ },
+ "continuousWrap": true
+}

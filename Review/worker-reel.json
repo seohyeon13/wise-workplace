@@ -1,0 +1,463 @@
+{
+ "fps": 30,
+ "frames": 5869,
+ "durationSeconds": 195.633,
+ "audio": false,
+ "revision": "U03",
+ "chapters": [
+  {
+   "id": "P-05",
+   "title": "코일 이송",
+   "first": 0,
+   "frames": 348,
+   "scenes": [
+    {
+     "scene": "coil",
+     "first": 0,
+     "frames": 141,
+     "shift": 0.18
+    },
+    {
+     "scene": "slack",
+     "first": 141,
+     "frames": 116,
+     "shift": 0.88
+    },
+    {
+     "scene": "exit",
+     "first": 257,
+     "frames": 91,
+     "shift": 5.2
+    }
+   ]
+  },
+  {
+   "id": "P-06",
+   "title": "성형품 적재와 회수",
+   "first": 348,
+   "frames": 593,
+   "scenes": [
+    {
+     "scene": "hydroPress",
+     "first": 348,
+     "frames": 57,
+     "shift": 31.95
+    },
+    {
+     "scene": "hydroDie",
+     "first": 405,
+     "frames": 125,
+     "shift": 33.85
+    },
+    {
+     "scene": "hydroLift",
+     "first": 530,
+     "frames": 56,
+     "shift": 38.02
+    },
+    {
+     "scene": "hydroCount",
+     "first": 586,
+     "frames": 45,
+     "shift": 39.89
+    },
+    {
+     "scene": "hydroRoll",
+     "first": 631,
+     "frames": 139,
+     "shift": 41.39
+    },
+    {
+     "scene": "hydroStore",
+     "first": 770,
+     "frames": 171,
+     "shift": 80.54
+    }
+   ]
+  },
+  {
+   "id": "CP-01",
+   "title": "소재 투입",
+   "first": 941,
+   "frames": 262,
+   "scenes": [
+    {
+     "scene": "pick",
+     "first": 941,
+     "frames": 94,
+     "shift": 0.41
+    },
+    {
+     "scene": "loadFirst",
+     "first": 1035,
+     "frames": 72,
+     "shift": 4.99
+    },
+    {
+     "scene": "stock",
+     "first": 1107,
+     "frames": 96,
+     "shift": 45.1
+    }
+   ]
+  },
+  {
+   "id": "CP-03",
+   "title": "브래킷 성형",
+   "first": 1203,
+   "frames": 382,
+   "scenes": [
+    {
+     "scene": "load",
+     "first": 1203,
+     "frames": 74,
+     "shift": 5.57
+    },
+    {
+     "scene": "stroke",
+     "first": 1277,
+     "frames": 155,
+     "shift": 8.04
+    },
+    {
+     "scene": "meter",
+     "first": 1432,
+     "frames": 75,
+     "shift": 9.105
+    },
+    {
+     "scene": "unload",
+     "first": 1507,
+     "frames": 78,
+     "shift": 16.66
+    }
+   ]
+  },
+  {
+   "id": "LG-01",
+   "title": "검사대 이송",
+   "first": 1585,
+   "frames": 390,
+   "scenes": [
+    {
+     "scene": "wrist",
+     "first": 1585,
+     "frames": 129,
+     "shift": 6.6
+    },
+    {
+     "scene": "carry",
+     "first": 1714,
+     "frames": 93,
+     "shift": 30.1
+    },
+    {
+     "scene": "corner",
+     "first": 1807,
+     "frames": 90,
+     "shift": 33.2
+    },
+    {
+     "scene": "inbox",
+     "first": 1897,
+     "frames": 78,
+     "shift": 42.51
+    }
+   ]
+  },
+  {
+   "id": "QC-01",
+   "title": "외폭 측정과 기록",
+   "first": 1975,
+   "frames": 365,
+   "scenes": [
+    {
+     "scene": "gauge",
+     "first": 1975,
+     "frames": 76,
+     "shift": 52.42
+    },
+    {
+     "scene": "read",
+     "first": 2051,
+     "frames": 105,
+     "shift": 54.96
+    },
+    {
+     "scene": "write",
+     "first": 2156,
+     "frames": 81,
+     "shift": 68.54
+    },
+    {
+     "scene": "paper",
+     "first": 2237,
+     "frames": 103,
+     "shift": 71.24
+    }
+   ]
+  },
+  {
+   "id": "LG-02",
+   "title": "포장대 이송",
+   "first": 2340,
+   "frames": 358,
+   "scenes": [
+    {
+     "scene": "wrist2",
+     "first": 2340,
+     "frames": 109,
+     "shift": 8.0
+    },
+    {
+     "scene": "collect",
+     "first": 2449,
+     "frames": 72,
+     "shift": 67.86
+    },
+    {
+     "scene": "dispatch",
+     "first": 2521,
+     "frames": 100,
+     "shift": 78.0
+    },
+    {
+     "scene": "deliver",
+     "first": 2621,
+     "frames": 77,
+     "shift": 93.95
+    }
+   ]
+  },
+  {
+   "id": "PK-01",
+   "title": "스캔과 포장",
+   "first": 2698,
+   "frames": 489,
+   "scenes": [
+    {
+     "scene": "scan",
+     "first": 2698,
+     "frames": 148,
+     "shift": 10.0
+    },
+    {
+     "scene": "place",
+     "first": 2846,
+     "frames": 145,
+     "shift": 98.91
+    },
+    {
+     "scene": "close",
+     "first": 2991,
+     "frames": 104,
+     "shift": 104.34
+    },
+    {
+     "scene": "push",
+     "first": 3095,
+     "frames": 92,
+     "shift": 107.81
+    }
+   ]
+  },
+  {
+   "id": "AS-03",
+   "title": "가이드 롤러 조립",
+   "first": 3187,
+   "frames": 381,
+   "scenes": [
+    {
+     "scene": "jig",
+     "first": 3187,
+     "frames": 91,
+     "shift": 1.0
+    },
+    {
+     "scene": "thread",
+     "first": 3278,
+     "frames": 74,
+     "shift": 4.04
+    },
+    {
+     "scene": "drive",
+     "first": 3352,
+     "frames": 101,
+     "shift": 6.51
+    },
+    {
+     "scene": "index",
+     "first": 3453,
+     "frames": 115,
+     "shift": 9.88
+    }
+   ]
+  },
+  {
+   "id": "CP-04",
+   "title": "완성품과 수량 확인",
+   "first": 3568,
+   "frames": 319,
+   "scenes": [
+    {
+     "scene": "form",
+     "first": 3568,
+     "frames": 120,
+     "shift": 18.05
+    },
+    {
+     "scene": "stack",
+     "first": 3688,
+     "frames": 85,
+     "shift": 26.81
+    },
+    {
+     "scene": "tally",
+     "first": 3773,
+     "frames": 114,
+     "shift": 46.68
+    }
+   ]
+  },
+  {
+   "id": "MT-02",
+   "title": "점검표 확인",
+   "first": 3887,
+   "frames": 182,
+   "scenes": [
+    {
+     "scene": "service",
+     "first": 3887,
+     "frames": 65,
+     "shift": 0.18
+    },
+    {
+     "scene": "check",
+     "first": 3952,
+     "frames": 117,
+     "shift": 2.35
+    }
+   ]
+  },
+  {
+   "id": "FL-01",
+   "title": "지게차 운전과 팔레트 상하차",
+   "first": 4069,
+   "frames": 1800,
+   "scenes": [
+    {
+     "scene": "FL-A",
+     "first": 4069,
+     "frames": 99,
+     "shift": 0.2
+    },
+    {
+     "scene": "FL-tines",
+     "first": 4168,
+     "frames": 81,
+     "shift": 3.5
+    },
+    {
+     "scene": "FL-lever",
+     "first": 4249,
+     "frames": 45,
+     "shift": 6.2
+    },
+    {
+     "scene": "FL-lift",
+     "first": 4294,
+     "frames": 63,
+     "shift": 7.7
+    },
+    {
+     "scene": "FL-check",
+     "first": 4357,
+     "frames": 114,
+     "shift": 9.8
+    },
+    {
+     "scene": "FL-back",
+     "first": 4471,
+     "frames": 129,
+     "shift": 13.6
+    },
+    {
+     "scene": "FL-change",
+     "first": 4600,
+     "frames": 78,
+     "shift": 17.9
+    },
+    {
+     "scene": "FL-loaded",
+     "first": 4678,
+     "frames": 132,
+     "shift": 20.5
+    },
+    {
+     "scene": "FL-steer",
+     "first": 4810,
+     "frames": 72,
+     "shift": 24.9
+    },
+    {
+     "scene": "FL-turn",
+     "first": 4882,
+     "frames": 84,
+     "shift": 27.3
+    },
+    {
+     "scene": "FL-B",
+     "first": 4966,
+     "frames": 90,
+     "shift": 30.1
+    },
+    {
+     "scene": "FL-bed",
+     "first": 5056,
+     "frames": 93,
+     "shift": 33.1
+    },
+    {
+     "scene": "FL-clear",
+     "first": 5149,
+     "frames": 102,
+     "shift": 36.2
+    },
+    {
+     "scene": "FL-dispatch",
+     "first": 5251,
+     "frames": 159,
+     "shift": 39.6
+    },
+    {
+     "scene": "FL-empty",
+     "first": 5410,
+     "frames": 99,
+     "shift": 44.9
+    },
+    {
+     "scene": "FL-return",
+     "first": 5509,
+     "frames": 102,
+     "shift": 48.2
+    },
+    {
+     "scene": "FL-supply",
+     "first": 5611,
+     "frames": 126,
+     "shift": 51.6
+    },
+    {
+     "scene": "FL-home",
+     "first": 5737,
+     "frames": 132,
+     "shift": 55.8
+    }
+   ]
+  }
+ ],
+ "dockRevision": "F02",
+ "drivers": [
+  "FL-01"
+ ]
+}

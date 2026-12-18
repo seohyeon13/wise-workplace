@@ -1,0 +1,8705 @@
+{
+ "name": "세이프팩토리 산업단지",
+ "revision": "Y01",
+ "plot": [
+  -9070.0,
+  -8240.0,
+  9070.0,
+  7240.0
+ ],
+ "road": {
+  "x": 2430,
+  "y": [
+   -4730,
+   3460
+  ],
+  "width": 780
+ },
+ "area": 28080.72,
+ "entry": [
+  -738.0,
+  6885.0,
+  95.0
+ ],
+ "objects": {
+  "Platforms": {
+   "mesh": "SM_Park_Platforms_Y01",
+   "group": "Ground",
+   "at": [
+    0.0,
+    4900.0,
+    0.0
+   ],
+   "physics": "floor",
+   "cast": false,
+   "distance": 0,
+   "yaw": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "Curbs": {
+   "mesh": "SM_Park_Curbs_Y01",
+   "group": "Ground",
+   "at": [
+    0.0,
+    999.0,
+    0.0
+   ],
+   "physics": "floor",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "RoadPaint": {
+   "mesh": "SM_Park_RoadPaint_Y01",
+   "group": "Ground",
+   "at": [
+    0.0,
+    2177.0,
+    0.0
+   ],
+   "physics": "none",
+   "cast": false,
+   "distance": 14950,
+   "yaw": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "GreenWalk": {
+   "mesh": "SM_Park_GreenWalk_Y01",
+   "group": "Ground",
+   "at": [
+    900.0,
+    634.0,
+    0.0
+   ],
+   "physics": "none",
+   "cast": false,
+   "distance": 14950,
+   "yaw": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "Drainage": {
+   "mesh": "SM_Park_Drainage_Y01",
+   "group": "Ground",
+   "at": [
+    419.0,
+    -142.0,
+    0.0
+   ],
+   "physics": "none",
+   "cast": false,
+   "distance": 14950,
+   "yaw": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "A1West": {
+   "mesh": "SM_Park_A1West_Y02",
+   "group": "A1",
+   "at": [
+    -1251.0,
+    0.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 0,
+   "yaw": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "D1West": {
+   "mesh": "SM_Park_D1West_Y01",
+   "group": "D1",
+   "at": [
+    -1281.0,
+    -2766.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 0,
+   "yaw": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "A1East": {
+   "mesh": "SM_Park_A1East_Y02",
+   "group": "A1",
+   "at": [
+    1251.0,
+    0.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 0,
+   "yaw": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "D1East": {
+   "mesh": "SM_Park_D1East_Y02",
+   "group": "D1",
+   "at": [
+    1259.0,
+    -2754.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 0,
+   "yaw": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "A1Front": {
+   "mesh": "SM_Park_A1Front_Y01",
+   "group": "A1",
+   "at": [
+    0.0,
+    2088.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 0,
+   "yaw": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "D1North": {
+   "mesh": "SM_Park_D1North_Y01",
+   "group": "D1",
+   "at": [
+    0.0,
+    -3588.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 0,
+   "yaw": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "ProductionRoof": {
+   "mesh": "SM_Park_ProductionRoof_Y01",
+   "group": "A1",
+   "at": [
+    0.0,
+    -750.0,
+    0.0
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 0,
+   "yaw": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "B1Hall": {
+   "mesh": "SM_Park_B1Hall_Y02",
+   "group": "B1",
+   "at": [
+    -5489.0,
+    -155.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 0,
+   "yaw": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "B1Roof": {
+   "mesh": "SM_Park_B1Roof_Y01",
+   "group": "B1",
+   "at": [
+    -5550.0,
+    -250.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 0,
+   "yaw": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "B1Trusses": {
+   "mesh": "SM_Park_B1Trusses_Y02",
+   "group": "B1",
+   "at": [
+    -5550.0,
+    -250.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 7000.0,
+   "yaw": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "B1Markings": {
+   "mesh": "SM_Park_B1Markings_Y01",
+   "group": "B1",
+   "at": [
+    -5382.0,
+    -88.0,
+    0.0
+   ],
+   "physics": "none",
+   "cast": false,
+   "distance": 5970.0,
+   "yaw": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "B2Shop": {
+   "mesh": "SM_Park_B2Shop_Y01",
+   "group": "B2",
+   "at": [
+    -5725.0,
+    -5573.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 0,
+   "yaw": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "B2Roof": {
+   "mesh": "SM_Park_B2Roof_Y01",
+   "group": "B2",
+   "at": [
+    -5725.0,
+    -5950.0,
+    0.0
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 0,
+   "yaw": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "D2Distribution": {
+   "mesh": "SM_Park_D2Distribution_Y02",
+   "group": "D2",
+   "at": [
+    5745.0,
+    -4809.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 0,
+   "yaw": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "D2Roof": {
+   "mesh": "SM_Park_D2Roof_Y01",
+   "group": "D2",
+   "at": [
+    5745.0,
+    -4870.0,
+    0.0
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 0,
+   "yaw": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "D2Receiving": {
+   "mesh": "SM_Park_D2Receiving_Y01",
+   "group": "D2",
+   "at": [
+    5813.0,
+    -3543.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "D2Aisle": {
+   "mesh": "SM_Park_D2Aisle_Y01",
+   "group": "D2",
+   "at": [
+    5351.0,
+    -3512.0,
+    0.0
+   ],
+   "physics": "none",
+   "cast": false,
+   "distance": 14950,
+   "yaw": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "C1Lobby": {
+   "mesh": "SM_Park_C1Lobby_Y01",
+   "group": "C1",
+   "at": [
+    4334.0,
+    1591.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 0,
+   "yaw": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "C1Exterior": {
+   "mesh": "SM_Park_C1Exterior_Y01",
+   "group": "C1",
+   "at": [
+    5454.0,
+    1509.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 0,
+   "yaw": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "C1Furnishing": {
+   "mesh": "SM_Park_C1Furnishing_Y01",
+   "group": "C1",
+   "at": [
+    4433.0,
+    1430.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 4110.0,
+   "yaw": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "C1Aisle": {
+   "mesh": "SM_Park_C1Aisle_Y01",
+   "group": "C1",
+   "at": [
+    4166.0,
+    1685.0,
+    0.0
+   ],
+   "physics": "none",
+   "cast": false,
+   "distance": 6030.0,
+   "yaw": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "E1Works": {
+   "mesh": "SM_Park_E1Works_Y01",
+   "group": "E1",
+   "at": [
+    7.0,
+    -6643.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 0,
+   "yaw": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "Galleries": {
+   "mesh": "SM_Park_Galleries_Y01",
+   "group": "E1",
+   "at": [
+    -60.0,
+    -5180.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 0,
+   "yaw": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "E1Stations": {
+   "mesh": "SM_Park_E1Stations_Y01",
+   "group": "E1",
+   "at": [
+    -5.0,
+    -6285.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 7620.0,
+   "yaw": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "WestFence": {
+   "mesh": "SM_Park_WestFence_Y01",
+   "group": "Boundary",
+   "at": [
+    -9070.0,
+    -500.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 0,
+   "yaw": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "EastFence": {
+   "mesh": "SM_Park_EastFence_Y01",
+   "group": "Boundary",
+   "at": [
+    9070.0,
+    -500.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 0,
+   "yaw": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "NorthFence": {
+   "mesh": "SM_Park_NorthFence_Y01",
+   "group": "Boundary",
+   "at": [
+    0.0,
+    -8240.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 0,
+   "yaw": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "GateFence": {
+   "mesh": "SM_Park_GateFence_Y01",
+   "group": "Boundary",
+   "at": [
+    0.0,
+    7240.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 0,
+   "yaw": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "FrontGates": {
+   "mesh": "SM_Park_FrontGates_Y01",
+   "group": "G1",
+   "at": [
+    289.0,
+    7240.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 0,
+   "yaw": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "G1Entrance": {
+   "mesh": "SM_Park_G1Entrance_Y01",
+   "group": "G1",
+   "at": [
+    195.0,
+    5820.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 0,
+   "yaw": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "Plaza": {
+   "mesh": "SM_Park_Plaza_Y01",
+   "group": "G1",
+   "at": [
+    -774.0,
+    6054.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 0,
+   "yaw": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "Directories": {
+   "mesh": "SM_Park_Directories_Y01",
+   "group": "Wayfinding",
+   "at": [
+    580.0,
+    546.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "Directions": {
+   "mesh": "SM_Park_Directions_Y01",
+   "group": "Wayfinding",
+   "at": [
+    -6.0,
+    545.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "WalkRails": {
+   "mesh": "SM_Park_WalkRails_Y01",
+   "group": "Wayfinding",
+   "at": [
+    0.0,
+    129.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "CampusLight": {
+   "mesh": "SM_Park_CampusLight_Y01",
+   "group": "Lighting",
+   "at": [
+    -1930.0,
+    -3945.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 180.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "CampusLight01": {
+   "mesh": "SM_Park_CampusLight_Y01",
+   "group": "Lighting",
+   "at": [
+    -1930.0,
+    -2741.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 180.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "CampusLight02": {
+   "mesh": "SM_Park_CampusLight_Y01",
+   "group": "Lighting",
+   "at": [
+    -1930.0,
+    -715.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 180.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "CampusLight03": {
+   "mesh": "SM_Park_CampusLight_Y01",
+   "group": "Lighting",
+   "at": [
+    -1930.0,
+    433.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 180.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "CampusLight04": {
+   "mesh": "SM_Park_CampusLight_Y01",
+   "group": "Lighting",
+   "at": [
+    -1930.0,
+    2100.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 180.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "CampusLight05": {
+   "mesh": "SM_Park_CampusLight_Y01",
+   "group": "Lighting",
+   "at": [
+    1930.0,
+    -3945.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 0.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "CampusLight06": {
+   "mesh": "SM_Park_CampusLight_Y01",
+   "group": "Lighting",
+   "at": [
+    1930.0,
+    -2741.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 0.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "CampusLight07": {
+   "mesh": "SM_Park_CampusLight_Y01",
+   "group": "Lighting",
+   "at": [
+    1930.0,
+    -715.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 0.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "CampusLight08": {
+   "mesh": "SM_Park_CampusLight_Y01",
+   "group": "Lighting",
+   "at": [
+    1930.0,
+    433.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 0.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "CampusLight09": {
+   "mesh": "SM_Park_CampusLight_Y01",
+   "group": "Lighting",
+   "at": [
+    1930.0,
+    2100.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 0.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "CampusLight10": {
+   "mesh": "SM_Park_CampusLight_Y01",
+   "group": "Lighting",
+   "at": [
+    -2912.0,
+    -3191.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 0.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "CampusLight11": {
+   "mesh": "SM_Park_CampusLight_Y01",
+   "group": "Lighting",
+   "at": [
+    -2912.0,
+    -1166.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 0.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "CampusLight12": {
+   "mesh": "SM_Park_CampusLight_Y01",
+   "group": "Lighting",
+   "at": [
+    -2912.0,
+    343.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 0.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "CampusLight13": {
+   "mesh": "SM_Park_CampusLight_Y01",
+   "group": "Lighting",
+   "at": [
+    -2912.0,
+    1830.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 0.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "CampusLight14": {
+   "mesh": "SM_Park_CampusLight_Y01",
+   "group": "Lighting",
+   "at": [
+    2912.0,
+    -3191.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 180.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "CampusLight15": {
+   "mesh": "SM_Park_CampusLight_Y01",
+   "group": "Lighting",
+   "at": [
+    2912.0,
+    -1166.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 180.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "CampusLight16": {
+   "mesh": "SM_Park_CampusLight_Y01",
+   "group": "Lighting",
+   "at": [
+    2912.0,
+    343.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 180.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "CampusLight17": {
+   "mesh": "SM_Park_CampusLight_Y01",
+   "group": "Lighting",
+   "at": [
+    2912.0,
+    1830.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 180.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "CampusLight18": {
+   "mesh": "SM_Park_CampusLight_Y01",
+   "group": "Lighting",
+   "at": [
+    -7610.0,
+    2945.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 90.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "CampusLight19": {
+   "mesh": "SM_Park_CampusLight_Y01",
+   "group": "Lighting",
+   "at": [
+    -5800.0,
+    2945.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 90.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "CampusLight20": {
+   "mesh": "SM_Park_CampusLight_Y01",
+   "group": "Lighting",
+   "at": [
+    -3865.0,
+    2945.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 90.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "CampusLight21": {
+   "mesh": "SM_Park_CampusLight_Y01",
+   "group": "Lighting",
+   "at": [
+    -1345.0,
+    2945.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 90.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "CampusLight22": {
+   "mesh": "SM_Park_CampusLight_Y01",
+   "group": "Lighting",
+   "at": [
+    151.0,
+    2945.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 90.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "CampusLight23": {
+   "mesh": "SM_Park_CampusLight_Y01",
+   "group": "Lighting",
+   "at": [
+    1488.0,
+    2945.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 90.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "CampusLight24": {
+   "mesh": "SM_Park_CampusLight_Y01",
+   "group": "Lighting",
+   "at": [
+    3829.0,
+    2945.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 90.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "CampusLight25": {
+   "mesh": "SM_Park_CampusLight_Y01",
+   "group": "Lighting",
+   "at": [
+    6068.0,
+    2945.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 90.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "CampusLight26": {
+   "mesh": "SM_Park_CampusLight_Y01",
+   "group": "Lighting",
+   "at": [
+    7666.0,
+    2945.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 90.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "CampusLight27": {
+   "mesh": "SM_Park_CampusLight_Y01",
+   "group": "Lighting",
+   "at": [
+    -7682.0,
+    3973.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": -90.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "CampusLight28": {
+   "mesh": "SM_Park_CampusLight_Y01",
+   "group": "Lighting",
+   "at": [
+    -4271.0,
+    3973.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": -90.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "CampusLight29": {
+   "mesh": "SM_Park_CampusLight_Y01",
+   "group": "Lighting",
+   "at": [
+    -2289.0,
+    3973.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": -90.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "CampusLight30": {
+   "mesh": "SM_Park_CampusLight_Y01",
+   "group": "Lighting",
+   "at": [
+    2263.0,
+    3973.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": -90.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "CampusLight31": {
+   "mesh": "SM_Park_CampusLight_Y01",
+   "group": "Lighting",
+   "at": [
+    5523.0,
+    3973.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": -90.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "CampusLight32": {
+   "mesh": "SM_Park_CampusLight_Y01",
+   "group": "Lighting",
+   "at": [
+    7554.0,
+    3973.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": -90.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "CampusLight33": {
+   "mesh": "SM_Park_CampusLight_Y01",
+   "group": "Lighting",
+   "at": [
+    -2031.0,
+    -5298.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 90.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "CampusLight34": {
+   "mesh": "SM_Park_CampusLight_Y01",
+   "group": "Lighting",
+   "at": [
+    -380.0,
+    -5298.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 90.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "CampusLight35": {
+   "mesh": "SM_Park_CampusLight_Y01",
+   "group": "Lighting",
+   "at": [
+    1437.0,
+    -5298.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 90.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "CampusLight36": {
+   "mesh": "SM_Park_CampusLight_Y01",
+   "group": "Lighting",
+   "at": [
+    2480.0,
+    -5298.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 90.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "CampusLight37": {
+   "mesh": "SM_Park_CampusLight_Y01",
+   "group": "Lighting",
+   "at": [
+    -535.0,
+    4650.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 0.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "CampusLight38": {
+   "mesh": "SM_Park_CampusLight_Y01",
+   "group": "Lighting",
+   "at": [
+    -535.0,
+    7020.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 0.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "CampusLight39": {
+   "mesh": "SM_Park_CampusLight_Y01",
+   "group": "Lighting",
+   "at": [
+    535.0,
+    4650.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 180.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "CampusLight40": {
+   "mesh": "SM_Park_CampusLight_Y01",
+   "group": "Lighting",
+   "at": [
+    535.0,
+    7020.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 180.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "TruckWing": {
+   "mesh": "SM_Park_TruckWing_Y01",
+   "group": "D2",
+   "at": [
+    5040.0,
+    -3875.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 90.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "TruckLine": {
+   "mesh": "SM_Park_TruckLine_Y01",
+   "group": "D2",
+   "at": [
+    6628.0,
+    -3875.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 90.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "SupplyVan": {
+   "mesh": "SM_Park_TruckWing_Y01",
+   "group": "D2",
+   "at": [
+    7033.0,
+    -981.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 180.0,
+   "scale": [
+    0.836,
+    0.836,
+    0.836
+   ]
+  },
+  "Outbound": {
+   "mesh": "SM_Park_Outbound_Y01",
+   "group": "D2",
+   "at": [
+    6950.0,
+    -554.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "ToolStore": {
+   "mesh": "SM_Park_ToolStore_Y01",
+   "group": "B2",
+   "at": [
+    -6298.0,
+    -4348.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 9010.0,
+   "yaw": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "P1Parking": {
+   "mesh": "SM_Park_P1Parking_Y01",
+   "group": "P1",
+   "at": [
+    -5383.0,
+    5441.0,
+    0.0
+   ],
+   "physics": "floor",
+   "cast": false,
+   "distance": 0,
+   "yaw": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "P1Fittings": {
+   "mesh": "SM_Park_P1Fittings_Y01",
+   "group": "P1",
+   "at": [
+    -5120.0,
+    5442.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "CarQuartz": {
+   "mesh": "SM_Park_CarQuartz_Y01",
+   "group": "P1",
+   "at": [
+    -3348.792580858785,
+    4839.343022959664,
+    1.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": -89.10270110572552,
+   "scale": [
+    1.0328123307527117,
+    1.0328123307527117,
+    1.0328123307527117
+   ]
+  },
+  "CarGraphite": {
+   "mesh": "SM_Park_CarGraphite_Y01",
+   "group": "P1",
+   "at": [
+    -3623.224141705374,
+    4868.825932586148,
+    1.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 89.18383188427019,
+   "scale": [
+    0.964108092284017,
+    0.964108092284017,
+    0.964108092284017
+   ]
+  },
+  "CarMarine": {
+   "mesh": "SM_Park_CarMarine_Y01",
+   "group": "P1",
+   "at": [
+    -3888.2110318944624,
+    4868.256076469082,
+    1.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 90.16432407212874,
+   "scale": [
+    1.030283908159159,
+    1.030283908159159,
+    1.030283908159159
+   ]
+  },
+  "CarSilver": {
+   "mesh": "SM_Park_CarSilver_Y01",
+   "group": "P1",
+   "at": [
+    -4147.81875915497,
+    4875.954723051139,
+    1.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": -90.8383279522088,
+   "scale": [
+    0.9831834716124095,
+    0.9831834716124095,
+    0.9831834716124095
+   ]
+  },
+  "CarGarnet": {
+   "mesh": "SM_Park_CarGarnet_Y01",
+   "group": "P1",
+   "at": [
+    -4407.072947364216,
+    4855.674324685854,
+    1.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": -90.42839723982371,
+   "scale": [
+    1.0081195754014542,
+    1.0081195754014542,
+    1.0081195754014542
+   ]
+  },
+  "CarCloud": {
+   "mesh": "SM_Park_CarCloud_Y01",
+   "group": "P1",
+   "at": [
+    -4933.644579184487,
+    4867.130170370789,
+    1.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 89.45041437998118,
+   "scale": [
+    0.9901719498161032,
+    0.9901719498161032,
+    0.9901719498161032
+   ]
+  },
+  "P1Parked06": {
+   "mesh": "SM_Park_CarMarine_Y01",
+   "group": "P1",
+   "at": [
+    -6518.315159761087,
+    4868.685029546511,
+    1.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 89.52289272283295,
+   "scale": [
+    0.9886383081770576,
+    0.9886383081770576,
+    0.9886383081770576
+   ]
+  },
+  "P1Parked07": {
+   "mesh": "SM_Park_CarQuartz_Y01",
+   "group": "P1",
+   "at": [
+    -6790.224853330652,
+    4863.920529445611,
+    1.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 90.72023757330518,
+   "scale": [
+    1.0185734025318491,
+    1.0185734025318491,
+    1.0185734025318491
+   ]
+  },
+  "P1Parked08": {
+   "mesh": "SM_Park_CarSilver_Y01",
+   "group": "P1",
+   "at": [
+    -7046.946926218623,
+    4848.153897342886,
+    1.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 89.08967635138083,
+   "scale": [
+    0.9995942857295123,
+    0.9995942857295123,
+    0.9995942857295123
+   ]
+  },
+  "P1Parked09": {
+   "mesh": "SM_Park_CarCloud_Y01",
+   "group": "P1",
+   "at": [
+    -7317.108093672157,
+    4837.139248320307,
+    1.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": -90.303840899128,
+   "scale": [
+    0.9664260251082358,
+    0.9664260251082358,
+    0.9664260251082358
+   ]
+  },
+  "P1Parked10": {
+   "mesh": "SM_Park_CarSilver_Y01",
+   "group": "P1",
+   "at": [
+    -7585.424430541294,
+    4857.540760084091,
+    1.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": -90.26384011667146,
+   "scale": [
+    0.9976306145197157,
+    0.9976306145197157,
+    0.9976306145197157
+   ]
+  },
+  "P1Parked11": {
+   "mesh": "SM_Park_CarGraphite_Y01",
+   "group": "P1",
+   "at": [
+    -3090.3064475268643,
+    6438.231252377971,
+    1.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": -90.82180425415558,
+   "scale": [
+    0.9620839882315463,
+    0.9620839882315463,
+    0.9620839882315463
+   ]
+  },
+  "P1Parked12": {
+   "mesh": "SM_Park_CarQuartz_Y01",
+   "group": "P1",
+   "at": [
+    -3360.8112739299986,
+    6410.896568423496,
+    1.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 90.30638337520185,
+   "scale": [
+    0.9643229873741264,
+    0.9643229873741264,
+    0.9643229873741264
+   ]
+  },
+  "P1Parked13": {
+   "mesh": "SM_Park_CarGraphite_Y01",
+   "group": "P1",
+   "at": [
+    -4155.995007437264,
+    6416.530332436364,
+    1.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 89.73605859398033,
+   "scale": [
+    0.9645363692456379,
+    0.9645363692456379,
+    0.9645363692456379
+   ]
+  },
+  "P1Parked14": {
+   "mesh": "SM_Park_CarSilver_Y01",
+   "group": "P1",
+   "at": [
+    -4933.84171273477,
+    6440.691175168533,
+    1.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 89.06439720176631,
+   "scale": [
+    1.0337826657527802,
+    1.0337826657527802,
+    1.0337826657527802
+   ]
+  },
+  "P1Parked15": {
+   "mesh": "SM_Park_CarSilver_Y01",
+   "group": "P1",
+   "at": [
+    -5469.134288021347,
+    6411.060012728345,
+    1.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": -89.81479448609058,
+   "scale": [
+    0.976980623593325,
+    0.976980623593325,
+    0.976980623593325
+   ]
+  },
+  "P1Parked16": {
+   "mesh": "SM_Park_CarGraphite_Y01",
+   "group": "P1",
+   "at": [
+    -5738.917147802214,
+    6436.600155820416,
+    1.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 89.94508941195848,
+   "scale": [
+    0.9736469830809218,
+    0.9736469830809218,
+    0.9736469830809218
+   ]
+  },
+  "P1Parked17": {
+   "mesh": "SM_Park_CarQuartz_Y01",
+   "group": "P1",
+   "at": [
+    -6258.904140929207,
+    6446.956566098276,
+    1.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": -90.4915008930024,
+   "scale": [
+    1.0264648102503302,
+    1.0264648102503302,
+    1.0264648102503302
+   ]
+  },
+  "P1Parked18": {
+   "mesh": "SM_Park_CarQuartz_Y01",
+   "group": "P1",
+   "at": [
+    -6788.6640711023465,
+    6448.140301437392,
+    1.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": -89.10634860850621,
+   "scale": [
+    1.005375048157324,
+    1.005375048157324,
+    1.005375048157324
+   ]
+  },
+  "P1Parked19": {
+   "mesh": "SM_Park_CarGraphite_Y01",
+   "group": "P1",
+   "at": [
+    -7053.62821182823,
+    6446.328625757074,
+    1.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": -90.19322798497066,
+   "scale": [
+    0.9768429604305348,
+    0.9768429604305348,
+    0.9768429604305348
+   ]
+  },
+  "P1Parked20": {
+   "mesh": "SM_Park_CarGraphite_Y01",
+   "group": "P1",
+   "at": [
+    -7313.41330046716,
+    6410.035702394209,
+    1.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": -89.59439670578057,
+   "scale": [
+    0.9813137153591837,
+    0.9813137153591837,
+    0.9813137153591837
+   ]
+  },
+  "P1Parked21": {
+   "mesh": "SM_Park_CarQuartz_Y01",
+   "group": "P1",
+   "at": [
+    -7843.370633500696,
+    6412.978464886032,
+    1.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": -90.38722686315668,
+   "scale": [
+    0.9613223932932573,
+    0.9613223932932573,
+    0.9613223932932573
+   ]
+  },
+  "R1Shelter": {
+   "mesh": "SM_Park_R1Shelter_Y01",
+   "group": "R1",
+   "at": [
+    4497.0,
+    5502.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "Bike": {
+   "mesh": "SM_Park_Bike_Y01",
+   "group": "R1",
+   "at": [
+    2661.0,
+    4689.721192006553,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 90.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "Bike01": {
+   "mesh": "SM_Park_Bike_Y01",
+   "group": "R1",
+   "at": [
+    2594.0,
+    4684.985635298242,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 90.4233600241796,
+   "scale": [
+    0.8413125989388793,
+    0.8413125989388793,
+    0.8413125989388793
+   ]
+  },
+  "Bike02": {
+   "mesh": "SM_Park_Bike_Y01",
+   "group": "R1",
+   "at": [
+    2527.0,
+    4678.424494653955,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 89.16175350540323,
+   "scale": [
+    0.9421838785998655,
+    0.9421838785998655,
+    0.9421838785998655
+   ]
+  },
+  "Bike03": {
+   "mesh": "SM_Park_Bike_Y01",
+   "group": "R1",
+   "at": [
+    2326.0,
+    4686.782116141077,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 91.23635545572527,
+   "scale": [
+    0.981571409605866,
+    0.981571409605866,
+    0.981571409605866
+   ]
+  },
+  "Bike04": {
+   "mesh": "SM_Park_Bike_Y01",
+   "group": "R1",
+   "at": [
+    2259.0,
+    4690.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 88.3902812459987,
+   "scale": [
+    0.918,
+    0.918,
+    0.918
+   ]
+  },
+  "Bike05": {
+   "mesh": "SM_Park_Bike_Y01",
+   "group": "R1",
+   "at": [
+    2192.0,
+    4686.782116141077,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 91.95086352047134,
+   "scale": [
+    0.8544285903941341,
+    0.8544285903941341,
+    0.8544285903941341
+   ]
+  },
+  "Bike06": {
+   "mesh": "SM_Park_Bike_Y01",
+   "group": "R1",
+   "at": [
+    2058.0,
+    4676.070052523797,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 87.74703825968497,
+   "scale": [
+    0.8729278748879635,
+    0.8729278748879635,
+    0.8729278748879635
+   ]
+  },
+  "Bike07": {
+   "mesh": "SM_Park_Bike_Y01",
+   "group": "R1",
+   "at": [
+    1924.0,
+    4684.985635298242,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 92.50996691560817,
+   "scale": [
+    0.9946874010611207,
+    0.9946874010611207,
+    0.9946874010611207
+   ]
+  },
+  "Bike08": {
+   "mesh": "SM_Park_Bike_Y01",
+   "group": "R1",
+   "at": [
+    1857.0,
+    4689.721192006553,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 14950,
+   "yaw": 87.28326491398013,
+   "scale": [
+    0.8419314175914436,
+    0.8419314175914436,
+    0.8419314175914436
+   ]
+  },
+  "R1Walk": {
+   "mesh": "SM_Park_R1Walk_Y01",
+   "group": "R1",
+   "at": [
+    2349.0,
+    5234.0,
+    0.0
+   ],
+   "physics": "none",
+   "cast": false,
+   "distance": 14950,
+   "yaw": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "PlantingBeds": {
+   "mesh": "SM_Park_PlantingBeds_Y01",
+   "group": "Landscape",
+   "at": [
+    30.0,
+    -507.0,
+    0.0
+   ],
+   "physics": "floor",
+   "cast": true,
+   "distance": 0,
+   "yaw": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "TreeTrunks": {
+   "mesh": "SM_Park_TreeTrunks_Y01",
+   "group": "Landscape",
+   "at": [
+    72.0,
+    -476.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": false,
+   "distance": 0,
+   "yaw": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "TreePlane": {
+   "mesh": "SM_Park_TreePlane_Y01",
+   "group": "Landscape",
+   "at": [
+    -8686.614020389921,
+    -4082.701284964993,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 194.0235683348775,
+   "scale": [
+    1.2828481486782652,
+    1.2828481486782652,
+    1.3217859600170805
+   ]
+  },
+  "TreeLime": {
+   "mesh": "SM_Park_TreeLime_Y01",
+   "group": "Landscape",
+   "at": [
+    8618.083329800302,
+    5262.10382584726,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 22.839545366346865,
+   "scale": [
+    1.187654939425457,
+    1.187654939425457,
+    1.1632897345725772
+   ]
+  },
+  "TreeFir": {
+   "mesh": "SM_Park_TreeFir_Y01",
+   "group": "Landscape",
+   "at": [
+    -8653.989959332745,
+    -7641.860201943253,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 201.1882533540675,
+   "scale": [
+    1.2197660372886776,
+    1.2197660372886776,
+    1.1485841011544806
+   ]
+  },
+  "TreeElm": {
+   "mesh": "SM_Park_TreeElm_Y01",
+   "group": "Landscape",
+   "at": [
+    -8661.03942595137,
+    -6307.360442237789,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 149.30763859094452,
+   "scale": [
+    1.3156067632484973,
+    1.3156067632484973,
+    1.3514018424732939
+   ]
+  },
+  "Avenue001": {
+   "mesh": "SM_Park_TreeFir_Y01",
+   "group": "Landscape",
+   "at": [
+    -8665.434836178547,
+    -6970.424971566162,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 356.87442656676103,
+   "scale": [
+    1.1458526265484958,
+    1.1458526265484958,
+    1.2305709013431805
+   ]
+  },
+  "Avenue003": {
+   "mesh": "SM_Park_TreeFir_Y01",
+   "group": "Landscape",
+   "at": [
+    -8666.429933178162,
+    -5582.391081350247,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 356.7992235899606,
+   "scale": [
+    1.2460972604050264,
+    1.2460972604050264,
+    1.337144613750192
+   ]
+  },
+  "Avenue004": {
+   "mesh": "SM_Park_TreeFir_Y01",
+   "group": "Landscape",
+   "at": [
+    -8659.564870857046,
+    -4925.358371629472,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 109.328579524876,
+   "scale": [
+    1.1441563466732136,
+    1.1441563466732136,
+    1.150383509290854
+   ]
+  },
+  "Avenue006": {
+   "mesh": "SM_Park_TreeFir_Y01",
+   "group": "Landscape",
+   "at": [
+    -8667.337590282274,
+    -3516.171528145445,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 8.156219904210396,
+   "scale": [
+    1.333375806526964,
+    1.333375806526964,
+    1.2209963667962414
+   ]
+  },
+  "Avenue007": {
+   "mesh": "SM_Park_TreeFir_Y01",
+   "group": "Landscape",
+   "at": [
+    -8686.731882274862,
+    -2895.924357559305,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 142.606673520703,
+   "scale": [
+    1.3570975369151448,
+    1.3570975369151448,
+    1.5521394025294322
+   ]
+  },
+  "Avenue008": {
+   "mesh": "SM_Park_TreeElm_Y01",
+   "group": "Landscape",
+   "at": [
+    -8661.246285591362,
+    -2098.7355106429377,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 285.24419687344084,
+   "scale": [
+    1.2215780730491892,
+    1.2215780730491892,
+    1.3430134308014425
+   ]
+  },
+  "Avenue009": {
+   "mesh": "SM_Park_TreePlane_Y01",
+   "group": "Landscape",
+   "at": [
+    -8687.181894214236,
+    -1383.4917694032233,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 142.7680888956448,
+   "scale": [
+    1.372770418704286,
+    1.372770418704286,
+    1.5446480958582933
+   ]
+  },
+  "Avenue010": {
+   "mesh": "SM_Park_TreeFir_Y01",
+   "group": "Landscape",
+   "at": [
+    -8693.361349195227,
+    -843.1810404642695,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 169.16878372725614,
+   "scale": [
+    1.1459612916903223,
+    1.1459612916903223,
+    1.3161305227586957
+   ]
+  },
+  "Avenue011": {
+   "mesh": "SM_Park_TreePlane_Y01",
+   "group": "Landscape",
+   "at": [
+    -8677.953332629357,
+    -36.851386699231206,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 61.175681258612975,
+   "scale": [
+    1.3240034077418388,
+    1.3240034077418388,
+    1.440285556151179
+   ]
+  },
+  "Avenue012": {
+   "mesh": "SM_Park_TreeElm_Y01",
+   "group": "Landscape",
+   "at": [
+    -8675.46639101715,
+    693.2670173191422,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 322.66479171123285,
+   "scale": [
+    1.3599133974638418,
+    1.3599133974638418,
+    1.4793929453563455
+   ]
+  },
+  "Avenue013": {
+   "mesh": "SM_Park_TreePlane_Y01",
+   "group": "Landscape",
+   "at": [
+    -8667.358969744771,
+    1315.5621574038282,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 299.66410811939227,
+   "scale": [
+    1.279605524356116,
+    1.279605524356116,
+    1.1983615428205774
+   ]
+  },
+  "Avenue014": {
+   "mesh": "SM_Park_TreeElm_Y01",
+   "group": "Landscape",
+   "at": [
+    -8680.224642998091,
+    1922.9371327109698,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 356.21929529886535,
+   "scale": [
+    1.1865843964124272,
+    1.1865843964124272,
+    1.23777822576675
+   ]
+  },
+  "Avenue015": {
+   "mesh": "SM_Park_TreePlane_Y01",
+   "group": "Landscape",
+   "at": [
+    -8680.463384516846,
+    2722.46947149103,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 254.11501930420692,
+   "scale": [
+    1.3410032144410517,
+    1.3410032144410517,
+    1.246170098929322
+   ]
+  },
+  "Avenue016": {
+   "mesh": "SM_Park_TreeFir_Y01",
+   "group": "Landscape",
+   "at": [
+    8829.11155205645,
+    -7547.205351887103,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 195.73046438244407,
+   "scale": [
+    1.3981834250888332,
+    1.3981834250888332,
+    1.3473859219614257
+   ]
+  },
+  "Avenue017": {
+   "mesh": "SM_Park_TreeFir_Y01",
+   "group": "Landscape",
+   "at": [
+    8823.441200663157,
+    -7002.796692945637,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 240.6072378051649,
+   "scale": [
+    1.3371110436458602,
+    1.3371110436458602,
+    1.4587186260369973
+   ]
+  },
+  "Avenue018": {
+   "mesh": "SM_Park_TreeFir_Y01",
+   "group": "Landscape",
+   "at": [
+    8796.125058757718,
+    -6188.955728758747,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 46.397137051067574,
+   "scale": [
+    1.2383248788657497,
+    1.2383248788657497,
+    1.3305703157428337
+   ]
+  },
+  "Avenue019": {
+   "mesh": "SM_Park_TreePlane_Y01",
+   "group": "Landscape",
+   "at": [
+    8819.065947128747,
+    -5588.826460312556,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 139.32507049863722,
+   "scale": [
+    1.3780182602928912,
+    1.3780182602928912,
+    1.3052980496055484
+   ]
+  },
+  "Avenue020": {
+   "mesh": "SM_Park_TreeElm_Y01",
+   "group": "Landscape",
+   "at": [
+    8820.399751129895,
+    -4822.643528452419,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 321.3099582565251,
+   "scale": [
+    1.4090711204062376,
+    1.4090711204062376,
+    1.5564003556794472
+   ]
+  },
+  "Avenue021": {
+   "mesh": "SM_Park_TreeFir_Y01",
+   "group": "Landscape",
+   "at": [
+    8818.889620742357,
+    -4253.046100740776,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 126.78700604665212,
+   "scale": [
+    1.3390609063100702,
+    1.3390609063100702,
+    1.3038787805864451
+   ]
+  },
+  "Avenue022": {
+   "mesh": "SM_Park_TreeFir_Y01",
+   "group": "Landscape",
+   "at": [
+    8795.96106580953,
+    -3594.0523743256313,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 183.29181671185944,
+   "scale": [
+    1.2066576392793886,
+    1.2066576392793886,
+    1.1948260304899434
+   ]
+  },
+  "Avenue023": {
+   "mesh": "SM_Park_TreeFir_Y01",
+   "group": "Landscape",
+   "at": [
+    8818.235078409949,
+    -2742.876707633505,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 183.261795565983,
+   "scale": [
+    1.4261321113063834,
+    1.4261321113063834,
+    1.4577234771521503
+   ]
+  },
+  "Avenue024": {
+   "mesh": "SM_Park_TreeFir_Y01",
+   "group": "Landscape",
+   "at": [
+    8836.190788980892,
+    -2161.1021804355423,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 285.18212090954825,
+   "scale": [
+    1.1981089245927838,
+    1.1981089245927838,
+    1.2228268227602448
+   ]
+  },
+  "Avenue025": {
+   "mesh": "SM_Park_TreeFir_Y01",
+   "group": "Landscape",
+   "at": [
+    8817.491653592167,
+    -1509.026333827147,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 209.83792679610013,
+   "scale": [
+    1.3146945218021902,
+    1.3146945218021902,
+    1.275482626339984
+   ]
+  },
+  "Avenue026": {
+   "mesh": "SM_Park_TreeFir_Y01",
+   "group": "Landscape",
+   "at": [
+    8822.313201953117,
+    -814.406054195983,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 48.831940691597616,
+   "scale": [
+    1.390679713747529,
+    1.390679713747529,
+    1.3218840889422718
+   ]
+  },
+  "Avenue027": {
+   "mesh": "SM_Park_TreeFir_Y01",
+   "group": "Landscape",
+   "at": [
+    8808.398788438057,
+    -61.81535819779131,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 226.98346197420588,
+   "scale": [
+    1.2666574047698747,
+    1.2666574047698747,
+    1.4009028026979489
+   ]
+  },
+  "Avenue028": {
+   "mesh": "SM_Park_TreeFir_Y01",
+   "group": "Landscape",
+   "at": [
+    8803.95226751172,
+    666.039280080691,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 152.25535760116674,
+   "scale": [
+    1.3227086947564481,
+    1.3227086947564481,
+    1.266779262704404
+   ]
+  },
+  "Avenue029": {
+   "mesh": "SM_Park_TreePlane_Y01",
+   "group": "Landscape",
+   "at": [
+    8834.05443404133,
+    1297.352118284205,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 157.94846562912156,
+   "scale": [
+    1.3971645198432143,
+    1.3971645198432143,
+    1.5414959148716572
+   ]
+  },
+  "Avenue030": {
+   "mesh": "SM_Park_TreeElm_Y01",
+   "group": "Landscape",
+   "at": [
+    8795.297464320887,
+    1910.4929977896745,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 81.299802001818,
+   "scale": [
+    1.3460307061225165,
+    1.3460307061225165,
+    1.4705632574550493
+   ]
+  },
+  "Avenue031": {
+   "mesh": "SM_Park_TreeFir_Y01",
+   "group": "Landscape",
+   "at": [
+    8828.859577959152,
+    2747.1985348385697,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 100.61515377479566,
+   "scale": [
+    1.4151437124533683,
+    1.4151437124533683,
+    1.5489446557060742
+   ]
+  },
+  "Avenue032": {
+   "mesh": "SM_Park_TreeElm_Y01",
+   "group": "Landscape",
+   "at": [
+    -8152.82221559308,
+    -7933.677606178087,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 254.8387952997996,
+   "scale": [
+    1.2242214991537765,
+    1.2242214991537765,
+    1.3035014629934725
+   ]
+  },
+  "Avenue033": {
+   "mesh": "SM_Park_TreeFir_Y01",
+   "group": "Landscape",
+   "at": [
+    -7592.382216052557,
+    -7918.491996629289,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 12.364383595477006,
+   "scale": [
+    1.0795044822529014,
+    1.0795044822529014,
+    1.023030753311255
+   ]
+  },
+  "Avenue034": {
+   "mesh": "SM_Park_TreeFir_Y01",
+   "group": "Landscape",
+   "at": [
+    -7047.058352552253,
+    -7927.677211934967,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 281.26810974156507,
+   "scale": [
+    1.0725427244019101,
+    1.0725427244019101,
+    1.154418464680206
+   ]
+  },
+  "Avenue035": {
+   "mesh": "SM_Park_TreePlane_Y01",
+   "group": "Landscape",
+   "at": [
+    -6507.894093275994,
+    -7945.785554602438,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 200.50985903197278,
+   "scale": [
+    1.044230756797719,
+    1.044230756797719,
+    0.9911975240564125
+   ]
+  },
+  "Avenue036": {
+   "mesh": "SM_Park_TreeFir_Y01",
+   "group": "Landscape",
+   "at": [
+    -6015.792425138188,
+    -7931.176128983698,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 113.46721490149953,
+   "scale": [
+    1.1436726794787395,
+    1.1436726794787395,
+    1.1769446250665818
+   ]
+  },
+  "Avenue037": {
+   "mesh": "SM_Park_TreePlane_Y01",
+   "group": "Landscape",
+   "at": [
+    -5313.448457679242,
+    -7946.980638520069,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 51.75679110892278,
+   "scale": [
+    1.0393533651043225,
+    1.0393533651043225,
+    1.1732018486514082
+   ]
+  },
+  "Avenue038": {
+   "mesh": "SM_Park_TreeFir_Y01",
+   "group": "Landscape",
+   "at": [
+    -4801.571196168983,
+    -7929.146213337266,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 100.74402958675265,
+   "scale": [
+    1.1218170157027838,
+    1.1218170157027838,
+    1.132525481291444
+   ]
+  },
+  "Avenue039": {
+   "mesh": "SM_Park_TreeFir_Y01",
+   "group": "Landscape",
+   "at": [
+    -4298.377165015852,
+    -7915.993185583812,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 164.99069041732685,
+   "scale": [
+    1.0376309742252257,
+    1.0376309742252257,
+    1.0216484161967496
+   ]
+  },
+  "Avenue040": {
+   "mesh": "SM_Park_TreeElm_Y01",
+   "group": "Landscape",
+   "at": [
+    -3656.1020757717815,
+    -7948.697158258,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 126.86079465993781,
+   "scale": [
+    1.18808494518743,
+    1.18808494518743,
+    1.2520630299046829
+   ]
+  },
+  "Avenue041": {
+   "mesh": "SM_Park_TreeFir_Y01",
+   "group": "Landscape",
+   "at": [
+    -3093.5572459011955,
+    -7925.040542682132,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 187.19919969422105,
+   "scale": [
+    1.0972157361252466,
+    1.0972157361252466,
+    1.1135181574826103
+   ]
+  },
+  "Avenue042": {
+   "mesh": "SM_Park_TreeFir_Y01",
+   "group": "Landscape",
+   "at": [
+    1833.935681277397,
+    -7917.975780236621,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 57.678206883793656,
+   "scale": [
+    1.0904827146971727,
+    1.0904827146971727,
+    1.0085544313808328
+   ]
+  },
+  "Avenue043": {
+   "mesh": "SM_Park_TreePlane_Y01",
+   "group": "Landscape",
+   "at": [
+    2375.639413836817,
+    -7930.932362887148,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 170.4553568163274,
+   "scale": [
+    1.0076784383962172,
+    1.0076784383962172,
+    0.9349295194451478
+   ]
+  },
+  "Avenue044": {
+   "mesh": "SM_Park_TreeElm_Y01",
+   "group": "Landscape",
+   "at": [
+    2988.196550247918,
+    -7927.763135913721,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 339.8990005397937,
+   "scale": [
+    0.988317036858304,
+    0.988317036858304,
+    1.1184008473136147
+   ]
+  },
+  "Avenue045": {
+   "mesh": "SM_Park_TreePlane_Y01",
+   "group": "Landscape",
+   "at": [
+    3554.831092563446,
+    -7919.085486556581,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 294.3639584886063,
+   "scale": [
+    1.0715920449179035,
+    1.0715920449179035,
+    1.1177261992773715
+   ]
+  },
+  "Avenue046": {
+   "mesh": "SM_Park_TreeFir_Y01",
+   "group": "Landscape",
+   "at": [
+    4146.829091830639,
+    -7930.408742828078,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 225.5660115966493,
+   "scale": [
+    1.1262914470485241,
+    1.1262914470485241,
+    1.039360689132525
+   ]
+  },
+  "Avenue047": {
+   "mesh": "SM_Park_TreeFir_Y01",
+   "group": "Landscape",
+   "at": [
+    4803.517293335335,
+    -7918.883418579166,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 91.08524178633739,
+   "scale": [
+    1.0712645030645847,
+    1.0712645030645847,
+    1.2071079202183475
+   ]
+  },
+  "Avenue048": {
+   "mesh": "SM_Park_TreeElm_Y01",
+   "group": "Landscape",
+   "at": [
+    5308.398108627137,
+    -7938.599577480234,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 147.7166363711854,
+   "scale": [
+    1.1286648374797161,
+    1.1286648374797161,
+    1.2421832296490833
+   ]
+  },
+  "Avenue049": {
+   "mesh": "SM_Park_TreePlane_Y01",
+   "group": "Landscape",
+   "at": [
+    6015.8211382726395,
+    -7948.9240661731465,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 206.87286936561893,
+   "scale": [
+    0.9505867263325674,
+    0.9505867263325674,
+    0.933123142760129
+   ]
+  },
+  "Avenue050": {
+   "mesh": "SM_Park_TreeElm_Y01",
+   "group": "Landscape",
+   "at": [
+    6583.481114711645,
+    -7930.7636572012125,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 194.50266941400332,
+   "scale": [
+    1.125648831982912,
+    1.125648831982912,
+    1.0723168333813329
+   ]
+  },
+  "Avenue051": {
+   "mesh": "SM_Park_TreePlane_Y01",
+   "group": "Landscape",
+   "at": [
+    7097.13616289065,
+    -7943.92122007062,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 316.26135433377414,
+   "scale": [
+    1.0229812522415342,
+    1.0229812522415342,
+    1.169915691101203
+   ]
+  },
+  "Avenue052": {
+   "mesh": "SM_Park_TreeFir_Y01",
+   "group": "Landscape",
+   "at": [
+    7701.447574919338,
+    -7929.209526995414,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 242.6221397101647,
+   "scale": [
+    1.0051655392707142,
+    1.0051655392707142,
+    1.0894865830014497
+   ]
+  },
+  "Avenue053": {
+   "mesh": "SM_Park_TreeFir_Y01",
+   "group": "Landscape",
+   "at": [
+    8352.482761993126,
+    -7921.306591049732,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 244.48130603097997,
+   "scale": [
+    1.1059557877283004,
+    1.1059557877283004,
+    1.084194091670928
+   ]
+  },
+  "Avenue054": {
+   "mesh": "SM_Park_TreeElm_Y01",
+   "group": "Landscape",
+   "at": [
+    -8614.119030323553,
+    4186.589025938094,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 252.24377369356722,
+   "scale": [
+    1.2226626236832985,
+    1.2226626236832985,
+    1.1875287064157625
+   ]
+  },
+  "Avenue055": {
+   "mesh": "SM_Park_TreePlane_Y01",
+   "group": "Landscape",
+   "at": [
+    -8586.154708835098,
+    4805.446729765031,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 146.4190226631563,
+   "scale": [
+    1.1245551819109405,
+    1.1245551819109405,
+    1.1713122425320677
+   ]
+  },
+  "Avenue056": {
+   "mesh": "SM_Park_TreeElm_Y01",
+   "group": "Landscape",
+   "at": [
+    -8593.166135450583,
+    5442.311736289712,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 39.845702278915105,
+   "scale": [
+    1.144079786415163,
+    1.144079786415163,
+    1.1057725976936188
+   ]
+  },
+  "Avenue057": {
+   "mesh": "SM_Park_TreeFir_Y01",
+   "group": "Landscape",
+   "at": [
+    -8608.9944738768,
+    6209.356988026899,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 175.41167358232943,
+   "scale": [
+    1.1123557316345065,
+    1.1123557316345065,
+    1.1295036660727966
+   ]
+  },
+  "Avenue058": {
+   "mesh": "SM_Park_TreeFir_Y01",
+   "group": "Landscape",
+   "at": [
+    -8594.806588644331,
+    6780.583077934987,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 114.31871807654898,
+   "scale": [
+    1.0586910655446666,
+    1.0586910655446666,
+    1.1314260789399202
+   ]
+  },
+  "Avenue059": {
+   "mesh": "SM_Park_TreeFir_Y01",
+   "group": "Landscape",
+   "at": [
+    8646.512605341417,
+    4242.254366812825,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 291.2514825587546,
+   "scale": [
+    1.0545075948629068,
+    1.0545075948629068,
+    1.1760557832961631
+   ]
+  },
+  "Avenue060": {
+   "mesh": "SM_Park_TreeElm_Y01",
+   "group": "Landscape",
+   "at": [
+    8645.119629124105,
+    4715.435605190441,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 41.5289456466577,
+   "scale": [
+    1.1432753394791488,
+    1.1432753394791488,
+    1.3165952180460792
+   ]
+  },
+  "Avenue062": {
+   "mesh": "SM_Park_TreeFir_Y01",
+   "group": "Landscape",
+   "at": [
+    8639.339150872613,
+    5748.1433902474855,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 332.02753589850425,
+   "scale": [
+    1.2433119694579473,
+    1.2433119694579473,
+    1.281501561054991
+   ]
+  },
+  "Avenue063": {
+   "mesh": "SM_Park_TreeFir_Y01",
+   "group": "Landscape",
+   "at": [
+    8630.214411602088,
+    6244.699645046681,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 333.87971457314944,
+   "scale": [
+    1.2113750446561133,
+    1.2113750446561133,
+    1.2110413538484233
+   ]
+  },
+  "Avenue064": {
+   "mesh": "SM_Park_TreeElm_Y01",
+   "group": "Landscape",
+   "at": [
+    8634.240463366601,
+    6789.471340776228,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 186.7520655888949,
+   "scale": [
+    1.224310780901114,
+    1.224310780901114,
+    1.1328365788113173
+   ]
+  },
+  "Avenue065": {
+   "mesh": "SM_Park_TreePlane_Y01",
+   "group": "Landscape",
+   "at": [
+    -7957.390755700731,
+    4158.070378761398,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 275.61113677115287,
+   "scale": [
+    0.7413604495526507,
+    0.7413604495526507,
+    0.8174075442071977
+   ]
+  },
+  "Avenue066": {
+   "mesh": "SM_Park_TreeElm_Y01",
+   "group": "Landscape",
+   "at": [
+    -7289.336306520108,
+    4150.065119670785,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 34.05337178063399,
+   "scale": [
+    0.8227751567125688,
+    0.8227751567125688,
+    0.7594369966648116
+   ]
+  },
+  "Avenue067": {
+   "mesh": "SM_Park_TreePlane_Y01",
+   "group": "Landscape",
+   "at": [
+    -6913.985332496997,
+    4139.14980008998,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 30.539209419751327,
+   "scale": [
+    0.7936963891559784,
+    0.7936963891559784,
+    0.8375461562734823
+   ]
+  },
+  "Avenue068": {
+   "mesh": "SM_Park_TreeElm_Y01",
+   "group": "Landscape",
+   "at": [
+    -4037.6108534725126,
+    4069.9662592317522,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 157.5735209355173,
+   "scale": [
+    0.7398985364177733,
+    0.7398985364177733,
+    0.7345439014103011
+   ]
+  },
+  "Avenue069": {
+   "mesh": "SM_Park_TreePlane_Y01",
+   "group": "Landscape",
+   "at": [
+    -2396.5345522482044,
+    4387.98110202259,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 357.2876781935638,
+   "scale": [
+    0.8377411283987619,
+    0.8377411283987619,
+    0.8725180186321598
+   ]
+  },
+  "Avenue070": {
+   "mesh": "SM_Park_TreeLime_Y01",
+   "group": "Landscape",
+   "at": [
+    -2022.8673848252902,
+    4384.290060001068,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 323.01071144473593,
+   "scale": [
+    0.8959771868119988,
+    0.8959771868119988,
+    0.9846973129224388
+   ]
+  },
+  "Avenue071": {
+   "mesh": "SM_Park_TreePlane_Y01",
+   "group": "Landscape",
+   "at": [
+    -2174.522707497482,
+    6370.742986932927,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 80.28143728782675,
+   "scale": [
+    1.081543370100452,
+    1.081543370100452,
+    1.0394766888737512
+   ]
+  },
+  "Avenue072": {
+   "mesh": "SM_Park_TreeLime_Y01",
+   "group": "Landscape",
+   "at": [
+    -2198.67173627807,
+    6815.1261906981445,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 189.57043925039935,
+   "scale": [
+    1.0311527151058482,
+    1.0311527151058482,
+    0.9558061628061033
+   ]
+  },
+  "Avenue073": {
+   "mesh": "SM_Park_TreeLime_Y01",
+   "group": "Landscape",
+   "at": [
+    1849.4587824881828,
+    6538.325192049969,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 188.93884998009386,
+   "scale": [
+    0.7075192305986172,
+    0.7075192305986172,
+    0.8143701117176291
+   ]
+  },
+  "Avenue074": {
+   "mesh": "SM_Park_TreeElm_Y01",
+   "group": "Landscape",
+   "at": [
+    1871.1241695210572,
+    6922.791527335894,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 157.5030336690566,
+   "scale": [
+    0.7545374116897174,
+    0.7545374116897174,
+    0.8618123342446886
+   ]
+  },
+  "Avenue075": {
+   "mesh": "SM_Park_TreeFir_Y01",
+   "group": "Landscape",
+   "at": [
+    1914.49857165884,
+    5703.559448406168,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 291.0179183757429,
+   "scale": [
+    0.8591473977833165,
+    0.8591473977833165,
+    0.8880513545092401
+   ]
+  },
+  "Avenue076": {
+   "mesh": "SM_Park_TreeElm_Y01",
+   "group": "Landscape",
+   "at": [
+    2704.3694631886274,
+    5721.416068508723,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 160.01939894498773,
+   "scale": [
+    0.9839979462084858,
+    0.9839979462084858,
+    0.9039779379504602
+   ]
+  },
+  "Avenue077": {
+   "mesh": "SM_Park_TreeFir_Y01",
+   "group": "Landscape",
+   "at": [
+    3721.871943035516,
+    4983.555270051738,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 100.09289514064957,
+   "scale": [
+    1.0439531777024986,
+    1.0439531777024986,
+    1.1631713771104502
+   ]
+  },
+  "Avenue078": {
+   "mesh": "SM_Park_TreeElm_Y01",
+   "group": "Landscape",
+   "at": [
+    3765.3237523217967,
+    5791.138279250359,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 41.5697109075925,
+   "scale": [
+    0.8362152270997801,
+    0.8362152270997801,
+    0.7814128795403973
+   ]
+  },
+  "Avenue079": {
+   "mesh": "SM_Park_TreeLime_Y01",
+   "group": "Landscape",
+   "at": [
+    3768.234645603021,
+    6995.09601286673,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 313.5063582581249,
+   "scale": [
+    0.919859000591702,
+    0.919859000591702,
+    0.9228996694322439
+   ]
+  },
+  "Avenue080": {
+   "mesh": "SM_Park_TreeElm_Y01",
+   "group": "Landscape",
+   "at": [
+    4275.733662542296,
+    6977.990979716288,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 334.1846223717795,
+   "scale": [
+    0.9847144757144809,
+    0.9847144757144809,
+    0.9865191808912912
+   ]
+  },
+  "Avenue081": {
+   "mesh": "SM_Park_TreeLime_Y01",
+   "group": "Landscape",
+   "at": [
+    4854.921574415719,
+    6977.988886096397,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 334.657369899077,
+   "scale": [
+    1.0820569550430643,
+    1.0820569550430643,
+    1.1400510401697572
+   ]
+  },
+  "Avenue082": {
+   "mesh": "SM_Park_TreeElm_Y01",
+   "group": "Landscape",
+   "at": [
+    5407.426003625124,
+    6996.3068042169225,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 95.88412516903415,
+   "scale": [
+    1.0399577538266764,
+    1.0399577538266764,
+    1.1931893424854645
+   ]
+  },
+  "Avenue083": {
+   "mesh": "SM_Park_TreePlane_Y01",
+   "group": "Landscape",
+   "at": [
+    5988.580780482382,
+    6985.854293210224,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 275.34109391456514,
+   "scale": [
+    1.0549037446396425,
+    1.0549037446396425,
+    1.1862992057212458
+   ]
+  },
+  "Avenue084": {
+   "mesh": "SM_Park_TreeElm_Y01",
+   "group": "Landscape",
+   "at": [
+    6420.127835682402,
+    6975.216855764874,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 158.85960966510427,
+   "scale": [
+    1.0443470307481553,
+    1.0443470307481553,
+    1.0349959267095477
+   ]
+  },
+  "Avenue085": {
+   "mesh": "SM_Park_TreePlane_Y01",
+   "group": "Landscape",
+   "at": [
+    6951.809077421271,
+    6993.156730756438,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 138.78244961624515,
+   "scale": [
+    0.9007484748922513,
+    0.9007484748922513,
+    1.0074733378464897
+   ]
+  },
+  "Avenue086": {
+   "mesh": "SM_Park_TreeElm_Y01",
+   "group": "Landscape",
+   "at": [
+    7510.250630018727,
+    6987.787294082165,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 150.50027973325993,
+   "scale": [
+    1.0024788231646073,
+    1.0024788231646073,
+    1.1287270879812423
+   ]
+  },
+  "Avenue087": {
+   "mesh": "SM_Park_TreeLime_Y01",
+   "group": "Landscape",
+   "at": [
+    5369.01662811794,
+    4888.09371631482,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 4.273837662509812,
+   "scale": [
+    0.7127566757779622,
+    0.7127566757779622,
+    0.6759140006277295
+   ]
+  },
+  "Avenue088": {
+   "mesh": "SM_Park_TreeFir_Y01",
+   "group": "Landscape",
+   "at": [
+    5382.055751781263,
+    5890.578718674468,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 124.5330616056056,
+   "scale": [
+    0.7751455172985117,
+    0.7751455172985117,
+    0.7593006177138726
+   ]
+  },
+  "Avenue089": {
+   "mesh": "SM_Park_TreeFir_Y01",
+   "group": "Landscape",
+   "at": [
+    3817.563316379431,
+    3999.0010335294105,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 66.54950456970103,
+   "scale": [
+    0.7689032358329061,
+    0.7689032358329061,
+    0.7308810072239368
+   ]
+  },
+  "Avenue090": {
+   "mesh": "SM_Park_TreeElm_Y01",
+   "group": "Landscape",
+   "at": [
+    4398.60429278286,
+    3970.4492196737588,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 252.11973453733344,
+   "scale": [
+    0.6900027351277133,
+    0.6900027351277133,
+    0.6442851144294958
+   ]
+  },
+  "Avenue091": {
+   "mesh": "SM_Park_TreePlane_Y01",
+   "group": "Landscape",
+   "at": [
+    4946.275128734836,
+    3987.6222432204077,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 206.52512379881856,
+   "scale": [
+    0.663798610275451,
+    0.663798610275451,
+    0.6152023885403259
+   ]
+  },
+  "Avenue092": {
+   "mesh": "SM_Park_TreeLime_Y01",
+   "group": "Landscape",
+   "at": [
+    6251.351461470658,
+    4146.270611233038,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 329.26609941227616,
+   "scale": [
+    1.022013800121024,
+    1.022013800121024,
+    1.0042470490336346
+   ]
+  },
+  "Avenue093": {
+   "mesh": "SM_Park_TreeLime_Y01",
+   "group": "Landscape",
+   "at": [
+    6716.666639603896,
+    4143.133204512179,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 240.86494284589952,
+   "scale": [
+    0.9132135966537874,
+    0.9132135966537874,
+    0.8824259448854219
+   ]
+  },
+  "Avenue094": {
+   "mesh": "SM_Park_TreeFir_Y01",
+   "group": "Landscape",
+   "at": [
+    7258.1854206334965,
+    4147.9701075670555,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 209.4212283621869,
+   "scale": [
+    1.0289087745565029,
+    1.0289087745565029,
+    1.1028070783341
+   ]
+  },
+  "Avenue095": {
+   "mesh": "SM_Park_TreeLime_Y01",
+   "group": "Landscape",
+   "at": [
+    7758.881683721504,
+    4118.080837896535,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 137.11784487514663,
+   "scale": [
+    0.9594855978630429,
+    0.9594855978630429,
+    1.0799368105140792
+   ]
+  },
+  "Avenue096": {
+   "mesh": "SM_Park_TreeFir_Y01",
+   "group": "Landscape",
+   "at": [
+    7974.147491973344,
+    4668.853500931813,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 47.674616504699024,
+   "scale": [
+    0.8593040910844645,
+    0.8593040910844645,
+    0.9281025810928104
+   ]
+  },
+  "Avenue097": {
+   "mesh": "SM_Park_TreePlane_Y01",
+   "group": "Landscape",
+   "at": [
+    7974.266502853224,
+    5374.28620846086,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 209.27037013388576,
+   "scale": [
+    0.9145317963939954,
+    0.9145317963939954,
+    1.0305546206152374
+   ]
+  },
+  "Avenue098": {
+   "mesh": "SM_Park_TreeElm_Y01",
+   "group": "Landscape",
+   "at": [
+    8013.168940740522,
+    5969.9284032527985,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 76.1592267139085,
+   "scale": [
+    0.9013174507849652,
+    0.9013174507849652,
+    1.0131614480008415
+   ]
+  },
+  "Avenue099": {
+   "mesh": "SM_Park_TreePlane_Y01",
+   "group": "Landscape",
+   "at": [
+    8008.880061963646,
+    6609.044807868686,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 226.34183028082936,
+   "scale": [
+    0.938976447484236,
+    0.938976447484236,
+    1.0311551568454838
+   ]
+  },
+  "Avenue100": {
+   "mesh": "SM_Park_TreeElm_Y01",
+   "group": "Landscape",
+   "at": [
+    7797.323479392481,
+    937.5227036580407,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 45.31127932161176,
+   "scale": [
+    0.8218579520737823,
+    0.8218579520737823,
+    0.7585239739136301
+   ]
+  },
+  "Avenue101": {
+   "mesh": "SM_Park_TreeFir_Y01",
+   "group": "Landscape",
+   "at": [
+    7815.629927227642,
+    1359.9654055425128,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 85.21400272939414,
+   "scale": [
+    0.8679778055335011,
+    0.8679778055335011,
+    0.8700916923637841
+   ]
+  },
+  "Avenue102": {
+   "mesh": "SM_Park_TreeElm_Y01",
+   "group": "Landscape",
+   "at": [
+    7800.954790680298,
+    1955.776285797443,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 178.61478864325932,
+   "scale": [
+    0.833451062432983,
+    0.833451062432983,
+    0.931997691518672
+   ]
+  },
+  "Avenue103": {
+   "mesh": "SM_Park_TreeLime_Y01",
+   "group": "Landscape",
+   "at": [
+    7803.348145919494,
+    2428.5373731694663,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 188.84025280616987,
+   "scale": [
+    0.8301111389812386,
+    0.8301111389812386,
+    0.9493424216197004
+   ]
+  },
+  "Avenue104": {
+   "mesh": "SM_Park_TreeElm_Y01",
+   "group": "Landscape",
+   "at": [
+    5180.999057677255,
+    2883.6174649902487,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 155.5562476369047,
+   "scale": [
+    0.7529900981432258,
+    0.7529900981432258,
+    0.8654504253593219
+   ]
+  },
+  "Avenue105": {
+   "mesh": "SM_Park_TreePlane_Y01",
+   "group": "Landscape",
+   "at": [
+    5654.946088405049,
+    2886.5092547593067,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 359.0069013445372,
+   "scale": [
+    0.8318817955960707,
+    0.8318817955960707,
+    0.9011542687182083
+   ]
+  },
+  "Avenue106": {
+   "mesh": "SM_Park_TreeFir_Y01",
+   "group": "Landscape",
+   "at": [
+    6500.2600515817885,
+    2888.499481859099,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 286.8670049357213,
+   "scale": [
+    0.6871021292503252,
+    0.6871021292503252,
+    0.7718571786954207
+   ]
+  },
+  "Avenue107": {
+   "mesh": "SM_Park_TreePlane_Y01",
+   "group": "Landscape",
+   "at": [
+    7166.079984978386,
+    2896.8997243042063,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 29.595260829125216,
+   "scale": [
+    0.7469010217692015,
+    0.7469010217692015,
+    0.8183999251182185
+   ]
+  },
+  "Avenue108": {
+   "mesh": "SM_Park_TreeLime_Y01",
+   "group": "Landscape",
+   "at": [
+    -1492.20716254367,
+    -1318.6858471486335,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 159.33335975498386,
+   "scale": [
+    0.5344838409991359,
+    0.5344838409991359,
+    0.5817919570530699
+   ]
+  },
+  "Avenue109": {
+   "mesh": "SM_Park_TreeFir_Y01",
+   "group": "Landscape",
+   "at": [
+    1457.3160257547404,
+    2094.5559131184036,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 324.5140844044314,
+   "scale": [
+    0.509060534328966,
+    0.509060534328966,
+    0.5002386718102984
+   ]
+  },
+  "Avenue110": {
+   "mesh": "SM_Park_TreeElm_Y01",
+   "group": "Landscape",
+   "at": [
+    -1450.7492670956863,
+    -227.66004248072727,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 104.927371208562,
+   "scale": [
+    0.579798590509822,
+    0.579798590509822,
+    0.5455626898026167
+   ]
+  },
+  "Avenue111": {
+   "mesh": "SM_Park_TreePlane_Y01",
+   "group": "Landscape",
+   "at": [
+    -1472.6604806761952,
+    272.4406603959948,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 239.4646207694796,
+   "scale": [
+    0.5736407100019912,
+    0.5736407100019912,
+    0.6019973226733317
+   ]
+  },
+  "Avenue112": {
+   "mesh": "SM_Park_TreeFir_Y01",
+   "group": "Landscape",
+   "at": [
+    1460.5431598173172,
+    -1176.041290420923,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 145.24813324480095,
+   "scale": [
+    0.5900690654810312,
+    0.5900690654810312,
+    0.6035224817587757
+   ]
+  },
+  "Avenue113": {
+   "mesh": "SM_Park_TreeLime_Y01",
+   "group": "Landscape",
+   "at": [
+    1468.1213212422374,
+    -691.7400062037316,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 352.12167993017016,
+   "scale": [
+    0.6082741023974454,
+    0.6082741023974454,
+    0.6663075202481387
+   ]
+  },
+  "Avenue114": {
+   "mesh": "SM_Park_TreeElm_Y01",
+   "group": "Landscape",
+   "at": [
+    -6997.001133083744,
+    2806.5195896685645,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 323.79253862422115,
+   "scale": [
+    0.8548837528407116,
+    0.8548837528407116,
+    0.9390537660996792
+   ]
+  },
+  "Avenue115": {
+   "mesh": "SM_Park_TreePlane_Y01",
+   "group": "Landscape",
+   "at": [
+    1440.9240435269219,
+    -3083.403800159893,
+    12.5
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 53.51410663846732,
+   "scale": [
+    0.5253076602278668,
+    0.5253076602278668,
+    0.5164047417781047
+   ]
+  },
+  "Planting0": {
+   "mesh": "SM_Park_Planting0_Y01",
+   "group": "Landscape",
+   "at": [
+    -5113.0,
+    -2564.0,
+    0.0
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "Planting1": {
+   "mesh": "SM_Park_Planting1_Y01",
+   "group": "Landscape",
+   "at": [
+    5198.0,
+    -2600.0,
+    0.0
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "Planting2": {
+   "mesh": "SM_Park_Planting2_Y01",
+   "group": "Landscape",
+   "at": [
+    -5165.0,
+    3326.0,
+    0.0
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "Planting3": {
+   "mesh": "SM_Park_Planting3_Y01",
+   "group": "Landscape",
+   "at": [
+    5188.0,
+    3909.0,
+    0.0
+   ],
+   "physics": "none",
+   "cast": true,
+   "distance": 16800,
+   "yaw": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "Atmosphere": {
+   "mesh": "SM_Park_Atmosphere_Y01",
+   "group": "Horizon",
+   "at": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "physics": "none",
+   "cast": false,
+   "distance": 0,
+   "yaw": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "Foothills": {
+   "mesh": "SM_Park_Foothills_Y01",
+   "group": "Horizon",
+   "at": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "physics": "none",
+   "cast": false,
+   "distance": 0,
+   "yaw": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "OuterDistrict": {
+   "mesh": "SM_Park_OuterDistrict_Y01",
+   "group": "Horizon",
+   "at": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "physics": "none",
+   "cast": false,
+   "distance": 0,
+   "yaw": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "B1Safety": {
+   "mesh": "SM_Park_B1Safety_Y01",
+   "group": "B1",
+   "at": [
+    -5502.0,
+    -522.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 0.0,
+   "yaw": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "B1Machinery": {
+   "mesh": "SM_Park_B1Machinery_Y01",
+   "group": "B1",
+   "at": [
+    -4940.0,
+    -525.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 6600.0,
+   "yaw": 0.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "B1MachineryWest": {
+   "mesh": "SM_Park_B1Machinery_Y01",
+   "group": "B1",
+   "at": [
+    -6070.0,
+    -525.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 6600.0,
+   "yaw": 0.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "B1Stores": {
+   "mesh": "SM_Park_B1Stores_Y01",
+   "group": "B1",
+   "at": [
+    -5695.0,
+    -258.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 6430.0,
+   "yaw": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "SliderEastLeft": {
+   "mesh": "SM_Park_SliderEastLeft_Y01",
+   "group": "Access",
+   "at": [
+    1232.0,
+    1100.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 0,
+   "yaw": 0.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "SliderEastRight": {
+   "mesh": "SM_Park_SliderEastRight_Y01",
+   "group": "Access",
+   "at": [
+    1232.0,
+    1100.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 0,
+   "yaw": 0.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "SliderEastRail": {
+   "mesh": "SM_Park_SliderEastRail_Y01",
+   "group": "Access",
+   "at": [
+    1232.0,
+    1100.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 0,
+   "yaw": 0.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "SliderWestLeft": {
+   "mesh": "SM_Park_SliderEastLeft_Y01",
+   "group": "Access",
+   "at": [
+    -1232.0,
+    1100.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 0,
+   "yaw": 180.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "SliderWestRight": {
+   "mesh": "SM_Park_SliderEastRight_Y01",
+   "group": "Access",
+   "at": [
+    -1232.0,
+    1100.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 0,
+   "yaw": 180.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "SliderWestRail": {
+   "mesh": "SM_Park_SliderEastRail_Y01",
+   "group": "Access",
+   "at": [
+    -1232.0,
+    1100.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 0,
+   "yaw": 180.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "SliderShippingLeft": {
+   "mesh": "SM_Park_SliderShippingLeft_Y01",
+   "group": "Access",
+   "at": [
+    1231.0,
+    -2160.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 0,
+   "yaw": 0.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "SliderShippingRight": {
+   "mesh": "SM_Park_SliderShippingRight_Y01",
+   "group": "Access",
+   "at": [
+    1231.0,
+    -2160.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 0,
+   "yaw": 0.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "SliderShippingRail": {
+   "mesh": "SM_Park_SliderShippingRail_Y01",
+   "group": "Access",
+   "at": [
+    1231.0,
+    -2160.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 0,
+   "yaw": 0.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "SliderAssemblyLeft": {
+   "mesh": "SM_Park_SliderAssemblyLeft_Y01",
+   "group": "Access",
+   "at": [
+    -3696.0,
+    1100.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 0,
+   "yaw": 0.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "SliderAssemblyRight": {
+   "mesh": "SM_Park_SliderAssemblyRight_Y01",
+   "group": "Access",
+   "at": [
+    -3696.0,
+    1100.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 0,
+   "yaw": 0.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "SliderAssemblyRail": {
+   "mesh": "SM_Park_SliderAssemblyRail_Y01",
+   "group": "Access",
+   "at": [
+    -3696.0,
+    1100.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 0,
+   "yaw": 0.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "SliderAssemblyNorthLeft": {
+   "mesh": "SM_Park_SliderAssemblyNorthLeft_Y01",
+   "group": "Access",
+   "at": [
+    -3696.0,
+    -2160.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 0,
+   "yaw": 0.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "SliderAssemblyNorthRight": {
+   "mesh": "SM_Park_SliderAssemblyNorthRight_Y01",
+   "group": "Access",
+   "at": [
+    -3696.0,
+    -2160.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 0,
+   "yaw": 0.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "SliderAssemblyNorthRail": {
+   "mesh": "SM_Park_SliderAssemblyNorthRail_Y01",
+   "group": "Access",
+   "at": [
+    -3696.0,
+    -2160.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 0,
+   "yaw": 0.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "SliderOfficeLeft": {
+   "mesh": "SM_Park_SliderOfficeLeft_Y01",
+   "group": "Access",
+   "at": [
+    3681.0,
+    1100.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 0,
+   "yaw": 180.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "SliderOfficeRight": {
+   "mesh": "SM_Park_SliderOfficeRight_Y01",
+   "group": "Access",
+   "at": [
+    3681.0,
+    1100.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 0,
+   "yaw": 180.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "SliderOfficeRail": {
+   "mesh": "SM_Park_SliderOfficeRail_Y01",
+   "group": "Access",
+   "at": [
+    3681.0,
+    1100.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 0,
+   "yaw": 180.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "SliderOfficeSouthLeft": {
+   "mesh": "SM_Park_SliderOfficeSouthLeft_Y01",
+   "group": "Access",
+   "at": [
+    4450.0,
+    2629.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 0,
+   "yaw": 90.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "SliderOfficeSouthRight": {
+   "mesh": "SM_Park_SliderOfficeSouthRight_Y01",
+   "group": "Access",
+   "at": [
+    4450.0,
+    2629.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 0,
+   "yaw": 90.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "SliderOfficeSouthRail": {
+   "mesh": "SM_Park_SliderOfficeSouthRail_Y01",
+   "group": "Access",
+   "at": [
+    4450.0,
+    2629.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 0,
+   "yaw": 90.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "SliderDistributionLeft": {
+   "mesh": "SM_Park_SliderDistributionLeft_Y01",
+   "group": "Access",
+   "at": [
+    3985.0,
+    -2786.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 0,
+   "yaw": 90.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "SliderDistributionRight": {
+   "mesh": "SM_Park_SliderDistributionRight_Y01",
+   "group": "Access",
+   "at": [
+    3985.0,
+    -2786.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 0,
+   "yaw": 90.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "SliderDistributionRail": {
+   "mesh": "SM_Park_SliderDistributionRail_Y01",
+   "group": "Access",
+   "at": [
+    3985.0,
+    -2786.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 0,
+   "yaw": 90.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "SliderGatehouseLeft": {
+   "mesh": "SM_Park_SliderGatehouseLeft_Y01",
+   "group": "Access",
+   "at": [
+    1126.0,
+    5558.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 0,
+   "yaw": 0.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "SliderGatehouseRight": {
+   "mesh": "SM_Park_SliderGatehouseRight_Y01",
+   "group": "Access",
+   "at": [
+    1126.0,
+    5558.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 0,
+   "yaw": 0.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "SliderGatehouseRail": {
+   "mesh": "SM_Park_SliderGatehouseRail_Y01",
+   "group": "Access",
+   "at": [
+    1126.0,
+    5558.0,
+    0.0
+   ],
+   "physics": "solid",
+   "cast": true,
+   "distance": 0,
+   "yaw": 0.0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "A1Wayfinding": {
+   "mesh": "SM_Park_A1Wayfinding_Y01",
+   "group": "A1",
+   "at": [
+    0.0,
+    1100.0,
+    0.0
+   ],
+   "physics": "none",
+   "cast": false,
+   "distance": 4640.0,
+   "yaw": 0,
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "meshes": {
+  "SM_Park_Platforms_Y01": {
+   "slots": [
+    "YardPaving"
+   ],
+   "ao": false,
+   "vertices": 2986,
+   "quads": 1940,
+   "pivot": [
+    0.0,
+    4900.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -23100.0,
+     -13400.0,
+     -18.0
+    ],
+    [
+     23100.0,
+     13400.0,
+     0.0
+    ]
+   ]
+  },
+  "SM_Park_Curbs_Y01": {
+   "slots": [
+    "YardPaint"
+   ],
+   "ao": true,
+   "vertices": 39936,
+   "quads": 9984,
+   "pivot": [
+    0.0,
+    999.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -8169.45,
+     -6131.0,
+     -7.0
+    ],
+    [
+     8169.45,
+     6130.45,
+     9.0
+    ]
+   ]
+  },
+  "SM_Park_RoadPaint_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardPrint"
+   ],
+   "ao": false,
+   "vertices": 2804,
+   "quads": 793,
+   "pivot": [
+    0.0,
+    2177.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -23000.0,
+     -7265.0,
+     -4.52
+    ],
+    [
+     23000.0,
+     7265.0,
+     -3.8
+    ]
+   ]
+  },
+  "SM_Park_GreenWalk_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardPaving"
+   ],
+   "ao": false,
+   "vertices": 672,
+   "quads": 168,
+   "pivot": [
+    900.0,
+    634.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -6924.0,
+     -6569.0,
+     0.51
+    ],
+    [
+     6925.0,
+     6569.0,
+     1.46
+    ]
+   ]
+  },
+  "SM_Park_Drainage_Y01": {
+   "slots": [
+    "YardPaint"
+   ],
+   "ao": false,
+   "vertices": 20604,
+   "quads": 6880,
+   "pivot": [
+    419.0,
+    -142.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -3436.0,
+     -4609.0,
+     -4.86
+    ],
+    [
+     3436.0,
+     4609.0,
+     1.915
+    ]
+   ]
+  },
+  "SM_Park_A1West_Y02": {
+   "slots": [
+    "YardPaint",
+    "YardGlass",
+    "YardLamp",
+    "YardPrint"
+   ],
+   "ao": true,
+   "vertices": 11436,
+   "quads": 3486,
+   "pivot": [
+    -1251.0,
+    0.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -124.0,
+     -2002.0,
+     0.0
+    ],
+    [
+     124.156,
+     2002.0,
+     613.5
+    ]
+   ]
+  },
+  "SM_Park_D1West_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardGlass",
+    "YardPrint"
+   ],
+   "ao": true,
+   "vertices": 3660,
+   "quads": 1202,
+   "pivot": [
+    -1281.0,
+    -2766.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -81.51,
+     -752.0,
+     0.0
+    ],
+    [
+     82.0,
+     751.0,
+     607.0
+    ]
+   ]
+  },
+  "SM_Park_A1East_Y02": {
+   "slots": [
+    "YardPaint",
+    "YardGlass",
+    "YardLamp",
+    "YardPrint"
+   ],
+   "ao": true,
+   "vertices": 11436,
+   "quads": 3486,
+   "pivot": [
+    1251.0,
+    0.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -124.156,
+     -2002.0,
+     0.0
+    ],
+    [
+     124.0,
+     2002.0,
+     613.5
+    ]
+   ]
+  },
+  "SM_Park_D1East_Y02": {
+   "slots": [
+    "YardPaint",
+    "YardGlass",
+    "YardLamp",
+    "YardPrint"
+   ],
+   "ao": true,
+   "vertices": 5576,
+   "quads": 1918,
+   "pivot": [
+    1259.0,
+    -2754.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -116.656,
+     -751.0,
+     0.0
+    ],
+    [
+     116.0,
+     752.0,
+     607.0
+    ]
+   ]
+  },
+  "SM_Park_A1Front_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardGlass",
+    "YardLamp",
+    "YardPrint"
+   ],
+   "ao": true,
+   "vertices": 8220,
+   "quads": 2519,
+   "pivot": [
+    0.0,
+    2088.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -1212.347,
+     -90.5,
+     -7.0
+    ],
+    [
+     1212.347,
+     90.0,
+     866.283
+    ]
+   ]
+  },
+  "SM_Park_D1North_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardGlass",
+    "YardLamp",
+    "YardPrint"
+   ],
+   "ao": true,
+   "vertices": 8220,
+   "quads": 2519,
+   "pivot": [
+    0.0,
+    -3588.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -1212.315,
+     -90.0,
+     -7.0
+    ],
+    [
+     1212.315,
+     90.5,
+     865.259
+    ]
+   ]
+  },
+  "SM_Park_ProductionRoof_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardGlass"
+   ],
+   "ao": true,
+   "vertices": 13012,
+   "quads": 3954,
+   "pivot": [
+    0.0,
+    -750.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -1236.0,
+     -2782.0,
+     578.5
+    ],
+    [
+     1236.0,
+     2782.0,
+     925.6
+    ]
+   ]
+  },
+  "SM_Park_B1Hall_Y02": {
+   "slots": [
+    "YardPaint",
+    "YardGlass",
+    "YardLamp",
+    "YardPrint"
+   ],
+   "ao": true,
+   "vertices": 48130,
+   "quads": 15111,
+   "pivot": [
+    -5489.0,
+    -155.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -1933.5,
+     -2747.5,
+     -7.0
+    ],
+    [
+     1934.0,
+     2747.0,
+     988.103
+    ]
+   ]
+  },
+  "SM_Park_B1Roof_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardGlass"
+   ],
+   "ao": true,
+   "vertices": 16948,
+   "quads": 5064,
+   "pivot": [
+    -5550.0,
+    -250.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -1852.0,
+     -2628.0,
+     732.5
+    ],
+    [
+     1852.0,
+     2628.0,
+     1087.6
+    ]
+   ]
+  },
+  "SM_Park_B1Trusses_Y02": {
+   "slots": [
+    "YardPaint",
+    "YardGlass",
+    "YardLamp",
+    "YardPrint"
+   ],
+   "ao": true,
+   "vertices": 26616,
+   "quads": 8079,
+   "pivot": [
+    -5550.0,
+    -250.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -1802.0,
+     -2568.0,
+     0.0
+    ],
+    [
+     1801.0,
+     2568.5,
+     970.807
+    ]
+   ]
+  },
+  "SM_Park_B1Markings_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardPaving"
+   ],
+   "ao": false,
+   "vertices": 1168,
+   "quads": 308,
+   "pivot": [
+    -5382.0,
+    -88.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -1662.0,
+     -2119.4,
+     0.42
+    ],
+    [
+     1662.0,
+     2120.0,
+     1.42
+    ]
+   ]
+  },
+  "SM_Park_B2Shop_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardGlass",
+    "YardLamp",
+    "YardPrint"
+   ],
+   "ao": true,
+   "vertices": 37306,
+   "quads": 11688,
+   "pivot": [
+    -5725.0,
+    -5573.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -2027.5,
+     -1519.5,
+     -7.0
+    ],
+    [
+     2027.5,
+     1519.0,
+     1015.398
+    ]
+   ]
+  },
+  "SM_Park_B2Roof_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardGlass"
+   ],
+   "ao": true,
+   "vertices": 12844,
+   "quads": 3824,
+   "pivot": [
+    -5725.0,
+    -5950.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -2003.0,
+     -1122.0,
+     804.5
+    ],
+    [
+     2003.0,
+     1122.0,
+     1114.6
+    ]
+   ]
+  },
+  "SM_Park_D2Distribution_Y02": {
+   "slots": [
+    "YardPaint",
+    "YardGlass",
+    "YardLamp",
+    "YardPrint"
+   ],
+   "ao": true,
+   "vertices": 54642,
+   "quads": 17150,
+   "pivot": [
+    5745.0,
+    -4809.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -2167.5,
+     -2163.5,
+     -7.0
+    ],
+    [
+     2167.5,
+     2164.0,
+     1103.5
+    ]
+   ]
+  },
+  "SM_Park_D2Roof_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardGlass"
+   ],
+   "ao": true,
+   "vertices": 15424,
+   "quads": 4278,
+   "pivot": [
+    5745.0,
+    -4870.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -2121.0,
+     -2060.0,
+     1070.0
+    ],
+    [
+     2121.0,
+     2060.0,
+     1306.73
+    ]
+   ]
+  },
+  "SM_Park_D2Receiving_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardPrint"
+   ],
+   "ao": true,
+   "vertices": 13618,
+   "quads": 4441,
+   "pivot": [
+    5813.0,
+    -3543.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -2097.5,
+     -1154.0,
+     0.0
+    ],
+    [
+     2098.0,
+     1153.5,
+     309.0
+    ]
+   ]
+  },
+  "SM_Park_D2Aisle_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardPaving",
+    "YardPrint"
+   ],
+   "ao": false,
+   "vertices": 112,
+   "quads": 30,
+   "pivot": [
+    5351.0,
+    -3512.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -1441.9,
+     -1351.0,
+     0.42
+    ],
+    [
+     1441.5,
+     1352.0,
+     1.38
+    ]
+   ]
+  },
+  "SM_Park_C1Lobby_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardGlass",
+    "YardLamp",
+    "YardPrint"
+   ],
+   "ao": true,
+   "vertices": 18066,
+   "quads": 5266,
+   "pivot": [
+    4334.0,
+    1591.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -895.0,
+     -1239.5,
+     -1.5
+    ],
+    [
+     894.5,
+     1239.0,
+     1351.0
+    ]
+   ]
+  },
+  "SM_Park_C1Exterior_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardGlass",
+    "YardLamp",
+    "YardPrint"
+   ],
+   "ao": true,
+   "vertices": 25612,
+   "quads": 7076,
+   "pivot": [
+    5454.0,
+    1509.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -1732.5,
+     -1224.5,
+     -1.5
+    ],
+    [
+     1731.5,
+     1225.156,
+     1944.5
+    ]
+   ]
+  },
+  "SM_Park_C1Furnishing_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardLamp",
+    "YardPrint"
+   ],
+   "ao": true,
+   "vertices": 20652,
+   "quads": 6953,
+   "pivot": [
+    4433.0,
+    1430.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -681.0,
+     -1042.0,
+     0.0
+    ],
+    [
+     680.059,
+     1042.666,
+     413.0
+    ]
+   ]
+  },
+  "SM_Park_C1Aisle_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardPaving",
+    "YardPrint"
+   ],
+   "ao": false,
+   "vertices": 1096,
+   "quads": 358,
+   "pivot": [
+    4166.0,
+    1685.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -930.0,
+     -1290.0,
+     0.34
+    ],
+    [
+     931.0,
+     1289.4,
+     2.0
+    ]
+   ]
+  },
+  "SM_Park_E1Works_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardGlass",
+    "YardLamp",
+    "YardPrint"
+   ],
+   "ao": true,
+   "vertices": 90056,
+   "quads": 33268,
+   "pivot": [
+    7.0,
+    -6643.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -2977.5,
+     -891.5,
+     -7.0
+    ],
+    [
+     2977.5,
+     892.413,
+     2623.0
+    ]
+   ]
+  },
+  "SM_Park_Galleries_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardPrint"
+   ],
+   "ao": true,
+   "vertices": 21176,
+   "quads": 8620,
+   "pivot": [
+    -60.0,
+    -5180.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -3694.5,
+     -1686.0,
+     -7.14
+    ],
+    [
+     3694.5,
+     1685.5,
+     797.0
+    ]
+   ]
+  },
+  "SM_Park_E1Stations_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardPrint"
+   ],
+   "ao": true,
+   "vertices": 16348,
+   "quads": 7252,
+   "pivot": [
+    -5.0,
+    -6285.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -8495.5,
+     -1588.0,
+     0.0
+    ],
+    [
+     8495.5,
+     1588.5,
+     634.5
+    ]
+   ]
+  },
+  "SM_Park_WestFence_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardNet"
+   ],
+   "ao": false,
+   "vertices": 3548,
+   "quads": 977,
+   "pivot": [
+    -9070.0,
+    -500.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -13.5,
+     -7745.0,
+     -13.0
+    ],
+    [
+     13.5,
+     7745.0,
+     223.0
+    ]
+   ]
+  },
+  "SM_Park_EastFence_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardNet"
+   ],
+   "ao": false,
+   "vertices": 3548,
+   "quads": 977,
+   "pivot": [
+    9070.0,
+    -500.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -13.5,
+     -7745.0,
+     -13.0
+    ],
+    [
+     13.5,
+     7745.0,
+     223.0
+    ]
+   ]
+  },
+  "SM_Park_NorthFence_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardNet"
+   ],
+   "ao": false,
+   "vertices": 4140,
+   "quads": 1143,
+   "pivot": [
+    0.0,
+    -8240.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -9075.0,
+     -13.5,
+     -13.0
+    ],
+    [
+     9075.0,
+     13.5,
+     223.0
+    ]
+   ]
+  },
+  "SM_Park_GateFence_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardNet"
+   ],
+   "ao": false,
+   "vertices": 3592,
+   "quads": 982,
+   "pivot": [
+    0.0,
+    7240.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -9075.0,
+     -13.5,
+     -13.0
+    ],
+    [
+     9075.0,
+     13.5,
+     223.0
+    ]
+   ]
+  },
+  "SM_Park_FrontGates_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardLamp",
+    "YardPrint"
+   ],
+   "ao": false,
+   "vertices": 5044,
+   "quads": 1296,
+   "pivot": [
+    289.0,
+    7240.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -1484.0,
+     -50.5,
+     -12.0
+    ],
+    [
+     1484.0,
+     50.5,
+     412.5
+    ]
+   ]
+  },
+  "SM_Park_G1Entrance_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardGlass",
+    "YardLamp",
+    "YardPrint"
+   ],
+   "ao": true,
+   "vertices": 20298,
+   "quads": 6794,
+   "pivot": [
+    195.0,
+    5820.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -1373.0,
+     -995.5,
+     -65.5
+    ],
+    [
+     1373.559,
+     995.5,
+     765.5
+    ]
+   ]
+  },
+  "SM_Park_Plaza_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardLamp",
+    "YardPrint"
+   ],
+   "ao": true,
+   "vertices": 2068,
+   "quads": 712,
+   "pivot": [
+    -774.0,
+    6054.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -2031.0,
+     -349.5,
+     -1.0
+    ],
+    [
+     2030.79,
+     348.904,
+     554.5
+    ]
+   ]
+  },
+  "SM_Park_Directories_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardLamp",
+    "YardPrint",
+    "YardPlan"
+   ],
+   "ao": true,
+   "vertices": 5080,
+   "quads": 1600,
+   "pivot": [
+    580.0,
+    546.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -4196.586,
+     -4413.803,
+     0.0
+    ],
+    [
+     4195.886,
+     4413.403,
+     263.5
+    ]
+   ]
+  },
+  "SM_Park_Directions_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardPrint"
+   ],
+   "ao": true,
+   "vertices": 3784,
+   "quads": 1150,
+   "pivot": [
+    -6.0,
+    545.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -3568.5,
+     -4062.5,
+     0.0
+    ],
+    [
+     3567.5,
+     4062.5,
+     285.5
+    ]
+   ]
+  },
+  "SM_Park_WalkRails_Y01": {
+   "slots": [
+    "YardPaint"
+   ],
+   "ao": true,
+   "vertices": 33144,
+   "quads": 14184,
+   "pivot": [
+    0.0,
+    129.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -3376.56,
+     -4421.5,
+     0.0
+    ],
+    [
+     3376.56,
+     4421.5,
+     95.0
+    ]
+   ]
+  },
+  "SM_Park_CampusLight_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardLamp"
+   ],
+   "ao": true,
+   "vertices": 850,
+   "quads": 319,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -22.0,
+     -22.0,
+     0.0
+    ],
+    [
+     224.0,
+     22.0,
+     685.0
+    ]
+   ]
+  },
+  "SM_Park_TruckWing_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardGlass",
+    "YardLamp",
+    "YardPrint"
+   ],
+   "ao": true,
+   "vertices": 15361,
+   "quads": 5881,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -556.156,
+     -161.5,
+     0.0
+    ],
+    [
+     545.5,
+     161.5,
+     398.5
+    ]
+   ]
+  },
+  "SM_Park_TruckLine_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardGlass",
+    "YardLamp",
+    "YardPrint"
+   ],
+   "ao": true,
+   "vertices": 15361,
+   "quads": 5881,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -556.156,
+     -161.5,
+     0.0
+    ],
+    [
+     545.5,
+     161.5,
+     398.5
+    ]
+   ]
+  },
+  "SM_Park_Outbound_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardPrint"
+   ],
+   "ao": true,
+   "vertices": 27312,
+   "quads": 7703,
+   "pivot": [
+    6950.0,
+    -554.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -1128.0,
+     -802.5,
+     -2.5
+    ],
+    [
+     1127.0,
+     802.5,
+     527.5
+    ]
+   ]
+  },
+  "SM_Park_ToolStore_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardPrint"
+   ],
+   "ao": true,
+   "vertices": 28046,
+   "quads": 8522,
+   "pivot": [
+    -6298.0,
+    -4348.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -2025.156,
+     -2220.0,
+     -2.5
+    ],
+    [
+     2024.156,
+     2219.5,
+     528.5
+    ]
+   ]
+  },
+  "SM_Park_P1Parking_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardPaving",
+    "YardPrint"
+   ],
+   "ao": false,
+   "vertices": 11020,
+   "quads": 2786,
+   "pivot": [
+    -5383.0,
+    5441.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -2651.0,
+     -1609.5,
+     -6.5
+    ],
+    [
+     2650.9,
+     1609.9,
+     14.0
+    ]
+   ]
+  },
+  "SM_Park_P1Fittings_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardLamp",
+    "YardPrint"
+   ],
+   "ao": true,
+   "vertices": 2130,
+   "quads": 877,
+   "pivot": [
+    -5120.0,
+    5442.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -2471.5,
+     -1396.5,
+     -0.5
+    ],
+    [
+     2471.5,
+     1397.5,
+     446.5
+    ]
+   ]
+  },
+  "SM_Park_CarQuartz_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardGlass",
+    "YardPrint"
+   ],
+   "ao": true,
+   "vertices": 9247,
+   "quads": 4037,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -231.656,
+     -111.5,
+     0.1
+    ],
+    [
+     229.656,
+     111.5,
+     150.5
+    ]
+   ]
+  },
+  "SM_Park_CarGraphite_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardGlass",
+    "YardPrint"
+   ],
+   "ao": true,
+   "vertices": 9247,
+   "quads": 4037,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -231.656,
+     -111.5,
+     0.1
+    ],
+    [
+     229.656,
+     111.5,
+     150.5
+    ]
+   ]
+  },
+  "SM_Park_CarMarine_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardGlass",
+    "YardPrint"
+   ],
+   "ao": true,
+   "vertices": 9343,
+   "quads": 4079,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -231.656,
+     -111.5,
+     0.1
+    ],
+    [
+     229.656,
+     111.5,
+     164.5
+    ]
+   ]
+  },
+  "SM_Park_CarSilver_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardGlass",
+    "YardPrint"
+   ],
+   "ao": true,
+   "vertices": 9343,
+   "quads": 4079,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -231.656,
+     -111.5,
+     0.1
+    ],
+    [
+     229.656,
+     111.5,
+     164.5
+    ]
+   ]
+  },
+  "SM_Park_CarGarnet_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardGlass",
+    "YardPrint"
+   ],
+   "ao": true,
+   "vertices": 9247,
+   "quads": 4037,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -231.656,
+     -111.5,
+     0.1
+    ],
+    [
+     229.656,
+     111.5,
+     150.5
+    ]
+   ]
+  },
+  "SM_Park_CarCloud_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardGlass",
+    "YardPrint"
+   ],
+   "ao": true,
+   "vertices": 9343,
+   "quads": 4079,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -231.656,
+     -111.5,
+     0.1
+    ],
+    [
+     229.656,
+     111.5,
+     164.5
+    ]
+   ]
+  },
+  "SM_Park_R1Shelter_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardGlass",
+    "YardLamp",
+    "YardPrint"
+   ],
+   "ao": true,
+   "vertices": 25020,
+   "quads": 7430,
+   "pivot": [
+    4497.0,
+    5502.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -3201.0,
+     -1432.5,
+     0.0
+    ],
+    [
+     3201.5,
+     1433.5,
+     391.0
+    ]
+   ]
+  },
+  "SM_Park_Bike_Y01": {
+   "slots": [
+    "YardPaint"
+   ],
+   "ao": true,
+   "vertices": 1682,
+   "quads": 685,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -90.654,
+     -37.143,
+     0.0
+    ],
+    [
+     90.654,
+     37.108,
+     118.346
+    ]
+   ]
+  },
+  "SM_Park_R1Walk_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardPaving",
+    "YardPrint"
+   ],
+   "ao": false,
+   "vertices": 408,
+   "quads": 112,
+   "pivot": [
+    2349.0,
+    5234.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -5193.0,
+     -1079.0,
+     0.43
+    ],
+    [
+     5193.0,
+     1078.9,
+     1.52
+    ]
+   ]
+  },
+  "SM_Park_PlantingBeds_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardPaving"
+   ],
+   "ao": true,
+   "vertices": 12416,
+   "quads": 3300,
+   "pivot": [
+    30.0,
+    -507.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -8988.0,
+     -7633.0,
+     -7.0
+    ],
+    [
+     8987.0,
+     7633.0,
+     74.5
+    ]
+   ]
+  },
+  "SM_Park_TreeTrunks_Y01": {
+   "slots": [
+    "YardPaint"
+   ],
+   "ao": false,
+   "vertices": 5568,
+   "quads": 2436,
+   "pivot": [
+    72.0,
+    -476.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -8777.539,
+     -7484.365,
+     1.273
+    ],
+    [
+     8776.923,
+     7483.643,
+     238.877
+    ]
+   ]
+  },
+  "SM_Park_TreePlane_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardLeaf"
+   ],
+   "ao": false,
+   "vertices": 3350,
+   "quads": 1601,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -256.374,
+     -315.846,
+     -0.543
+    ],
+    [
+     312.431,
+     292.749,
+     587.585
+    ]
+   ]
+  },
+  "SM_Park_TreeLime_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardLeaf"
+   ],
+   "ao": false,
+   "vertices": 3350,
+   "quads": 1601,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -248.588,
+     -248.517,
+     -0.648
+    ],
+    [
+     277.44,
+     280.563,
+     591.669
+    ]
+   ]
+  },
+  "SM_Park_TreeFir_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardLeaf"
+   ],
+   "ao": false,
+   "vertices": 3798,
+   "quads": 1773,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -270.189,
+     -261.154,
+     -0.294
+    ],
+    [
+     290.226,
+     276.658,
+     626.974
+    ]
+   ]
+  },
+  "SM_Park_TreeElm_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardLeaf"
+   ],
+   "ao": false,
+   "vertices": 3350,
+   "quads": 1601,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -300.794,
+     -286.92,
+     -0.363
+    ],
+    [
+     247.002,
+     271.591,
+     607.365
+    ]
+   ]
+  },
+  "SM_Park_Planting0_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardLeaf"
+   ],
+   "ao": false,
+   "vertices": 11556,
+   "quads": 4430,
+   "pivot": [
+    -5113.0,
+    -2564.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -3755.674,
+     -5573.99,
+     -6.254
+    ],
+    [
+     3755.782,
+     5574.002,
+     106.105
+    ]
+   ]
+  },
+  "SM_Park_Planting1_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardLeaf"
+   ],
+   "ao": false,
+   "vertices": 13080,
+   "quads": 4972,
+   "pivot": [
+    5198.0,
+    -2600.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -3860.845,
+     -5560.773,
+     -6.22
+    ],
+    [
+     3860.193,
+     5561.375,
+     105.955
+    ]
+   ]
+  },
+  "SM_Park_Planting2_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardLeaf"
+   ],
+   "ao": false,
+   "vertices": 8036,
+   "quads": 3044,
+   "pivot": [
+    -5165.0,
+    3326.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -3819.545,
+     -3725.351,
+     -5.749
+    ],
+    [
+     3819.27,
+     3724.355,
+     126.027
+    ]
+   ]
+  },
+  "SM_Park_Planting3_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardLeaf"
+   ],
+   "ao": false,
+   "vertices": 18652,
+   "quads": 7722,
+   "pivot": [
+    5188.0,
+    3909.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -3802.882,
+     -3240.298,
+     -4.64
+    ],
+    [
+     3803.227,
+     3240.434,
+     125.848
+    ]
+   ]
+  },
+  "SM_Park_Atmosphere_Y01": {
+   "slots": [
+    "YardSky"
+   ],
+   "ao": false,
+   "vertices": 24,
+   "quads": 6,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -173000.0,
+     -173000.0,
+     -173000.0
+    ],
+    [
+     173000.0,
+     173000.0,
+     173000.0
+    ]
+   ]
+  },
+  "SM_Park_Foothills_Y01": {
+   "slots": [
+    "YardPaving",
+    "YardRange"
+   ],
+   "ao": false,
+   "vertices": 8996,
+   "quads": 7682,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -153000.0,
+     -153000.0,
+     -9760.0
+    ],
+    [
+     153000.0,
+     153000.0,
+     17767.824
+    ]
+   ]
+  },
+  "SM_Park_OuterDistrict_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardGlass"
+   ],
+   "ao": false,
+   "vertices": 46756,
+   "quads": 17834,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -24262.24,
+     -25135.32,
+     -19.0
+    ],
+    [
+     24549.061,
+     24847.426,
+     5696.5
+    ]
+   ]
+  },
+  "SM_Park_B1Safety_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardPrint",
+    "YardNet"
+   ],
+   "ao": true,
+   "vertices": 6992,
+   "quads": 2564,
+   "pivot": [
+    -5502.0,
+    -522.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -1105.5,
+     -1355.3,
+     -13.0
+    ],
+    [
+     1106.5,
+     1355.3,
+     186.0
+    ]
+   ]
+  },
+  "SM_Park_B1Machinery_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardGlass",
+    "YardLamp",
+    "YardPrint"
+   ],
+   "ao": true,
+   "vertices": 18240,
+   "quads": 6814,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -366.5,
+     -981.0,
+     -0.5
+    ],
+    [
+     366.5,
+     981.0,
+     281.5
+    ]
+   ]
+  },
+  "SM_Park_B1Stores_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardLamp",
+    "YardPrint"
+   ],
+   "ao": true,
+   "vertices": 37346,
+   "quads": 10334,
+   "pivot": [
+    -5695.0,
+    -258.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -1633.5,
+     -2419.0,
+     0.0
+    ],
+    [
+     1634.0,
+     2419.0,
+     309.0
+    ]
+   ]
+  },
+  "SM_Park_SliderEastLeft_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardPrint",
+    "YardPane"
+   ],
+   "ao": true,
+   "vertices": 1996,
+   "quads": 763,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -14.55,
+     -84.3,
+     3.3
+    ],
+    [
+     14.55,
+     0.095,
+     246.0
+    ]
+   ]
+  },
+  "SM_Park_SliderEastRight_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardPrint",
+    "YardPane"
+   ],
+   "ao": true,
+   "vertices": 1996,
+   "quads": 763,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -14.55,
+     -0.095,
+     3.3
+    ],
+    [
+     14.55,
+     84.3,
+     246.0
+    ]
+   ]
+  },
+  "SM_Park_SliderEastRail_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardLamp"
+   ],
+   "ao": true,
+   "vertices": 1324,
+   "quads": 430,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -106.275,
+     -177.5,
+     0.5
+    ],
+    [
+     33.275,
+     177.5,
+     264.0
+    ]
+   ]
+  },
+  "SM_Park_SliderShippingLeft_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardPrint",
+    "YardPane"
+   ],
+   "ao": true,
+   "vertices": 1996,
+   "quads": 763,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -14.55,
+     -64.8,
+     3.3
+    ],
+    [
+     14.55,
+     0.095,
+     241.0
+    ]
+   ]
+  },
+  "SM_Park_SliderShippingRight_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardPrint",
+    "YardPane"
+   ],
+   "ao": true,
+   "vertices": 1996,
+   "quads": 763,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -14.55,
+     -0.095,
+     3.3
+    ],
+    [
+     14.55,
+     64.8,
+     241.0
+    ]
+   ]
+  },
+  "SM_Park_SliderShippingRail_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardLamp"
+   ],
+   "ao": true,
+   "vertices": 1324,
+   "quads": 430,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -93.275,
+     -138.5,
+     0.5
+    ],
+    [
+     33.275,
+     138.5,
+     259.0
+    ]
+   ]
+  },
+  "SM_Park_SliderAssemblyLeft_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardPrint",
+    "YardPane"
+   ],
+   "ao": true,
+   "vertices": 1996,
+   "quads": 763,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -14.55,
+     -107.8,
+     3.3
+    ],
+    [
+     14.55,
+     0.095,
+     262.0
+    ]
+   ]
+  },
+  "SM_Park_SliderAssemblyRight_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardPrint",
+    "YardPane"
+   ],
+   "ao": true,
+   "vertices": 1996,
+   "quads": 763,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -14.55,
+     -0.095,
+     3.3
+    ],
+    [
+     14.55,
+     107.8,
+     262.0
+    ]
+   ]
+  },
+  "SM_Park_SliderAssemblyRail_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardLamp"
+   ],
+   "ao": true,
+   "vertices": 1324,
+   "quads": 430,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -72.275,
+     -224.5,
+     0.5
+    ],
+    [
+     33.275,
+     224.5,
+     280.0
+    ]
+   ]
+  },
+  "SM_Park_SliderAssemblyNorthLeft_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardPrint",
+    "YardPane"
+   ],
+   "ao": true,
+   "vertices": 1996,
+   "quads": 763,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -14.55,
+     -99.8,
+     3.3
+    ],
+    [
+     14.55,
+     0.095,
+     262.0
+    ]
+   ]
+  },
+  "SM_Park_SliderAssemblyNorthRight_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardPrint",
+    "YardPane"
+   ],
+   "ao": true,
+   "vertices": 1996,
+   "quads": 763,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -14.55,
+     -0.095,
+     3.3
+    ],
+    [
+     14.55,
+     99.8,
+     262.0
+    ]
+   ]
+  },
+  "SM_Park_SliderAssemblyNorthRail_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardLamp"
+   ],
+   "ao": true,
+   "vertices": 1324,
+   "quads": 430,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -72.275,
+     -208.5,
+     0.5
+    ],
+    [
+     33.275,
+     208.5,
+     280.0
+    ]
+   ]
+  },
+  "SM_Park_SliderOfficeLeft_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardPrint",
+    "YardPane"
+   ],
+   "ao": true,
+   "vertices": 1964,
+   "quads": 755,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -14.55,
+     -115.8,
+     3.3
+    ],
+    [
+     14.55,
+     0.095,
+     271.0
+    ]
+   ]
+  },
+  "SM_Park_SliderOfficeRight_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardPrint",
+    "YardPane"
+   ],
+   "ao": true,
+   "vertices": 1964,
+   "quads": 755,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -14.55,
+     -0.095,
+     3.3
+    ],
+    [
+     14.55,
+     115.8,
+     271.0
+    ]
+   ]
+  },
+  "SM_Park_SliderOfficeRail_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardLamp"
+   ],
+   "ao": true,
+   "vertices": 1324,
+   "quads": 430,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -91.275,
+     -240.5,
+     0.5
+    ],
+    [
+     33.275,
+     240.5,
+     289.0
+    ]
+   ]
+  },
+  "SM_Park_SliderOfficeSouthLeft_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardPrint",
+    "YardPane"
+   ],
+   "ao": true,
+   "vertices": 1964,
+   "quads": 755,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -14.55,
+     -102.8,
+     3.3
+    ],
+    [
+     14.55,
+     0.095,
+     271.0
+    ]
+   ]
+  },
+  "SM_Park_SliderOfficeSouthRight_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardPrint",
+    "YardPane"
+   ],
+   "ao": true,
+   "vertices": 1964,
+   "quads": 755,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -14.55,
+     -0.095,
+     3.3
+    ],
+    [
+     14.55,
+     102.8,
+     271.0
+    ]
+   ]
+  },
+  "SM_Park_SliderOfficeSouthRail_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardLamp"
+   ],
+   "ao": true,
+   "vertices": 1324,
+   "quads": 430,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -91.275,
+     -214.5,
+     0.5
+    ],
+    [
+     33.275,
+     214.5,
+     289.0
+    ]
+   ]
+  },
+  "SM_Park_SliderDistributionLeft_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardPrint",
+    "YardPane"
+   ],
+   "ao": true,
+   "vertices": 1996,
+   "quads": 763,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -14.55,
+     -98.8,
+     3.3
+    ],
+    [
+     14.55,
+     0.095,
+     255.0
+    ]
+   ]
+  },
+  "SM_Park_SliderDistributionRight_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardPrint",
+    "YardPane"
+   ],
+   "ao": true,
+   "vertices": 1996,
+   "quads": 763,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -14.55,
+     -0.095,
+     3.3
+    ],
+    [
+     14.55,
+     98.8,
+     255.0
+    ]
+   ]
+  },
+  "SM_Park_SliderDistributionRail_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardLamp"
+   ],
+   "ao": true,
+   "vertices": 1324,
+   "quads": 430,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -75.275,
+     -206.5,
+     0.5
+    ],
+    [
+     33.275,
+     206.5,
+     273.0
+    ]
+   ]
+  },
+  "SM_Park_SliderGatehouseLeft_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardPrint",
+    "YardPane"
+   ],
+   "ao": true,
+   "vertices": 1996,
+   "quads": 763,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -14.55,
+     -77.8,
+     3.3
+    ],
+    [
+     14.55,
+     0.095,
+     242.0
+    ]
+   ]
+  },
+  "SM_Park_SliderGatehouseRight_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardPrint",
+    "YardPane"
+   ],
+   "ao": true,
+   "vertices": 1996,
+   "quads": 763,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -14.55,
+     -0.095,
+     3.3
+    ],
+    [
+     14.55,
+     77.8,
+     242.0
+    ]
+   ]
+  },
+  "SM_Park_SliderGatehouseRail_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardLamp"
+   ],
+   "ao": true,
+   "vertices": 1324,
+   "quads": 430,
+   "pivot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -73.275,
+     -164.5,
+     0.5
+    ],
+    [
+     33.275,
+     164.5,
+     260.0
+    ]
+   ]
+  },
+  "SM_Park_A1Wayfinding_Y01": {
+   "slots": [
+    "YardPaint",
+    "YardPrint"
+   ],
+   "ao": false,
+   "vertices": 104,
+   "quads": 26,
+   "pivot": [
+    0.0,
+    1100.0,
+    0.0
+   ],
+   "localBounds": [
+    [
+     -1141.5,
+     -96.0,
+     1.36
+    ],
+    [
+     1141.5,
+     96.0,
+     337.0
+    ]
+   ]
+  }
+ },
+ "routes": {},
+ "doors": {
+  "East": [
+   1200.0,
+   1100.0,
+   82.5
+  ],
+  "West": [
+   -1200.0,
+   1100.0,
+   82.5
+  ],
+  "Shipping": [
+   1200.0,
+   -2160.0,
+   63.0
+  ],
+  "Assembly": [
+   -3730.0,
+   1100.0,
+   106.0
+  ],
+  "AssemblyNorth": [
+   -3730.0,
+   -2160.0,
+   98.0
+  ],
+  "Distribution": [
+   3985.0,
+   -2820.0,
+   97.0
+  ],
+  "Office": [
+   3730.0,
+   1100.0,
+   114.0
+  ],
+  "OfficeSouth": [
+   4450.0,
+   2580.0,
+   101.0
+  ],
+  "Gatehouse": [
+   1094.0,
+   5558.0,
+   76.0
+  ]
+ },
+ "assets": {
+  "Plan": "T_YardPlanY01",
+  "Guide": "T_YardGuideY01",
+  "Leaf": "T_YardLeafY01",
+  "Sky": "T_YardSkyY01",
+  "Grain": "T_YardGrainY01",
+  "Ground": "T_YardGroundY01"
+ },
+ "buildings": {
+  "A1": [
+   -1200,
+   -2000,
+   1200,
+   2000
+  ],
+  "D1": [
+   -1200,
+   -3500,
+   1200,
+   -2000
+  ],
+  "B1": [
+   -7370,
+   -2850,
+   -3730,
+   2350
+  ],
+  "B2": [
+   -7700,
+   -7040,
+   -3750,
+   -4860
+  ],
+  "C1": [
+   3730,
+   360,
+   7110,
+   2580
+  ],
+  "D2": [
+   3630,
+   -6920,
+   7860,
+   -2820
+  ],
+  "E1": [
+   -2220,
+   -7482,
+   1078,
+   -5840
+  ],
+  "G1": [
+   -1169,
+   5310,
+   1217,
+   6241
+  ],
+  "P1": [
+   -8000,
+   4380,
+   -2850,
+   6950
+  ],
+  "R1": [
+   2500,
+   4550,
+   7980,
+   6880
+  ]
+ },
+ "paths": [
+  [
+   [
+    -1210.0,
+    1100.0
+   ],
+   [
+    -2040.0,
+    1100.0
+   ],
+   144
+  ],
+  [
+   [
+    -2821.0,
+    1100.0
+   ],
+   [
+    -3738.0,
+    1100.0
+   ],
+   150
+  ],
+  [
+   [
+    -741.0,
+    3852.0
+   ],
+   [
+    -741.0,
+    5150.0
+   ],
+   152
+  ],
+  [
+   [
+    -741.0,
+    3068.0
+   ],
+   [
+    -741.0,
+    2490.0
+   ],
+   154
+  ],
+  [
+   [
+    -1701.0,
+    2490.0
+   ],
+   [
+    -1701.0,
+    -4330.0
+   ],
+   149
+  ],
+  [
+   [
+    -1700.0,
+    -5115.0
+   ],
+   [
+    -1700.0,
+    -5935.0
+   ],
+   145
+  ],
+  [
+   [
+    -1701.0,
+    -2160.0
+   ],
+   [
+    -2041.0,
+    -2160.0
+   ],
+   135
+  ],
+  [
+   [
+    -2819.0,
+    -2160.0
+   ],
+   [
+    -3730.0,
+    -2160.0
+   ],
+   139
+  ],
+  [
+   [
+    1210.0,
+    1100.0
+   ],
+   [
+    2040.0,
+    1100.0
+   ],
+   144
+  ],
+  [
+   [
+    2821.0,
+    1100.0
+   ],
+   [
+    3738.0,
+    1100.0
+   ],
+   150
+  ],
+  [
+   [
+    741.0,
+    3852.0
+   ],
+   [
+    741.0,
+    5150.0
+   ],
+   152
+  ],
+  [
+   [
+    741.0,
+    3068.0
+   ],
+   [
+    741.0,
+    2490.0
+   ],
+   154
+  ],
+  [
+   [
+    1701.0,
+    2490.0
+   ],
+   [
+    1701.0,
+    -4330.0
+   ],
+   149
+  ],
+  [
+   [
+    1700.0,
+    -5115.0
+   ],
+   [
+    1700.0,
+    -5935.0
+   ],
+   145
+  ],
+  [
+   [
+    1701.0,
+    -2160.0
+   ],
+   [
+    2041.0,
+    -2160.0
+   ],
+   135
+  ],
+  [
+   [
+    2819.0,
+    -2160.0
+   ],
+   [
+    3730.0,
+    -2160.0
+   ],
+   139
+  ],
+  [
+   [
+    -1702.0,
+    2480.0
+   ],
+   [
+    1702.0,
+    2480.0
+   ],
+   146
+  ],
+  [
+   [
+    -1702.0,
+    -4055.0
+   ],
+   [
+    1702.0,
+    -4055.0
+   ],
+   150
+  ],
+  [
+   [
+    1201.0,
+    -2160.0
+   ],
+   [
+    1664.0,
+    -2160.0
+   ],
+   122
+  ],
+  [
+   [
+    3242,
+    -2160
+   ],
+   [
+    3242,
+    3096
+   ],
+   141
+  ],
+  [
+   [
+    -3235,
+    -4445
+   ],
+   [
+    -3235,
+    3096
+   ],
+   148
+  ],
+  [
+   [
+    741,
+    4158
+   ],
+   [
+    3862,
+    4158
+   ],
+   136
+  ],
+  [
+   [
+    -741,
+    4158
+   ],
+   [
+    -3472,
+    4158
+   ],
+   136
+  ],
+  [
+   [
+    3231,
+    4158
+   ],
+   [
+    3231,
+    3850
+   ],
+   138
+  ],
+  [
+   [
+    -3231,
+    4158
+   ],
+   [
+    -3231,
+    3850
+   ],
+   138
+  ],
+  [
+   [
+    1392,
+    4625
+   ],
+   [
+    1392,
+    7203
+   ],
+   146
+  ],
+  [
+   [
+    741,
+    5070
+   ],
+   [
+    1392,
+    5070
+   ],
+   146
+  ],
+  [
+   [
+    1392,
+    6240
+   ],
+   [
+    3697,
+    6240
+   ],
+   143
+  ],
+  [
+   [
+    -741,
+    5070
+   ],
+   [
+    -1460,
+    5070
+   ],
+   146
+  ],
+  [
+   [
+    -1460,
+    4660
+   ],
+   [
+    -1460,
+    6980
+   ],
+   146
+  ],
+  [
+   [
+    -739,
+    5064
+   ],
+   [
+    -739,
+    7085
+   ],
+   146
+  ],
+  [
+   [
+    -3205,
+    -3875
+   ],
+   [
+    -6024,
+    -3875
+   ],
+   144
+  ],
+  [
+   [
+    -5493,
+    -3880
+   ],
+   [
+    -5493,
+    -4850
+   ],
+   143
+  ],
+  [
+   [
+    3540,
+    -2180
+   ],
+   [
+    7825,
+    -2180
+   ],
+   145
+  ],
+  [
+   [
+    3670,
+    -2182
+   ],
+   [
+    3670,
+    -2817
+   ],
+   136
+  ],
+  [
+   [
+    -3720.0,
+    -2130.0
+   ],
+   [
+    -6980.0,
+    -2130.0
+   ],
+   148
+  ],
+  [
+   [
+    -3720.0,
+    1100.0
+   ],
+   [
+    -6980.0,
+    1100.0
+   ],
+   148
+  ],
+  [
+   [
+    -4084.0,
+    -2205.0
+   ],
+   [
+    -4084.0,
+    1172.0
+   ],
+   146
+  ],
+  [
+   [
+    -6935.0,
+    -2205.0
+   ],
+   [
+    -6935.0,
+    1172.0
+   ],
+   146
+  ],
+  [
+   [
+    3985.0,
+    -2160.0
+   ],
+   [
+    3985.0,
+    -4770.0
+   ],
+   145.0
+  ],
+  [
+   [
+    3236.0,
+    2897.0
+   ],
+   [
+    4450.0,
+    2897.0
+   ],
+   148.0
+  ],
+  [
+   [
+    4450.0,
+    2972.0
+   ],
+   [
+    4450.0,
+    2583.0
+   ],
+   148.0
+  ],
+  [
+   [
+    -3229.0,
+    4151.0
+   ],
+   [
+    -3229.0,
+    4429.0
+   ],
+   143.0
+  ],
+  [
+   [
+    -2905.0,
+    4392.0
+   ],
+   [
+    -4756.0,
+    4392.0
+   ],
+   138.0
+  ],
+  [
+   [
+    -2802.0,
+    4394.0
+   ],
+   [
+    -2802.0,
+    7015.0
+   ],
+   133.0
+  ],
+  [
+   [
+    -2813.0,
+    6977.0
+   ],
+   [
+    -7784.0,
+    6977.0
+   ],
+   141.0
+  ],
+  [
+   [
+    -2881.0,
+    4392.0
+   ],
+   [
+    -2794.0,
+    4392.0
+   ],
+   140.0
+  ],
+  [
+   [
+    3228.0,
+    4155.0
+   ],
+   [
+    3228.0,
+    6243.0
+   ],
+   146.0
+  ],
+  [
+   [
+    3627.0,
+    6240.0
+   ],
+   [
+    5759.0,
+    6240.0
+   ],
+   139.0
+  ],
+  [
+   [
+    5733.0,
+    6242.0
+   ],
+   [
+    5733.0,
+    5414.0
+   ],
+   146.0
+  ],
+  [
+   [
+    5732.0,
+    5415.0
+   ],
+   [
+    6540.0,
+    5415.0
+   ],
+   145.0
+  ],
+  [
+   [
+    -2844.0,
+    5032.0
+   ],
+   [
+    -2256.0,
+    5032.0
+   ],
+   147.0
+  ],
+  [
+   [
+    -2256.0,
+    5032.0
+   ],
+   [
+    -2256.0,
+    5070.0
+   ],
+   142.0
+  ],
+  [
+   [
+    -2256.0,
+    5070.0
+   ],
+   [
+    -1458.0,
+    5070.0
+   ],
+   146.0
+  ]
+ ],
+ "fanBank": [
+  [
+   -1720.0,
+   -6380.0,
+   1299.0
+  ],
+  [
+   -1150.0,
+   -6380.0,
+   1299.0
+  ],
+  [
+   -580.0,
+   -6380.0,
+   1299.0
+  ],
+  [
+   -10.0,
+   -6380.0,
+   1299.0
+  ],
+  [
+   560.0,
+   -6380.0,
+   1299.0
+  ]
+ ],
+ "boards": [
+  {
+   "x": 1112.0,
+   "y": 4816.0,
+   "yaw": 29.0,
+   "name": "G1 정문",
+   "scale": 1.0
+  },
+  {
+   "x": -1206.0,
+   "y": 4560.0,
+   "yaw": 21.0,
+   "name": "G1 주차장 방향",
+   "scale": 0.88
+  },
+  {
+   "x": -336.0,
+   "y": 2197.0,
+   "yaw": 90.0,
+   "name": "A1 남측 광장",
+   "scale": 0.96
+  },
+  {
+   "x": 1465.0,
+   "y": 762.0,
+   "yaw": 33.0,
+   "name": "A1 동문",
+   "scale": 0.86
+  },
+  {
+   "x": -1465.0,
+   "y": 1465.0,
+   "yaw": -146.0,
+   "name": "A1 서문",
+   "scale": 0.86
+  },
+  {
+   "x": -3584.0,
+   "y": -1575.0,
+   "yaw": 5.0,
+   "name": "B1 조립동",
+   "scale": 0.96
+  },
+  {
+   "x": 3560.0,
+   "y": 1729.0,
+   "yaw": 180.0,
+   "name": "C1 기술사무동",
+   "scale": 0.85
+  },
+  {
+   "x": 1531.0,
+   "y": -3782.0,
+   "yaw": -65.0,
+   "name": "D1 물류동",
+   "scale": 0.91
+  },
+  {
+   "x": 2957.0,
+   "y": -1976.0,
+   "yaw": 24.0,
+   "name": "D2 물류센터",
+   "scale": 0.8
+  },
+  {
+   "x": 4674.0,
+   "y": 4445.0,
+   "yaw": 144.0,
+   "name": "R1 휴게공원",
+   "scale": 1.0
+  }
+ ],
+ "parking": {
+  "spaces": 34,
+  "parked": 22,
+  "accessible": true
+ },
+ "landscape": {
+  "trees": 116,
+  "planters": 30
+ },
+ "motions": {
+  "SK_Park_RollerCell_Y01": {
+   "label": "RollerCell",
+   "group": "B1",
+   "slots": [
+    "YardPaint",
+    "YardLamp",
+    "YardPrint"
+   ],
+   "bones": [
+    "root",
+    "south_pedestal",
+    "south_upper",
+    "south_forearm",
+    "south_wrist",
+    "south_jawL",
+    "south_jawR",
+    "south_part",
+    "south_part01",
+    "south_part02",
+    "south_part03",
+    "south_part04",
+    "south_part05",
+    "south_part06",
+    "south_part07",
+    "north_pedestal",
+    "north_upper",
+    "north_forearm",
+    "north_wrist",
+    "north_jawL",
+    "north_jawR",
+    "north_part",
+    "north_part01",
+    "north_part02",
+    "north_part03",
+    "north_part04",
+    "north_part05",
+    "north_part06",
+    "north_part07"
+   ],
+   "duration": 7.0,
+   "samples": 169,
+   "fps": 24,
+   "quads": 10606,
+   "boundsScale": 1.45,
+   "instances": [
+    {
+     "at": [
+      -4940.0,
+      -525.0,
+      0.0
+     ],
+     "yaw": 0.0,
+     "start": 0.0
+    },
+    {
+     "at": [
+      -6070.0,
+      -525.0,
+      0.0
+     ],
+     "yaw": 0.0,
+     "start": 2.461
+    }
+   ]
+  },
+  "SK_Park_CoolingFan_Y01": {
+   "label": "CoolingFan",
+   "group": "E1",
+   "slots": [
+    "YardPaint"
+   ],
+   "bones": [
+    "root",
+    "fan"
+   ],
+   "duration": 1.0,
+   "samples": 25,
+   "fps": 24,
+   "quads": 263,
+   "boundsScale": 1.79,
+   "instances": [
+    {
+     "at": [
+      -1720.0,
+      -6380.0,
+      1299.0
+     ],
+     "yaw": 0.0,
+     "start": 0.0
+    },
+    {
+     "at": [
+      -1150.0,
+      -6380.0,
+      1299.0
+     ],
+     "yaw": 0.0,
+     "start": 0.133
+    },
+    {
+     "at": [
+      -580.0,
+      -6380.0,
+      1299.0
+     ],
+     "yaw": 0.0,
+     "start": 0.266
+    },
+    {
+     "at": [
+      -10.0,
+      -6380.0,
+      1299.0
+     ],
+     "yaw": 0.0,
+     "start": 0.399
+    },
+    {
+     "at": [
+      560.0,
+      -6380.0,
+      1299.0
+     ],
+     "yaw": 0.0,
+     "start": 0.532
+    }
+   ]
+  }
+ },
+ "transport": {
+  "duration": 7.0,
+  "lanes": 4,
+  "robots": 4,
+  "hubs": 32,
+  "pitch": 216.0,
+  "pickup": 0.917,
+  "release": 4.361,
+  "lift": 83.0,
+  "maxGripErrorCm": 0.0,
+  "closed": true
+ },
+ "access": {
+  "East": {
+   "index": 1,
+   "caption": "A1  프레스동 동문",
+   "at": [
+    1232.0,
+    1100.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "range": 257.0,
+   "travel": 86.5,
+   "clearance": 72.5,
+   "backSwitch": 106.25,
+   "left": "SliderEastLeft",
+   "right": "SliderEastRight",
+   "rail": "SliderEastRail",
+   "duration": 1.04
+  },
+  "West": {
+   "index": 2,
+   "caption": "A1  프레스동 서문",
+   "at": [
+    -1232.0,
+    1100.0,
+    0.0
+   ],
+   "yaw": 180.0,
+   "range": 257.0,
+   "travel": 86.5,
+   "clearance": 72.5,
+   "backSwitch": 106.25,
+   "left": "SliderWestLeft",
+   "right": "SliderWestRight",
+   "rail": "SliderWestRail",
+   "duration": 1.04
+  },
+  "Shipping": {
+   "index": 3,
+   "caption": "D1  출하 물류동 동문",
+   "at": [
+    1231.0,
+    -2160.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "range": 257.0,
+   "travel": 67.0,
+   "clearance": 53.0,
+   "backSwitch": 93.25,
+   "left": "SliderShippingLeft",
+   "right": "SliderShippingRight",
+   "rail": "SliderShippingRail",
+   "duration": 1.04
+  },
+  "Assembly": {
+   "index": 4,
+   "caption": "B1  조립동 남쪽 입구",
+   "at": [
+    -3696.0,
+    1100.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "range": 257.0,
+   "travel": 110.0,
+   "clearance": 96.0,
+   "backSwitch": 72.25,
+   "left": "SliderAssemblyLeft",
+   "right": "SliderAssemblyRight",
+   "rail": "SliderAssemblyRail",
+   "duration": 1.17
+  },
+  "AssemblyNorth": {
+   "index": 5,
+   "caption": "B1  조립동 북쪽 입구",
+   "at": [
+    -3696.0,
+    -2160.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "range": 257.0,
+   "travel": 102.0,
+   "clearance": 88.0,
+   "backSwitch": 72.25,
+   "left": "SliderAssemblyNorthLeft",
+   "right": "SliderAssemblyNorthRight",
+   "rail": "SliderAssemblyNorthRail",
+   "duration": 1.17
+  },
+  "Office": {
+   "index": 6,
+   "caption": "C1  기술사무동 서문",
+   "at": [
+    3681.0,
+    1100.0,
+    0.0
+   ],
+   "yaw": 180.0,
+   "range": 257.0,
+   "travel": 118.0,
+   "clearance": 104.0,
+   "backSwitch": 91.25,
+   "left": "SliderOfficeLeft",
+   "right": "SliderOfficeRight",
+   "rail": "SliderOfficeRail",
+   "duration": 1.17
+  },
+  "OfficeSouth": {
+   "index": 7,
+   "caption": "C1  기술사무동 남문",
+   "at": [
+    4450.0,
+    2629.0,
+    0.0
+   ],
+   "yaw": 90.0,
+   "range": 257.0,
+   "travel": 105.0,
+   "clearance": 91.0,
+   "backSwitch": 91.25,
+   "left": "SliderOfficeSouthLeft",
+   "right": "SliderOfficeSouthRight",
+   "rail": "SliderOfficeSouthRail",
+   "duration": 1.17
+  },
+  "Distribution": {
+   "index": 8,
+   "caption": "D2  물류센터 출하실",
+   "at": [
+    3985.0,
+    -2786.0,
+    0.0
+   ],
+   "yaw": 90.0,
+   "range": 257.0,
+   "travel": 101.0,
+   "clearance": 87.0,
+   "backSwitch": 75.25,
+   "left": "SliderDistributionLeft",
+   "right": "SliderDistributionRight",
+   "rail": "SliderDistributionRail",
+   "duration": 1.17
+  },
+  "Gatehouse": {
+   "index": 9,
+   "caption": "G1  경비실",
+   "at": [
+    1126.0,
+    5558.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "range": 257.0,
+   "travel": 80.0,
+   "clearance": 66.0,
+   "backSwitch": 73.25,
+   "left": "SliderGatehouseLeft",
+   "right": "SliderGatehouseRight",
+   "rail": "SliderGatehouseRail",
+   "duration": 1.04
+  }
+ },
+ "portals": {
+  "Factory_Hall": "SM_Park_Hall_Y01",
+  "Dock_Bay": "SM_Park_Dock_Y01",
+  "Factory_Overhead": "SM_Park_Trim_Y01"
+ }
+}

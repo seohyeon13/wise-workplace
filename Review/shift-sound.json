@@ -1,0 +1,40 @@
+{
+ "version": "D",
+ "spans": {
+  "Heavy": [
+   170,
+   2360
+  ],
+  "Line": [
+   134,
+   1540
+  ],
+  "Bed": [
+   127,
+   874
+  ],
+  "Task": [
+   97,
+   951
+  ],
+  "Near": [
+   61,
+   619
+  ]
+ },
+ "sounds": 21,
+ "clips": {
+  "Press": 80,
+  "Runner": 158,
+  "Quality": 51,
+  "Dispatch": 157,
+  "Packing": 77,
+  "Line": 83,
+  "First": 77,
+  "Trace": 42,
+  "Feed": 180,
+  "Hydro": 81,
+  "Drive": 64
+ },
+ "total": 1050
+}

@@ -1,0 +1,101 @@
+{
+ "revision": "U03",
+ "meshes": {
+  "BenchDress1": {
+   "mesh": "SM_Flow_BenchDress1U03",
+   "slots": [
+    "FlowIron",
+    "FlowInk"
+   ],
+   "retiredFaces": 0,
+   "sign": "부품 조립"
+  },
+  "BenchDress3": {
+   "mesh": "SM_Flow_BenchDress3U03",
+   "slots": [
+    "FlowIron",
+    "FlowInk"
+   ],
+   "retiredFaces": 241,
+   "sign": "가이드 롤러 조립"
+  },
+  "Metrology": {
+   "mesh": "SM_Flow_MetrologyU03",
+   "slots": [
+    "FlowIron",
+    "FlowInk"
+   ],
+   "retiredFaces": 3
+  },
+  "Strip": {
+   "mesh": "SM_Flow_StripU03",
+   "slots": [
+    "FlowIron"
+   ],
+   "retiredFaces": 0,
+   "strip": {
+    "heightSquared": [
+     2.490221582645766e-06,
+     -0.00043562569888385056,
+     0.3046986804741702,
+     38.35557976079318,
+     -0.002793882902843393
+    ],
+    "arcErrorCm": 0.005332982481817794,
+    "inletCm": 190.11264464796335,
+    "bridgeCm": 92.0,
+    "bufferChordCm": 94.0,
+    "u": [
+     0.0,
+     0.04475889814660904,
+     0.09167610330784574,
+     0.14027177526595744,
+     0.19006672311336437,
+     0.24058045732214095,
+     0.2913344362948803,
+     0.3418481705036569,
+     0.39164311835106386,
+     0.4402387903091755,
+     0.4871559954704122,
+     0.5319148936170213,
+     0.5730292137632979,
+     0.6150071164394947,
+     0.6576564058344415,
+     0.7007848861369681,
+     0.7442010108460771,
+     0.7877138827709441,
+     0.8311300074800532,
+     0.8742584877825798,
+     0.9169077771775266,
+     0.9588856798537234,
+     1.0
+    ],
+    "extraAtRestCm": 25.0
+   }
+  },
+  "Crown": {
+   "mesh": "SM_LineRestCrownDU03P1",
+   "slots": [
+    "FlowIron",
+    "FlowInk"
+   ],
+   "retiredFaces": 0,
+   "paint": {
+    "Chalk": 9252,
+    "Apron": 5004
+   }
+  },
+  "Fixture": {
+   "mesh": "SM_LineRestFixtureDU03P1",
+   "slots": [
+    "FlowIron",
+    "FlowInk"
+   ],
+   "retiredFaces": 0,
+   "paint": {
+    "Chalk": 2700,
+    "Apron": 2388
+   }
+  }
+ }
+}

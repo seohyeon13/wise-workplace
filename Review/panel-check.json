@@ -1,0 +1,377 @@
+{
+  "camera": [
+    "x_cm",
+    "y_cm",
+    "z_cm",
+    "yaw",
+    "pitch",
+    "roll",
+    "fov_deg"
+  ],
+  "hud": [
+    "progress",
+    "mistakes",
+    "notice"
+  ],
+  "visible": [
+    "power_on",
+    "power_off",
+    "lock",
+    "tag"
+  ],
+  "control": {
+    "detail": {
+      "label": "detail",
+      "camera": [
+        -517.0,
+        -286.0,
+        136.0,
+        -176.634,
+        -9.173,
+        -0.0,
+        60.0
+      ],
+      "hud": [
+        0,
+        0,
+        0
+      ],
+      "visible": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "before": "panel0_detail.png",
+      "after": "panel4_detail.png"
+    },
+    "wrong": {
+      "label": "wrong",
+      "camera": [
+        -517.0,
+        -286.0,
+        136.0,
+        -176.634,
+        -9.173,
+        -0.0,
+        60.0
+      ],
+      "hud": [
+        0,
+        1,
+        2
+      ],
+      "visible": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "before": "panel0_wrong.png",
+      "after": "panel4_wrong.png"
+    },
+    "off": {
+      "label": "off",
+      "camera": [
+        -517.0,
+        -286.0,
+        136.0,
+        -176.634,
+        -9.173,
+        -0.0,
+        60.0
+      ],
+      "hud": [
+        1,
+        1,
+        0
+      ],
+      "visible": [
+        false,
+        true,
+        false,
+        false
+      ],
+      "before": "panel0_off.png",
+      "after": "panel4_off.png"
+    },
+    "lock": {
+      "label": "lock",
+      "camera": [
+        -517.0,
+        -286.0,
+        136.0,
+        -176.634,
+        -9.173,
+        -0.0,
+        60.0
+      ],
+      "hud": [
+        2,
+        1,
+        0
+      ],
+      "visible": [
+        false,
+        true,
+        true,
+        false
+      ],
+      "before": "panel0_lock.png",
+      "after": "panel4_lock.png"
+    },
+    "tag": {
+      "label": "tag",
+      "camera": [
+        -517.0,
+        -286.0,
+        136.0,
+        -176.634,
+        -9.173,
+        -0.0,
+        60.0
+      ],
+      "hud": [
+        3,
+        1,
+        0
+      ],
+      "visible": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "before": "panel0_tag.png",
+      "after": "panel4_tag.png"
+    },
+    "oblique": {
+      "label": "oblique",
+      "camera": [
+        -488.0,
+        -218.0,
+        151.0,
+        -141.271,
+        -10.073,
+        -0.0,
+        58.0
+      ],
+      "hud": [
+        3,
+        1,
+        0
+      ],
+      "visible": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "before": "panel0_oblique.png",
+      "after": "panel4_oblique.png"
+    },
+    "bay": {
+      "label": "bay",
+      "camera": [
+        -342.0,
+        -256.0,
+        161.0,
+        -155.212,
+        -3.068,
+        -0.0,
+        70.0
+      ],
+      "hud": [
+        3,
+        1,
+        0
+      ],
+      "visible": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "before": "panel0_bay.png",
+      "after": "panel4_bay.png"
+    },
+    "reset": {
+      "label": "reset",
+      "camera": [
+        -517.0,
+        -286.0,
+        136.0,
+        -176.634,
+        -9.173,
+        -0.0,
+        60.0
+      ],
+      "hud": [
+        0,
+        0,
+        0
+      ],
+      "visible": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "before": "panel0_reset.png",
+      "after": "panel4_reset.png"
+    }
+  },
+  "workshop": {
+    "screen": {
+      "label": "screen",
+      "camera": [
+        -506.0,
+        -330.0,
+        121.0,
+        -177.274,
+        -5.434,
+        -0.0,
+        45.0
+      ],
+      "hud": [
+        0,
+        0,
+        0
+      ],
+      "visible": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "before": "panelRow1_screen.png",
+      "after": "panelRow4_screen.png"
+    },
+    "screenOff": {
+      "label": "screenOff",
+      "camera": [
+        -506.0,
+        -330.0,
+        121.0,
+        -177.274,
+        -5.434,
+        -0.0,
+        45.0
+      ],
+      "hud": [
+        1,
+        0,
+        0
+      ],
+      "visible": [
+        false,
+        true,
+        false,
+        false
+      ],
+      "before": "panelRow1_screenOff.png",
+      "after": "panelRow4_screenOff.png"
+    },
+    "cp01": {
+      "label": "cp01",
+      "camera": [
+        -463.0,
+        -749.0,
+        146.0,
+        -151.172,
+        -10.014,
+        -0.0,
+        55.0
+      ],
+      "hud": [
+        0,
+        0,
+        0
+      ],
+      "visible": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "before": "panelRow1_cp01.png",
+      "after": "panelRow4_cp01.png"
+    },
+    "cp03": {
+      "label": "cp03",
+      "camera": [
+        -463.0,
+        276.0,
+        146.0,
+        -151.172,
+        -10.014,
+        -0.0,
+        55.0
+      ],
+      "hud": [
+        0,
+        0,
+        0
+      ],
+      "visible": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "before": "panelRow1_cp03.png",
+      "after": "panelRow4_cp03.png"
+    },
+    "cp04": {
+      "label": "cp04",
+      "camera": [
+        -463.0,
+        782.0,
+        146.0,
+        -151.172,
+        -10.014,
+        -0.0,
+        55.0
+      ],
+      "hud": [
+        0,
+        0,
+        0
+      ],
+      "visible": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "before": "panelRow1_cp04.png",
+      "after": "panelRow4_cp04.png"
+    },
+    "line": {
+      "label": "line",
+      "camera": [
+        -328.0,
+        998.0,
+        164.0,
+        -88.858,
+        -0.618,
+        -0.0,
+        90.0
+      ],
+      "hud": [
+        0,
+        0,
+        0
+      ],
+      "visible": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "before": "panelRow1_line.png",
+      "after": "panelRow4_line.png"
+    }
+  },
+  "matched_game_views": 10
+}

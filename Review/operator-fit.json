@@ -1,0 +1,231 @@
+{
+  "mesh": "SK_Operator07",
+  "frames": 1410,
+  "waistSamples": 1116889,
+  "overlaps": 0,
+  "minClearanceMm": 1.027,
+  "estimatedPointView": {
+    "indexPx": [
+      635.6,
+      402.8
+    ],
+    "thumbPx": [
+      651.3,
+      463.3
+    ],
+    "minVerticalSeparationPx": 60.41,
+    "wristAngleDeg": 15.59
+  },
+  "tracks": {
+    "Idle": {
+      "frames": 211,
+      "samples": 164938,
+      "overlaps": 0,
+      "minClearanceMm": 4.135,
+      "localFrame": 172
+    },
+    "LowIdle": {
+      "frames": 211,
+      "samples": 169741,
+      "overlaps": 0,
+      "minClearanceMm": 5.242,
+      "localFrame": 143
+    },
+    "Air": {
+      "frames": 31,
+      "samples": 24366,
+      "overlaps": 0,
+      "minClearanceMm": 3.674,
+      "localFrame": 18
+    },
+    "AirRun": {
+      "frames": 31,
+      "samples": 24798,
+      "overlaps": 0,
+      "minClearanceMm": 3.384,
+      "localFrame": 30
+    },
+    "AirRunRight": {
+      "frames": 31,
+      "samples": 24472,
+      "overlaps": 0,
+      "minClearanceMm": 2.242,
+      "localFrame": 9
+    },
+    "Land": {
+      "frames": 31,
+      "samples": 24215,
+      "overlaps": 0,
+      "minClearanceMm": 3.949,
+      "localFrame": 22
+    },
+    "TurnLeft": {
+      "frames": 31,
+      "samples": 24258,
+      "overlaps": 0,
+      "minClearanceMm": 3.292,
+      "localFrame": 22
+    },
+    "TurnRight": {
+      "frames": 31,
+      "samples": 24228,
+      "overlaps": 0,
+      "minClearanceMm": 4.812,
+      "localFrame": 7
+    },
+    "Walk": {
+      "frames": 31,
+      "samples": 24186,
+      "overlaps": 0,
+      "minClearanceMm": 3.415,
+      "localFrame": 25
+    },
+    "Run": {
+      "frames": 31,
+      "samples": 24230,
+      "overlaps": 0,
+      "minClearanceMm": 3.294,
+      "localFrame": 17
+    },
+    "LowWalk": {
+      "frames": 31,
+      "samples": 25148,
+      "overlaps": 0,
+      "minClearanceMm": 1.027,
+      "localFrame": 12
+    },
+    "Back": {
+      "frames": 31,
+      "samples": 24208,
+      "overlaps": 0,
+      "minClearanceMm": 2.672,
+      "localFrame": 23
+    },
+    "FastBack": {
+      "frames": 31,
+      "samples": 24233,
+      "overlaps": 0,
+      "minClearanceMm": 2.907,
+      "localFrame": 22
+    },
+    "LowBack": {
+      "frames": 31,
+      "samples": 25363,
+      "overlaps": 0,
+      "minClearanceMm": 2.378,
+      "localFrame": 2
+    },
+    "Left": {
+      "frames": 31,
+      "samples": 24271,
+      "overlaps": 0,
+      "minClearanceMm": 4.17,
+      "localFrame": 17
+    },
+    "Right": {
+      "frames": 31,
+      "samples": 24247,
+      "overlaps": 0,
+      "minClearanceMm": 3.443,
+      "localFrame": 6
+    },
+    "FastLeft": {
+      "frames": 31,
+      "samples": 24312,
+      "overlaps": 0,
+      "minClearanceMm": 3.756,
+      "localFrame": 15
+    },
+    "FastRight": {
+      "frames": 31,
+      "samples": 24256,
+      "overlaps": 0,
+      "minClearanceMm": 4.715,
+      "localFrame": 9
+    },
+    "LowLeft": {
+      "frames": 31,
+      "samples": 25306,
+      "overlaps": 0,
+      "minClearanceMm": 2.013,
+      "localFrame": 8
+    },
+    "LowRight": {
+      "frames": 31,
+      "samples": 25026,
+      "overlaps": 0,
+      "minClearanceMm": 4.221,
+      "localFrame": 20
+    },
+    "Wave": {
+      "frames": 55,
+      "samples": 42955,
+      "overlaps": 0,
+      "minClearanceMm": 3.462,
+      "localFrame": 17
+    },
+    "Point": {
+      "frames": 46,
+      "samples": 35973,
+      "overlaps": 0,
+      "minClearanceMm": 3.511,
+      "localFrame": 7
+    },
+    "Use": {
+      "frames": 34,
+      "samples": 26592,
+      "overlaps": 0,
+      "minClearanceMm": 4.451,
+      "localFrame": 30
+    },
+    "Lock": {
+      "frames": 40,
+      "samples": 31287,
+      "overlaps": 0,
+      "minClearanceMm": 4.349,
+      "localFrame": 35
+    },
+    "Tag": {
+      "frames": 40,
+      "samples": 31287,
+      "overlaps": 0,
+      "minClearanceMm": 4.349,
+      "localFrame": 35
+    },
+    "LowWave": {
+      "frames": 55,
+      "samples": 44250,
+      "overlaps": 0,
+      "minClearanceMm": 4.283,
+      "localFrame": 44
+    },
+    "LowPoint": {
+      "frames": 46,
+      "samples": 37017,
+      "overlaps": 0,
+      "minClearanceMm": 4.279,
+      "localFrame": 5
+    },
+    "LowUse": {
+      "frames": 34,
+      "samples": 27356,
+      "overlaps": 0,
+      "minClearanceMm": 4.238,
+      "localFrame": 30
+    },
+    "LowLock": {
+      "frames": 40,
+      "samples": 32185,
+      "overlaps": 0,
+      "minClearanceMm": 4.226,
+      "localFrame": 4
+    },
+    "LowTag": {
+      "frames": 40,
+      "samples": 32185,
+      "overlaps": 0,
+      "minClearanceMm": 4.226,
+      "localFrame": 4
+    }
+  }
+}

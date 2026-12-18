@@ -1,0 +1,104 @@
+[
+  {
+    "label": "주행만 측정",
+    "inner": {
+      "title": "Drive",
+      "n": 92,
+      "sec": "8.42",
+      "visible": 10.9,
+      "callbacks": 10.8,
+      "p95": 167,
+      "p99": 250,
+      "longest": 250,
+      "hitches": 38,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 327,
+      "decoded": 325,
+      "drop": 0,
+      "decodeMs": 19.38,
+      "qp": 18.36,
+      "mbps": 5.51,
+      "jitterMs": 91,
+      "packetsLost": 0,
+      "stalls": 3
+    },
+    "outer": {
+      "title": "OuterRoad",
+      "n": 72,
+      "sec": "7.70",
+      "visible": 9.2,
+      "callbacks": 9.2,
+      "p95": 150,
+      "p99": 200,
+      "longest": 200,
+      "hitches": 50,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 461,
+      "decoded": 461,
+      "drop": 0,
+      "decodeMs": 24.86,
+      "qp": 16.3,
+      "mbps": 6.08,
+      "jitterMs": 98,
+      "packetsLost": 0,
+      "stalls": 3
+    }
+  },
+  {
+    "label": "화면 캡처 포함",
+    "inner": {
+      "title": "Drive",
+      "n": 45,
+      "sec": "8.52",
+      "visible": 5.2,
+      "callbacks": 5.2,
+      "p95": 334,
+      "p99": 383,
+      "longest": 383,
+      "hitches": 39,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 231,
+      "decoded": 230,
+      "drop": 0,
+      "decodeMs": 36.97,
+      "qp": 12.58,
+      "mbps": 4.59,
+      "jitterMs": 78,
+      "packetsLost": 0,
+      "stalls": 3
+    },
+    "outer": {
+      "title": "OuterRoad",
+      "n": 44,
+      "sec": "7.78",
+      "visible": 5.5,
+      "callbacks": 5.5,
+      "p95": 267,
+      "p99": 333,
+      "longest": 333,
+      "hitches": 43,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 325,
+      "decoded": 325,
+      "drop": 0,
+      "decodeMs": 44.96,
+      "qp": 10.82,
+      "mbps": 5.32,
+      "jitterMs": 109,
+      "packetsLost": 0,
+      "stalls": 3
+    }
+  }
+]

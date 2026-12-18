@@ -1,0 +1,78 @@
+{
+  "build": "20261214-124946",
+  "cook_assets": [
+    "MI_Mill_Cast01_Blue",
+    "MI_Mill_Cast01_Box",
+    "MI_Mill_Cast01_Deep",
+    "MI_Mill_Cast01_Enamel",
+    "MI_Mill_Cast01_Frame",
+    "MI_Mill_Cast01_Joint",
+    "MI_Mill_Cast01_Nickel",
+    "MI_Mill_Cast01_Ochre",
+    "MI_Mill_Cast01_Paper",
+    "MI_Mill_Cast01_Signal",
+    "MI_Mill_Cast01_Steel",
+    "MI_Mill_Cast01_Strap",
+    "MI_Mill_Cast02_Blue",
+    "MI_Mill_Cast02_Box",
+    "MI_Mill_Cast02_Deep",
+    "MI_Mill_Cast02_Enamel",
+    "MI_Mill_Cast02_Frame",
+    "MI_Mill_Cast02_Joint",
+    "MI_Mill_Cast02_Nickel",
+    "MI_Mill_Cast02_Ochre",
+    "MI_Mill_Cast02_Paper",
+    "MI_Mill_Cast02_Signal",
+    "MI_Mill_Cast02_Steel",
+    "MI_Mill_Cast02_Strap",
+    "MI_Mill_Epoxy_Jade",
+    "MI_Mill_Epoxy_Lines",
+    "MI_Mill_Print_Type",
+    "M_SF_Cast01",
+    "M_SF_Cast02",
+    "M_SF_Epoxy",
+    "M_SF_Print",
+    "SM_Cast01",
+    "SM_Cast02",
+    "SM_PlateSet",
+    "T_Cast01_AO",
+    "T_Cast02_AO",
+    "T_Foundry",
+    "T_Fretting",
+    "T_Imprint"
+  ],
+  "tests": [
+    {
+      "log": "MillRun12.log",
+      "elapsed_from_hud_s": 27.389,
+      "frames_from_hud": 333,
+      "shutdown_s": 2.14,
+      "pso_wait_log_lines": 1,
+      "config": [
+        "r.PSOPrecache.GlobalShaders:0",
+        "r.PSOPrecaching:0",
+        "r.PSOPrecache.KeepInMemoryForActiveMaterials:1"
+      ],
+      "errors": [],
+      "from_hud_fps": 12.2,
+      "api": "D3D12",
+      "includes_loading": true
+    },
+    {
+      "log": "MillRun11.log",
+      "elapsed_from_hud_s": 26.897,
+      "frames_from_hud": 304,
+      "shutdown_s": 0.743,
+      "pso_wait_log_lines": 0,
+      "config": [
+        "r.PSOPrecache.GlobalShaders:0",
+        "r.PSOPrecaching:0",
+        "r.PSOPrecache.KeepInMemoryForActiveMaterials:1"
+      ],
+      "errors": [],
+      "from_hud_fps": 11.3,
+      "api": "D3D11",
+      "includes_loading": true
+    }
+  ]
+}

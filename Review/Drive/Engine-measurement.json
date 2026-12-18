@@ -1,0 +1,70 @@
+[
+  {
+    "build": "20261217-224720",
+    "profile": "HarborNative",
+    "within": {
+      "seconds": 20.24,
+      "frames": 353,
+      "mean": 17.4
+    },
+    "outside": {
+      "seconds": 44.84,
+      "frames": 625,
+      "mean": 13.9
+    },
+    "transition": 11.31,
+    "seated": true,
+    "exit": true
+  },
+  {
+    "build": "20261217-224720",
+    "profile": "HarborFrames",
+    "within": {
+      "seconds": 24.32,
+      "frames": 374,
+      "mean": 15.4
+    },
+    "outside": {
+      "seconds": 30.46,
+      "frames": 589,
+      "mean": 19.3
+    },
+    "transition": 4.54,
+    "seated": true,
+    "exit": true
+  },
+  {
+    "build": "20261217-224720",
+    "profile": "HarborWebPace",
+    "within": {
+      "seconds": 14.36,
+      "frames": 266,
+      "mean": 18.5
+    },
+    "outside": {
+      "seconds": 20.14,
+      "frames": 515,
+      "mean": 25.6
+    },
+    "transition": 7.03,
+    "seated": true,
+    "exit": true
+  },
+  {
+    "build": "20261217-224720",
+    "profile": "HarborWebArrival",
+    "within": {
+      "seconds": 16.29,
+      "frames": 252,
+      "mean": 15.5
+    },
+    "outside": {
+      "seconds": 18.29,
+      "frames": 398,
+      "mean": 21.8
+    },
+    "transition": 7.19,
+    "seated": true,
+    "exit": true
+  }
+]

@@ -1,0 +1,415 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102731">
+<title>공정별 작업 안내 · 세이프팩토리</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102731;--char:#18323d;--green:#006758;--sea:#78e8c6;--tone:#b7f8df;--accent:#efa522;--soft:#63737b;--line:#d6dfe0;--por:#eef3f2;--paper:white;--gutter:clamp(17px,2.25vw,40px);color-scheme:light}
+body{margin:0;background:var(--por);color:var(--ink);font-family:Pretendard,"Segoe UI","Malgun Gothic",system-ui,sans-serif;font-size:15px;line-height:1.52;word-break:keep-all;text-wrap:pretty;overflow-wrap:anywhere;letter-spacing:-.024em}
+button,input{font:inherit;color:inherit}button{text-align:inherit;cursor:pointer;border:0;letter-spacing:inherit;background:none;margin:0;padding:0}
+button:disabled{cursor:default;opacity:.36}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #1b8aff;outline-offset:3px}
+.mono,.code,kbd,.meta{font-family:Consolas,ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:.03em}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}
+.skip{position:fixed;top:-150px;left:15px;background:#fff;padding:10px;z-index:8}.skip:focus{top:8px}
+header{background:var(--ink);color:#fff;border-bottom:1px solid #2b4550}
+.mast{display:flex;align-items:center;gap:20px;max-width:1680px;margin:auto;padding:0 var(--gutter);min-height:65px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:.04em;font-size:17px;white-space:nowrap}
+.brand svg{width:31px;height:32px;stroke:none;fill:var(--accent)}
+.brand b{font-weight:850;color:var(--sea)}
+h1{font-size:16px;font-weight:580;border-left:1px solid #3d5662;padding-left:20px;color:#e5efef}
+.help{display:inline-flex;align-items:center;gap:7px;color:#e5f3f1;margin-left:auto;padding:9px 13px;border:1px solid #45606b;border-radius:8px;font-size:13px}
+.help:hover{background:#203f4e}.help svg{color:var(--sea)}
+nav{background:var(--paper);box-shadow:0 1px 0 #d0dbda}
+.sites{display:flex;align-items:stretch;gap:clamp(17px,2.4vw,56px);max-width:1680px;margin:auto;overflow:auto;padding:0 var(--gutter);scrollbar-width:thin}
+.sites button{display:flex;gap:8px;align-items:center;padding:17px 0 14px;font-size:15px;white-space:nowrap;border-bottom:3px solid transparent;font-weight:610;color:#586771}
+.sites .mono{color:#809197;font-size:13px}.sites button:hover{color:#123846}.sites button[aria-pressed=true]{color:var(--green);border-bottom-color:var(--green)}.sites [aria-pressed=true] .mono{color:inherit}
+.layout{max-width:1680px;margin:auto;padding:24px var(--gutter) 18px;display:grid;grid-template-columns:minmax(260px,23%) minmax(0,1fr);gap:clamp(19px,2vw,34px);align-items:start}
+.finder{border:1px solid var(--line);border-radius:13px;background:var(--paper);overflow:hidden;display:flex;flex-direction:column;height:calc(100dvh - 168px);min-height:476px;position:sticky;top:18px}
+.segment{display:grid;grid-template-columns:1fr 1fr;padding:4px;background:#edf2f2;border-radius:10px;margin:15px}
+.segment button{display:flex;gap:6px;align-items:center;justify-content:center;padding:8px 0;border-radius:7px;color:#556970;font-size:14px;font-weight:650}
+.num{font-size:12px;font-weight:600;opacity:.87}
+.segment button[aria-pressed=true]{background:var(--ink);color:white;box-shadow:0 2px 3px #00152516}.segment button[aria-pressed=true] .num{color:var(--sea)}
+.search{margin:0 15px;display:flex;align-items:center;gap:8px;border:1px solid #cdd9db;border-radius:8px;padding:0 10px;color:#5f7077}
+.search:focus-within{border-color:var(--green);box-shadow:0 0 0 2px #00887429}
+.search input{width:0;flex:1;border:0;background:none;height:41px;min-width:0;font-size:14px;color:var(--ink);outline:none}
+.search input::placeholder{color:#697a82}.search svg{width:17px}
+.results{display:flex;align-items:center;justify-content:space-between;margin:15px 17px 9px;font-size:13px;color:#53666e}
+.results button{color:var(--green);font-weight:640}.results svg{width:14px}
+.list{overflow:auto;min-height:0;overscroll-behavior:contain;scrollbar-color:#c4d2d4 transparent;scrollbar-width:thin;padding:0 7px 16px}
+.group{display:flex;gap:9px;align-items:center;color:#648087;font-size:12px;font-weight:720;padding:17px 10px 7px}
+.group:first-child{padding-top:7px}.group:after{content:"";height:1px;background:#e7eded;flex:1}
+.row{display:grid;grid-template-columns:57px minmax(0,1fr) 14px;width:100%;gap:7px;align-items:center;padding:13px 9px;border-radius:7px;line-height:1.36;font-weight:600;font-size:14px}
+.row .code{font-size:13px;font-weight:500;color:#566e78}
+.row svg{width:15px;opacity:0}.row:hover{background:#f2f6f5}
+.row[aria-current]{background:#dbf5eb;color:#005b4c}.row[aria-current] svg,.row:hover svg{opacity:1}.row[aria-current] .code{font-weight:700;color:#005b4c}
+.empty{padding:23px 10px;color:var(--soft);font-size:14px}.match{display:block;margin:0 8px 16px;padding:8px 11px;background:#e2f4ed;color:#005e51;font-size:14px;border-radius:6px;font-weight:650}.match:hover{background:#cceee1}.match svg{width:14px}
+#detail{min-width:0;scroll-margin:20px}
+.eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:#536770;font-weight:560}
+.eyebrow .code{background:#d0eae2;color:var(--green);font-size:13px;font-weight:bold;padding:3px 8px;border-radius:5px}
+.case .eyebrow .code{background:#fce9c5;color:#814308}
+.eyebrow svg{width:14px;height:14px;color:#779198}
+#headline{margin-bottom:18px;display:flex;gap:16px;align-items:center;justify-content:space-between;min-height:80px}
+.title-line{margin-top:8px;display:flex;gap:12px;align-items:center}
+h2{font-size:clamp(25px,2.02vw,34px);line-height:1.27;letter-spacing:-.046em;font-weight:750}
+.blurb{font-size:15px;margin-top:7px;color:#47606a}
+.paging{flex:none;display:flex;gap:7px;align-items:center}
+.paging .meta{color:#506774;font-size:13px;margin-right:6px}
+.round{border:1px solid #c6d3d5;border-radius:9px;background:white;display:inline-flex;align-items:center;justify-content:center;width:37px;height:37px}
+.round:hover{background:#dfede9}.round svg{width:17px}
+.reading{display:grid;grid-template-columns:minmax(0,1fr) clamp(226px,22vw,306px);gap:18px;align-items:start}
+.gallery,.steps,.info{min-width:0}
+.screen{background:#142833;position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden}
+.screen img{display:block;width:100%;height:100%;object-fit:contain}
+.expand{position:absolute;bottom:12px;right:12px;display:flex;align-items:center;gap:7px;color:#fff;background:#0c232bd9;border-radius:7px;padding:8px 10px;font-size:12px}
+.screen:hover .expand{background:#021317}
+figcaption{display:flex;align-items:start;gap:11px;margin:11px 1px 13px;color:#24424e;font-weight:640;min-height:24px}
+figcaption .meta{padding-top:2px;color:var(--green);font-size:13px;white-space:nowrap}
+.strip{display:flex;gap:10px}
+.still{flex:1;display:flex;min-width:0;flex-direction:column;gap:6px;font-size:13px;color:#49616a;font-weight:590}
+.still img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:7px;outline:1px solid #18393f22;outline-offset:-1px;filter:saturate(.85)}
+.still:hover img,.still[aria-pressed=true] img{outline:3px solid #007c68;outline-offset:-3px;filter:none}
+.still[aria-pressed=true]{color:#005c4f}
+.still span{display:block;width:100%;text-align:center;line-height:1.35}
+.steps,.info{border-radius:12px;border:1px solid var(--line);background:white;padding:19px}
+.steps h3,.info h3,dialog h3{display:flex;align-items:center;gap:8px;font-size:16px;line-height:1.47;font-weight:710}
+.steps svg,.info svg{color:var(--green)}
+.phases{padding:0;list-style:none;margin-top:14px;max-height:clamp(258px,31vw,472px);overflow:auto;scrollbar-width:thin}
+.phases li{position:relative;display:grid;grid-template-columns:22px 1fr;gap:7px;align-items:baseline;padding:7px 1px;font-size:14px;color:#38525e}
+.phases li+li{border-top:1px solid #f0f3f3}
+.phases .meta{font-size:12px;color:#637c85}
+.phases .on{color:#00594a;font-weight:680}.phases .on .meta{color:inherit}
+.case .phases li{display:block;padding:0}.case .phases li button{display:grid;grid-template-columns:22px 1fr;gap:7px;align-items:baseline;width:100%;padding:9px 2px}.case .phases button:hover span+span{text-decoration:underline;text-underline-offset:3px}.case .phases li button:focus-visible{outline-offset:-2px}
+.break{border-top:1px solid var(--line);margin-top:12px;padding-top:13px;font-size:13px;color:#486370}
+.break strong{display:block;color:#18323c;font-size:13px;margin:0 0 3px}
+.info{padding:16px 20px;margin-top:18px;display:flex;flex-wrap:wrap;gap:12px 25px;align-items:center}
+.route{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.route .sep{font-size:16px;color:#6d858e}
+.route kbd,dialog kbd{display:inline-block;padding:3px 8px;min-width:25px;background:#edf3f3;color:#173742;border-radius:5px;text-align:center;font-weight:bold;font-size:13px;border:1px solid #c9d7d7;border-bottom:2px solid #b0c4c5}
+#instructions{font-size:14px;line-height:1.62;color:#3d5660;max-width:100%}
+#related{margin:16px 1px 0;font-size:14px;display:flex;flex-wrap:wrap;gap:8px 18px;color:#4a6570;align-items:center}
+#related button{font-weight:620;color:var(--green);border-bottom:1px solid #a7c8c1}
+#related button:hover{color:#07332c;border-color:currentColor}
+footer{font-size:12px;display:flex;justify-content:space-between;gap:10px;color:#576c74;max-width:1680px;padding:0 var(--gutter) 22px;margin:auto}
+dialog{padding:25px;max-width:min(498px,93vw);border:none;border-radius:14px;color:var(--ink);box-shadow:0 15px 56px #0015183a}
+dialog::backdrop{background:#0d1e29ac;backdrop-filter:blur(3px)}dialog p{margin-top:10px;color:#344e58;font-size:15px}
+dialog h3{margin:19px 0 4px}dialog h2{font-size:22px}dialog .top{display:flex;align-items:center;justify-content:space-between}
+#zoom{background:#0b1c26;width:fit-content;max-width:96vw;max-height:96vh;color:#fff;padding:0;border-radius:10px}
+#zoom .top{padding:10px 14px;gap:16px}#zoom .round{color:#fff;border-color:#456372;background:#18353f}
+#zoom .top span{max-width:78vw;font-size:15px}
+#zoomPic{display:block;max-width:96vw;max-height:calc(94vh - 125px);width:1440px;height:auto;object-fit:contain}
+#zoomNav{display:flex;gap:15px;align-items:center;padding:11px 15px;justify-content:center}#zoomNav .meta{font-size:14px;color:var(--sea)}
+@media(min-width:1600px){.row{font-size:15px;padding:15px 12px}.phases li{font-size:15px;padding:10px 0}}
+@media(max-width:1190px){.reading{grid-template-columns:minmax(0,1fr)}.phases{display:grid;grid-template-columns:1fr 1fr;column-gap:20px;max-height:none}.layout{grid-template-columns:258px minmax(0,1fr)}.phases li+li{border:0}.steps{padding:15px 18px}.break{margin-top:9px}.paging .meta{display:none}.sites{gap:21px}}
+@media(max-width:800px){.layout{display:flex;flex-direction:column;padding-top:14px}.finder{position:static;width:100%;height:auto;min-height:0}.segment{margin:12px 12px 9px}.results{margin:7px 15px}.list{max-height:168px}.row{padding:11px 8px}.search{margin:0 12px}.results{font-size:12px}.group{padding-top:9px}.search input{font-size:16px;height:38px}
+ .mast{min-height:56px;gap:13px}.brand{font-size:14px;gap:7px}.brand svg{width:24px}h1{display:none}.help{font-size:13px}.sites button{font-size:14px;padding:12px 0 10px}.sites{gap:19px}.help svg{width:17px}#detail{width:100%}#headline{min-height:0;align-items:start;margin-bottom:16px;gap:6px}.paging{margin-top:3px}.paging .round{height:34px;width:34px}.reading{gap:14px}.strip{gap:6px}.info{padding:15px}.route{gap:5px}.blurb{font-size:14px}.eyebrow{font-size:12px}
+ .expand{padding:7px;bottom:8px;right:8px}.expand span{display:none}footer{flex-direction:column;gap:7px}.still span{font-size:12px}}
+@media(max-width:494px){.phases{grid-template-columns:1fr}.phases li{padding:6px 0}.phases li+li{border-top:1px solid #eef3f3}.paging{flex-direction:column}.paging .round{width:32px;height:32px}.eyebrow .code{font-size:12px}.info{gap:10px 14px}.still span{font-size:11px}.mast{gap:5px}.help{padding:7px 9px}.help svg{display:none}.brand{font-size:14px}.title-line{margin-top:5px}h2{font-size:24px}}
+@media(max-width:720px){
+ .sites{display:grid;grid-template-columns:50px repeat(3,1fr);gap:0 6px;padding:4px 12px}
+ .sites button{display:flex;justify-content:center;align-items:center;min-width:0;padding:8px 1px;font-size:13px;border-bottom:none;border-radius:6px}
+ .sites button:first-child{grid-row:1/3}
+ .sites [aria-pressed=true]{background:#ddf4ec}
+ .sites .mono{display:none}
+}
+@media(max-width:380px){
+ .sites{grid-template-columns:41px repeat(3,1fr);gap:0 3px;padding:4px 8px}
+ .sites button{font-size:12px;padding:9px 0}
+}
+@media print{header,nav,.finder,.paging,footer .mono,.skip,.expand{display:none}.layout{display:block;padding:0}.reading{grid-template-columns:68% 1fr}.phases{display:block}.steps{border:0;padding:0}.strip{gap:7px}body{background:#fff}}
+</style>
+</head>
+<body>
+<a class="skip" href="#detail">선택한 항목으로 이동</a>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+<symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="glass" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+<symbol id="frame" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M4 15v5h5M15 20h5v-5"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="listicon" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></symbol>
+<symbol id="loc" viewBox="0 0 24 24"><path d="M12 22c4-5 8-9 8-13A8 8 0 0 0 4 9c0 4 4 8 8 13Z"/><circle cx="12" cy="9" r="2.7"/></symbol>
+<symbol id="undo" viewBox="0 0 24 24"><path d="M3 4v6h6M3.5 10a9 9 0 1 1 1 7"/></symbol>
+</svg>
+<header><div class="mast">
+<div class="brand"><svg viewBox="0 0 32 31" aria-hidden="true"><path fill-rule="evenodd" d="M1 29V15l9-6v6l9-6v6l5-3 1-10h5l1 27ZM5 20h5v5H5Zm8 0h5v5h-5Zm8 0h5v5h-5Z"/></svg><span>SAFE <b>FACTORY</b></span></div>
+<h1>공정별 작업 안내</h1>
+<button id="about" class="help" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#loc"/></svg>게임에서 찾기</button>
+</div></header>
+<nav aria-label="사업장"><div class="sites" id="plants"></div></nav>
+<main class="layout">
+<aside class="finder" aria-label="작업 목록">
+<div class="segment" role="group" aria-label="보기 전환"><button id="jobs">작업 공정 <span class="num">50</span></button><button id="cases">사고 사례 <span class="num">24</span></button></div>
+<label class="search"><svg aria-hidden="true"><use href="#glass"/></svg><input type="search" autocomplete="off" placeholder="공정명, 작업자, 번호 검색" aria-label="현재 목록에서 검색" id="search"></label>
+<div class="results"><span id="result" role="status"></span><button id="reset" title="공장과 검색 조건 초기화"><svg aria-hidden="true"><use href="#undo"/></svg> 초기화</button></div>
+<div class="list" id="results"></div></aside>
+<article id="detail" tabindex="-1">
+<div id="headline"></div>
+<div class="reading"><div class="gallery">
+<figure><button type="button" class="screen" id="openphoto" aria-haspopup="dialog" aria-label="현재 장면 확대"><img id="photo" alt=""><span class="expand"><svg aria-hidden="true"><use href="#frame"/></svg><span>크게 보기</span></span></button>
+<figcaption aria-live="polite"><span class="meta" id="number"></span><span id="caption"></span></figcaption></figure>
+<div class="strip" id="strip" role="group" aria-label="다른 장면 보기"></div></div>
+<section class="steps" id="steps"></section></div>
+<section class="info" id="guide"></section>
+<div id="related"></div>
+</article>
+</main>
+<footer><span>세이프팩토리 게임에서 캡처한 장면입니다. 실제 작업에는 해당 사업장의 안전 절차를 따르세요.</span><span class="mono">SAFE FACTORY &nbsp;/&nbsp; 현장 안내</span></footer>
+<dialog id="how" aria-labelledby="howtitle">
+<div class="top"><h2 id="howtitle">게임에서 찾기</h2><button class="round" aria-label="도움말 닫기" id="closeHow"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+<p><b>Play-SafeFactory.cmd</b>를 실행한 뒤, 선택한 항목의 ‘게임에서 보기’에 표시된 키를 순서대로 누르세요.</p>
+<h3>평소 담당 업무 보기</h3>
+<p>자유 탐방에서 <kbd>T</kbd>로 관찰을 시작한 뒤 <kbd>J</kbd>로 목록을 엽니다. 구역 번호를 누르고 <kbd>↑</kbd> <kbd>↓</kbd>로 작업을 선택하세요. <kbd>E</kbd>는 관찰, <kbd>G</kbd>는 현장까지 길 안내입니다.</p>
+<h3>사고 재연과 예방 조치</h3>
+<p>메인 메뉴의 <kbd>3</kbd>에서 공장과 사례를 고르세요. 현장에 들어가 재연을 보고 사고 전으로 돌아오면 작업자에게 다가가 <kbd>E</kbd>로 말을 겁니다. <kbd>Q</kbd>로 포드와 대화할 수 있습니다. 새 사고 힌트를 받으면 1점이 차감됩니다.</p>
+<h3>이 안내서 사용법</h3>
+<p>작은 사진을 누르거나 <kbd>←</kbd> <kbd>→</kbd>로 장면을 바꿀 수 있습니다. 사고 재연 자막을 누르면 해당 장면이 열립니다. <kbd>Esc</kbd>로 확대 화면을 닫으세요. 사진은 인터넷에 연결하지 않아도 볼 수 있습니다.</p>
+</dialog>
+<dialog id="zoom" aria-labelledby="zoomName">
+<div class="top"><span id="zoomName"></span><button class="round" aria-label="확대 화면 닫기" id="closeZoom"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+<img id="zoomPic" alt="">
+<div id="zoomNav"><button class="round" id="zoomBack" aria-label="이전 장면"><svg aria-hidden="true"><use href="#prev"/></svg></button><span id="zoomCount" class="meta"></span><button class="round" id="zoomNext" aria-label="다음 장면"><svg aria-hidden="true"><use href="#next"/></svg></button></div></dialog>
+<noscript>작업 목록을 보려면 브라우저에서 자바스크립트를 사용하세요.</noscript>
+<script type="application/json" id="data">__DATA__</script>
+__PHOTOS__
+<script>
+'use strict';
+const $=x=>document.getElementById(x);
+const model=JSON.parse($('data').textContent);
+const all=[...model.jobs,...model.cases], get=id=>all.find(r=>r.id===id);
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const icon=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
+const plantName=id=>model.plants.find(p=>p.code===id).title;
+const segment=r=>r.story?'cases':'jobs';
+const group=r=>r.story?plantName(r.plant):r.section.replace(/^[A-F]\d\s+/,'');
+const fold=s=>s.toLowerCase().replace(/[\s\-·.]/g,'');
+const searchText=new Map(all.map(r=>[r.id,fold([r.plant,plantName(r.plant),r.id,r.title,r.group,r.area,r.job,r.role,r.incident,r.section,...(r.shots||[]).map(x=>x.name||x.label),...(r.targets||[]),...(r.props||[]),...(r.story||[]),...(r.marks||[]).map(x=>x[1])].join(' '))]));
+let choice='jobs',site='',active=null,view=0,visible=[];
+const num=i=>String(i).padStart(2,'0');
+const route=k=>k.map(x=>'<kbd>'+esc(x)+'</kbd>').join('<span class="sep" aria-hidden="true">→</span>');
+const round=(id,key,name)=>'<button class="round" id="'+id+'" aria-label="'+name+'" title="'+name+'">'+icon(key)+'</button>';
+const chip=r=>'<button data-ref="'+r.id+'"><span class="code">'+r.id+'</span> '+esc(r.title)+'</button>';
+$('plants').innerHTML='<button data-site="">전체</button>'+model.plants.map((p,i)=>'<button data-site="'+p.code+'"><span class="mono">'+num(i+1)+'</span>'+esc(p.title.replace(/ 공장$/,''))+'</button>').join('');
+function applyFilter(id) {
+ const terms=$('search').value.split(/\s+/).map(fold).filter(Boolean);
+ visible=model.plants.flatMap(p=>site&&site!==p.code?[]:model[choice].filter(r=>r.plant===p.code&&terms.every(q=>searchText.get(r.id).includes(q))));
+ const alternate=choice==='jobs'?'cases':'jobs';
+ const hits=terms.length?model[alternate].filter(r=>(!site||site===r.plant)&&terms.every(q=>searchText.get(r.id).includes(q))):[];
+ const item=visible.find(r=>r.id===id)||visible[0];
+ for(const b of $('plants').children)b.setAttribute('aria-pressed',b.dataset.site===site);
+ for(const m of ['jobs','cases'])$(m).setAttribute('aria-pressed',choice===m);
+ $('result').textContent=(site?plantName(site):'전체')+' · '+visible.length+(choice==='jobs'?'개 공정':'건');
+ $('reset').disabled=!site&&!$('search').value;
+ let last='';
+ $('results').innerHTML=visible.map(r=>{
+   const title=group(r);
+   const head=title!==last?'<div class="group">'+esc(title)+'</div>':'';
+   last=title;
+   return head+'<button class="row" data-ref="'+r.id+'"><span class="code">'+r.id+'</span><span>'+esc(r.title)+'</span>'+icon('next')+'</button>';
+ }).join('')||'<p class="empty">일치하는 항목이 없습니다. 검색어나 선택한 공장을 바꿔 보세요.</p>';
+ if(hits.length){
+   const link=document.createElement('button');
+   link.className='match';
+   link.innerHTML=(alternate==='cases'?'사고 사례':'작업 공정')+' 검색 결과 '+hits.length+'건 '+icon('next');
+   link.onclick=()=>{choice=alternate;applyFilter(hits[0].id);linkFilter();};
+   $('results').prepend(link);
+ }
+ $('detail').hidden=!item;
+ if(item)select(item,false);else active=null;
+}
+function refocusList() {
+ const pane=$('results');
+ const current=pane.querySelector('[aria-current]');
+ if(!current)return;
+ const b=current.getBoundingClientRect(), lim=pane.getBoundingClientRect();
+ if(b.top<lim.top+2||b.bottom>lim.bottom-2)pane.scrollTop+=b.top-lim.top-lim.height*.33;
+}
+function select(r,record=true) {
+ const index=visible.indexOf(r);
+ if(index<0)return;
+ active=r;
+ const isCase=!!r.story;
+ document.title=r.id+' '+r.title+' · 세이프팩토리';
+ if(record&&location.hash!=='#'+r.id)location.hash=r.id;
+ for(const button of $('results').querySelectorAll('.row')){
+  if(button.dataset.ref===r.id)button.setAttribute('aria-current','true');
+  else button.removeAttribute('aria-current');
+ }
+ refocusList();
+ $('detail').classList.toggle('case',isCase);
+ const crumbs=[plantName(r.plant),isCase?r.area:group(r),isCase?r.group:''].filter((s,i,x)=>s&&!x.slice(0,i).includes(s)&&!(i===1&&x[0].includes(s)));
+ $('headline').innerHTML='<div><div class="eyebrow"><span class="code">'+r.id+'</span>'+crumbs.map(esc).join(icon('next'))+'</div><div class="title-line"><h2>'+esc(r.title)+'</h2></div><p class="blurb">'+esc(isCase?r.incident:r.job)+'</p></div><div class="paging"><span class="meta">'+num(index+1)+' / '+num(visible.length)+'</span>'+round('back','prev','이전 항목')+round('forward','next','다음 항목')+'</div>';
+ for(const [id,delta] of [['back',-1],['forward',1]]){
+  $(id).disabled=visible.length<2;
+  $(id).onclick=()=>{select(visible[(index+delta+visible.length)%visible.length]);$(id).focus({preventScroll:true});};
+ }
+ const lines=isCase?r.story:r.marks.map(a=>a[1]);
+ const footer=isCase?'<div class="break"><strong>대화할 작업자</strong>'+esc(r.role.replace(/\s{2,}/g,' · '))+'</div>':'<div class="break"><strong>한 주기</strong>'+esc(r.period)+'초 후 다음 작업을 시작합니다.</div>';
+ $('steps').innerHTML='<h3>'+icon(isCase?'listicon':'clock')+(isCase?'사고 재연 자막':'작업자가 하는 일')+'</h3><ol class="phases" id="phases">'+lines.map((line,i)=>{
+   const detail='<span class="meta">'+num(i+1)+'</span><span>'+esc(line)+'</span>';
+   return '<li>'+(isCase?'<button data-line="'+i+'">'+detail+'</button>':detail)+'</li>';
+ }).join('')+'</ol>'+footer;
+ const way=isCase?r.path:[2,r.site==='Main'?1:2,'T','J',r.phase];
+ $('guide').innerHTML='<h3>'+icon('loc')+'게임에서 보기</h3><div class="route" aria-label="메인 메뉴에서 누를 키">'+route(way)+'</div><div id="instructions">'+(isCase?'연습 시작 후 <b>G</b>를 누르면 사고 현장으로 이동합니다.':'목록에서 <b class="code">'+r.id+'</b> 선택 후 <b>E</b>로 관찰하거나 <b>G</b>로 길을 찾으세요.')+'</div>';
+ $('related').innerHTML=isCase?'<span>'+(r.props.length?'현장에서 찾을 물건':'현장에서 찾을 위치')+'</span><span>'+esc((r.props.length?r.props:r.targets).join(' · '))+'</span><button data-work="'+r.plant+'">같은 공장의 작업 공정 보기 '+icon('next')+'</button>':'<span>같은 공장의 사고 사례</span>'+model.cases.filter(k=>k.plant===r.plant).map(chip).join('');
+ if(r.details){
+   $('related').insertAdjacentHTML('beforeend',r.details.map(d=>'<button data-ref="'+d.id+'" data-frame="'+d.frame+'">'+esc(d.name)+' 보기 '+icon('next')+'</button>').join(''));
+ }
+ const captions=isCase?r.story:r.shots.map(s=>s.label);
+ $('strip').innerHTML=captions.map((s,i)=>'<button class="still" data-index="'+i+'" title="'+esc(s)+'"><img alt=""><span>'+esc(isCase?'장면 '+(i+1):s)+'</span></button>').join('');
+ const paths=JSON.parse($('imgs-'+r.id).textContent);
+ Array.from($('strip').children).forEach((b,i)=>b.firstChild.src=paths[i]);
+ setScene(0,false);
+}
+function setScene(i,record=true){
+ const r=active;
+ if(!r)return;
+ const list=Array.from($('strip').children);
+ const n=list.length;
+ view=(i+n)%n;
+ list.forEach((b,k)=>b.setAttribute('aria-pressed',k===view));
+ let current=view;
+ if(!r.story) current=Math.max(0,r.marks.reduce((a,m,i)=>m[0]<=30*r.shots[view].t?i:a,-1));
+ const camera=r.shots?.[view];
+ const text=r.story?r.story[view]:camera.detail?camera.name+' · '+camera.detail:camera.label+' · '+r.marks[current][1];
+ const steps=Array.from($('phases').children);
+ steps.forEach((e,i)=>{
+   e.classList.toggle('on',i===current);
+   if(r.story)e.firstChild.setAttribute('aria-pressed',i===current);
+ });
+ const pane=$('phases'),stage=steps[current];
+ if(pane.scrollHeight>pane.clientHeight){
+  const here=stage.getBoundingClientRect(), box=pane.getBoundingClientRect();
+  if(here.bottom>box.bottom||here.top<box.top)pane.scrollTop+=here.top-box.top-30;
+ }
+ const src=list[view].firstChild.src;
+ $('caption').textContent=text;
+ $('number').textContent=$('zoomCount').textContent=num(view+1)+' / '+num(n);
+ $('photo').src=src;
+ $('photo').alt=r.title+' · '+text;
+ if($('zoom').open)zoomIn();
+ if(record)linkFilter();
+}
+function zoomIn(){
+ $('zoomPic').src=$('photo').src;
+ $('zoomName').textContent=$('zoomPic').alt=$('photo').alt;
+ if(!$('zoom').open)$('zoom').showModal();
+}
+function scrollDetail() {
+ if(matchMedia('(max-width:800px)').matches||$('detail').getBoundingClientRect().top<0)
+   $('detail').scrollIntoView({block:'start'});
+}
+function show(id,reset=false) {
+ const r=get(id);
+ if(!r)return;
+ if(reset||!visible.includes(r)){
+  choice=segment(r);
+  site=site&&site===r.plant?site:'';
+  $('search').value='';
+  applyFilter(id);
+ }
+ select(r);
+ scrollDetail();
+}
+function linkFilter(id) {
+ if(!active)return;
+ const hash='#'+active.id+(view>0?'/'+(view+1):'');
+ if(hash===location.hash)return;
+ try{ history.replaceState(null,'',hash); }
+ catch{ location.hash=hash; }
+}
+$('plants').onclick=e=>{
+ const b=e.target.closest('[data-site]');
+ if(!b)return;
+ site=b.dataset.site;
+ $('search').value='';
+ applyFilter(active?.id);
+ linkFilter();
+};
+for(const tab of ['jobs','cases'])$(tab).onclick=()=>{
+ if(choice===tab)return;
+ choice=tab;
+ $('search').value='';
+ applyFilter();
+ if(active)location.hash=active.id;
+};
+$('search').oninput=()=>{
+ const r=all.find(r=>fold(r.id)===fold($('search').value));
+ if(r){
+   if(site&&r.plant!==site)site='';
+   choice=segment(r);
+ }
+ applyFilter(r?.id||active?.id);
+ linkFilter();
+};
+$('search').addEventListener('keydown',e=>{
+ if(e.key!=='Enter'||e.isComposing)return;
+ if(!active){$('results').querySelector('.match')?.click();}
+ if(active){$('detail').focus({preventScroll:true});scrollDetail();}
+});
+$('reset').onclick=()=>{site='';$('search').value='';applyFilter();linkFilter();};
+for(const root of ['results','related'])$(root).onclick=e=>{
+ const work=e.target.closest('[data-work]');
+ if(work){
+   site=work.dataset.work;
+   choice='jobs';
+   $('search').value='';
+   applyFilter();
+   if(active)location.hash=active.id;
+   if (matchMedia('(max-width:800px)').matches)$('jobs').scrollIntoView({block:'start'});
+   else scrollDetail();
+   return;
+ }
+ const target=e.target.closest('[data-ref]');
+ if(target){
+   show(target.dataset.ref);
+   if(target.dataset.frame)setScene(Number(target.dataset.frame)-1);
+ }
+};
+$('steps').onclick=e=>{
+ const b=e.target.closest('[data-line]');
+ if(b)setScene(+b.dataset.line);
+};
+$('strip').onclick=e=>{
+ const b=e.target.closest('[data-index]');
+ if(b)setScene(+b.dataset.index);
+};
+$('about').onclick=()=>$('how').showModal();
+$('closeHow').onclick=()=>$('how').close();
+$('closeZoom').onclick=()=>$('zoom').close();
+$('openphoto').onclick=zoomIn;
+$('zoomNext').onclick=()=>setScene(view+1);
+$('zoomBack').onclick=()=>setScene(view-1);
+for(const box of [$('zoom'),$('how')])box.addEventListener('click',e=>{
+ const b=box.getBoundingClientRect();
+ if(e.target===box&&(e.clientY<b.top||e.clientY>b.bottom||e.clientX<b.left||e.clientX>b.right))box.close();
+});
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.isComposing||$('how').open||e.target===$('search')||!active)return;
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+  e.preventDefault();setScene(view+(e.key==='ArrowLeft'?-1:1));
+  if(e.target.closest?.('#strip'))$('strip').children[view].focus();
+  if(e.target.closest?.('[data-line]'))$('phases').children[view].firstChild.focus();
+ }
+});
+function locationChange(initial,hash=location.hash){
+ if(hash==='#detail'&&!initial)return;
+ const [id,frame]=hash.slice(1).toUpperCase().split('/');
+ const r=get(id);
+ const at=r&&Number.isInteger(+frame)&&+frame>0&&+frame<=(r.shots||r.story).length?+frame-1:0;
+ if(r&&active===r){
+   if(at!==view)setScene(at,false);
+   return;
+ }
+ if(!initial){$('zoom').close();$('how').close();}
+ choice=r?segment(r):'jobs';
+ if(!r||site!==r.plant)site='';
+ $('search').value='';
+ applyFilter(r?.id);
+ if(at)setScene(at,false);
+ if(!initial&&r)scrollDetail();
+}
+window.addEventListener('hashchange',()=>locationChange(false));
+locationChange(true);
+</script></body></html>

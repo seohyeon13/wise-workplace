@@ -1,0 +1,516 @@
+{
+ "pawn_radius": 34.0,
+ "checks": [
+  {
+   "sweep": "collector 451",
+   "origin": [
+    -252.0,
+    451.0
+   ],
+   "destination": [
+    -124.5,
+    451.0
+   ],
+   "result": [
+    -178.609,
+    451.0
+   ],
+   "clearance_cm": 54.109,
+   "expected": true,
+   "role": "Collector"
+  },
+  {
+   "sweep": "collector 531",
+   "origin": [
+    -252.0,
+    531.0
+   ],
+   "destination": [
+    -124.5,
+    531.0
+   ],
+   "result": [
+    -179.097,
+    531.0
+   ],
+   "clearance_cm": 54.597,
+   "expected": true,
+   "role": "Collector"
+  },
+  {
+   "sweep": "collector 611",
+   "origin": [
+    -252.0,
+    611.0
+   ],
+   "destination": [
+    -124.5,
+    611.0
+   ],
+   "result": [
+    -179.137,
+    611.0
+   ],
+   "clearance_cm": 54.637,
+   "expected": true,
+   "role": "Collector"
+  },
+  {
+   "sweep": "collector 691",
+   "origin": [
+    -252.0,
+    691.0
+   ],
+   "destination": [
+    -124.5,
+    691.0
+   ],
+   "result": [
+    -178.608,
+    691.0
+   ],
+   "clearance_cm": 54.108,
+   "expected": true,
+   "role": "Collector"
+  },
+  {
+   "sweep": "clear past lift",
+   "origin": [
+    -193.0,
+    377.0
+   ],
+   "destination": [
+    -193.0,
+    762.0
+   ],
+   "result": [
+    -193.0,
+    762.0
+   ],
+   "clearance_cm": 0.0,
+   "expected": false,
+   "role": "Collector"
+  },
+  {
+   "sweep": "operator approaches handler",
+   "origin": [
+    -199.849,
+    -198.012
+   ],
+   "destination": [
+    -307.849,
+    -198.012
+   ],
+   "result": [
+    -246.168,
+    -198.012
+   ],
+   "clearance_cm": 61.681,
+   "expected": true,
+   "role": "Runner"
+  },
+  {
+   "sweep": "maintenance observer",
+   "origin": [
+    -375.566,
+    -275.867
+   ],
+   "destination": [
+    -479.566,
+    -275.867
+   ],
+   "result": [
+    -421.138,
+    -275.867
+   ],
+   "clearance_cm": 58.428,
+   "expected": true,
+   "role": "Service"
+  },
+  {
+   "sweep": "old start released",
+   "origin": [
+    -199.849,
+    -198.012
+   ],
+   "destination": [
+    -307.849,
+    -198.012
+   ],
+   "result": [
+    -307.849,
+    -198.012
+   ],
+   "clearance_cm": 0.0,
+   "expected": false,
+   "role": "Runner"
+  },
+  {
+   "sweep": "handler in transit",
+   "origin": [
+    -324.93399999999997,
+    929.837
+   ],
+   "destination": [
+    -227.934,
+    929.837
+   ],
+   "result": [
+    -290.033,
+    929.837
+   ],
+   "clearance_cm": 62.099,
+   "expected": true,
+   "role": "Runner"
+  },
+  {
+   "sweep": "empty transit path",
+   "origin": [
+    -324.93399999999997,
+    929.837
+   ],
+   "destination": [
+    -227.934,
+    929.837
+   ],
+   "result": [
+    -227.934,
+    929.837
+   ],
+   "clearance_cm": 0.0,
+   "expected": false,
+   "role": "Runner"
+  }
+ ],
+ "crossings": [
+  {
+   "route": "corner",
+   "role": "Runner",
+   "rate": 17,
+   "walking": false,
+   "start": [
+    -209.5,
+    977.8,
+    90.15
+   ],
+   "initialTime": 59.5,
+   "frames": 34,
+   "minBeltGapCm": 82.786,
+   "maxLiftCm": 0.0,
+   "maxYieldCm": 54.196,
+   "airborneFrames": 0,
+   "maxCameraStepCm": 0.0,
+   "closestCameraCm": 329.585,
+   "maxPushPerFrameCm": 0.0,
+   "totalPushCm": 0.0
+  },
+  {
+   "route": "approach",
+   "role": "Runner",
+   "rate": 14,
+   "walking": false,
+   "start": [
+    -240.0,
+    978.0,
+    90.15
+   ],
+   "initialTime": 59.5,
+   "frames": 30,
+   "minBeltGapCm": 64.184,
+   "maxLiftCm": 0.0,
+   "maxYieldCm": 79.767,
+   "airborneFrames": 0,
+   "maxCameraStepCm": 0.0,
+   "closestCameraCm": 329.585,
+   "maxPushPerFrameCm": 0.0,
+   "totalPushCm": 0.0
+  },
+  {
+   "route": "dispatch",
+   "role": "Dispatch",
+   "rate": 30,
+   "walking": false,
+   "start": [
+    383.0,
+    91.0,
+    90.15
+   ],
+   "initialTime": 80.0,
+   "frames": 63,
+   "minBeltGapCm": 80.244,
+   "maxLiftCm": 0.0,
+   "maxYieldCm": 60.485,
+   "airborneFrames": 0,
+   "maxCameraStepCm": 0.0,
+   "closestCameraCm": 329.585,
+   "maxPushPerFrameCm": 0.0,
+   "totalPushCm": 0.0
+  },
+  {
+   "route": "north",
+   "role": "Runner",
+   "rate": 17,
+   "walking": false,
+   "start": [
+    -230.0,
+    478.0,
+    90.15
+   ],
+   "initialTime": 28.1,
+   "frames": 78,
+   "minBeltGapCm": 81.982,
+   "maxLiftCm": 0.0,
+   "maxYieldCm": 86.87,
+   "airborneFrames": 0,
+   "maxCameraStepCm": 0.0,
+   "closestCameraCm": 329.585,
+   "maxPushPerFrameCm": 0.0,
+   "totalPushCm": 0.0
+  },
+  {
+   "route": "bridge",
+   "role": "Runner",
+   "rate": 24,
+   "walking": false,
+   "start": [
+    71.0,
+    1012.0,
+    90.15
+   ],
+   "initialTime": 35.0,
+   "frames": 113,
+   "minBeltGapCm": 82.238,
+   "maxLiftCm": 0.0,
+   "maxYieldCm": 80.818,
+   "airborneFrames": 0,
+   "maxCameraStepCm": 0.0,
+   "closestCameraCm": 329.585,
+   "maxPushPerFrameCm": 0.0,
+   "totalPushCm": 0.0
+  },
+  {
+   "route": "south",
+   "role": "Dispatch",
+   "rate": 14,
+   "walking": false,
+   "start": [
+    361.0,
+    64.0,
+    90.15
+   ],
+   "initialTime": 79.0,
+   "frames": 64,
+   "minBeltGapCm": 80.933,
+   "maxLiftCm": 0.0,
+   "maxYieldCm": 82.927,
+   "airborneFrames": 0,
+   "maxCameraStepCm": 0.0,
+   "closestCameraCm": 329.585,
+   "maxPushPerFrameCm": 0.0,
+   "totalPushCm": 0.0
+  },
+  {
+   "route": "front",
+   "role": "Runner",
+   "rate": 30,
+   "walking": false,
+   "start": [
+    71.0,
+    1000.0,
+    90.15
+   ],
+   "initialTime": 35.2,
+   "frames": 138,
+   "minBeltGapCm": 79.675,
+   "maxLiftCm": 0.0,
+   "maxYieldCm": 72.792,
+   "airborneFrames": 0,
+   "maxCameraStepCm": 0.0,
+   "closestCameraCm": 329.585,
+   "maxPushPerFrameCm": 0.0,
+   "totalPushCm": 0.0
+  },
+  {
+   "route": "open",
+   "role": "Runner",
+   "rate": 17,
+   "walking": false,
+   "start": [
+    -346.0,
+    478.0,
+    90.15
+   ],
+   "initialTime": 28.1,
+   "frames": 78,
+   "minBeltGapCm": 119.54,
+   "maxLiftCm": 0.0,
+   "maxYieldCm": 0.0,
+   "airborneFrames": 0,
+   "maxCameraStepCm": 0.0,
+   "closestCameraCm": 329.585,
+   "maxPushPerFrameCm": 0.0,
+   "totalPushCm": 0.0
+  },
+  {
+   "route": "turn30",
+   "role": "Runner",
+   "rate": 30,
+   "walking": true,
+   "start": [
+    -328.0,
+    998.0,
+    90.15
+   ],
+   "initialTime": 32.9,
+   "frames": 104,
+   "minBeltGapCm": 83.005,
+   "maxLiftCm": 0.0,
+   "maxYieldCm": 58.901,
+   "airborneFrames": 0,
+   "maxCameraStepCm": 0.0,
+   "closestCameraCm": 75.074,
+   "maxPushPerFrameCm": 0.0,
+   "totalPushCm": 0.0,
+   "maxPathErrorCm": 0.0,
+   "travelCm": 216.695
+  },
+  {
+   "route": "turn17",
+   "role": "Runner",
+   "rate": 17,
+   "walking": true,
+   "start": [
+    -328.0,
+    998.0,
+    90.15
+   ],
+   "initialTime": 32.9,
+   "frames": 59,
+   "minBeltGapCm": 78.548,
+   "maxLiftCm": 0.0,
+   "maxYieldCm": 60.767,
+   "airborneFrames": 0,
+   "maxCameraStepCm": 0.0,
+   "closestCameraCm": 75.074,
+   "maxPushPerFrameCm": 0.0,
+   "totalPushCm": 0.0,
+   "maxPathErrorCm": 0.0,
+   "travelCm": 207.38
+  },
+  {
+   "route": "turn14",
+   "role": "Runner",
+   "rate": 14,
+   "walking": true,
+   "start": [
+    -328.0,
+    998.0,
+    90.15
+   ],
+   "initialTime": 32.9,
+   "frames": 48,
+   "minBeltGapCm": 79.079,
+   "maxLiftCm": 0.0,
+   "maxYieldCm": 60.006,
+   "airborneFrames": 0,
+   "maxCameraStepCm": 0.0,
+   "closestCameraCm": 75.074,
+   "maxPushPerFrameCm": 0.0,
+   "totalPushCm": 0.0,
+   "maxPathErrorCm": 0.0,
+   "travelCm": 200.9
+  },
+  {
+   "route": "late17",
+   "role": "Runner",
+   "rate": 17,
+   "walking": true,
+   "start": [
+    -328.0,
+    998.0,
+    90.15
+   ],
+   "initialTime": 33.15,
+   "frames": 59,
+   "minBeltGapCm": 69.681,
+   "maxLiftCm": 0.0,
+   "maxYieldCm": 70.829,
+   "airborneFrames": 0,
+   "maxCameraStepCm": 0.0,
+   "closestCameraCm": 75.074,
+   "maxPushPerFrameCm": 0.0,
+   "totalPushCm": 0.0,
+   "maxPathErrorCm": 0.0,
+   "travelCm": 207.38
+  },
+  {
+   "route": "late30",
+   "role": "Runner",
+   "rate": 30,
+   "walking": true,
+   "start": [
+    -328.0,
+    998.0,
+    90.15
+   ],
+   "initialTime": 33.16,
+   "frames": 104,
+   "minBeltGapCm": 72.256,
+   "maxLiftCm": 0.0,
+   "maxYieldCm": 68.318,
+   "airborneFrames": 0,
+   "maxCameraStepCm": 0.0,
+   "closestCameraCm": 75.074,
+   "maxPushPerFrameCm": 0.0,
+   "totalPushCm": 0.0,
+   "maxPathErrorCm": 0.0,
+   "travelCm": 216.695
+  },
+  {
+   "route": "late14",
+   "role": "Runner",
+   "rate": 14,
+   "walking": true,
+   "start": [
+    -328.0,
+    998.0,
+    90.15
+   ],
+   "initialTime": 33.33,
+   "frames": 48,
+   "minBeltGapCm": 73.876,
+   "maxLiftCm": 0.0,
+   "maxYieldCm": 77.5,
+   "airborneFrames": 0,
+   "maxCameraStepCm": 0.0,
+   "closestCameraCm": 75.074,
+   "maxPushPerFrameCm": 0.0,
+   "totalPushCm": 0.0,
+   "maxPathErrorCm": 0.0,
+   "travelCm": 200.9
+  },
+  {
+   "route": "last30",
+   "role": "Runner",
+   "rate": 30,
+   "walking": true,
+   "start": [
+    -328.0,
+    998.0,
+    90.15
+   ],
+   "initialTime": 33.55,
+   "frames": 104,
+   "minBeltGapCm": 79.243,
+   "maxLiftCm": 0.0,
+   "maxYieldCm": 80.296,
+   "airborneFrames": 0,
+   "maxCameraStepCm": 0.0,
+   "closestCameraCm": 75.074,
+   "maxPushPerFrameCm": 0.0,
+   "totalPushCm": 0.0,
+   "maxPathErrorCm": 0.0,
+   "travelCm": 216.695
+  }
+ ]
+}

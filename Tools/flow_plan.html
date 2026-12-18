@@ -1,0 +1,175 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>프레스 작업장 · 설비와 이동 경로</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--page:#0c1518;--surface:#101e22;--line:#304044;--text:#eef1ec;--dim:#a1b3b6;--mint:#80edc0;--warm:#ffcd6f}
+body{background:var(--page);color:var(--text);font:15px/1.6 'Malgun Gothic',sans-serif;margin:0;word-break:keep-all}
+main{max-width:1376px;margin:0 auto;padding:0 38px 36px}
+header,nav,.row,.help,.selector,footer{display:flex;justify-content:space-between;gap:14px;align-items:center}
+header{padding:23px 0;border-bottom:1px solid var(--line)}
+h1,h2,h3,p{margin:0}
+h1,h2{letter-spacing:-.055em;font-weight:650}
+h1{font-size:clamp(22px,3.1vw,36px)}h2{font-size:clamp(21px,2.35vw,30px)}
+small,.eyebrow{font:600 11px/1.5 'Segoe UI',sans-serif;text-transform:uppercase;letter-spacing:.18em;color:var(--mint)}
+a{color:var(--mint);text-decoration:none}a:hover{text-decoration:underline}
+header nav{font-size:14px}header nav a:first-child{color:var(--dim)}
+.grid{display:grid;grid-template-columns:clamp(336px,35.6%,465px) 1fr;gap:clamp(22px,3vw,48px);margin:24px 0 28px}
+.map{background:var(--surface);border:1px solid var(--line);padding:16px 16px 12px;border-radius:14px}
+.segment{display:flex;background:#081013;border-radius:8px;padding:4px;gap:2px}
+.segment button{font-size:13px;flex:1;border:0;padding:8px}
+button,select{color:var(--text);font:inherit;cursor:pointer;padding:.52em .75em;border:1px solid #38494d;background:transparent;border-radius:6px}
+button:hover{border-color:#80edc099;background:#162d2e}button[aria-pressed=true]{background:#25483e;color:var(--mint);border-color:#44836c}select{min-width:0;color:var(--text);font-size:14px;background:#15282c;padding:.6em .8em}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--warm);outline-offset:3px}
+#plan{width:100%;display:block;max-height:74vh;margin:8px auto 4px;font-size:49px;font-weight:bold;overflow:visible}
+#plan text{text-anchor:middle;dominant-baseline:central;font-family:'Segoe UI','Malgun Gothic',sans-serif;pointer-events:none}
+#plan g.item:hover rect{stroke:#fff;stroke-width:8}
+.legend{display:flex;flex-wrap:wrap;gap:5px 16px;margin-top:10px;padding-top:11px;border-top:1px solid var(--line);color:var(--dim);font-size:12px}
+.legend i{width:9px;height:9px;display:inline-block;margin-right:6px;border-radius:2px}
+.route{border-bottom:1px solid var(--line);padding:6px 0 20px}
+.route .row,.shot .row{margin-bottom:9px}.route .help{font-size:13px;color:var(--dim)}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin:14px 0 10px}
+.stats div{border-left:2px solid #37544f;padding-left:15px}.stats div:first-child{border-color:var(--mint)}
+.stats strong{display:block;font:600 clamp(22px,2.5vw,32px)/1.28 'Segoe UI',sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stats span{font-size:12px;color:var(--dim)}
+#routeHelp{color:var(--dim);font-size:13px;min-height:3.2em}
+.shot{padding:19px 0 0}.spot{position:relative;overflow:hidden;line-height:0;aspect-ratio:16/9;border-radius:9px;background:#0a1010;margin-top:11px}
+.spot img{width:100%;height:100%;display:block;position:absolute;inset:0;object-fit:contain}
+#after{clip-path:inset(0 0 0 var(--split))}
+#divider{position:absolute;top:0;bottom:0;left:var(--split);width:2px;background:#f1faf0;pointer-events:none}
+#divider::after{position:absolute;content:'‹ ›';top:50%;left:50%;transform:translate(-50%,-50%);padding:13px 6px 16px;white-space:nowrap;color:#173330;background:#e7f4e9;border-radius:18px;font-weight:bold;font-size:17px}
+.spot span{position:absolute;top:12px;z-index:1;font-size:12px;padding:5px 10px;line-height:1.45;border-radius:4px;background:#061013d9;pointer-events:none}
+#pre{left:12px}#post{right:12px;color:var(--mint)}
+input[type=range]{margin:0;position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:ew-resize;z-index:2}
+.spot:focus-within{outline:2px solid var(--warm);outline-offset:3px}
+.controls{display:flex;gap:6px;align-items:center;padding:10px 0}
+.controls button{padding:.36em .79em;font-size:13px}.controls a{margin-left:auto;font-size:13px}
+.help{color:var(--dim);font-size:13px}
+.selection{margin-top:15px;padding:14px 0 4px;border-top:1px solid var(--line)}
+#spots{display:flex;gap:8px;overflow-x:auto;padding:12px 3px 9px;scrollbar-color:#4b6865 #112022}
+#spots button{padding:4px;flex:0 0 132px;position:relative;text-align:left}
+#spots img{width:120px;height:67.5px;display:block;border-radius:3px}
+#spots b{position:absolute;top:7px;left:7px;background:#0a1518e0;padding:1px 5px;border-radius:4px;color:#fff;font:12px/1.6 'Segoe UI',sans-serif}
+#spots span{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:120px;margin-top:5px}
+footer{align-items:flex-start;color:var(--dim);font-size:12px;padding-top:18px;border-top:1px solid var(--line)}
+footer p{max-width:820px}footer nav{flex-shrink:0}
+@media(max-width:960px){main{padding:0 19px 24px}.grid{grid-template-columns:34% minmax(0,1fr);gap:20px}.map{padding:9px;align-self:start}.row{flex-wrap:wrap;gap:8px}.stats{gap:8px}.stats div{padding-left:9px}.segment button{font-size:12px}}
+@media(max-width:755px){main{padding:0 15px 20px}.grid{display:flex;flex-direction:column;margin:16px 0 24px}.map{width:100%;padding:12px}#plan{max-height:57vh}.route{padding-top:0}.controls{flex-wrap:wrap}.help,header,footer{flex-wrap:wrap}header{padding:13px 0}header nav{font-size:13px}.selection{margin-top:7px}.stats strong{font-size:21px}.stats div{padding-left:7px}.right{width:100%}h2{font-size:20px}}
+</style>
+<main>
+<header><div><small>SafeFactory　 /　 S01　 ·　 Factory floor</small><h1>프레스 작업장 배치도</h1></div>
+<nav><a href="sources.html">참고 사진 출처</a><a href="index.html">전체 비교 기록 ↗</a></nav></header>
+<div class="grid">
+<section class="map">
+<div class="segment" aria-label="배치 전환"><button id="old" aria-pressed="false">이전 배치</button><button id="new" aria-pressed="true">현재 배치</button></div>
+<svg id="plan" viewBox="-1340 -2125 2680 4260" role="img" aria-labelledby="planTitle"><title id="planTitle">24m × 40m 작업장의 설비 범위와 게임 내 검증 경로</title>
+<defs><pattern id="grid" patternUnits="userSpaceOnUse" width="200" height="200"><path d="M0 200V0H200" fill="none" stroke="#2e464a" stroke-width="3"/></pattern></defs>
+<rect x="-1190" y="-1990" width="2380" height="3980" fill="#14272b" stroke="#597070" stroke-width="10"/>
+<rect x="-1190" y="-1990" width="2380" height="3980" fill="url(#grid)"/>
+<g fill="#8faaaa" font-size="65"><text y="-2076">24 m</text><text x="-1272" transform="rotate(-90 -1272 0)">40 m</text>
+<text y="2076">입고 · 출하</text></g>
+<g id="lines"></g><g id="machines"></g><g id="path"></g><g id="focus"></g></svg>
+<div id="legend" class="legend"></div>
+</section>
+<div class="right"><section class="route">
+<div class="row"><div><small>Route test</small><h2 id="routeTitle"></h2></div><select aria-label="검증 경로 선택" id="routes"></select></div>
+<div class="stats"><div><strong id="dist"></strong><span>경로 길이</span></div><div><strong id="clear"></strong><span>중심선에서 최소 여유</span></div><div><strong id="probes"></strong><span>전체 구간 충돌 검사</span></div></div>
+<p id="routeHelp" aria-live="polite"></p></section>
+<section class="shot">
+<div class="row"><div><small id="viewNum"></small><h2 id="viewTitle"></h2></div><nav><button id="prev" aria-label="이전 사진">←</button><button id="next" aria-label="다음 사진">→</button></nav></div>
+<div class="spot" style="--split:35%" id="compare">
+<img id="before" alt="같은 구도의 이전 화면"><img id="after" alt="같은 구도의 현재 화면">
+<div id="divider"></div><span id="pre">변경 전</span><span id="post">현재</span>
+<input aria-label="변경 전 화면이 차지하는 비율" id="split" type="range" min="0" max="100" value="35"></div>
+<div class="controls"><button data-split="100">전</button><button data-split="50">반반</button><button data-split="0">후</button><a id="openPre" href="#">이전 원본 ↗</a><a id="openPost" href="#">현재 원본 ↗</a></div>
+<div class="help" id="caption"></div></section>
+<section class="selection"><div class="selector"><small>Fixed cameras</small><select id="cams" aria-label="촬영 위치 선택"></select></div>
+<div id="spots"></div></section></div></div>
+<footer><p id="note"></p><nav><a href="routes.json">거리 측정값</a><a href="ue-routes.json">UE 검사 결과</a></nav></footer>
+</main><script>
+'use strict';
+const d=/*LEVEL*/null;
+const $=id=>document.getElementById(id);
+const pal={press:'#94debd',input:'#eec57f',output:'#cd9670',bench:'#8dc4d9',stock:'#89a3bb',tool:'#789190',red:'#e7806d',rail:'#a38952',cart:'#e3a253',door:'#f5f8e6',small:'#879396'};
+const labels={press:'프레스 · 공급',bench:'조립 · 검사',input:'입고 소재',output:'가공 · 출하',tool:'금형 · 공구',stock:'적재',cart:'운반 장비'};
+let old=false,index=0;
+const pos=(p)=>p[0]+','+(-p[1]);
+function drawPlan(){
+ $('new').setAttribute('aria-pressed',String(!old));
+ $('old').setAttribute('aria-pressed',String(old));
+ $('lines').innerHTML=old?'':d.marks.map((a,i)=>'<path d="'+a+'" fill="'+(i?'#92a5a6':'#9f8a5a')+'" opacity=".75"/>').join('');
+ $('machines').innerHTML=(old?d.prior:d.today).map(([id,x,y,w,h,group,text,tip])=>{
+  const col=pal[group]||pal.small;
+  const x0=x+w/2,y0=y+h/2;
+  const title='<title>'+tip+'</title>';
+  const rect='<rect rx="'+Math.min(10,w*.14,h*.14)+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+col+'" stroke="#102125" stroke-width="3"/>';
+  let inlay='';
+  if(group==='press'&&text){
+    inlay='<rect x="'+(x+9)+'" y="'+(y+9)+'" width="'+(w-18)+'" height="'+(h-18)+'" rx="7" fill="none" stroke="#315f52" stroke-width="6"/>';
+  }
+  if(text)inlay+='<text fill="#112b2e" x="'+x0+'" y="'+y0+'">'+text+'</text>';
+  return '<g class="item">'+title+rect+inlay+'</g>';
+ }).join('');
+ const selected=$('routes').value,path=d.paths[selected],start=path.points[0],end=path.points[path.points.length-1];
+ const src=path.points.map(pos).join(' '),length=path.length_m||Math.hypot(end[0]-start[0],end[1]-start[1])/100;
+ const name=d.routeNames[selected];
+ $('routeTitle').textContent=old?'설비 재배치 전':name;
+ $('dist').textContent=old?'—':length.toFixed(2)+' m';
+ $('clear').textContent=old?'—':(path.min_clearance/100).toFixed(2)+' m';
+ $('probes').textContent=old?'—':d.sweeps+'회';
+ $('routeHelp').textContent=old?'이전 레벨의 설비 외곽을 표시합니다. 현재 배치로 전환하면 새 통로와 검증 경로를 볼 수 있습니다.':
+    (path.length_m?'시작점에서 목적지까지 5cm 격자 위에서 찾은 경로입니다. ':'노란 띠는 중심선 좌우로 '+(path.radius_cm/100).toFixed(2)+'m씩 확보한 직선 구간입니다. ')+
+    '35cm 반경의 구를 세 높이에서 움직여 통과 여부를 확인했습니다.';
+ $('path').innerHTML=old?'':'<polyline points="'+src+'" stroke="#f4d47c" stroke-opacity=".18" stroke-width="'+(path.radius_cm*2)+'" fill="none"/>'+
+    '<polyline points="'+src+'" fill="none" stroke="#ffe296" stroke-linejoin="round" stroke-width="15"/>'+
+    '<circle transform="translate('+pos(start)+')" r="30" fill="#112126" stroke="#ffe296" stroke-width="13"/>'+
+    '<circle transform="translate('+pos(end)+')" r="34" fill="#ffe296" stroke="#12282d" stroke-width="8"/>';
+ markCam();
+}
+function markCam(){
+ const {p,t}=d.views[index],a=Math.atan2(t[1]-p[1],t[0]-p[0])*180/Math.PI;
+ $('focus').innerHTML='<g transform="translate('+p.join(',')+') rotate('+a+')"><path d="M0,0L190,-136L190,136Z" fill="#82eac7" opacity=".21"/><path d="M-27,-31L54,0L-27,31L-12,0Z" stroke="#0d2429" stroke-width="7" fill="#9cffe1"/></g>';
+}
+function split(v){
+ const value=Number(v);$('split').value=value;$('compare').style.setProperty('--split',value+'%');
+ $('pre').hidden=value<22;$('post').hidden=value>78;$('divider').hidden=value===0||value===100;
+ document.querySelectorAll('[data-split]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.split)===value)));
+}
+function imageAt(i){
+ index=(i+d.views.length)%d.views.length;
+ const v=d.views[index];
+ $('cams').value=v.id;
+ $('viewNum').textContent='VIEW　'+String(index+1).padStart(2,'0')+' / '+d.views.length;
+ $('viewTitle').textContent=v.title;
+ $('before').src=$('openPre').href=v.before;$('after').src=$('openPost').href=v.after;
+ $('pre').textContent=v.stage?'세부 보강 전':'재배치 전';
+ $('caption').textContent='화면을 좌우로 드래그해 비교하세요. '+(v.stage?'왼쪽은 재배치 직후, 세부 보강 전 화면입니다.':'왼쪽은 이전 배치, 오른쪽은 현재 배치입니다.');
+ $('before').alt=v.title+' '+$('pre').textContent;$('after').alt=v.title+' 현재';
+ const group=$('spots');
+ [...group.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(index===j)));
+ const el=group.children[index];
+ if(el)group.scrollLeft=el.offsetLeft-group.children[0].offsetLeft-group.clientWidth/2+el.offsetWidth/2;
+ markCam();
+}
+$('legend').innerHTML=Object.entries(labels).map(([g,name])=>'<span><i style="background:'+pal[g]+'"></i>'+name+'</span>').join('')+'<span style="color:#ffdc86">● 경로</span><span style="color:#9cffe1">▶ 시점</span>';
+const routeOpts=Object.keys(d.routeNames);
+for(const [label,keys] of [['주요 통로',routeOpts.slice(0,5)],['시작점에서 이동',routeOpts.slice(5)]]){
+ const opt=document.createElement('optgroup');opt.label=label;
+ for(const k of keys)opt.append(new Option(d.routeNames[k],k));
+ $('routes').append(opt);
+}
+d.views.forEach((v,i)=>{
+  $('cams').append(new Option(v.title,v.id));
+  const b=document.createElement('button');b.title=v.title;
+  b.innerHTML='<img alt="" loading="lazy" src="'+v.after+'"><b>'+String(i+1).padStart(2,'0')+'</b><span>'+v.title+'</span>';
+  b.onclick=()=>imageAt(i);$('spots').append(b);
+});
+$('routes').onchange=()=>{old=false;drawPlan();imageAt(d.views.findIndex(v=>v.id===d.cameras[$('routes').value]));split(35);};
+$('cams').onchange=()=>imageAt($('cams').selectedIndex);
+$('old').onclick=()=>{old=true;drawPlan();split(100)};
+$('new').onclick=()=>{old=false;drawPlan();split(0)};
+$('prev').onclick=()=>imageAt(index-1);$('next').onclick=()=>imageAt(index+1);
+$('split').oninput=e=>split(e.target.value);
+document.querySelectorAll('[data-split]').forEach(b=>b.onclick=()=>split(b.dataset.split));
+$('note').textContent='기존 배치 54건 중 '+d.moved+'건을 조정하고 설비와 부속 '+d.count+'개 그룹을 추가했습니다. 평면도는 언리얼에서 읽은 외곽 범위를 보여 줍니다. 천장 설비와 일부 장식은 생략했습니다. 경로 검사는 게임 속 이동을 위한 것이며 실제 공장 안전 인증과 무관합니다.';
+$('routes').value='press_walk';drawPlan();imageAt(0);split(35);
+</script></html>

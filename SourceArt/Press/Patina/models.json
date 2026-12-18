@@ -1,0 +1,58 @@
+{
+ "SM_press_0": {
+  "name": "SM_Cast02",
+  "bounds": [
+   [
+    -126.0,
+    -80.5,
+    -0.05
+   ],
+   [
+    92.0,
+    108.179,
+    280.06
+   ]
+  ],
+  "new_slots": [
+   "TrimJoint",
+   "TrimEnamel",
+   "TrimNickel",
+   "TrimOchre",
+   "TrimFrame",
+   "TrimPaper",
+   "TrimPipe",
+   "TrimSteel",
+   "TrimStrap",
+   "TrimBlue",
+   "TrimDeep"
+  ]
+ },
+ "SM_press_14": {
+  "name": "SM_Cast01FrameD",
+  "bounds": [
+   [
+    -126.0,
+    -80.5,
+    -0.05
+   ],
+   [
+    78.0,
+    64.5,
+    280.06
+   ]
+  ],
+  "new_slots": [
+   "TrimJoint",
+   "TrimEnamel",
+   "TrimNickel",
+   "TrimOchre",
+   "TrimFrame",
+   "TrimPaper",
+   "TrimPipe",
+   "TrimSteel",
+   "TrimStrap",
+   "TrimBlue",
+   "TrimDeep"
+  ]
+ }
+}

@@ -1,0 +1,98 @@
+{
+  "build": "20261215-164057",
+  "adapter": "Intel(R) Iris(R) Xe Graphics",
+  "rates": [
+    52.2,
+    45.2,
+    44.1
+  ],
+  "medianFps": 45.2,
+  "minFps": 44.1,
+  "maxFps": 52.2,
+  "runs": [
+    {
+      "build": "20261215-164057",
+      "log": "Operator-20261215-164057-Launcher-1.log",
+      "api": "D3D11",
+      "adapter": "Intel(R) Iris(R) Xe Graphics",
+      "window": [
+        1280,
+        720
+      ],
+      "scope": "Timed after 65 warm-up frames. Walk, wave, first person and idle in a single run. 60 fps cap, sound on. No capture or simulated clock.",
+      "frames": 850,
+      "elapsedSeconds": 16.274,
+      "fps": 52.2,
+      "markers": [
+        {
+          "utc": "2026-12-15T08:31:00.67",
+          "frame": 65
+        },
+        {
+          "utc": "2026-12-15T08:31:04.146",
+          "frame": 224
+        },
+        {
+          "utc": "2026-12-15T08:31:16.944",
+          "frame": 915
+        }
+      ]
+    },
+    {
+      "build": "20261215-164057",
+      "log": "Operator-20261215-164057-Launcher-2.log",
+      "api": "D3D11",
+      "adapter": "Intel(R) Iris(R) Xe Graphics",
+      "window": [
+        1280,
+        720
+      ],
+      "scope": "Timed after 65 warm-up frames. Walk, wave, first person and idle in a single run. 60 fps cap, sound on. No capture or simulated clock.",
+      "frames": 725,
+      "elapsedSeconds": 16.055,
+      "fps": 45.2,
+      "markers": [
+        {
+          "utc": "2026-12-15T08:31:30.385",
+          "frame": 65
+        },
+        {
+          "utc": "2026-12-15T08:31:34.713",
+          "frame": 224
+        },
+        {
+          "utc": "2026-12-15T08:31:46.44",
+          "frame": 790
+        }
+      ]
+    },
+    {
+      "build": "20261215-164057",
+      "log": "Operator-20261215-164057-Launcher.log",
+      "api": "D3D11",
+      "adapter": "Intel(R) Iris(R) Xe Graphics",
+      "window": [
+        1280,
+        720
+      ],
+      "scope": "Timed after 65 warm-up frames. Walk, wave, first person and idle in a single run. 60 fps cap, sound on. No capture or simulated clock.",
+      "frames": 729,
+      "elapsedSeconds": 16.533,
+      "fps": 44.1,
+      "markers": [
+        {
+          "utc": "2026-12-15T08:32:04.481",
+          "frame": 65
+        },
+        {
+          "utc": "2026-12-15T08:32:07.902",
+          "frame": 224
+        },
+        {
+          "utc": "2026-12-15T08:32:21.014",
+          "frame": 794
+        }
+      ]
+    }
+  ]
+}

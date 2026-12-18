@@ -1,0 +1,104 @@
+[
+  {
+    "id": "accident",
+    "file": "accident_cases.py",
+    "name": "국내재해사례",
+    "sub": "국내재해사례 게시판 정보 조회서비스",
+    "stat": "1,468건",
+    "unit": "제조업 사례",
+    "why": "24개 장면의 출발점",
+    "text": "제조업 사례에서 작업 상황과 사고 유형을 검토해 24건을 골랐습니다. 각 장면은 실제 게시번호와 연결되고, 공장 배치와 작업 시간은 교육에 맞게 구성했습니다.",
+    "raw": "제조업 1,468건과 건설업 4,216건을 12월 1일 다시 수집했습니다. 게임에는 제조업 사례를 사용합니다.",
+    "base": "https://apis.data.go.kr/B552468/disaster_api02/getdisaster_api02",
+    "input": "business: 제조업  ·  callApiId: 1060",
+    "output": "JSON  ·  게시번호, 제목, 사고 개요",
+    "url": "https://www.data.go.kr/data/15121001/openapi.do",
+    "check": [
+      "1060",
+      "business"
+    ],
+    "direct": true
+  },
+  {
+    "id": "law",
+    "file": "law.py",
+    "name": "국가법령정보",
+    "sub": "국가법령정보 공동활용 · 법령 및 행정규칙 조회",
+    "stat": "4건 + 1건",
+    "unit": "법령과 고시",
+    "why": "왜 이 조치가 필요한가",
+    "text": "산업안전보건법과 시행령, 시행규칙, 안전보건기준에 관한 규칙을 수집했습니다. 보고서의 조치 근거에서 관련 조문을 찾아 원문을 열 수 있습니다.",
+    "raw": "안전보건교육규정 고시와 별표도 수집했습니다. 법령명으로 먼저 검색한 뒤 일련번호로 본문을 조회합니다.",
+    "base": "https://www.law.go.kr/DRF/lawSearch.do",
+    "second": "https://www.law.go.kr/DRF/lawService.do",
+    "input": "target: law / admrul  ·  query → MST / ID",
+    "output": "JSON  ·  법령 기본정보, 조문, 별표",
+    "url": "https://open.law.go.kr/LSO/openApi/guideResult.do?htmlName=lsNwInfoGuide",
+    "check": [
+      "lawService.do",
+      "admrul",
+      "MST"
+    ],
+    "direct": true
+  },
+  {
+    "id": "sif",
+    "file": "sif.py",
+    "name": "SIF 아카이브",
+    "sub": "사망사고 고위험요인(SIF) 아카이브 조회서비스",
+    "stat": "1,649건",
+    "unit": "중복 제거 후",
+    "why": "고위험 사고의 공통점",
+    "text": "프레스, 개구부, 지게차 등 35개 검색어를 업종 구분 2개에 적용했습니다. 업종명과 재해 개요, 재해 요인이 같은 항목을 한 건으로 정리했습니다.",
+    "raw": "위험 유형을 검토할 때 참고하는 자료입니다. 게임의 중대 위험 여부와 이수 조건은 교재와 채점 규칙에 저장합니다.",
+    "base": "https://apis.data.go.kr/B552468/sifArchive/view",
+    "input": "disasterOverview: 프레스  ·  cateSeCd: 1 / 2  ·  callApiId: 1170",
+    "output": "JSON  ·  업종명, 재해 개요, 재해 요인",
+    "url": "https://www.data.go.kr/data/15161362/openapi.do",
+    "check": [
+      "1170",
+      "disasterFactor",
+      "disasterOverview"
+    ]
+  },
+  {
+    "id": "media",
+    "file": "media.py",
+    "name": "안전보건자료 링크",
+    "sub": "안전보건자료 링크 서비스",
+    "stat": "7,922건",
+    "unit": "한국어 자료 링크",
+    "why": "교육 자료의 원문으로",
+    "text": "한국어 교육 자료를 찾아 제목과 원문 주소를 모았습니다. 개별 자료의 이용 조건을 따르기 위해 원본 파일 대신 링크를 보관하는 방식입니다.",
+    "raw": "자료의 제작 형태, 업종, 재해 유형에 따라 후속 학습에 참고할 자료를 찾을 수 있습니다.",
+    "base": "https://apis.data.go.kr/B552468/selectMediaList01/getselectMediaList01",
+    "input": "ctgr04_kr: Y  ·  callApiId: 1030",
+    "output": "JSON  ·  자료 정보, 원문 링크",
+    "url": "https://www.data.go.kr/data/15139398/openapi.do",
+    "check": [
+      "1030",
+      "ctgr04_kr"
+    ]
+  },
+  {
+    "id": "msds",
+    "file": "msds.py",
+    "name": "물질안전보건자료",
+    "sub": "물질안전보건자료(MSDS) 조회 서비스",
+    "stat": "3종 × 16항목",
+    "unit": "화학물질별 자료",
+    "why": "화학물질별 위험 정보",
+    "text": "톨루엔, 아세톤, 황산의 한글 이름을 검색하고 정확히 일치하는 물질의 식별자를 골랐습니다. 각 식별자로 상세 항목 16개를 조회했습니다.",
+    "raw": "물질별 정보를 비교하기 위한 참고 자료입니다. 원본 수집기는 XML에서 항목을 추출해 물질별로 저장합니다.",
+    "base": "https://apis.data.go.kr/B552468/msdschem1",
+    "second": "getChemList001 → getChemDetail011 … getChemDetail161",
+    "input": "searchWrd: 톨루엔  ·  searchCnd: 0  →  chemId",
+    "output": "XML  ·  물질 기본정보와 상세 항목",
+    "url": "https://www.data.go.kr/data/15157612/openapi.do",
+    "check": [
+      "getChemList001",
+      "chemId",
+      "searchWrd"
+    ]
+  }
+]

@@ -1,0 +1,348 @@
+{
+ "version": "D",
+ "units": {
+  "Reel": {
+   "mesh": "SM_LineRestReelD",
+   "source": "SM_Flow_Reel",
+   "slots": [
+    "FlowIron",
+    "FlowInk"
+   ],
+   "bounds": [
+    [
+     -90.5,
+     -1070.0,
+     0.0
+    ],
+    [
+     64.5,
+     -904.5,
+     173.78900146484375
+    ]
+   ],
+   "fixed": 3452,
+   "replaced": 0,
+   "groups": {
+    "holdDown": 90,
+    "mandrel": 4388
+   },
+   "origin": [
+    -13.0,
+    -987.0,
+    0.0
+   ],
+   "shift": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "Leveler": {
+   "mesh": "SM_LineRestLevelerD",
+   "source": "SM_Flow_Leveler",
+   "slots": [
+    "FlowIron",
+    "FlowInk"
+   ],
+   "bounds": [
+    [
+     -117.69499969482422,
+     -808.719970703125,
+     0.0
+    ],
+    [
+     17.5,
+     -697.280029296875,
+     174.0
+    ]
+   ],
+   "fixed": 5993,
+   "replaced": 0,
+   "groups": {
+    "nip0_110": 96,
+    "nip0_123": 96,
+    "nip1_110": 96,
+    "nip1_123": 96,
+    "nip2_110": 96,
+    "nip2_123": 96,
+    "nip3_110": 96,
+    "nip3_123": 96,
+    "nip4_110": 96,
+    "nip4_123": 96,
+    "nip5_110": 96,
+    "nip5_123": 96,
+    "nip6_110": 96,
+    "nip6_123": 96
+   },
+   "origin": [
+    -50.0,
+    -753.0,
+    0.0
+   ],
+   "shift": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "Crown": {
+   "mesh": "SM_LineRestCrownD",
+   "source": "SM_Flow_Crown",
+   "slots": [
+    "FlowIron",
+    "FlowInk"
+   ],
+   "bounds": [
+    [
+     -137.9550018310547,
+     -595.0,
+     0.0
+    ],
+    [
+     84.58999633789062,
+     -318.3599853515625,
+     396.25
+    ]
+   ],
+   "fixed": 19543,
+   "replaced": 0,
+   "groups": {
+    "feedLower": 60,
+    "feedUpper": 60,
+    "slide05": 940
+   },
+   "origin": [
+    -27.0,
+    -457.0,
+    0.0
+   ],
+   "shift": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "Transfer": {
+   "mesh": "SM_LineRestTransferD",
+   "source": "SM_Flow_Transfer",
+   "slots": [
+    "FlowIron",
+    "FlowInk"
+   ],
+   "bounds": [
+    [
+     -92.69999694824219,
+     -355.50299072265625,
+     0.0
+    ],
+    [
+     4.0,
+     -85.5,
+     117.03900146484375
+    ]
+   ],
+   "fixed": 2065,
+   "replaced": 480,
+   "groups": {
+    "beltEnd0": 54,
+    "beltEnd1": 54,
+    "slope0": 36,
+    "slope1": 36,
+    "slope2": 36,
+    "slope3": 36,
+    "slope4": 36,
+    "slope5": 36,
+    "slope6": 36,
+    "slope7": 36,
+    "slope8": 36,
+    "slope9": 36
+   },
+   "origin": [
+    -44.0,
+    -221.0,
+    0.0
+   ],
+   "shift": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "Fixture": {
+   "mesh": "SM_LineRestFixtureD",
+   "source": "SM_Flow_Fixture",
+   "slots": [
+    "FlowIron",
+    "FlowInk"
+   ],
+   "bounds": [
+    [
+     -117.0,
+     400.92498779296875,
+     0.0
+    ],
+    [
+     55.92300033569336,
+     650.5,
+     336.5
+    ]
+   ],
+   "fixed": 12870,
+   "replaced": 0,
+   "groups": {
+    "rod06": 72,
+    "slide06": 773
+   },
+   "origin": [
+    -31.0,
+    526.0,
+    0.0
+   ],
+   "shift": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "Packing": {
+   "mesh": "SM_LineRestPackingD",
+   "source": "SM_Flow_Packing",
+   "slots": [
+    "FlowIron",
+    "FlowInk"
+   ],
+   "bounds": [
+    [
+     746.0449829101562,
+     -1097.5,
+     0.0
+    ],
+    [
+     891.5,
+     -785.5,
+     191.5
+    ]
+   ],
+   "fixed": 3294,
+   "replaced": 393,
+   "groups": {
+    "bandRoll0": 30,
+    "bandRoll1": 30,
+    "bandRoll10": 30,
+    "bandRoll11": 30,
+    "bandRoll12": 30,
+    "bandRoll13": 30,
+    "bandRoll14": 30,
+    "bandRoll15": 30,
+    "bandRoll16": 30,
+    "bandRoll17": 30,
+    "bandRoll18": 30,
+    "bandRoll19": 30,
+    "bandRoll2": 30,
+    "bandRoll20": 30,
+    "bandRoll21": 30,
+    "bandRoll22": 30,
+    "bandRoll23": 30,
+    "bandRoll24": 30,
+    "bandRoll25": 30,
+    "bandRoll26": 30,
+    "bandRoll27": 30,
+    "bandRoll28": 30,
+    "bandRoll29": 30,
+    "bandRoll3": 30,
+    "bandRoll30": 30,
+    "bandRoll31": 30,
+    "bandRoll32": 30,
+    "bandRoll33": 30,
+    "bandRoll4": 30,
+    "bandRoll5": 30,
+    "bandRoll6": 30,
+    "bandRoll7": 30,
+    "bandRoll8": 30,
+    "bandRoll9": 30,
+    "strapHead": 12,
+    "strapReel": 804
+   },
+   "origin": [
+    820.0,
+    -950.0,
+    0.0
+   ],
+   "shift": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "PressFan": {
+   "mesh": "SM_LineRestPressFanD",
+   "source": "SM_Flow_PressFan",
+   "slots": [
+    "FlowCoat",
+    "FlowInk"
+   ],
+   "bounds": [
+    [
+     -700.2969970703125,
+     305.2749938964844,
+     0.04500000178813934
+    ],
+    [
+     -650.5339965820312,
+     365.3330078125,
+     143.00999450683594
+    ]
+   ],
+   "fixed": 2329,
+   "replaced": 0,
+   "groups": {
+    "PressFanRotor": 192
+   },
+   "origin": [
+    -675.0,
+    335.0,
+    0.0
+   ],
+   "shift": [
+    -208.00003051757812,
+    42.0,
+    0.0
+   ]
+  },
+  "SideFan": {
+   "mesh": "SM_LineRestSideFanD",
+   "source": "SM_Flow_SideFan",
+   "slots": [
+    "FlowCoat",
+    "FlowInk"
+   ],
+   "bounds": [
+    [
+     578.780029296875,
+     -130.83599853515625,
+     0.04500000178813934
+    ],
+    [
+     629.2689819335938,
+     -71.01300048828125,
+     143.00999450683594
+    ]
+   ],
+   "fixed": 2329,
+   "replaced": 0,
+   "groups": {
+    "SideFanRotor": 192
+   },
+   "origin": [
+    604.0,
+    -101.0,
+    0.0
+   ],
+   "shift": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ }
+}

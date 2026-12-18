@@ -1,0 +1,786 @@
+{
+  "current": {
+    "mesh": "SK_Operator07",
+    "framesPerSecond": 30,
+    "tracks": {
+      "Idle": {
+        "maxHandDeltaDeg": 0.419,
+        "maxForearmDeltaDeg": 0.55,
+        "elbowBendDeg": [
+          19.45,
+          22.53
+        ],
+        "kneeBendDeg": [
+          9.76,
+          17.36
+        ],
+        "maxSegmentErrorCm": 1e-05
+      },
+      "LowIdle": {
+        "maxHandDeltaDeg": 0.228,
+        "maxForearmDeltaDeg": 0.232,
+        "elbowBendDeg": [
+          54.69,
+          57.97
+        ],
+        "kneeBendDeg": [
+          96.34,
+          96.7
+        ],
+        "maxSegmentErrorCm": 1e-05
+      },
+      "Air": {
+        "maxHandDeltaDeg": 2.936,
+        "maxForearmDeltaDeg": 6.797,
+        "elbowBendDeg": [
+          39.26,
+          58.54
+        ],
+        "kneeBendDeg": [
+          33.71,
+          93.22
+        ],
+        "maxSegmentErrorCm": 1e-05
+      },
+      "AirRun": {
+        "maxHandDeltaDeg": 4.725,
+        "maxForearmDeltaDeg": 5.82,
+        "elbowBendDeg": [
+          51.62,
+          65.19
+        ],
+        "kneeBendDeg": [
+          48.79,
+          101.7
+        ],
+        "maxSegmentErrorCm": 1e-05
+      },
+      "AirRunRight": {
+        "maxHandDeltaDeg": 6.142,
+        "maxForearmDeltaDeg": 5.82,
+        "elbowBendDeg": [
+          36.72,
+          64.48
+        ],
+        "kneeBendDeg": [
+          15.24,
+          90.68
+        ],
+        "maxSegmentErrorCm": 1e-05
+      },
+      "Land": {
+        "maxHandDeltaDeg": 1.665,
+        "maxForearmDeltaDeg": 1.665,
+        "elbowBendDeg": [
+          20.5,
+          48.98
+        ],
+        "kneeBendDeg": [
+          11.98,
+          65.53
+        ],
+        "maxSegmentErrorCm": 1e-05
+      },
+      "TurnLeft": {
+        "maxHandDeltaDeg": 1.057,
+        "maxForearmDeltaDeg": 1.057,
+        "elbowBendDeg": [
+          26.5,
+          26.5
+        ],
+        "kneeBendDeg": [
+          14.64,
+          42.3
+        ],
+        "maxSegmentErrorCm": 1e-05
+      },
+      "TurnRight": {
+        "maxHandDeltaDeg": 1.057,
+        "maxForearmDeltaDeg": 1.057,
+        "elbowBendDeg": [
+          26.5,
+          26.5
+        ],
+        "kneeBendDeg": [
+          14.83,
+          42.33
+        ],
+        "maxSegmentErrorCm": 1e-05
+      },
+      "Walk": {
+        "maxHandDeltaDeg": 9.532,
+        "maxForearmDeltaDeg": 9.378,
+        "elbowBendDeg": [
+          16.65,
+          47.36
+        ],
+        "kneeBendDeg": [
+          9.76,
+          59.81
+        ],
+        "maxSegmentErrorCm": 1e-05,
+        "maxSoleHeightErrorCm": 0.00087
+      },
+      "Run": {
+        "maxHandDeltaDeg": 10.478,
+        "maxForearmDeltaDeg": 10.554,
+        "elbowBendDeg": [
+          77.7,
+          99.93
+        ],
+        "kneeBendDeg": [
+          9.76,
+          112.54
+        ],
+        "maxSegmentErrorCm": 1e-05,
+        "maxSoleHeightErrorCm": 0.00775
+      },
+      "LowWalk": {
+        "maxHandDeltaDeg": 3.762,
+        "maxForearmDeltaDeg": 3.654,
+        "elbowBendDeg": [
+          44.93,
+          59.07
+        ],
+        "kneeBendDeg": [
+          84.7,
+          111.39
+        ],
+        "maxSegmentErrorCm": 1e-05,
+        "maxSoleHeightErrorCm": 2e-05
+      },
+      "Back": {
+        "maxHandDeltaDeg": 5.721,
+        "maxForearmDeltaDeg": 5.908,
+        "elbowBendDeg": [
+          14.12,
+          33.48
+        ],
+        "kneeBendDeg": [
+          9.76,
+          48.62
+        ],
+        "maxSegmentErrorCm": 1e-05,
+        "maxSoleHeightErrorCm": 2e-05
+      },
+      "FastBack": {
+        "maxHandDeltaDeg": 10.387,
+        "maxForearmDeltaDeg": 10.485,
+        "elbowBendDeg": [
+          72.03,
+          97.97
+        ],
+        "kneeBendDeg": [
+          9.76,
+          80.71
+        ],
+        "maxSegmentErrorCm": 1e-05,
+        "maxSoleHeightErrorCm": 2e-05
+      },
+      "LowBack": {
+        "maxHandDeltaDeg": 4.031,
+        "maxForearmDeltaDeg": 4.243,
+        "elbowBendDeg": [
+          42.32,
+          61.68
+        ],
+        "kneeBendDeg": [
+          81.83,
+          107.39
+        ],
+        "maxSegmentErrorCm": 1e-05,
+        "maxSoleHeightErrorCm": 2e-05
+      },
+      "Left": {
+        "maxHandDeltaDeg": 2.088,
+        "maxForearmDeltaDeg": 1.366,
+        "elbowBendDeg": [
+          22.62,
+          24.98
+        ],
+        "kneeBendDeg": [
+          34.82,
+          50.71
+        ],
+        "maxSegmentErrorCm": 1e-05,
+        "maxSoleHeightErrorCm": 0.0
+      },
+      "Right": {
+        "maxHandDeltaDeg": 2.088,
+        "maxForearmDeltaDeg": 1.366,
+        "elbowBendDeg": [
+          22.62,
+          24.98
+        ],
+        "kneeBendDeg": [
+          28.95,
+          53.03
+        ],
+        "maxSegmentErrorCm": 1e-05,
+        "maxSoleHeightErrorCm": 0.0
+      },
+      "FastLeft": {
+        "maxHandDeltaDeg": 3.041,
+        "maxForearmDeltaDeg": 3.078,
+        "elbowBendDeg": [
+          84.52,
+          85.48
+        ],
+        "kneeBendDeg": [
+          26.42,
+          70.41
+        ],
+        "maxSegmentErrorCm": 1e-05,
+        "maxSoleHeightErrorCm": 0.0
+      },
+      "FastRight": {
+        "maxHandDeltaDeg": 3.041,
+        "maxForearmDeltaDeg": 3.078,
+        "elbowBendDeg": [
+          84.52,
+          85.48
+        ],
+        "kneeBendDeg": [
+          23.95,
+          72.4
+        ],
+        "maxSegmentErrorCm": 1e-05,
+        "maxSoleHeightErrorCm": 0.0
+      },
+      "LowLeft": {
+        "maxHandDeltaDeg": 1.472,
+        "maxForearmDeltaDeg": 0.756,
+        "elbowBendDeg": [
+          50.82,
+          53.18
+        ],
+        "kneeBendDeg": [
+          88.37,
+          102.02
+        ],
+        "maxSegmentErrorCm": 1e-05,
+        "maxSoleHeightErrorCm": 0.0
+      },
+      "LowRight": {
+        "maxHandDeltaDeg": 1.472,
+        "maxForearmDeltaDeg": 0.756,
+        "elbowBendDeg": [
+          50.82,
+          53.18
+        ],
+        "kneeBendDeg": [
+          81.63,
+          100.22
+        ],
+        "maxSegmentErrorCm": 1e-05,
+        "maxSoleHeightErrorCm": 0.0
+      },
+      "Wave": {
+        "maxHandDeltaDeg": 17.764,
+        "maxForearmDeltaDeg": 16.881,
+        "elbowBendDeg": [
+          20.5,
+          116.2
+        ],
+        "kneeBendDeg": [
+          11.32,
+          11.32
+        ],
+        "maxSegmentErrorCm": 1e-05
+      },
+      "Point": {
+        "maxHandDeltaDeg": 18.338,
+        "maxForearmDeltaDeg": 14.68,
+        "elbowBendDeg": [
+          17.0,
+          45.55
+        ],
+        "kneeBendDeg": [
+          11.32,
+          11.32
+        ],
+        "maxSegmentErrorCm": 1e-05
+      },
+      "Use": {
+        "maxHandDeltaDeg": 18.777,
+        "maxForearmDeltaDeg": 18.299,
+        "elbowBendDeg": [
+          20.5,
+          61.0
+        ],
+        "kneeBendDeg": [
+          11.32,
+          11.32
+        ],
+        "maxSegmentErrorCm": 1e-05,
+        "maxGripErrorCm": 0.00058
+      },
+      "Lock": {
+        "maxHandDeltaDeg": 15.713,
+        "maxForearmDeltaDeg": 14.637,
+        "elbowBendDeg": [
+          20.5,
+          61.0
+        ],
+        "kneeBendDeg": [
+          11.32,
+          11.32
+        ],
+        "maxSegmentErrorCm": 1e-05,
+        "maxGripErrorCm": 0.00028
+      },
+      "Tag": {
+        "maxHandDeltaDeg": 16.685,
+        "maxForearmDeltaDeg": 16.011,
+        "elbowBendDeg": [
+          20.5,
+          61.0
+        ],
+        "kneeBendDeg": [
+          11.32,
+          11.32
+        ],
+        "maxSegmentErrorCm": 1e-05,
+        "maxGripErrorCm": 0.00052
+      },
+      "LowWave": {
+        "maxHandDeltaDeg": 14.493,
+        "maxForearmDeltaDeg": 12.73,
+        "elbowBendDeg": [
+          56.5,
+          116.2
+        ],
+        "kneeBendDeg": [
+          96.48,
+          96.48
+        ],
+        "maxSegmentErrorCm": 1e-05
+      },
+      "LowPoint": {
+        "maxHandDeltaDeg": 13.145,
+        "maxForearmDeltaDeg": 12.484,
+        "elbowBendDeg": [
+          17.0,
+          74.16
+        ],
+        "kneeBendDeg": [
+          96.48,
+          96.48
+        ],
+        "maxSegmentErrorCm": 1e-05
+      },
+      "LowUse": {
+        "maxHandDeltaDeg": 9.81,
+        "maxForearmDeltaDeg": 10.363,
+        "elbowBendDeg": [
+          39.5,
+          61.0
+        ],
+        "kneeBendDeg": [
+          96.48,
+          96.48
+        ],
+        "maxSegmentErrorCm": 1e-05,
+        "maxGripErrorCm": 0.00058
+      },
+      "LowLock": {
+        "maxHandDeltaDeg": 12.042,
+        "maxForearmDeltaDeg": 7.959,
+        "elbowBendDeg": [
+          39.5,
+          61.0
+        ],
+        "kneeBendDeg": [
+          96.48,
+          96.48
+        ],
+        "maxSegmentErrorCm": 1e-05,
+        "maxGripErrorCm": 0.00028
+      },
+      "LowTag": {
+        "maxHandDeltaDeg": 8.694,
+        "maxForearmDeltaDeg": 9.286,
+        "elbowBendDeg": [
+          39.5,
+          61.0
+        ],
+        "kneeBendDeg": [
+          96.48,
+          96.48
+        ],
+        "maxSegmentErrorCm": 1e-05,
+        "maxGripErrorCm": 0.00052
+      }
+    }
+  },
+  "previous": {
+    "mesh": "SK_Operator04",
+    "framesPerSecond": 30,
+    "tracks": {
+      "Idle": {
+        "maxHandDeltaDeg": 0.431,
+        "maxForearmDeltaDeg": 0.58,
+        "elbowBendDeg": [
+          19.03,
+          22.4
+        ],
+        "kneeBendDeg": [
+          9.83,
+          13.52
+        ],
+        "maxSegmentErrorCm": 1e-05
+      },
+      "LowIdle": {
+        "maxHandDeltaDeg": 0.228,
+        "maxForearmDeltaDeg": 0.232,
+        "elbowBendDeg": [
+          54.69,
+          57.97
+        ],
+        "kneeBendDeg": [
+          96.32,
+          96.75
+        ],
+        "maxSegmentErrorCm": 1e-05
+      },
+      "Air": {
+        "maxHandDeltaDeg": 4.837,
+        "maxForearmDeltaDeg": 8.314,
+        "elbowBendDeg": [
+          39.0,
+          69.98
+        ],
+        "kneeBendDeg": [
+          33.78,
+          107.75
+        ],
+        "maxSegmentErrorCm": 1e-05
+      },
+      "Land": {
+        "maxHandDeltaDeg": 1.665,
+        "maxForearmDeltaDeg": 1.665,
+        "elbowBendDeg": [
+          20.5,
+          48.98
+        ],
+        "kneeBendDeg": [
+          12.85,
+          57.54
+        ],
+        "maxSegmentErrorCm": 1e-05
+      },
+      "TurnLeft": {
+        "maxHandDeltaDeg": 1.057,
+        "maxForearmDeltaDeg": 1.057,
+        "elbowBendDeg": [
+          26.5,
+          26.5
+        ],
+        "kneeBendDeg": [
+          14.64,
+          42.3
+        ],
+        "maxSegmentErrorCm": 1e-05
+      },
+      "TurnRight": {
+        "maxHandDeltaDeg": 1.057,
+        "maxForearmDeltaDeg": 1.057,
+        "elbowBendDeg": [
+          26.5,
+          26.5
+        ],
+        "kneeBendDeg": [
+          14.83,
+          42.33
+        ],
+        "maxSegmentErrorCm": 1e-05
+      },
+      "Walk": {
+        "maxHandDeltaDeg": 9.779,
+        "maxForearmDeltaDeg": 9.489,
+        "elbowBendDeg": [
+          17.76,
+          46.44
+        ],
+        "kneeBendDeg": [
+          9.76,
+          58.92
+        ],
+        "maxSegmentErrorCm": 1e-05
+      },
+      "Run": {
+        "maxHandDeltaDeg": 10.958,
+        "maxForearmDeltaDeg": 11.095,
+        "elbowBendDeg": [
+          76.21,
+          102.55
+        ],
+        "kneeBendDeg": [
+          9.76,
+          115.71
+        ],
+        "maxSegmentErrorCm": 1e-05
+      },
+      "LowWalk": {
+        "maxHandDeltaDeg": 3.762,
+        "maxForearmDeltaDeg": 3.654,
+        "elbowBendDeg": [
+          44.93,
+          59.07
+        ],
+        "kneeBendDeg": [
+          84.7,
+          111.32
+        ],
+        "maxSegmentErrorCm": 1e-05
+      },
+      "Back": {
+        "maxHandDeltaDeg": 5.721,
+        "maxForearmDeltaDeg": 5.908,
+        "elbowBendDeg": [
+          14.12,
+          33.48
+        ],
+        "kneeBendDeg": [
+          9.76,
+          48.49
+        ],
+        "maxSegmentErrorCm": 1e-05
+      },
+      "FastBack": {
+        "maxHandDeltaDeg": 10.387,
+        "maxForearmDeltaDeg": 10.485,
+        "elbowBendDeg": [
+          72.03,
+          97.97
+        ],
+        "kneeBendDeg": [
+          9.76,
+          80.71
+        ],
+        "maxSegmentErrorCm": 1e-05
+      },
+      "LowBack": {
+        "maxHandDeltaDeg": 4.031,
+        "maxForearmDeltaDeg": 4.243,
+        "elbowBendDeg": [
+          42.32,
+          61.68
+        ],
+        "kneeBendDeg": [
+          81.83,
+          107.33
+        ],
+        "maxSegmentErrorCm": 1e-05
+      },
+      "Left": {
+        "maxHandDeltaDeg": 2.088,
+        "maxForearmDeltaDeg": 1.366,
+        "elbowBendDeg": [
+          22.62,
+          24.98
+        ],
+        "kneeBendDeg": [
+          19.59,
+          50.42
+        ],
+        "maxSegmentErrorCm": 1e-05
+      },
+      "Right": {
+        "maxHandDeltaDeg": 2.088,
+        "maxForearmDeltaDeg": 1.366,
+        "elbowBendDeg": [
+          22.62,
+          24.98
+        ],
+        "kneeBendDeg": [
+          13.22,
+          55.13
+        ],
+        "maxSegmentErrorCm": 1e-05
+      },
+      "FastLeft": {
+        "maxHandDeltaDeg": 3.041,
+        "maxForearmDeltaDeg": 3.078,
+        "elbowBendDeg": [
+          84.52,
+          85.48
+        ],
+        "kneeBendDeg": [
+          10.8,
+          70.35
+        ],
+        "maxSegmentErrorCm": 1e-05
+      },
+      "FastRight": {
+        "maxHandDeltaDeg": 3.041,
+        "maxForearmDeltaDeg": 3.078,
+        "elbowBendDeg": [
+          84.52,
+          85.48
+        ],
+        "kneeBendDeg": [
+          9.76,
+          74.66
+        ],
+        "maxSegmentErrorCm": 1e-05
+      },
+      "LowLeft": {
+        "maxHandDeltaDeg": 1.472,
+        "maxForearmDeltaDeg": 0.756,
+        "elbowBendDeg": [
+          50.82,
+          53.18
+        ],
+        "kneeBendDeg": [
+          83.75,
+          102.54
+        ],
+        "maxSegmentErrorCm": 1e-05
+      },
+      "LowRight": {
+        "maxHandDeltaDeg": 1.472,
+        "maxForearmDeltaDeg": 0.756,
+        "elbowBendDeg": [
+          50.82,
+          53.18
+        ],
+        "kneeBendDeg": [
+          78.74,
+          100.41
+        ],
+        "maxSegmentErrorCm": 1e-05
+      },
+      "Wave": {
+        "maxHandDeltaDeg": 18.279,
+        "maxForearmDeltaDeg": 17.418,
+        "elbowBendDeg": [
+          20.5,
+          116.85
+        ],
+        "kneeBendDeg": [
+          11.32,
+          11.32
+        ],
+        "maxSegmentErrorCm": 1e-05
+      },
+      "Point": {
+        "maxHandDeltaDeg": 15.038,
+        "maxForearmDeltaDeg": 14.579,
+        "elbowBendDeg": [
+          17.0,
+          45.55
+        ],
+        "kneeBendDeg": [
+          11.32,
+          11.32
+        ],
+        "maxSegmentErrorCm": 1e-05
+      },
+      "Use": {
+        "maxHandDeltaDeg": 18.777,
+        "maxForearmDeltaDeg": 18.299,
+        "elbowBendDeg": [
+          20.5,
+          61.0
+        ],
+        "kneeBendDeg": [
+          11.32,
+          11.32
+        ],
+        "maxSegmentErrorCm": 1e-05
+      },
+      "Lock": {
+        "maxHandDeltaDeg": 15.713,
+        "maxForearmDeltaDeg": 14.637,
+        "elbowBendDeg": [
+          20.5,
+          61.0
+        ],
+        "kneeBendDeg": [
+          11.32,
+          11.32
+        ],
+        "maxSegmentErrorCm": 1e-05
+      },
+      "Tag": {
+        "maxHandDeltaDeg": 16.685,
+        "maxForearmDeltaDeg": 16.011,
+        "elbowBendDeg": [
+          20.5,
+          61.0
+        ],
+        "kneeBendDeg": [
+          11.32,
+          11.32
+        ],
+        "maxSegmentErrorCm": 1e-05
+      },
+      "LowWave": {
+        "maxHandDeltaDeg": 15.056,
+        "maxForearmDeltaDeg": 13.273,
+        "elbowBendDeg": [
+          56.5,
+          116.85
+        ],
+        "kneeBendDeg": [
+          96.48,
+          96.48
+        ],
+        "maxSegmentErrorCm": 1e-05
+      },
+      "LowPoint": {
+        "maxHandDeltaDeg": 12.484,
+        "maxForearmDeltaDeg": 12.484,
+        "elbowBendDeg": [
+          17.0,
+          74.16
+        ],
+        "kneeBendDeg": [
+          96.48,
+          96.48
+        ],
+        "maxSegmentErrorCm": 1e-05
+      },
+      "LowUse": {
+        "maxHandDeltaDeg": 9.81,
+        "maxForearmDeltaDeg": 10.363,
+        "elbowBendDeg": [
+          39.5,
+          61.0
+        ],
+        "kneeBendDeg": [
+          96.48,
+          96.48
+        ],
+        "maxSegmentErrorCm": 1e-05
+      },
+      "LowLock": {
+        "maxHandDeltaDeg": 12.042,
+        "maxForearmDeltaDeg": 7.959,
+        "elbowBendDeg": [
+          39.5,
+          61.0
+        ],
+        "kneeBendDeg": [
+          96.48,
+          96.48
+        ],
+        "maxSegmentErrorCm": 1e-05
+      },
+      "LowTag": {
+        "maxHandDeltaDeg": 8.694,
+        "maxForearmDeltaDeg": 9.286,
+        "elbowBendDeg": [
+          39.5,
+          61.0
+        ],
+        "kneeBendDeg": [
+          96.48,
+          96.48
+        ],
+        "maxSegmentErrorCm": 1e-05
+      }
+    }
+  }
+}

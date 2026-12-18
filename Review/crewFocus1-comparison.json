@@ -1,0 +1,255 @@
+[
+ {
+  "names": [
+   "crewFocus0_near",
+   "crewFocus1_near"
+  ],
+  "seconds": 0.3,
+  "fov": 51,
+  "matched": true,
+  "changed": true,
+  "pose": [
+   -491.0,
+   312.0,
+   147.0,
+   -13.348,
+   172.875,
+   0.0,
+   51.0
+  ],
+  "sha256": [
+   "e68536c6ab2564288da8a1b4f949074e3f0121edea6324d4bf69c62526f1f766",
+   "5f003a336f0d4de4bea3aa506027bb031bbbb2dc4f086ef3033112b5f436eba5"
+  ]
+ },
+ {
+  "names": [
+   "crewFocus0_aisle",
+   "crewFocus1_aisle"
+  ],
+  "seconds": 2.67,
+  "fov": 65,
+  "matched": true,
+  "changed": true,
+  "pose": [
+   -191.0,
+   257.0,
+   151.0,
+   -3.851,
+   170.845,
+   0.0,
+   65.0
+  ],
+  "sha256": [
+   "debee37feabf8fe96308a64ba0bcb7bbaf6d02758b6fa6dddc0bd912e495e7b7",
+   "7e123624f9693190db5a3f89d13efe53a2dccb1d31230f4c364783b02a96d866"
+  ]
+ },
+ {
+  "names": [
+   "crewFocus0_mid",
+   "crewFocus1_mid"
+  ],
+  "seconds": 3.61,
+  "fov": 72,
+  "matched": true,
+  "changed": true,
+  "pose": [
+   180.0,
+   478.0,
+   158.0,
+   -3.038,
+   -170.505,
+   -0.0,
+   72.0
+  ],
+  "sha256": [
+   "7fd4490d3d1e5e7153fb80b7ebbaeeda0a0e46f48c7faba6d163d0e2bdb30bec",
+   "e5f6afa74a78fa1860a38c5b074a79731b521b9a6d6e7f976c985b0c9ab00fd6"
+  ]
+ },
+ {
+  "names": [
+   "crewFocus0_across",
+   "crewFocus1_across"
+  ],
+  "seconds": 3.61,
+  "fov": 91,
+  "matched": true,
+  "changed": true,
+  "pose": [
+   561.0,
+   601.0,
+   153.0,
+   -1.722,
+   -167.855,
+   -0.0,
+   91.0
+  ],
+  "sha256": [
+   "c4979725ce2d323599727e378325218e9e440cfe9e0d2b0e206706a86588648c",
+   "e8566b5e9859d9fd9d74400e4a2bd32bd07df0ed3c827bea85d0dee1b1d397a9"
+  ]
+ },
+ {
+  "names": [
+   "crewFocus0_far",
+   "crewFocus1_far"
+  ],
+  "seconds": 5.457,
+  "fov": 92,
+  "matched": true,
+  "changed": true,
+  "pose": [
+   858.0,
+   431.0,
+   155.0,
+   -1.343,
+   -176.417,
+   -0.0,
+   92.0
+  ],
+  "sha256": [
+   "aee5aab7f998cf8b301e0307c5c3364a30b0a2aa2fe03e43b58b29a5741461d8",
+   "40acf9704e96bb3b94582b9f4ddc6f210fa2fe02c1c22fed357c47bc5f2b8379"
+  ]
+ },
+ {
+  "names": [
+   "crewFocus0_side",
+   "crewFocus1_side"
+  ],
+  "seconds": 8.25,
+  "fov": 48,
+  "matched": true,
+  "changed": true,
+  "pose": [
+   323.0,
+   -16.0,
+   143.0,
+   -8.524,
+   -16.83,
+   -0.0,
+   48.0
+  ],
+  "sha256": [
+   "53f418fe44dd45595ae1416c7ec1538ddc0f8dfdac4c9602e1bf69f16a4478b7",
+   "bb1a8817a7c60ce9f9483c9930f232111e7ceea51e5ddd5793fe0efd87b49a55"
+  ]
+ },
+ {
+  "names": [
+   "crewFocus0_sideMid",
+   "crewFocus1_sideMid"
+  ],
+  "seconds": 8.25,
+  "fov": 79,
+  "matched": true,
+  "changed": true,
+  "pose": [
+   -224.0,
+   -183.0,
+   159.0,
+   -3.164,
+   5.656,
+   0.0,
+   79.0
+  ],
+  "sha256": [
+   "29c460a5423a331119c085e7d382044bdb4da46abe0e488c526fab289e150c6b",
+   "e57979c8ae46e6c23756fd9ad76b21ed8677bfafd1a6117ba9d3dbd9b5ed2053"
+  ]
+ },
+ {
+  "names": [
+   "crewFocus0_sideFar",
+   "crewFocus1_sideFar"
+  ],
+  "seconds": 9.504,
+  "fov": 94,
+  "matched": true,
+  "changed": true,
+  "pose": [
+   -941.0,
+   -54.0,
+   166.0,
+   -2.001,
+   -1.742,
+   -0.0,
+   94.0
+  ],
+  "sha256": [
+   "0613d8013e1f708801f9b5e6a2054c4c0bcf59f1f69ef01c1e0e1d0662b2b795",
+   "d6b909815fc886f625832cb842345887d0c2cb011a96b33e70f62958f896a788"
+  ]
+ },
+ {
+  "names": [
+   "crewFocus0_crate",
+   "crewFocus1_crate"
+  ],
+  "seconds": 20.754,
+  "fov": 58,
+  "matched": true,
+  "changed": true,
+  "pose": [
+   341.0,
+   -1533.0,
+   158.0,
+   -11.451,
+   -9.756,
+   -0.0,
+   58.0
+  ],
+  "sha256": [
+   "b7dd11fe3e861ac92da693156b25a4ce6dbe2ac820774592605b6c86dcce5f73",
+   "d13caf5475a082306eacf810bb4ae66b1af45753b00afd554617e67b932bc444"
+  ]
+ },
+ {
+  "names": [
+   "crewFocus0_dock",
+   "crewFocus1_dock"
+  ],
+  "seconds": 23.1,
+  "fov": 74,
+  "matched": true,
+  "changed": true,
+  "pose": [
+   -302.0,
+   -1267.0,
+   158.0,
+   -3.713,
+   -17.078,
+   -0.0,
+   74.0
+  ],
+  "sha256": [
+   "62a1759889af41c8e72aa03b5e8c3659ebbe6435e75a00be3fb6f69961ab623f",
+   "d5ba7576a4fb8515d86e46b8645308feb7709acce0be048bbc1aedb089d235d3"
+  ]
+ },
+ {
+  "names": [
+   "crewFocus0_dockFar",
+   "crewFocus1_dockFar"
+  ],
+  "seconds": 31.75,
+  "fov": 95,
+  "matched": true,
+  "changed": true,
+  "pose": [
+   -1038.0,
+   -928.0,
+   164.0,
+   -2.395,
+   -20.159,
+   -0.0,
+   95.0
+  ],
+  "sha256": [
+   "7f4fdc3f5bf70b4cb29b060fef11beb5bbe6436c94662f511e154b47b24412bb",
+   "515df3f99ec675aa3f811e77df277eefb02f81aa8b4b289060a032ec884b16b0"
+  ]
+ }
+]

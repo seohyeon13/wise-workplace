@@ -1,0 +1,25 @@
+{
+  "name": "SM_Photo_workbench_26D",
+  "bounds": [
+    [
+      -90.0,
+      -37.5,
+      0.0
+    ],
+    [
+      90.0,
+      51.0,
+      181.0
+    ]
+  ],
+  "new_slots": [
+    "TrimFrame",
+    "TrimStrap",
+    "TrimNickel",
+    "TrimSteel",
+    "TrimBlue",
+    "TrimJoint",
+    "TrimPaper",
+    "TrimOrange"
+  ]
+}

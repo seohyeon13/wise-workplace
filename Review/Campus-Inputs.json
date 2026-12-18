@@ -1,0 +1,210 @@
+{
+ "mapBlocksE": {
+  "gap": 0.0,
+  "stage": 0,
+  "alignError": 0.0,
+  "opened": false,
+  "player": [
+   1063.0,
+   1100.0,
+   90.15
+  ],
+  "hand": 0,
+  "pulse": 0,
+  "camera": false,
+  "prompt": 1,
+  "pass": true
+ },
+ "crouchHoldTurn": {
+  "gap": 1.0,
+  "stage": 0,
+  "alignError": 0.0,
+  "opened": true,
+  "player": [
+   1161.523,
+   1103.258,
+   94.117
+  ],
+  "hand": 0,
+  "pulse": 1,
+  "camera": true,
+  "prompt": 1,
+  "pass": true
+ },
+ "fromBack": {
+  "gap": 0.0,
+  "stage": 0,
+  "alignError": 0.0,
+  "opened": false,
+  "player": [
+   1321.922,
+   1032.078,
+   90.15
+  ],
+  "hand": 0,
+  "pulse": 2,
+  "camera": true,
+  "prompt": 1,
+  "pass": true
+ },
+ "gateRestoresClosed": {
+  "gap": 0.0,
+  "stage": 0,
+  "alignError": 0.0,
+  "opened": false,
+  "player": [
+   -738.0,
+   6885.0,
+   90.15
+  ],
+  "hand": 0,
+  "pulse": 3,
+  "camera": true,
+  "prompt": 0,
+  "pass": true
+ },
+ "angleEast": {
+  "gap": 1.0,
+  "stage": 0,
+  "alignError": 0.0,
+  "opened": true,
+  "player": [
+   1161.475,
+   1103.946,
+   94.125
+  ],
+  "hand": 0,
+  "pulse": 4,
+  "camera": false,
+  "prompt": 1,
+  "pass": true
+ },
+ "angleWest": {
+  "gap": 1.0,
+  "stage": 0,
+  "alignError": 0.0,
+  "opened": true,
+  "player": [
+   -1162.285,
+   1097.695,
+   94.0
+  ],
+  "hand": 0,
+  "pulse": 5,
+  "camera": false,
+  "prompt": 2,
+  "pass": true
+ },
+ "angleShipping": {
+  "gap": 1.0,
+  "stage": 0,
+  "alignError": 0.0,
+  "opened": true,
+  "player": [
+   1160.592,
+   -2155.798,
+   94.042
+  ],
+  "hand": 0,
+  "pulse": 6,
+  "camera": false,
+  "prompt": 3,
+  "pass": true
+ },
+ "angleOffice": {
+  "gap": 1.0,
+  "stage": 0,
+  "alignError": 0.0,
+  "opened": true,
+  "player": [
+   3611.122,
+   1102.457,
+   90.15
+  ],
+  "hand": 0,
+  "pulse": 7,
+  "camera": false,
+  "prompt": 6,
+  "pass": true
+ },
+ "angleOfficeSouth": {
+  "gap": 1.0,
+  "stage": 0,
+  "alignError": 0.0,
+  "opened": true,
+  "player": [
+   4452.422,
+   2698.806,
+   90.15
+  ],
+  "hand": 0,
+  "pulse": 8,
+  "camera": false,
+  "prompt": 7,
+  "pass": true
+ },
+ "angleGatehouse": {
+  "gap": 1.0,
+  "stage": 0,
+  "alignError": 0.0,
+  "opened": true,
+  "player": [
+   1195.903,
+   5555.695,
+   90.15
+  ],
+  "hand": 0,
+  "pulse": 9,
+  "camera": false,
+  "prompt": 9,
+  "pass": true
+ },
+ "angleAssembly": {
+  "gap": 1.0,
+  "stage": 0,
+  "alignError": 0.0,
+  "opened": true,
+  "player": [
+   -3625.978,
+   1097.72,
+   90.15
+  ],
+  "hand": 0,
+  "pulse": 10,
+  "camera": false,
+  "prompt": 4,
+  "pass": true
+ },
+ "angleDistribution": {
+  "gap": 1.0,
+  "stage": 0,
+  "alignError": 0.0,
+  "opened": true,
+  "player": [
+   3983.096,
+   -2856.422,
+   93.365
+  ],
+  "hand": 0,
+  "pulse": 11,
+  "camera": false,
+  "prompt": 8,
+  "pass": true
+ },
+ "reverseClosing": {
+  "gap": 1.0,
+  "stage": 0,
+  "alignError": 0.0,
+  "opened": true,
+  "player": [
+   1232.0,
+   1100.0,
+   90.15
+  ],
+  "hand": 0,
+  "pulse": 12,
+  "camera": false,
+  "prompt": 1,
+  "pass": true
+ }
+}

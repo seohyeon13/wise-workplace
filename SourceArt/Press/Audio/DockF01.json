@@ -1,0 +1,563 @@
+{
+ "version": "F01",
+ "spans": {
+  "Haul": [
+   183.0,
+   1180.0
+  ],
+  "Gate": [
+   125.0,
+   769.0
+  ]
+ },
+ "sounds": {
+  "Drive0": {
+   "asset": "SW_Floor_DockDrive0F01",
+   "range": "Haul",
+   "gain": 0.283,
+   "sec": 6.05,
+   "peak": 0.69706,
+   "rms": 0.24237
+  },
+  "Drive1": {
+   "asset": "SW_Floor_DockDrive1F01",
+   "range": "Haul",
+   "gain": 0.283,
+   "sec": 7.38,
+   "peak": 0.69706,
+   "rms": 0.24193
+  },
+  "Drive2": {
+   "asset": "SW_Floor_DockDrive2F01",
+   "range": "Haul",
+   "gain": 0.283,
+   "sec": 13.45,
+   "peak": 0.69706,
+   "rms": 0.19446
+  },
+  "Drive3": {
+   "asset": "SW_Floor_DockDrive3F01",
+   "range": "Haul",
+   "gain": 0.283,
+   "sec": 6.72,
+   "peak": 0.69706,
+   "rms": 0.23408
+  },
+  "Drive4": {
+   "asset": "SW_Floor_DockDrive4F01",
+   "range": "Haul",
+   "gain": 0.283,
+   "sec": 14.41,
+   "peak": 0.69706,
+   "rms": 0.22179
+  },
+  "Reverse": {
+   "asset": "SW_Floor_DockReverseF01",
+   "range": "Haul",
+   "gain": 0.084,
+   "sec": 0.64399,
+   "peak": 0.69706,
+   "rms": 0.33766
+  },
+  "Lift": {
+   "asset": "SW_Floor_DockLiftF01",
+   "range": "Haul",
+   "gain": 0.21,
+   "sec": 3.47,
+   "peak": 0.69706,
+   "rms": 0.16824
+  },
+  "Unload": {
+   "asset": "SW_Floor_DockUnloadF01",
+   "range": "Haul",
+   "gain": 0.21,
+   "sec": 4.05,
+   "peak": 0.69706,
+   "rms": 0.20217
+  },
+  "Seat": {
+   "asset": "SW_Floor_DockSeatF01",
+   "range": "Haul",
+   "gain": 0.39,
+   "sec": 0.52601,
+   "peak": 0.69706,
+   "rms": 0.12154
+  },
+  "Latch": {
+   "asset": "SW_Floor_DockLatchF01",
+   "range": "Haul",
+   "gain": 0.135,
+   "sec": 0.52601,
+   "peak": 0.69706,
+   "rms": 0.09387
+  },
+  "TransferA": {
+   "asset": "SW_Floor_DockTransferAF01",
+   "range": "Gate",
+   "gain": 0.248,
+   "sec": 6.75,
+   "peak": 0.69706,
+   "rms": 0.19254
+  },
+  "TransferB": {
+   "asset": "SW_Floor_DockTransferBF01",
+   "range": "Gate",
+   "gain": 0.248,
+   "sec": 8.84,
+   "peak": 0.69706,
+   "rms": 0.19433
+  }
+ },
+ "tracks": {
+  "Dock": [
+   {
+    "sound": "Drive0",
+    "bone": "truck",
+    "t": 0.42,
+    "gain": 0.283,
+    "pitch": 1.0
+   },
+   {
+    "sound": "Latch",
+    "bone": "lever",
+    "t": 6.53,
+    "gain": 0.135,
+    "pitch": 1.0
+   },
+   {
+    "sound": "Lift",
+    "bone": "slide",
+    "t": 6.72,
+    "gain": 0.21,
+    "pitch": 1.0
+   },
+   {
+    "sound": "Seat",
+    "bone": "slide",
+    "t": 7.38,
+    "gain": 0.39,
+    "pitch": 1.0
+   },
+   {
+    "sound": "Latch",
+    "bone": "lever",
+    "t": 10.32,
+    "gain": 0.135,
+    "pitch": 1.0
+   },
+   {
+    "sound": "Reverse",
+    "bone": "reverse",
+    "t": 10.392,
+    "gain": 0.084,
+    "pitch": 1.0
+   },
+   {
+    "sound": "Drive1",
+    "bone": "truck",
+    "t": 10.72,
+    "gain": 0.283,
+    "pitch": 1.0
+   },
+   {
+    "sound": "Reverse",
+    "bone": "reverse",
+    "t": 11.328,
+    "gain": 0.084,
+    "pitch": 1.0
+   },
+   {
+    "sound": "Reverse",
+    "bone": "reverse",
+    "t": 12.264,
+    "gain": 0.084,
+    "pitch": 1.0
+   },
+   {
+    "sound": "Reverse",
+    "bone": "reverse",
+    "t": 13.2,
+    "gain": 0.084,
+    "pitch": 1.0
+   },
+   {
+    "sound": "Reverse",
+    "bone": "reverse",
+    "t": 14.136,
+    "gain": 0.084,
+    "pitch": 1.0
+   },
+   {
+    "sound": "Reverse",
+    "bone": "reverse",
+    "t": 15.072,
+    "gain": 0.084,
+    "pitch": 1.0
+   },
+   {
+    "sound": "Reverse",
+    "bone": "reverse",
+    "t": 16.008,
+    "gain": 0.084,
+    "pitch": 1.0
+   },
+   {
+    "sound": "Reverse",
+    "bone": "reverse",
+    "t": 16.944,
+    "gain": 0.084,
+    "pitch": 1.0
+   },
+   {
+    "sound": "Latch",
+    "bone": "lever",
+    "t": 18.84,
+    "gain": 0.135,
+    "pitch": 1.0
+   },
+   {
+    "sound": "Drive2",
+    "bone": "truck",
+    "t": 18.9,
+    "gain": 0.283,
+    "pitch": 1.0
+   },
+   {
+    "sound": "Latch",
+    "bone": "lever",
+    "t": 32.12,
+    "gain": 0.135,
+    "pitch": 1.0
+   },
+   {
+    "sound": "Unload",
+    "bone": "slide",
+    "t": 32.25,
+    "gain": 0.21,
+    "pitch": 1.0
+   },
+   {
+    "sound": "Seat",
+    "bone": "slide",
+    "t": 34.96,
+    "gain": 0.39,
+    "pitch": 1.0
+   },
+   {
+    "sound": "Reverse",
+    "bone": "reverse",
+    "t": 36.331,
+    "gain": 0.084,
+    "pitch": 1.0
+   },
+   {
+    "sound": "Latch",
+    "bone": "lever",
+    "t": 36.34,
+    "gain": 0.135,
+    "pitch": 1.0
+   },
+   {
+    "sound": "Drive3",
+    "bone": "truck",
+    "t": 36.57,
+    "gain": 0.283,
+    "pitch": 1.0
+   },
+   {
+    "sound": "Reverse",
+    "bone": "reverse",
+    "t": 37.267,
+    "gain": 0.084,
+    "pitch": 1.0
+   },
+   {
+    "sound": "Reverse",
+    "bone": "reverse",
+    "t": 38.203,
+    "gain": 0.084,
+    "pitch": 1.0
+   },
+   {
+    "sound": "TransferB",
+    "bone": "gateB",
+    "t": 38.32,
+    "gain": 0.248,
+    "pitch": 1.0
+   },
+   {
+    "sound": "Reverse",
+    "bone": "reverse",
+    "t": 39.139,
+    "gain": 0.084,
+    "pitch": 1.0
+   },
+   {
+    "sound": "Reverse",
+    "bone": "reverse",
+    "t": 40.075,
+    "gain": 0.084,
+    "pitch": 1.0
+   },
+   {
+    "sound": "Reverse",
+    "bone": "reverse",
+    "t": 41.011,
+    "gain": 0.084,
+    "pitch": 1.0
+   },
+   {
+    "sound": "Reverse",
+    "bone": "reverse",
+    "t": 41.947,
+    "gain": 0.084,
+    "pitch": 1.0
+   },
+   {
+    "sound": "Drive4",
+    "bone": "truck",
+    "t": 44.23,
+    "gain": 0.283,
+    "pitch": 1.0
+   },
+   {
+    "sound": "Latch",
+    "bone": "lever",
+    "t": 44.25,
+    "gain": 0.135,
+    "pitch": 1.0
+   },
+   {
+    "sound": "TransferA",
+    "bone": "gateA",
+    "t": 50.76,
+    "gain": 0.248,
+    "pitch": 1.0
+   },
+   {
+    "sound": "Drive0",
+    "bone": "truck",
+    "t": 60.42,
+    "gain": 0.283,
+    "pitch": 1.0
+   },
+   {
+    "sound": "Latch",
+    "bone": "lever",
+    "t": 66.53,
+    "gain": 0.135,
+    "pitch": 1.0
+   },
+   {
+    "sound": "Lift",
+    "bone": "slide",
+    "t": 66.72,
+    "gain": 0.21,
+    "pitch": 1.0
+   },
+   {
+    "sound": "Seat",
+    "bone": "slide",
+    "t": 67.38,
+    "gain": 0.39,
+    "pitch": 1.0
+   },
+   {
+    "sound": "Latch",
+    "bone": "lever",
+    "t": 70.32,
+    "gain": 0.135,
+    "pitch": 1.0
+   },
+   {
+    "sound": "Reverse",
+    "bone": "reverse",
+    "t": 70.392,
+    "gain": 0.084,
+    "pitch": 1.0
+   },
+   {
+    "sound": "Drive1",
+    "bone": "truck",
+    "t": 70.72,
+    "gain": 0.283,
+    "pitch": 1.0
+   },
+   {
+    "sound": "Reverse",
+    "bone": "reverse",
+    "t": 71.328,
+    "gain": 0.084,
+    "pitch": 1.0
+   },
+   {
+    "sound": "Reverse",
+    "bone": "reverse",
+    "t": 72.264,
+    "gain": 0.084,
+    "pitch": 1.0
+   },
+   {
+    "sound": "Reverse",
+    "bone": "reverse",
+    "t": 73.2,
+    "gain": 0.084,
+    "pitch": 1.0
+   },
+   {
+    "sound": "Reverse",
+    "bone": "reverse",
+    "t": 74.136,
+    "gain": 0.084,
+    "pitch": 1.0
+   },
+   {
+    "sound": "Reverse",
+    "bone": "reverse",
+    "t": 75.072,
+    "gain": 0.084,
+    "pitch": 1.0
+   },
+   {
+    "sound": "Reverse",
+    "bone": "reverse",
+    "t": 76.008,
+    "gain": 0.084,
+    "pitch": 1.0
+   },
+   {
+    "sound": "Reverse",
+    "bone": "reverse",
+    "t": 76.944,
+    "gain": 0.084,
+    "pitch": 1.0
+   },
+   {
+    "sound": "Latch",
+    "bone": "lever",
+    "t": 78.84,
+    "gain": 0.135,
+    "pitch": 1.0
+   },
+   {
+    "sound": "Drive2",
+    "bone": "truck",
+    "t": 78.9,
+    "gain": 0.283,
+    "pitch": 1.0
+   },
+   {
+    "sound": "Latch",
+    "bone": "lever",
+    "t": 92.12,
+    "gain": 0.135,
+    "pitch": 1.0
+   },
+   {
+    "sound": "Unload",
+    "bone": "slide",
+    "t": 92.25,
+    "gain": 0.21,
+    "pitch": 1.0
+   },
+   {
+    "sound": "Seat",
+    "bone": "slide",
+    "t": 94.96,
+    "gain": 0.39,
+    "pitch": 1.0
+   },
+   {
+    "sound": "Reverse",
+    "bone": "reverse",
+    "t": 96.331,
+    "gain": 0.084,
+    "pitch": 1.0
+   },
+   {
+    "sound": "Latch",
+    "bone": "lever",
+    "t": 96.34,
+    "gain": 0.135,
+    "pitch": 1.0
+   },
+   {
+    "sound": "Drive3",
+    "bone": "truck",
+    "t": 96.57,
+    "gain": 0.283,
+    "pitch": 1.0
+   },
+   {
+    "sound": "Reverse",
+    "bone": "reverse",
+    "t": 97.267,
+    "gain": 0.084,
+    "pitch": 1.0
+   },
+   {
+    "sound": "Reverse",
+    "bone": "reverse",
+    "t": 98.203,
+    "gain": 0.084,
+    "pitch": 1.0
+   },
+   {
+    "sound": "TransferB",
+    "bone": "gateB",
+    "t": 98.32,
+    "gain": 0.248,
+    "pitch": 1.0
+   },
+   {
+    "sound": "Reverse",
+    "bone": "reverse",
+    "t": 99.139,
+    "gain": 0.084,
+    "pitch": 1.0
+   },
+   {
+    "sound": "Reverse",
+    "bone": "reverse",
+    "t": 100.075,
+    "gain": 0.084,
+    "pitch": 1.0
+   },
+   {
+    "sound": "Reverse",
+    "bone": "reverse",
+    "t": 101.011,
+    "gain": 0.084,
+    "pitch": 1.0
+   },
+   {
+    "sound": "Reverse",
+    "bone": "reverse",
+    "t": 101.947,
+    "gain": 0.084,
+    "pitch": 1.0
+   },
+   {
+    "sound": "Drive4",
+    "bone": "truck",
+    "t": 104.23,
+    "gain": 0.283,
+    "pitch": 1.0
+   },
+   {
+    "sound": "Latch",
+    "bone": "lever",
+    "t": 104.25,
+    "gain": 0.135,
+    "pitch": 1.0
+   },
+   {
+    "sound": "TransferA",
+    "bone": "gateA",
+    "t": 110.76,
+    "gain": 0.248,
+    "pitch": 1.0
+   }
+  ]
+ }
+}

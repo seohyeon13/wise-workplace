@@ -1,0 +1,67 @@
+{
+  "build": "20261218-002632",
+  "profile": "KeyPace",
+  "within": {
+    "seconds": 16.2,
+    "frames": 380,
+    "mean": 23.5
+  },
+  "outside": {
+    "seconds": 20.17,
+    "frames": 561,
+    "mean": 27.8
+  },
+  "transition": 5.29,
+  "seated": true,
+  "exit": true,
+  "web": [
+    {
+      "title": "Drive",
+      "n": 130,
+      "sec": "8.48",
+      "visible": 15.2,
+      "callbacks": 15.2,
+      "p95": 100,
+      "p99": 133,
+      "longest": 133,
+      "hitches": 14,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 434,
+      "decoded": 433,
+      "drop": 0,
+      "decodeMs": 18.44,
+      "qp": 15.34,
+      "mbps": 6.25,
+      "jitterMs": 73,
+      "packetsLost": 0,
+      "stalls": 3
+    },
+    {
+      "title": "OuterRoad",
+      "n": 76,
+      "sec": "7.77",
+      "visible": 9.7,
+      "callbacks": 9.7,
+      "p95": 134,
+      "p99": 150,
+      "longest": 150,
+      "hitches": 48,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 580,
+      "decoded": 579,
+      "drop": 0,
+      "decodeMs": 23.58,
+      "qp": 14.71,
+      "mbps": 6.47,
+      "jitterMs": 69,
+      "packetsLost": 0,
+      "stalls": 3
+    }
+  ]
+}

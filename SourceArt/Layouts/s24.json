@@ -1,0 +1,561 @@
+{
+  "id": "s24",
+  "title": "CO₂ 소화설비 호스 교체",
+  "camera": [
+    450.0,
+    120.0,
+    340.0
+  ],
+  "target": [
+    0,
+    -400,
+    130.0
+  ],
+  "actors": [
+    {
+      "key": "Hazard",
+      "model": "hazards/case_co2bank.glb",
+      "available": true,
+      "xyz": [
+        0,
+        -400,
+        0
+      ],
+      "yaw": 0,
+      "state": {
+        "isolated": false,
+        "ventilation": false,
+        "verified": false
+      },
+      "program": "co2bank"
+    },
+    {
+      "key": "Prop_001",
+      "model": "props/exit_sign.glb",
+      "available": true,
+      "xyz": [
+        300,
+        -1978.0,
+        485.0
+      ],
+      "yaw": 0,
+      "state": {}
+    },
+    {
+      "key": "Prop_002",
+      "model": "props/exit_sign.glb",
+      "available": true,
+      "xyz": [
+        -1176.0,
+        1100,
+        295.0
+      ],
+      "yaw": -90,
+      "state": {}
+    },
+    {
+      "key": "Prop_003",
+      "model": "props/exit_sign_l.glb",
+      "available": true,
+      "xyz": [
+        1176.0,
+        1100,
+        295.0
+      ],
+      "yaw": 90,
+      "state": {}
+    },
+    {
+      "key": "Prop_004",
+      "model": "props/bollard.glb",
+      "available": true,
+      "xyz": [
+        30.0,
+        -1920.0,
+        0.0
+      ],
+      "yaw": 0,
+      "state": {}
+    },
+    {
+      "key": "Prop_005",
+      "model": "props/bollard.glb",
+      "available": true,
+      "xyz": [
+        570.0,
+        -1920.0,
+        0.0
+      ],
+      "yaw": 0,
+      "state": {}
+    },
+    {
+      "key": "Prop_006",
+      "model": "props/hydrant.glb",
+      "available": true,
+      "xyz": [
+        -1175.0,
+        1700,
+        0.0
+      ],
+      "yaw": -90,
+      "state": {}
+    },
+    {
+      "key": "Prop_007",
+      "model": "props/hydrant.glb",
+      "available": true,
+      "xyz": [
+        1175.0,
+        1700,
+        0.0
+      ],
+      "yaw": 90,
+      "state": {}
+    },
+    {
+      "key": "Prop_008",
+      "model": "props/safety_board.glb",
+      "available": true,
+      "xyz": [
+        -820.0,
+        1930.0,
+        0.0
+      ],
+      "yaw": -180,
+      "state": {}
+    },
+    {
+      "key": "Prop_009",
+      "model": "props/trash_bins.glb",
+      "available": true,
+      "xyz": [
+        -1030.0,
+        1880.0,
+        0.0
+      ],
+      "yaw": -180,
+      "state": {}
+    },
+    {
+      "key": "Prop_010",
+      "model": "props/sign_stand.glb",
+      "available": true,
+      "xyz": [
+        -50.0,
+        1590.0,
+        0.0
+      ],
+      "yaw": -180,
+      "state": {}
+    },
+    {
+      "key": "Prop_011",
+      "model": "props/wall_sign.glb",
+      "available": true,
+      "xyz": [
+        -1175.0,
+        -1690.0,
+        0.0
+      ],
+      "yaw": -90,
+      "state": {}
+    },
+    {
+      "key": "Prop_012",
+      "model": "props/fire_ext.glb",
+      "available": true,
+      "xyz": [
+        -1030.0,
+        -1590.0,
+        0.0
+      ],
+      "yaw": 0,
+      "state": {}
+    },
+    {
+      "key": "Prop_013",
+      "model": "props/fire_ext.glb",
+      "available": true,
+      "xyz": [
+        1030.0,
+        -1590.0,
+        0.0
+      ],
+      "yaw": 0,
+      "state": {}
+    },
+    {
+      "key": "Prop_014",
+      "model": "characters/worker_reach.glb",
+      "available": true,
+      "xyz": [
+        820.0,
+        1780.0,
+        0.0
+      ],
+      "yaw": -180,
+      "state": {
+        "hair": false,
+        "helmet": true,
+        "harness": false
+      }
+    },
+    {
+      "key": "Prop_015",
+      "model": "props/pallet_jack.glb",
+      "available": true,
+      "xyz": [
+        -490.0,
+        1670.0,
+        0.0
+      ],
+      "yaw": -180,
+      "state": {}
+    },
+    {
+      "key": "Prop_016",
+      "model": "props/pallet_jack.glb",
+      "available": true,
+      "xyz": [
+        -360.0,
+        1670.0,
+        0.0
+      ],
+      "yaw": -180,
+      "state": {}
+    },
+    {
+      "key": "Prop_017",
+      "model": "props/hand_cart.glb",
+      "available": true,
+      "xyz": [
+        -60.0,
+        1800,
+        0.0
+      ],
+      "yaw": 0,
+      "state": {}
+    },
+    {
+      "key": "Prop_018",
+      "model": "characters/worker_walk.glb",
+      "available": true,
+      "xyz": [
+        250.0,
+        -1550.0,
+        0.0
+      ],
+      "yaw": 0,
+      "state": {
+        "hair": false,
+        "helmet": true,
+        "harness": false
+      }
+    },
+    {
+      "key": "Prop_019",
+      "model": "characters/worker_walk.glb",
+      "available": true,
+      "xyz": [
+        -50.0,
+        850.0,
+        0.0
+      ],
+      "yaw": 0,
+      "state": {
+        "hair": false,
+        "helmet": true,
+        "harness": false
+      }
+    },
+    {
+      "key": "Prop_020",
+      "model": "hazards/portable_tool.glb",
+      "available": true,
+      "xyz": [
+        -650.0,
+        -1100,
+        0.0
+      ],
+      "yaw": 0,
+      "state": {
+        "cable_damaged": false,
+        "cable_ok": true,
+        "elcb": true
+      }
+    },
+    {
+      "key": "Prop_021",
+      "model": "hazards/portable_tool.glb",
+      "available": true,
+      "xyz": [
+        -650.0,
+        400,
+        0.0
+      ],
+      "yaw": 0,
+      "state": {
+        "cable_damaged": false,
+        "cable_ok": true,
+        "elcb": true
+      }
+    },
+    {
+      "key": "Prop_022",
+      "model": "props/pallet_rack.glb",
+      "available": true,
+      "xyz": [
+        -1040.0,
+        -1300,
+        0.0
+      ],
+      "yaw": -90,
+      "state": {}
+    },
+    {
+      "key": "Prop_023",
+      "model": "props/pallet_rack.glb",
+      "available": true,
+      "xyz": [
+        -1040.0,
+        -700,
+        0.0
+      ],
+      "yaw": -90,
+      "state": {}
+    },
+    {
+      "key": "Prop_024",
+      "model": "props/pallet_rack.glb",
+      "available": true,
+      "xyz": [
+        -1040.0,
+        100,
+        0.0
+      ],
+      "yaw": -90,
+      "state": {}
+    },
+    {
+      "key": "Prop_025",
+      "model": "props/pallet_rack.glb",
+      "available": true,
+      "xyz": [
+        -1040.0,
+        900,
+        0.0
+      ],
+      "yaw": -90,
+      "state": {}
+    },
+    {
+      "key": "Prop_026",
+      "model": "props/cnc.glb",
+      "available": true,
+      "xyz": [
+        700,
+        -1100,
+        0.0
+      ],
+      "yaw": 90,
+      "state": {}
+    },
+    {
+      "key": "Prop_027",
+      "model": "props/cnc_raw.glb",
+      "available": true,
+      "xyz": [
+        650.0,
+        -1345.0,
+        0.0
+      ],
+      "yaw": 90,
+      "state": {
+        "fill_1": true,
+        "fill_2": true,
+        "fill_3": true,
+        "fill_4": true
+      }
+    },
+    {
+      "key": "Prop_028",
+      "model": "props/cnc_done.glb",
+      "available": true,
+      "xyz": [
+        650.0,
+        -855.0,
+        0.0
+      ],
+      "yaw": 90,
+      "state": {
+        "fill_1": true,
+        "fill_2": true,
+        "fill_3": true,
+        "fill_4": false
+      }
+    },
+    {
+      "key": "Prop_029",
+      "model": "props/cnc.glb",
+      "available": true,
+      "xyz": [
+        700,
+        -400,
+        0.0
+      ],
+      "yaw": 90,
+      "state": {}
+    },
+    {
+      "key": "Prop_030",
+      "model": "props/cnc_raw.glb",
+      "available": true,
+      "xyz": [
+        650.0,
+        -645.0,
+        0.0
+      ],
+      "yaw": 90,
+      "state": {
+        "fill_1": true,
+        "fill_2": true,
+        "fill_3": false,
+        "fill_4": false
+      }
+    },
+    {
+      "key": "Prop_031",
+      "model": "props/cnc_done.glb",
+      "available": true,
+      "xyz": [
+        650.0,
+        -155.0,
+        0.0
+      ],
+      "yaw": 90,
+      "state": {
+        "fill_1": true,
+        "fill_2": true,
+        "fill_3": true,
+        "fill_4": false
+      }
+    },
+    {
+      "key": "Prop_032",
+      "model": "props/cnc.glb",
+      "available": true,
+      "xyz": [
+        700,
+        300,
+        0.0
+      ],
+      "yaw": 90,
+      "state": {}
+    },
+    {
+      "key": "Prop_033",
+      "model": "props/cnc_raw.glb",
+      "available": true,
+      "xyz": [
+        650.0,
+        55.0,
+        0.0
+      ],
+      "yaw": 90,
+      "state": {
+        "fill_1": true,
+        "fill_2": true,
+        "fill_3": true,
+        "fill_4": false
+      }
+    },
+    {
+      "key": "Prop_034",
+      "model": "props/cnc_done.glb",
+      "available": true,
+      "xyz": [
+        650.0,
+        545.0,
+        0.0
+      ],
+      "yaw": 90,
+      "state": {
+        "fill_1": true,
+        "fill_2": true,
+        "fill_3": true,
+        "fill_4": false
+      }
+    },
+    {
+      "key": "Prop_035",
+      "model": "props/cnc.glb",
+      "available": true,
+      "xyz": [
+        700,
+        970.0,
+        0.0
+      ],
+      "yaw": 90,
+      "state": {}
+    },
+    {
+      "key": "Prop_036",
+      "model": "props/cnc_raw.glb",
+      "available": true,
+      "xyz": [
+        650.0,
+        725.0,
+        0.0
+      ],
+      "yaw": 90,
+      "state": {
+        "fill_1": true,
+        "fill_2": false,
+        "fill_3": false,
+        "fill_4": false
+      }
+    },
+    {
+      "key": "Prop_037",
+      "model": "props/cnc_done.glb",
+      "available": true,
+      "xyz": [
+        650.0,
+        1215.0,
+        0.0
+      ],
+      "yaw": 90,
+      "state": {
+        "fill_1": true,
+        "fill_2": true,
+        "fill_3": true,
+        "fill_4": true
+      }
+    },
+    {
+      "key": "Prop_038",
+      "model": "props/tool_cabinet.glb",
+      "available": true,
+      "xyz": [
+        420.0,
+        -1490.0,
+        0.0
+      ],
+      "yaw": 0,
+      "state": {}
+    },
+    {
+      "key": "Prop_039",
+      "model": "props/tool_cabinet.glb",
+      "available": true,
+      "xyz": [
+        420.0,
+        1160.0,
+        0.0
+      ],
+      "yaw": 0,
+      "state": {}
+    }
+  ]
+}

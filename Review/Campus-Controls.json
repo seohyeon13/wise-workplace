@@ -1,0 +1,249 @@
+{
+ "startHud": {
+  "player": [
+   -328.0,
+   998.0,
+   90.15
+  ],
+  "camera": [
+   -243.3792,
+   1305.629,
+   172.7934
+  ],
+  "map": 0,
+  "hud": 1,
+  "first": false,
+  "viewYaw": -97.453,
+  "bodyYaw": -97.453,
+  "door": 0,
+  "hint": 0
+ },
+ "mapShop": {
+  "player": [
+   -328.0,
+   998.0,
+   90.15
+  ],
+  "camera": [
+   -243.3792,
+   1305.629,
+   172.7934
+  ],
+  "map": 1,
+  "hud": 1,
+  "first": false,
+  "viewYaw": -97.453,
+  "bodyYaw": -97.453,
+  "door": 0,
+  "hint": 0
+ },
+ "gateHud": {
+  "player": [
+   -738.0,
+   6885.0,
+   90.15
+  ],
+  "camera": [
+   -694.0,
+   7203.0476,
+   86.5024
+  ],
+  "map": 0,
+  "hud": 1,
+  "first": false,
+  "viewYaw": -90.0,
+  "bodyYaw": -90.0,
+  "door": 0,
+  "hint": 0
+ },
+ "mapGate": {
+  "player": [
+   -738.0,
+   6885.0,
+   90.15
+  ],
+  "camera": [
+   -694.0,
+   7203.0476,
+   86.5024
+  ],
+  "map": 1,
+  "hud": 1,
+  "first": false,
+  "viewYaw": -90.0,
+  "bodyYaw": -90.0,
+  "door": 0,
+  "hint": 0
+ },
+ "playerGate": {
+  "player": [
+   -738.0,
+   6885.0,
+   90.15
+  ],
+  "camera": [
+   -694.0,
+   7203.0476,
+   86.5024
+  ],
+  "map": 0,
+  "hud": 0,
+  "first": false,
+  "viewYaw": -90.0,
+  "bodyYaw": -90.0,
+  "door": 0,
+  "hint": 0
+ },
+ "eyeGate": {
+  "player": [
+   -738.0,
+   6885.0,
+   90.15
+  ],
+  "camera": [
+   -738.0,
+   6871.5,
+   164.0
+  ],
+  "map": 0,
+  "hud": 0,
+  "first": true,
+  "viewYaw": -90.0,
+  "bodyYaw": -90.0,
+  "door": 0,
+  "hint": 0
+ },
+ "returnShop": {
+  "player": [
+   -328.0,
+   998.0,
+   90.15
+  ],
+  "camera": [
+   -243.3977,
+   1305.634,
+   172.7934
+  ],
+  "map": 0,
+  "hud": 0,
+  "first": false,
+  "viewYaw": -97.45,
+  "bodyYaw": -97.45,
+  "door": 0,
+  "hint": 0
+ },
+ "playerCross": {
+  "player": [
+   -1943.0,
+   1086.0,
+   90.15
+  ],
+  "camera": [
+   -1627.1474,
+   1030.9434,
+   161.7341
+  ],
+  "map": 0,
+  "hud": 1,
+  "first": false,
+  "viewYaw": 178.0,
+  "bodyYaw": 178.0,
+  "door": 0,
+  "hint": 0
+ },
+ "playerLine": {
+  "player": [
+   -4251.0,
+   993.0,
+   90.15
+  ],
+  "camera": [
+   -4025.6824,
+   1218.8943,
+   172.7934
+  ],
+  "map": 0,
+  "hud": 1,
+  "first": false,
+  "viewYaw": -127.0,
+  "bodyYaw": -127.0,
+  "door": 0,
+  "hint": 0
+ },
+ "playerEast": {
+  "player": [
+   2677.0,
+   1100.0,
+   85.15
+  ],
+  "camera": [
+   2360.5222,
+   1160.6463,
+   140.0589
+  ],
+  "map": 0,
+  "hud": 1,
+  "first": false,
+  "viewYaw": -3.0,
+  "bodyYaw": -3.0,
+  "door": 0,
+  "hint": 0
+ },
+ "playerShipping": {
+  "player": [
+   3633.0,
+   -1807.0,
+   90.15
+  ],
+  "camera": [
+   3425.5497,
+   -1561.0031,
+   150.6265
+  ],
+  "map": 0,
+  "hud": 1,
+  "first": false,
+  "viewYaw": -42.0,
+  "bodyYaw": -42.0,
+  "door": 0,
+  "hint": 0
+ },
+ "playerPark": {
+  "player": [
+   3266.0,
+   4976.0,
+   90.15
+  ],
+  "camera": [
+   2956.4724,
+   4892.4132,
+   161.7341
+  ],
+  "map": 0,
+  "hud": 1,
+  "first": false,
+  "viewYaw": 23.0,
+  "bodyYaw": 23.0,
+  "door": 0,
+  "hint": 0
+ },
+ "mapGarden": {
+  "player": [
+   3266.0,
+   4976.0,
+   90.15
+  ],
+  "camera": [
+   2956.4724,
+   4892.4132,
+   161.7341
+  ],
+  "map": 1,
+  "hud": 1,
+  "first": false,
+  "viewYaw": 23.0,
+  "bodyYaw": 23.0,
+  "door": 0,
+  "hint": 0
+ }
+}

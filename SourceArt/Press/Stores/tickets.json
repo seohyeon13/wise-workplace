@@ -1,0 +1,16 @@
+{
+  "Prop_023_SM_press_raw_15": "T_Lot_PL1",
+  "Prop_024_SM_press_done_16": "T_Lot_BR1",
+  "Prop_025_SM_press_raw_15": "T_Lot_PL2",
+  "Prop_026_SM_press_done_17": "T_Lot_BR2",
+  "Prop_028_SM_press_raw_18": "T_Lot_PL3",
+  "Prop_029_SM_press_done_19": "T_Lot_BR3",
+  "Prop_031_SM_press_raw_20": "T_Lot_PL4",
+  "Prop_032_SM_press_done_19": "T_Lot_BR4",
+  "Prop_040_SM_assy_raw_27": "T_Lot_AS1",
+  "Prop_041_SM_assy_done_28": "T_Lot_FG1",
+  "Prop_043_SM_assy_raw_27": "T_Lot_AS2",
+  "Prop_044_SM_assy_done_29": "T_Lot_FG2",
+  "Prop_046_SM_assy_raw_27": "T_Lot_AS3",
+  "Prop_047_SM_assy_done_29": "T_Lot_FG3"
+}

@@ -1,0 +1,712 @@
+{
+ "id": "s13",
+ "order": 13,
+ "title": "배관 내부 내시경 검사",
+ "area": "배관 내부 내시경 검사",
+ "briefing": "대구경 배관 입구로 들어가 내시경으로 내부를 검사한다. 사고를 막기 위한 조치를 순서대로 수행하세요.",
+ "camera": {
+  "pos": [
+   4.5,
+   3.4,
+   1.2
+  ],
+  "target": [
+   0,
+   1.3,
+   -4
+  ]
+ },
+ "hazard": {
+  "id": "H-CHEM-02",
+  "model": "hazards/case_argon.glb",
+  "name": "배관 내부 내시경 검사 설비",
+  "pos": [
+   0,
+   0,
+   -4
+  ],
+  "yaw": 0,
+  "state": {
+   "isolated": false,
+   "ventilation": false,
+   "verified": false
+  },
+  "fix": [
+   {
+    "node": "isolated",
+    "to": true,
+    "action": "lock"
+   },
+   {
+    "node": "ventilation",
+    "to": true,
+    "action": "install"
+   },
+   {
+    "node": "verified",
+    "to": true,
+    "action": "gas_check"
+   }
+  ],
+  "sif": true,
+  "attach": [
+   {
+    "model": "characters/worker.glb",
+    "pos": [
+     0,
+     0,
+     1
+    ],
+    "yaw": 180,
+    "nodes": {
+     "helmet": true,
+     "hair": false
+    }
+   }
+  ],
+  "neutral": [
+   "instruct_worker"
+  ],
+  "program": "argon",
+  "ordered": true,
+  "actions": [
+   "lock",
+   "install",
+   "gas_check",
+   "tag",
+   "instruct_worker"
+  ],
+  "actionLabels": {
+   "lock": "배관 아르곤 공급 차단·잠금",
+   "install": "배관 내부 강제 환기 실시",
+   "gas_check": "산소농도 측정·감시인과 구조계획 확인",
+   "instruct_worker": "배관 내부 내시경 검사 중지·안전구역 이탈 지시",
+   "tag": "배관 내부 내시경 검사 작업구역 위험 표지 부착"
+  }
+ },
+ "props": [
+  {
+   "model": "props/exit_sign.glb",
+   "pos": [
+    3,
+    4.85,
+    -19.78
+   ],
+   "yaw": 0,
+   "nodes": {},
+   "name": "비상구 유도등"
+  },
+  {
+   "model": "props/exit_sign.glb",
+   "pos": [
+    -11.76,
+    2.95,
+    11
+   ],
+   "yaw": 90,
+   "nodes": {},
+   "name": "비상구 유도등"
+  },
+  {
+   "model": "props/exit_sign_l.glb",
+   "pos": [
+    11.76,
+    2.95,
+    11
+   ],
+   "yaw": -90,
+   "nodes": {},
+   "name": "비상구 유도등"
+  },
+  {
+   "model": "props/bollard.glb",
+   "pos": [
+    0.3,
+    0.0,
+    -19.2
+   ],
+   "yaw": 0,
+   "nodes": {},
+   "name": "볼라드"
+  },
+  {
+   "model": "props/bollard.glb",
+   "pos": [
+    5.7,
+    0.0,
+    -19.2
+   ],
+   "yaw": 0,
+   "nodes": {},
+   "name": "볼라드"
+  },
+  {
+   "model": "props/hydrant.glb",
+   "pos": [
+    -11.75,
+    0.0,
+    17
+   ],
+   "yaw": 90,
+   "nodes": {},
+   "name": "옥내소화전"
+  },
+  {
+   "model": "props/hydrant.glb",
+   "pos": [
+    11.75,
+    0.0,
+    17
+   ],
+   "yaw": -90,
+   "nodes": {},
+   "name": "옥내소화전"
+  },
+  {
+   "model": "props/safety_board.glb",
+   "pos": [
+    -8.2,
+    0.0,
+    19.3
+   ],
+   "yaw": 180,
+   "nodes": {},
+   "name": "안전보건 게시판"
+  },
+  {
+   "model": "props/trash_bins.glb",
+   "pos": [
+    -10.3,
+    0.0,
+    18.8
+   ],
+   "yaw": 180,
+   "nodes": {},
+   "name": "분리수거함"
+  },
+  {
+   "model": "props/sign_stand.glb",
+   "pos": [
+    -0.5,
+    0.0,
+    15.9
+   ],
+   "yaw": 180,
+   "nodes": {},
+   "name": "입간판"
+  },
+  {
+   "model": "props/wall_sign.glb",
+   "pos": [
+    -11.75,
+    0.0,
+    -16.9
+   ],
+   "yaw": 90,
+   "nodes": {},
+   "name": "표지판"
+  },
+  {
+   "model": "props/fire_ext.glb",
+   "pos": [
+    -10.3,
+    0.0,
+    -15.9
+   ],
+   "yaw": 0,
+   "nodes": {},
+   "name": "소화기"
+  },
+  {
+   "model": "props/fire_ext.glb",
+   "pos": [
+    10.3,
+    0.0,
+    -15.9
+   ],
+   "yaw": 0,
+   "nodes": {},
+   "name": "소화기"
+  },
+  {
+   "model": "characters/worker_reach.glb",
+   "pos": [
+    8.2,
+    0.0,
+    17.8
+   ],
+   "yaw": 180,
+   "nodes": {
+    "hair": false,
+    "helmet": true,
+    "harness": false
+   },
+   "name": "작업반장",
+   "anim": "work",
+   "foreman": true
+  },
+  {
+   "model": "props/pallet_jack.glb",
+   "pos": [
+    -4.9,
+    0.0,
+    16.7
+   ],
+   "yaw": 180,
+   "nodes": {},
+   "name": "핸드 파레트 트럭"
+  },
+  {
+   "model": "props/pallet_jack.glb",
+   "pos": [
+    -3.6,
+    0.0,
+    16.7
+   ],
+   "yaw": 180,
+   "nodes": {},
+   "name": "핸드 파레트 트럭"
+  },
+  {
+   "model": "props/hand_cart.glb",
+   "pos": [
+    -0.6,
+    0.0,
+    18
+   ],
+   "yaw": 0,
+   "nodes": {},
+   "name": "대차"
+  },
+  {
+   "model": "characters/worker_walk.glb",
+   "pos": [
+    2.5,
+    0.0,
+    -15.5
+   ],
+   "yaw": 0,
+   "nodes": {
+    "hair": false,
+    "helmet": true,
+    "harness": false
+   },
+   "name": "현장 순회 담당",
+   "anim": "walk",
+   "path": [
+    [
+     2.5,
+     -15.5
+    ],
+    [
+     3.0,
+     -2.0
+    ],
+    [
+     2.5,
+     11.75
+    ],
+    [
+     3.0,
+     -2.0
+    ]
+   ],
+   "routeClearance": 0.72,
+   "routeEndpoints": [
+    [
+     2.5,
+     -15.5
+    ],
+    [
+     2.5,
+     11.75
+    ]
+   ]
+  },
+  {
+   "model": "characters/worker_walk.glb",
+   "pos": [
+    -0.5,
+    0.0,
+    8.5
+   ],
+   "yaw": 0,
+   "nodes": {
+    "hair": false,
+    "helmet": true,
+    "harness": false
+   },
+   "name": "자재 운반 담당",
+   "anim": "haul",
+   "route": [
+    [
+     -0.5,
+     8.5
+    ],
+    [
+     -2.0,
+     -2.75
+    ],
+    [
+     -2.0,
+     -7.25
+    ],
+    [
+     -0.5,
+     -10.5
+    ]
+   ],
+   "pickFace": [
+    -1.6,
+    8.5
+   ],
+   "stationSide": -1,
+   "routeClearance": 0.72,
+   "routeEndpoints": [
+    [
+     -0.5,
+     8.5
+    ],
+    [
+     -0.5,
+     -10.5
+    ]
+   ]
+  },
+  {
+   "model": "hazards/confined_tank.glb",
+   "pos": [
+    -6.5,
+    0.0,
+    4
+   ],
+   "yaw": 0,
+   "nodes": {
+    "gas_monitor": true,
+    "blower": true,
+    "sign": true
+   },
+   "name": "저장탱크"
+  },
+  {
+   "model": "props/drums_pallet.glb",
+   "pos": [
+    7.3,
+    0.0,
+    -13.6
+   ],
+   "yaw": 0,
+   "nodes": {},
+   "name": "드럼"
+  },
+  {
+   "model": "props/drums_pallet.glb",
+   "pos": [
+    7.3,
+    0.0,
+    -10
+   ],
+   "yaw": 0,
+   "nodes": {},
+   "name": "드럼"
+  },
+  {
+   "model": "hazards/chem_shelf.glb",
+   "pos": [
+    10.4,
+    0.0,
+    -6
+   ],
+   "yaw": -90,
+   "nodes": {
+    "label": true,
+    "msds_box": true
+   },
+   "name": "약품 선반"
+  },
+  {
+   "model": "props/workbench.glb",
+   "pos": [
+    7,
+    0.0,
+    2
+   ],
+   "yaw": 0,
+   "nodes": {},
+   "name": "WORKBENCH 01",
+   "toolVariant": 2,
+   "operation": {
+    "kind": "workbench",
+    "phase": 12.399999999999999
+   },
+   "attach": [
+    {
+     "model": "characters/worker.glb",
+     "pos": [
+      -0.25,
+      0,
+      0.68
+     ],
+     "yaw": 180,
+     "nodes": {
+      "hair": false,
+      "helmet": true,
+      "harness": false
+     },
+     "operation": {
+      "kind": "workbench",
+      "phase": 12.399999999999999
+     },
+     "anim": "inspect",
+     "name": "조립·검사 담당"
+    }
+   ]
+  },
+  {
+   "model": "props/assy_raw.glb",
+   "pos": [
+    5.35,
+    0.0,
+    2.5
+   ],
+   "yaw": 0,
+   "nodes": {
+    "fill_1": true,
+    "fill_2": false,
+    "fill_3": false,
+    "fill_4": false
+   },
+   "name": "가공품 수거 상자",
+   "stockLift": 0,
+   "stockProcess": {
+    "role": "bench",
+    "phase": 12.399999999999999
+   }
+  },
+  {
+   "model": "props/assy_done.glb",
+   "pos": [
+    8.65,
+    0.0,
+    2.5
+   ],
+   "yaw": 0,
+   "nodes": {
+    "fill_1": true,
+    "fill_2": true,
+    "fill_3": true,
+    "fill_4": true,
+    "fill_5": true,
+    "fill_6": true,
+    "fill_7": true,
+    "fill_8": true
+   },
+   "name": "완제품 박스"
+  },
+  {
+   "model": "props/workbench.glb",
+   "pos": [
+    7,
+    0.0,
+    9
+   ],
+   "yaw": 0,
+   "nodes": {},
+   "name": "WORKBENCH 02",
+   "toolVariant": 3,
+   "operation": {
+    "kind": "workbench",
+    "phase": 0.10000000000000142
+   },
+   "attach": [
+    {
+     "model": "characters/worker.glb",
+     "pos": [
+      -0.25,
+      0,
+      0.68
+     ],
+     "yaw": 180,
+     "nodes": {
+      "hair": false,
+      "helmet": true,
+      "harness": false
+     },
+     "operation": {
+      "kind": "workbench",
+      "phase": 0.10000000000000142
+     },
+     "anim": "inspect",
+     "name": "조립·검사 담당"
+    }
+   ]
+  },
+  {
+   "model": "props/assy_raw.glb",
+   "pos": [
+    5.35,
+    0.0,
+    9.5
+   ],
+   "yaw": 0,
+   "nodes": {
+    "fill_1": true,
+    "fill_2": false,
+    "fill_3": false,
+    "fill_4": false
+   },
+   "name": "가공품 수거 상자",
+   "stockLift": 0,
+   "stockProcess": {
+    "role": "bench",
+    "phase": 0.10000000000000142
+   }
+  },
+  {
+   "model": "props/assy_done.glb",
+   "pos": [
+    8.65,
+    0.0,
+    9.5
+   ],
+   "yaw": 0,
+   "nodes": {
+    "fill_1": true,
+    "fill_2": true,
+    "fill_3": true,
+    "fill_4": true,
+    "fill_5": true,
+    "fill_6": true,
+    "fill_7": true,
+    "fill_8": false
+   },
+   "name": "완제품 박스"
+  },
+  {
+   "model": "props/tool_cabinet.glb",
+   "pos": [
+    4.2,
+    0.0,
+    -14.9
+   ],
+   "yaw": 0,
+   "nodes": {},
+   "name": "공구함"
+  },
+  {
+   "model": "props/tool_cabinet.glb",
+   "pos": [
+    4.2,
+    0.0,
+    11.6
+   ],
+   "yaw": 0,
+   "nodes": {},
+   "name": "공구함"
+  }
+ ],
+ "zones": [
+  {
+   "x": 0,
+   "z": -3.7,
+   "w": 6.6,
+   "d": 6.0,
+   "color": "#c9a641",
+   "kind": "work",
+   "label": "배관 내부 내시경 검사"
+  }
+ ],
+ "explain": {
+  "unsafe": "계속 유입되는 아르곤으로 산소가 부족해져 쓰러진다.",
+  "fix": "배관 아르곤 공급 차단·잠금 → 배관 내부 강제 환기 실시 → 산소농도 측정·감시인과 구조계획 확인",
+  "type": "질식·중독",
+  "sif": true,
+  "law": [],
+  "case": {
+   "id": "202604281549295LDUY4",
+   "scenario": "s13",
+   "title": "배관 내부에서 작업 중 질식",
+   "summary": "2026. 01. 00.(목) 13:57경, 전남 광양시 소재 O O O O O O O (주) 에서 재해자가 금속 배관의 내시경검사를 위해 배관 내부로 들어가 작업하던 중, 내부로 유입되고 있던 아르곤 가스에 의해 질식",
+   "deaths": 2,
+   "tags": [],
+   "hour": 13,
+   "sourceUrl": "https://www.data.go.kr/data/15163146/fileData.do",
+   "apiEndpoint": "https://apis.data.go.kr/B552468/disaster_api02/getdisaster_api02",
+   "retrievedAt": "2026-12-01",
+   "boardno": "202604281549295LDUY4",
+   "source": "안전보건공단 국내재해사례 API",
+   "relevance": "사례의 작업·사고 경위를 바탕으로 재구성했습니다. 치수·배치·작업 시간은 교육용이며 실제 현장 복제가 아닙니다."
+  }
+ },
+ "layout": {
+  "version": 2,
+  "access": [
+   {
+    "label": "WALKWAY",
+    "rect": [
+     1.4,
+     3.4,
+     -19.1,
+     14.9
+    ]
+   },
+   {
+    "label": "ACCESS",
+    "rect": [
+     -10.5,
+     3.4,
+     -18.5,
+     -16.9
+    ]
+   },
+   {
+    "label": "ACCESS",
+    "rect": [
+     -10.5,
+     10.5,
+     13.1,
+     14.9
+    ]
+   },
+   {
+    "label": "FIRE ACCESS",
+    "rect": [
+     -11.7,
+     -9.9,
+     16.3,
+     17.7
+    ]
+   },
+   {
+    "label": "FIRE ACCESS",
+    "rect": [
+     9.9,
+     11.7,
+     16.3,
+     17.7
+    ]
+   }
+  ],
+  "flow": "입고 → 공정별 자재 → 작업 셀 → 검사·포장 → 출하",
+  "validation": "authored cells, separate circulation and column clearance"
+ },
+ "workSequence": [
+  {
+   "from": 0,
+   "to": 9,
+   "action": "대구경 배관 입구로 들어가 내시경으로 내부를 검사한다."
+  },
+  {
+   "from": 9,
+   "to": 11.2,
+   "action": "위험 지점 접근·작업 지속"
+  },
+  {
+   "from": 11.2,
+   "to": 14.5,
+   "action": "계속 유입되는 아르곤으로 산소가 부족해져 쓰러진다."
+  }
+ ],
+ "curatedCase": true,
+ "night": false
+}

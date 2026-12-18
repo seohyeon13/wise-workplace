@@ -1,0 +1,39 @@
+{
+	"FileVersion": 3,
+	"EngineAssociation": "5.9",
+	"Category": "Games",
+	"Description": "SafeFactory | Windows",
+	"Plugins": [
+		{
+			"Name": "PythonScriptPlugin",
+			"Enabled": true,
+			"TargetAllowList": [
+				"Editor"
+			]
+		},
+		{
+			"Name": "EditorScriptingUtilities",
+			"Enabled": true,
+			"TargetAllowList": [
+				"Editor"
+			]
+		},
+		{
+			"Name": "ProceduralMeshComponent",
+			"Enabled": true
+		},
+		{
+			"Name": "PixelStreaming2",
+			"Enabled": true,
+			"PlatformAllowList": [ "Win64" ],
+			"TargetAllowList": [ "Game", "Editor" ]
+		}
+	],
+	"Modules": [
+		{
+			"Name": "SafeFactoryUE",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		}
+	]
+}

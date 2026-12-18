@@ -1,0 +1,2424 @@
+{
+ "objects": {
+  "Factory_Hall": {
+   "mesh": "Hall",
+   "bounds": [
+    [
+     -1215.909,
+     -2052.5,
+     -10.0
+    ],
+    [
+     1215.909,
+     2020.0,
+     864.933
+    ]
+   ],
+   "error_cm": 0.001,
+   "slots": [
+    "SF_Hall_floor_epoxy_green",
+    "SF_Hall_lamp_bulb",
+    "SF_Hall_lamp_shade",
+    "SF_Daylight_outside_light",
+    "SF_Hall_roof_panel",
+    "SF_Hall_steel_dark",
+    "SF_Hall_wall_panel",
+    "SF_Hall_window_frame",
+    "SF_Daylight_window_glass"
+   ],
+   "materials": [
+    "MI_Shop_Floor",
+    "MI_d450284512b7",
+    "MI_Shop_Steel",
+    "MI_7431eee28eab",
+    "MI_Shop_Roof",
+    "MI_Shop_Frame",
+    "MI_Shop_Wall",
+    "MI_6feece1aa754",
+    "MI_7431eee28eab"
+   ],
+   "tags": [],
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "simple_shapes": 0,
+   "collision": "<CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE: 3>"
+  },
+  "Markings_Lines": {
+   "mesh": "Lines",
+   "bounds": [
+    [
+     -1174.0,
+     -1910.0,
+     0.6
+    ],
+    [
+     1174.0,
+     1874.0,
+     0.6
+    ]
+   ],
+   "error_cm": 0.0,
+   "slots": [
+    "Line_00",
+    "Line_01",
+    "Line_02",
+    "Line_03",
+    "Line_04",
+    "Line_05",
+    "Line_06",
+    "Line_07",
+    "Line_08",
+    "Line_09",
+    "Line_10",
+    "Line_11",
+    "Line_12",
+    "Line_13",
+    "Line_14"
+   ],
+   "materials": [
+    "MI_Shop_PaintLine",
+    "MI_Shop_PaintLine",
+    "MI_Shop_PaintLine",
+    "MI_Shop_PaintLine",
+    "MI_Shop_PaintLine",
+    "MI_Shop_PaintLine",
+    "MI_Shop_PaintLine",
+    "MI_Shop_PaintLine",
+    "MI_Shop_PaintLine",
+    "MI_Shop_PaintLine",
+    "MI_Shop_PaintLine",
+    "MI_Shop_PaintLine",
+    "MI_Shop_PaintLine",
+    "MI_Shop_PaintLine",
+    "MI_Shop_PaintLine"
+   ],
+   "tags": [],
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "simple_shapes": 0,
+   "collision": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+  },
+  "Hazard_SM_press_0": {
+   "mesh": "SM_ForgedTraining",
+   "bounds": [
+    [
+     -720.5,
+     -492.0,
+     -0.05
+    ],
+    [
+     -531.821,
+     -274.0,
+     280.06
+    ]
+   ],
+   "error_cm": 0.0,
+   "slots": [
+    "TrimJoint",
+    "TrimEnamel",
+    "TrimNickel",
+    "TrimOchre",
+    "SF_SM_press_0_black_rubber",
+    "SF_SM_press_0_box_orange",
+    "SF_SM_press_0_button_green",
+    "SF_SM_press_0_button_red",
+    "SF_SM_press_0_label_white",
+    "SF_SM_press_0_lamp_off",
+    "SF_SM_press_0_onoff_label",
+    "SF_SM_press_0_press_green",
+    "SF_SM_press_0_press_green_dark",
+    "SF_SM_press_0_press_yellow",
+    "SF_SM_press_0_steel_dark",
+    "SF_SM_press_0_stripes",
+    "SF_SM_press_0_switch_grey",
+    "SF_SM_press_0_flywheel_cream",
+    "SF_SM_press_0_red",
+    "SF_SM_press_0_sign_maintenance",
+    "SF_SM_press_0_steel",
+    "SF_SM_press_0_lamp_green_on"
+   ],
+   "materials": [
+    "MI_Shop_Joint",
+    "MI_Shop_Enamel",
+    "MI_Shop_Nickel",
+    "MI_Shop_Ochre",
+    "MI_fc1c2f0eb63b",
+    "MI_Shop_Orange",
+    "MI_d15bf5b96b0b",
+    "MI_5c61080cece5",
+    "MI_abd6d395156e",
+    "MI_6f949977aed7",
+    "MI_1254d6823e02",
+    "MI_Shop_Enamel",
+    "MI_Shop_Deep",
+    "MI_Shop_Ochre",
+    "MI_Shop_Joint",
+    "MI_c7f879f4c269",
+    "MI_8afb24963958",
+    "MI_Shop_Deep",
+    "MI_f2d0fa8e41a5",
+    "MI_a89ab79f3e1b",
+    "MI_Shop_Steel",
+    "MI_1af4ef747462"
+   ],
+   "tags": [
+    "S01.Target",
+    "H-CAUGHT-02",
+    "maintenance",
+    "power_on"
+   ],
+   "position": [
+    -640.0,
+    -400.0,
+    0.0
+   ],
+   "yaw": -90.00000000000001,
+   "simple_shapes": 1,
+   "collision": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+  },
+  "Prop_001_SM_exit_sign_1": {
+   "mesh": "SM_exit_sign_1",
+   "bounds": [
+    [
+     277.0,
+     -1978.0,
+     475.0
+    ],
+    [
+     323.0,
+     -1971.8,
+     495.0
+    ]
+   ],
+   "error_cm": 0.0,
+   "slots": [
+    "SF_SM_exit_sign_1_exit_face",
+    "SF_SM_exit_sign_1_white"
+   ],
+   "materials": [
+    "MI_7ba591efb56d",
+    "MI_1f764eed0cb2"
+   ],
+   "tags": [],
+   "position": [
+    300.0,
+    -1978.0,
+    485.0
+   ],
+   "yaw": 0.0,
+   "simple_shapes": 0,
+   "collision": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+  },
+  "Prop_002_SM_exit_sign_1": {
+   "mesh": "SM_exit_sign_1",
+   "bounds": [
+    [
+     -1176.0,
+     1077.0,
+     285.0
+    ],
+    [
+     -1169.8,
+     1123.0,
+     305.0
+    ]
+   ],
+   "error_cm": 0.0,
+   "slots": [
+    "SF_SM_exit_sign_1_exit_face",
+    "SF_SM_exit_sign_1_white"
+   ],
+   "materials": [
+    "MI_7ba591efb56d",
+    "MI_1f764eed0cb2"
+   ],
+   "tags": [],
+   "position": [
+    -1176.0,
+    1100.0,
+    295.0
+   ],
+   "yaw": -90.00000000000001,
+   "simple_shapes": 0,
+   "collision": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+  },
+  "Prop_003_SM_exit_sign_l_2": {
+   "mesh": "SM_exit_sign_l_2",
+   "bounds": [
+    [
+     1169.8,
+     1077.0,
+     285.0
+    ],
+    [
+     1176.0,
+     1123.0,
+     305.0
+    ]
+   ],
+   "error_cm": 0.0,
+   "slots": [
+    "SF_SM_exit_sign_l_2_exit_face_l",
+    "SF_SM_exit_sign_l_2_white"
+   ],
+   "materials": [
+    "MI_acc4d87bdb46",
+    "MI_1f764eed0cb2"
+   ],
+   "tags": [],
+   "position": [
+    1176.0,
+    1100.0,
+    295.0
+   ],
+   "yaw": 89.99999999999999,
+   "simple_shapes": 0,
+   "collision": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+  },
+  "Prop_004_SM_bollard_3": {
+   "mesh": "SM_bollard_3",
+   "bounds": [
+    [
+     17.5,
+     -1932.5,
+     0.0
+    ],
+    [
+     42.5,
+     -1907.5,
+     105.5
+    ]
+   ],
+   "error_cm": 0.0,
+   "slots": [
+    "SF_SM_bollard_3_crane_yellow",
+    "SF_SM_bollard_3_steel_dark",
+    "SF_SM_bollard_3_stripe_black"
+   ],
+   "materials": [
+    "MI_Shop_Ochre",
+    "MI_Shop_Joint",
+    "MI_9f9eb8ff68c8"
+   ],
+   "tags": [],
+   "position": [
+    30.0,
+    -1920.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "simple_shapes": 1,
+   "collision": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+  },
+  "Prop_005_SM_bollard_3": {
+   "mesh": "SM_bollard_3",
+   "bounds": [
+    [
+     557.5,
+     -1932.5,
+     0.0
+    ],
+    [
+     582.5,
+     -1907.5,
+     105.5
+    ]
+   ],
+   "error_cm": 0.0,
+   "slots": [
+    "SF_SM_bollard_3_crane_yellow",
+    "SF_SM_bollard_3_steel_dark",
+    "SF_SM_bollard_3_stripe_black"
+   ],
+   "materials": [
+    "MI_Shop_Ochre",
+    "MI_Shop_Joint",
+    "MI_9f9eb8ff68c8"
+   ],
+   "tags": [],
+   "position": [
+    570.0,
+    -1920.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "simple_shapes": 1,
+   "collision": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+  },
+  "Prop_006_SM_hydrant_4": {
+   "mesh": "SM_hydrant_4",
+   "bounds": [
+    [
+     -1175.0,
+     1662.5,
+     0.0
+    ],
+    [
+     -1120.0,
+     1737.5,
+     233.0
+    ]
+   ],
+   "error_cm": 0.0,
+   "slots": [
+    "SF_SM_hydrant_4_hydrant_lamp",
+    "SF_SM_hydrant_4_hydrant_red",
+    "SF_SM_hydrant_4_hydrant_text",
+    "SF_SM_hydrant_4_red",
+    "SF_SM_hydrant_4_steel_dark"
+   ],
+   "materials": [
+    "MI_48724cdbcd9e",
+    "MI_77c38d7b45c0",
+    "MI_d86e1f8e6104",
+    "MI_f2d0fa8e41a5",
+    "MI_Shop_Joint"
+   ],
+   "tags": [],
+   "position": [
+    -1175.0,
+    1700.0,
+    0.0
+   ],
+   "yaw": -90.00000000000001,
+   "simple_shapes": 1,
+   "collision": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+  },
+  "Prop_007_SM_hydrant_4": {
+   "mesh": "SM_hydrant_4",
+   "bounds": [
+    [
+     1120.0,
+     1662.5,
+     0.0
+    ],
+    [
+     1175.0,
+     1737.5,
+     233.0
+    ]
+   ],
+   "error_cm": 0.0,
+   "slots": [
+    "SF_SM_hydrant_4_hydrant_lamp",
+    "SF_SM_hydrant_4_hydrant_red",
+    "SF_SM_hydrant_4_hydrant_text",
+    "SF_SM_hydrant_4_red",
+    "SF_SM_hydrant_4_steel_dark"
+   ],
+   "materials": [
+    "MI_48724cdbcd9e",
+    "MI_77c38d7b45c0",
+    "MI_d86e1f8e6104",
+    "MI_f2d0fa8e41a5",
+    "MI_Shop_Joint"
+   ],
+   "tags": [],
+   "position": [
+    1175.0,
+    1700.0,
+    0.0
+   ],
+   "yaw": 89.99999999999999,
+   "simple_shapes": 1,
+   "collision": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+  },
+  "Prop_008_SM_safety_board_5": {
+   "mesh": "SM_safety_board_5",
+   "bounds": [
+    [
+     -915.0,
+     1925.5,
+     97.5
+    ],
+    [
+     -725.0,
+     1930.0,
+     222.5
+    ]
+   ],
+   "error_cm": 0.0,
+   "slots": [
+    "SF_SM_safety_board_5_board_head",
+    "SF_SM_safety_board_5_board_sheet_0",
+    "SF_SM_safety_board_5_board_sheet_1",
+    "SF_SM_safety_board_5_board_sheet_2",
+    "SF_SM_safety_board_5_steel"
+   ],
+   "materials": [
+    "MI_8de828a2efa2",
+    "MI_bed831879e56",
+    "MI_285b4091f63c",
+    "MI_f03ec818a02f",
+    "MI_Shop_Steel"
+   ],
+   "tags": [],
+   "position": [
+    -820.0,
+    1930.0,
+    0.0
+   ],
+   "yaw": 180.0,
+   "simple_shapes": 1,
+   "collision": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+  },
+  "Prop_009_SM_trash_bins_6": {
+   "mesh": "SM_trash_bins_6",
+   "bounds": [
+    [
+     -1086.0,
+     1854.0,
+     0.0
+    ],
+    [
+     -974.0,
+     1906.0,
+     84.0
+    ]
+   ],
+   "error_cm": 0.0,
+   "slots": [
+    "SF_SM_trash_bins_6_black",
+    "SF_SM_trash_bins_6_blue",
+    "SF_SM_trash_bins_6_green",
+    "SF_SM_trash_bins_6_lbl_일반",
+    "SF_SM_trash_bins_6_lbl_재활용"
+   ],
+   "materials": [
+    "MI_3da1ea8aedc0",
+    "MI_Shop_Blue",
+    "MI_05fac845b73f",
+    "MI_7be65faa4629",
+    "MI_031bdb06bf48"
+   ],
+   "tags": [],
+   "position": [
+    -1030.0,
+    1880.0,
+    0.0
+   ],
+   "yaw": 180.0,
+   "simple_shapes": 1,
+   "collision": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+  },
+  "Prop_010_SM_sign_stand_7": {
+   "mesh": "SM_sign_stand_7",
+   "bounds": [
+    [
+     -86.0,
+     1570.0,
+     0.0
+    ],
+    [
+     -14.0,
+     1610.0,
+     161.5
+    ]
+   ],
+   "error_cm": 0.0,
+   "slots": [
+    "SF_SM_sign_stand_7_sign_safety_first",
+    "SF_SM_sign_stand_7_steel_dark",
+    "SF_SM_sign_stand_7_white"
+   ],
+   "materials": [
+    "MI_9c4e241a3d3f",
+    "MI_Shop_Joint",
+    "MI_1f764eed0cb2"
+   ],
+   "tags": [],
+   "position": [
+    -50.0,
+    1590.0,
+    0.0
+   ],
+   "yaw": 180.0,
+   "simple_shapes": 1,
+   "collision": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+  },
+  "Prop_011_SM_wall_sign_8": {
+   "mesh": "SM_wall_sign_8",
+   "bounds": [
+    [
+     -1175.0,
+     -1715.0,
+     150.0
+    ],
+    [
+     -1173.8,
+     -1665.0,
+     210.0
+    ]
+   ],
+   "error_cm": 0.0,
+   "slots": [
+    "SF_SM_wall_sign_8_sign_helmet",
+    "SF_SM_wall_sign_8_white"
+   ],
+   "materials": [
+    "MI_112a787e3033",
+    "MI_1f764eed0cb2"
+   ],
+   "tags": [],
+   "position": [
+    -1175.0,
+    -1690.0,
+    0.0
+   ],
+   "yaw": -90.00000000000001,
+   "simple_shapes": 1,
+   "collision": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+  },
+  "Prop_012_SM_fire_ext_9": {
+   "mesh": "SM_fire_ext_9",
+   "bounds": [
+    [
+     -1055.0,
+     -1605.0,
+     0.0
+    ],
+    [
+     -1005.0,
+     -1575.0,
+     130.0
+    ]
+   ],
+   "error_cm": 0.0,
+   "slots": [
+    "SF_SM_fire_ext_9_black",
+    "SF_SM_fire_ext_9_red",
+    "SF_SM_fire_ext_9_sign_fire"
+   ],
+   "materials": [
+    "MI_3da1ea8aedc0",
+    "MI_f2d0fa8e41a5",
+    "MI_c830c2189556"
+   ],
+   "tags": [],
+   "position": [
+    -1030.0,
+    -1590.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "simple_shapes": 1,
+   "collision": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+  },
+  "Prop_013_SM_fire_ext_9": {
+   "mesh": "SM_fire_ext_9",
+   "bounds": [
+    [
+     1005.0,
+     -1605.0,
+     0.0
+    ],
+    [
+     1055.0,
+     -1575.0,
+     130.0
+    ]
+   ],
+   "error_cm": 0.0,
+   "slots": [
+    "SF_SM_fire_ext_9_black",
+    "SF_SM_fire_ext_9_red",
+    "SF_SM_fire_ext_9_sign_fire"
+   ],
+   "materials": [
+    "MI_3da1ea8aedc0",
+    "MI_f2d0fa8e41a5",
+    "MI_c830c2189556"
+   ],
+   "tags": [],
+   "position": [
+    1030.0,
+    -1590.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "simple_shapes": 1,
+   "collision": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+  },
+  "Prop_015_SM_pallet_jack_10": {
+   "mesh": "SM_pallet_jack_10",
+   "bounds": [
+    [
+     -525.0,
+     1592.5,
+     0.0
+    ],
+    [
+     -455.0,
+     1745.5,
+     120.5
+    ]
+   ],
+   "error_cm": 0.0,
+   "slots": [
+    "SF_SM_pallet_jack_10_black",
+    "SF_SM_pallet_jack_10_red",
+    "SF_SM_pallet_jack_10_steel_dark"
+   ],
+   "materials": [
+    "MI_3da1ea8aedc0",
+    "MI_f2d0fa8e41a5",
+    "MI_Shop_Joint"
+   ],
+   "tags": [],
+   "position": [
+    -490.0,
+    1670.0,
+    0.0
+   ],
+   "yaw": 180.0,
+   "simple_shapes": 1,
+   "collision": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+  },
+  "Prop_016_SM_pallet_jack_10": {
+   "mesh": "SM_pallet_jack_10",
+   "bounds": [
+    [
+     -395.0,
+     1592.5,
+     0.0
+    ],
+    [
+     -325.0,
+     1745.5,
+     120.5
+    ]
+   ],
+   "error_cm": 0.0,
+   "slots": [
+    "SF_SM_pallet_jack_10_black",
+    "SF_SM_pallet_jack_10_red",
+    "SF_SM_pallet_jack_10_steel_dark"
+   ],
+   "materials": [
+    "MI_3da1ea8aedc0",
+    "MI_f2d0fa8e41a5",
+    "MI_Shop_Joint"
+   ],
+   "tags": [],
+   "position": [
+    -360.0,
+    1670.0,
+    0.0
+   ],
+   "yaw": 180.0,
+   "simple_shapes": 1,
+   "collision": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+  },
+  "Prop_017_SM_hand_cart_11": {
+   "mesh": "SM_hand_cart_11",
+   "bounds": [
+    [
+     -120.0,
+     1764.0,
+     0.0
+    ],
+    [
+     0.0,
+     1836.0,
+     102.0
+    ]
+   ],
+   "error_cm": 0.0,
+   "slots": [
+    "SF_SM_hand_cart_11_black",
+    "SF_SM_hand_cart_11_blue",
+    "SF_SM_hand_cart_11_cardboard",
+    "SF_SM_hand_cart_11_cardboard_dark",
+    "SF_SM_hand_cart_11_steel_dark",
+    "SF_SM_hand_cart_11_tape"
+   ],
+   "materials": [
+    "MI_3da1ea8aedc0",
+    "MI_Shop_Blue",
+    "MI_Shop_Boxes",
+    "MI_Shop_Timber",
+    "MI_Shop_Joint",
+    "MI_bddb16361c1c"
+   ],
+   "tags": [],
+   "position": [
+    -60.0,
+    1800.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "simple_shapes": 1,
+   "collision": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+  },
+  "Prop_018_SM_crane_runway_12": {
+   "mesh": "SM_crane_runway_12",
+   "bounds": [
+    [
+     -1145.0,
+     -1960.0,
+     313.132
+    ],
+    [
+     1145.0,
+     1960.0,
+     485.0
+    ]
+   ],
+   "error_cm": 0.0,
+   "slots": [
+    "SF_SM_crane_runway_12_crane_yellow",
+    "SF_SM_crane_runway_12_steel",
+    "SF_SM_crane_runway_12_steel_dark"
+   ],
+   "materials": [
+    "MI_Shop_Ochre",
+    "MI_Shop_Steel",
+    "MI_Shop_Joint"
+   ],
+   "tags": [],
+   "position": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "simple_shapes": 0,
+   "collision": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+  },
+  "Prop_019_SM_crane_bridge_13": {
+   "mesh": "SM_crane_bridge_13",
+   "bounds": [
+    [
+     -1115.5,
+     -1522.5,
+     270.5
+    ],
+    [
+     1115.5,
+     -1277.5,
+     537.0
+    ]
+   ],
+   "error_cm": 0.0,
+   "slots": [
+    "SF_SM_crane_bridge_13_cable",
+    "SF_SM_crane_bridge_13_crane_rating",
+    "SF_SM_crane_bridge_13_crane_yellow",
+    "SF_SM_crane_bridge_13_hook_steel",
+    "SF_SM_crane_bridge_13_steel_dark",
+    "SF_SM_crane_bridge_13_stripe_black"
+   ],
+   "materials": [
+    "MI_15764d0f80a7",
+    "MI_632d95a6fcbb",
+    "MI_Shop_Ochre",
+    "MI_Shop_Steel",
+    "MI_Shop_Joint",
+    "MI_9f9eb8ff68c8"
+   ],
+   "tags": [],
+   "position": [
+    0.0,
+    -1400.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "simple_shapes": 0,
+   "collision": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+  },
+  "Prop_022_SM_press_14": {
+   "mesh": "SM_ForgedLine",
+   "bounds": [
+    [
+     -720.5,
+     -1166.0,
+     -0.05
+    ],
+    [
+     -575.5,
+     -974.0,
+     280.06
+    ]
+   ],
+   "error_cm": 0.0,
+   "slots": [
+    "TrimJoint",
+    "TrimEnamel",
+    "TrimNickel",
+    "TrimOchre",
+    "SF_SM_press_14_black_rubber",
+    "SF_SM_press_14_box_orange",
+    "SF_SM_press_14_button_green",
+    "SF_SM_press_14_button_red",
+    "SF_SM_press_14_label_white",
+    "SF_SM_press_14_lamp_off",
+    "SF_SM_press_14_onoff_label",
+    "SF_SM_press_14_press_green",
+    "SF_SM_press_14_press_green_dark",
+    "SF_SM_press_14_press_yellow",
+    "SF_SM_press_14_steel_dark",
+    "SF_SM_press_14_stripes",
+    "SF_SM_press_14_switch_grey",
+    "SF_SM_press_14_flywheel_cream",
+    "SF_SM_press_14_lamp_green_on",
+    "SF_SM_press_14_red",
+    "SF_SM_press_14_steel"
+   ],
+   "materials": [
+    "MI_Shop_Joint",
+    "MI_Shop_Enamel",
+    "MI_Shop_Nickel",
+    "MI_Shop_Ochre",
+    "MI_fc1c2f0eb63b",
+    "MI_Shop_Orange",
+    "MI_d15bf5b96b0b",
+    "MI_5c61080cece5",
+    "MI_abd6d395156e",
+    "MI_6f949977aed7",
+    "MI_1254d6823e02",
+    "MI_Shop_Enamel",
+    "MI_Shop_Deep",
+    "MI_Shop_Ochre",
+    "MI_Shop_Joint",
+    "MI_c7f879f4c269",
+    "MI_8afb24963958",
+    "MI_Shop_Deep",
+    "MI_1af4ef747462",
+    "MI_f2d0fa8e41a5",
+    "MI_Shop_Steel"
+   ],
+   "tags": [],
+   "position": [
+    -640.0,
+    -1100.0,
+    0.0
+   ],
+   "yaw": -90.00000000000001,
+   "simple_shapes": 1,
+   "collision": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+  },
+  "Prop_023_SM_press_raw_15": {
+   "mesh": "SM_press_raw_15",
+   "bounds": [
+    [
+     -645.0,
+     -911.0,
+     0.0
+    ],
+    [
+     -535.0,
+     -799.0,
+     57.0
+    ]
+   ],
+   "error_cm": 0.0,
+   "slots": [
+    "SF_SM_press_raw_15_white",
+    "SF_SM_press_raw_15_wood",
+    "SF_SM_press_raw_15_steel_sheet",
+    "SF_SM_press_raw_15_steel_sheet_edge",
+    "SF_SM_press_raw_15_tag_원자재"
+   ],
+   "materials": [
+    "MI_1f764eed0cb2",
+    "MI_Shop_Timber",
+    "MI_Shop_Nickel",
+    "MI_5dcbb6e1eef9",
+    "MI_583ed4f8f930"
+   ],
+   "tags": [],
+   "position": [
+    -590.0,
+    -855.0,
+    0.0
+   ],
+   "yaw": -90.00000000000001,
+   "simple_shapes": 1,
+   "collision": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+  },
+  "Prop_024_SM_press_done_16": {
+   "mesh": "SM_press_done_16",
+   "bounds": [
+    [
+     -621.5,
+     -1386.5,
+     0.0
+    ],
+    [
+     -558.4,
+     -1303.5,
+     65.0
+    ]
+   ],
+   "error_cm": 0.0,
+   "slots": [
+    "SF_SM_press_done_16_steel_dark",
+    "SF_SM_press_done_16_white",
+    "SF_SM_press_done_16_wire_mesh",
+    "SF_SM_press_done_16_steel_sheet",
+    "SF_SM_press_done_16_steel_sheet_edge",
+    "SF_SM_press_done_16_tag_가공품"
+   ],
+   "materials": [
+    "MI_Shop_Joint",
+    "MI_1f764eed0cb2",
+    "MI_70a75abd4c9d",
+    "MI_Shop_Nickel",
+    "MI_5dcbb6e1eef9",
+    "MI_856556567172"
+   ],
+   "tags": [],
+   "position": [
+    -590.0,
+    -1345.0,
+    0.0
+   ],
+   "yaw": -90.00000000000001,
+   "simple_shapes": 1,
+   "collision": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+  },
+  "Prop_025_SM_press_raw_15": {
+   "mesh": "SM_press_raw_15",
+   "bounds": [
+    [
+     -645.0,
+     -211.0,
+     0.0
+    ],
+    [
+     -535.0,
+     -99.0,
+     57.0
+    ]
+   ],
+   "error_cm": 0.0,
+   "slots": [
+    "SF_SM_press_raw_15_white",
+    "SF_SM_press_raw_15_wood",
+    "SF_SM_press_raw_15_steel_sheet",
+    "SF_SM_press_raw_15_steel_sheet_edge",
+    "SF_SM_press_raw_15_tag_원자재"
+   ],
+   "materials": [
+    "MI_1f764eed0cb2",
+    "MI_Shop_Timber",
+    "MI_Shop_Nickel",
+    "MI_5dcbb6e1eef9",
+    "MI_583ed4f8f930"
+   ],
+   "tags": [],
+   "position": [
+    -590.0,
+    -155.0,
+    0.0
+   ],
+   "yaw": -90.00000000000001,
+   "simple_shapes": 1,
+   "collision": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+  },
+  "Prop_026_SM_press_done_17": {
+   "mesh": "SM_press_done_17",
+   "bounds": [
+    [
+     -621.5,
+     -686.5,
+     0.0
+    ],
+    [
+     -558.4,
+     -603.5,
+     65.0
+    ]
+   ],
+   "error_cm": 0.0,
+   "slots": [
+    "SF_SM_press_done_17_steel_dark",
+    "SF_SM_press_done_17_white",
+    "SF_SM_press_done_17_wire_mesh",
+    "SF_SM_press_done_17_steel_sheet",
+    "SF_SM_press_done_17_steel_sheet_edge",
+    "SF_SM_press_done_17_tag_가공품"
+   ],
+   "materials": [
+    "MI_Shop_Joint",
+    "MI_1f764eed0cb2",
+    "MI_70a75abd4c9d",
+    "MI_Shop_Nickel",
+    "MI_5dcbb6e1eef9",
+    "MI_856556567172"
+   ],
+   "tags": [],
+   "position": [
+    -590.0,
+    -645.0,
+    0.0
+   ],
+   "yaw": -90.00000000000001,
+   "simple_shapes": 1,
+   "collision": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+  },
+  "Prop_027_SM_press_14": {
+   "mesh": "SM_ForgedLine",
+   "bounds": [
+    [
+     -720.5,
+     234.0,
+     -0.05
+    ],
+    [
+     -575.5,
+     426.0,
+     280.06
+    ]
+   ],
+   "error_cm": 0.0,
+   "slots": [
+    "TrimJoint",
+    "TrimEnamel",
+    "TrimNickel",
+    "TrimOchre",
+    "SF_SM_press_14_black_rubber",
+    "SF_SM_press_14_box_orange",
+    "SF_SM_press_14_button_green",
+    "SF_SM_press_14_button_red",
+    "SF_SM_press_14_label_white",
+    "SF_SM_press_14_lamp_off",
+    "SF_SM_press_14_onoff_label",
+    "SF_SM_press_14_press_green",
+    "SF_SM_press_14_press_green_dark",
+    "SF_SM_press_14_press_yellow",
+    "SF_SM_press_14_steel_dark",
+    "SF_SM_press_14_stripes",
+    "SF_SM_press_14_switch_grey",
+    "SF_SM_press_14_flywheel_cream",
+    "SF_SM_press_14_lamp_green_on",
+    "SF_SM_press_14_red",
+    "SF_SM_press_14_steel"
+   ],
+   "materials": [
+    "MI_Shop_Joint",
+    "MI_Shop_Enamel",
+    "MI_Shop_Nickel",
+    "MI_Shop_Ochre",
+    "MI_fc1c2f0eb63b",
+    "MI_Shop_Orange",
+    "MI_d15bf5b96b0b",
+    "MI_5c61080cece5",
+    "MI_abd6d395156e",
+    "MI_6f949977aed7",
+    "MI_1254d6823e02",
+    "MI_Shop_Enamel",
+    "MI_Shop_Deep",
+    "MI_Shop_Ochre",
+    "MI_Shop_Joint",
+    "MI_c7f879f4c269",
+    "MI_8afb24963958",
+    "MI_Shop_Deep",
+    "MI_1af4ef747462",
+    "MI_f2d0fa8e41a5",
+    "MI_Shop_Steel"
+   ],
+   "tags": [],
+   "position": [
+    -640.0,
+    300.0,
+    0.0
+   ],
+   "yaw": -90.00000000000001,
+   "simple_shapes": 1,
+   "collision": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+  },
+  "Prop_028_SM_press_raw_18": {
+   "mesh": "SM_press_raw_18",
+   "bounds": [
+    [
+     -645.0,
+     489.0,
+     0.0
+    ],
+    [
+     -535.0,
+     601.0,
+     57.0
+    ]
+   ],
+   "error_cm": 0.0,
+   "slots": [
+    "SF_SM_press_raw_18_white",
+    "SF_SM_press_raw_18_wood",
+    "SF_SM_press_raw_18_steel_sheet",
+    "SF_SM_press_raw_18_steel_sheet_edge",
+    "SF_SM_press_raw_18_tag_원자재"
+   ],
+   "materials": [
+    "MI_1f764eed0cb2",
+    "MI_Shop_Timber",
+    "MI_Shop_Nickel",
+    "MI_5dcbb6e1eef9",
+    "MI_583ed4f8f930"
+   ],
+   "tags": [],
+   "position": [
+    -590.0,
+    545.0,
+    0.0
+   ],
+   "yaw": -90.00000000000001,
+   "simple_shapes": 1,
+   "collision": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+  },
+  "Prop_029_SM_press_done_19": {
+   "mesh": "SM_press_done_19",
+   "bounds": [
+    [
+     -621.5,
+     13.5,
+     0.0
+    ],
+    [
+     -558.4,
+     96.5,
+     65.0
+    ]
+   ],
+   "error_cm": 0.0,
+   "slots": [
+    "SF_SM_press_done_19_steel_dark",
+    "SF_SM_press_done_19_white",
+    "SF_SM_press_done_19_wire_mesh",
+    "SF_SM_press_done_19_steel_sheet",
+    "SF_SM_press_done_19_steel_sheet_edge",
+    "SF_SM_press_done_19_tag_가공품"
+   ],
+   "materials": [
+    "MI_Shop_Joint",
+    "MI_1f764eed0cb2",
+    "MI_70a75abd4c9d",
+    "MI_Shop_Nickel",
+    "MI_5dcbb6e1eef9",
+    "MI_856556567172"
+   ],
+   "tags": [],
+   "position": [
+    -590.0,
+    55.0,
+    0.0
+   ],
+   "yaw": -90.00000000000001,
+   "simple_shapes": 1,
+   "collision": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+  },
+  "Prop_030_SM_press_14": {
+   "mesh": "SM_ForgedLine",
+   "bounds": [
+    [
+     -720.5,
+     934.0,
+     -0.05
+    ],
+    [
+     -575.5,
+     1126.0,
+     280.06
+    ]
+   ],
+   "error_cm": 0.0,
+   "slots": [
+    "TrimJoint",
+    "TrimEnamel",
+    "TrimNickel",
+    "TrimOchre",
+    "SF_SM_press_14_black_rubber",
+    "SF_SM_press_14_box_orange",
+    "SF_SM_press_14_button_green",
+    "SF_SM_press_14_button_red",
+    "SF_SM_press_14_label_white",
+    "SF_SM_press_14_lamp_off",
+    "SF_SM_press_14_onoff_label",
+    "SF_SM_press_14_press_green",
+    "SF_SM_press_14_press_green_dark",
+    "SF_SM_press_14_press_yellow",
+    "SF_SM_press_14_steel_dark",
+    "SF_SM_press_14_stripes",
+    "SF_SM_press_14_switch_grey",
+    "SF_SM_press_14_flywheel_cream",
+    "SF_SM_press_14_lamp_green_on",
+    "SF_SM_press_14_red",
+    "SF_SM_press_14_steel"
+   ],
+   "materials": [
+    "MI_Shop_Joint",
+    "MI_Shop_Enamel",
+    "MI_Shop_Nickel",
+    "MI_Shop_Ochre",
+    "MI_fc1c2f0eb63b",
+    "MI_Shop_Orange",
+    "MI_d15bf5b96b0b",
+    "MI_5c61080cece5",
+    "MI_abd6d395156e",
+    "MI_6f949977aed7",
+    "MI_1254d6823e02",
+    "MI_Shop_Enamel",
+    "MI_Shop_Deep",
+    "MI_Shop_Ochre",
+    "MI_Shop_Joint",
+    "MI_c7f879f4c269",
+    "MI_8afb24963958",
+    "MI_Shop_Deep",
+    "MI_1af4ef747462",
+    "MI_f2d0fa8e41a5",
+    "MI_Shop_Steel"
+   ],
+   "tags": [],
+   "position": [
+    -640.0,
+    1000.0,
+    0.0
+   ],
+   "yaw": -90.00000000000001,
+   "simple_shapes": 1,
+   "collision": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+  },
+  "Prop_031_SM_press_raw_20": {
+   "mesh": "SM_press_raw_20",
+   "bounds": [
+    [
+     -645.0,
+     1189.0,
+     0.0
+    ],
+    [
+     -535.0,
+     1301.0,
+     57.0
+    ]
+   ],
+   "error_cm": 0.0,
+   "slots": [
+    "SF_SM_press_raw_20_white",
+    "SF_SM_press_raw_20_wood",
+    "SF_SM_press_raw_20_steel_sheet",
+    "SF_SM_press_raw_20_steel_sheet_edge",
+    "SF_SM_press_raw_20_tag_원자재"
+   ],
+   "materials": [
+    "MI_1f764eed0cb2",
+    "MI_Shop_Timber",
+    "MI_Shop_Nickel",
+    "MI_5dcbb6e1eef9",
+    "MI_583ed4f8f930"
+   ],
+   "tags": [],
+   "position": [
+    -590.0,
+    1245.0,
+    0.0
+   ],
+   "yaw": -90.00000000000001,
+   "simple_shapes": 1,
+   "collision": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+  },
+  "Prop_032_SM_press_done_19": {
+   "mesh": "SM_press_done_19",
+   "bounds": [
+    [
+     -621.5,
+     713.5,
+     0.0
+    ],
+    [
+     -558.4,
+     796.5,
+     65.0
+    ]
+   ],
+   "error_cm": 0.0,
+   "slots": [
+    "SF_SM_press_done_19_steel_dark",
+    "SF_SM_press_done_19_white",
+    "SF_SM_press_done_19_wire_mesh",
+    "SF_SM_press_done_19_steel_sheet",
+    "SF_SM_press_done_19_steel_sheet_edge",
+    "SF_SM_press_done_19_tag_가공품"
+   ],
+   "materials": [
+    "MI_Shop_Joint",
+    "MI_1f764eed0cb2",
+    "MI_70a75abd4c9d",
+    "MI_Shop_Nickel",
+    "MI_5dcbb6e1eef9",
+    "MI_856556567172"
+   ],
+   "tags": [],
+   "position": [
+    -590.0,
+    755.0,
+    0.0
+   ],
+   "yaw": -90.00000000000001,
+   "simple_shapes": 1,
+   "collision": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+  },
+  "Prop_033_SM_die_rack_21": {
+   "mesh": "SM_die_rack_21",
+   "bounds": [
+    [
+     937.0,
+     -1278.0,
+     0.0
+    ],
+    [
+     1003.0,
+     -1122.0,
+     150.0
+    ]
+   ],
+   "error_cm": 0.0,
+   "slots": [
+    "SF_SM_die_rack_21_steel",
+    "SF_SM_die_rack_21_steel_dark",
+    "SF_SM_die_rack_21_die_steel",
+    "SF_SM_die_rack_21_yellow"
+   ],
+   "materials": [
+    "MI_Shop_Steel",
+    "MI_Shop_Joint",
+    "MI_Shop_Steel",
+    "MI_2a75d4553b4e"
+   ],
+   "tags": [],
+   "position": [
+    970.0,
+    -1200.0,
+    0.0
+   ],
+   "yaw": 89.99999999999999,
+   "simple_shapes": 1,
+   "collision": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+  },
+  "Prop_034_SM_die_rack_22": {
+   "mesh": "SM_die_rack_22",
+   "bounds": [
+    [
+     937.0,
+     -878.0,
+     0.0
+    ],
+    [
+     1003.0,
+     -722.0,
+     150.0
+    ]
+   ],
+   "error_cm": 0.0,
+   "slots": [
+    "SF_SM_die_rack_22_steel",
+    "SF_SM_die_rack_22_steel_dark",
+    "SF_SM_die_rack_22_die_steel",
+    "SF_SM_die_rack_22_yellow"
+   ],
+   "materials": [
+    "MI_Shop_Steel",
+    "MI_Shop_Joint",
+    "MI_Shop_Steel",
+    "MI_2a75d4553b4e"
+   ],
+   "tags": [],
+   "position": [
+    970.0,
+    -800.0,
+    0.0
+   ],
+   "yaw": 89.99999999999999,
+   "simple_shapes": 1,
+   "collision": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+  },
+  "Prop_035_SM_die_rack_23": {
+   "mesh": "SM_die_rack_23",
+   "bounds": [
+    [
+     937.0,
+     -478.0,
+     0.0
+    ],
+    [
+     1003.0,
+     -322.0,
+     150.0
+    ]
+   ],
+   "error_cm": 0.0,
+   "slots": [
+    "SF_SM_die_rack_23_steel",
+    "SF_SM_die_rack_23_steel_dark",
+    "SF_SM_die_rack_23_die_steel",
+    "SF_SM_die_rack_23_yellow"
+   ],
+   "materials": [
+    "MI_Shop_Steel",
+    "MI_Shop_Joint",
+    "MI_Shop_Steel",
+    "MI_2a75d4553b4e"
+   ],
+   "tags": [],
+   "position": [
+    970.0,
+    -400.0,
+    0.0
+   ],
+   "yaw": 89.99999999999999,
+   "simple_shapes": 1,
+   "collision": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+  },
+  "Prop_036_SM_die_rack_24": {
+   "mesh": "SM_die_rack_24",
+   "bounds": [
+    [
+     937.0,
+     -78.0,
+     0.0
+    ],
+    [
+     1003.0,
+     78.0,
+     150.0
+    ]
+   ],
+   "error_cm": 0.0,
+   "slots": [
+    "SF_SM_die_rack_24_steel",
+    "SF_SM_die_rack_24_steel_dark",
+    "SF_SM_die_rack_24_die_steel",
+    "SF_SM_die_rack_24_yellow"
+   ],
+   "materials": [
+    "MI_Shop_Steel",
+    "MI_Shop_Joint",
+    "MI_Shop_Steel",
+    "MI_2a75d4553b4e"
+   ],
+   "tags": [],
+   "position": [
+    970.0,
+    0.0,
+    0.0
+   ],
+   "yaw": 89.99999999999999,
+   "simple_shapes": 1,
+   "collision": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+  },
+  "Prop_037_SM_die_rack_25": {
+   "mesh": "SM_die_rack_25",
+   "bounds": [
+    [
+     937.0,
+     322.0,
+     0.0
+    ],
+    [
+     1003.0,
+     478.0,
+     150.0
+    ]
+   ],
+   "error_cm": 0.0,
+   "slots": [
+    "SF_SM_die_rack_25_steel",
+    "SF_SM_die_rack_25_steel_dark",
+    "SF_SM_die_rack_25_die_steel",
+    "SF_SM_die_rack_25_yellow"
+   ],
+   "materials": [
+    "MI_Shop_Steel",
+    "MI_Shop_Joint",
+    "MI_Shop_Steel",
+    "MI_2a75d4553b4e"
+   ],
+   "tags": [],
+   "position": [
+    970.0,
+    400.0,
+    0.0
+   ],
+   "yaw": 89.99999999999999,
+   "simple_shapes": 1,
+   "collision": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+  },
+  "Prop_038_SM_die_rack_23": {
+   "mesh": "SM_die_rack_23",
+   "bounds": [
+    [
+     937.0,
+     722.0,
+     0.0
+    ],
+    [
+     1003.0,
+     878.0,
+     150.0
+    ]
+   ],
+   "error_cm": 0.0,
+   "slots": [
+    "SF_SM_die_rack_23_steel",
+    "SF_SM_die_rack_23_steel_dark",
+    "SF_SM_die_rack_23_die_steel",
+    "SF_SM_die_rack_23_yellow"
+   ],
+   "materials": [
+    "MI_Shop_Steel",
+    "MI_Shop_Joint",
+    "MI_Shop_Steel",
+    "MI_2a75d4553b4e"
+   ],
+   "tags": [],
+   "position": [
+    970.0,
+    800.0,
+    0.0
+   ],
+   "yaw": 89.99999999999999,
+   "simple_shapes": 1,
+   "collision": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+  },
+  "Prop_039_SM_workbench_26": {
+   "mesh": "SM_workbench_26",
+   "bounds": [
+    [
+     560.0,
+     -1037.5,
+     0.0
+    ],
+    [
+     740.0,
+     -955.5,
+     181.0
+    ]
+   ],
+   "error_cm": 0.0,
+   "slots": [
+    "SF_SM_workbench_26_bench_top",
+    "SF_SM_workbench_26_cardboard",
+    "SF_SM_workbench_26_paint_grey",
+    "SF_SM_workbench_26_red",
+    "SF_SM_workbench_26_steel",
+    "SF_SM_workbench_26_steel_dark",
+    "SF_SM_workbench_26_tape"
+   ],
+   "materials": [
+    "MI_Shop_Timber",
+    "MI_Shop_Boxes",
+    "MI_3d8d20aeb9d1",
+    "MI_f2d0fa8e41a5",
+    "MI_Shop_Steel",
+    "MI_Shop_Joint",
+    "MI_bddb16361c1c"
+   ],
+   "tags": [],
+   "position": [
+    650.0,
+    -1000.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "simple_shapes": 1,
+   "collision": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+  },
+  "Prop_040_SM_assy_raw_27": {
+   "mesh": "SM_assy_raw_27",
+   "bounds": [
+    [
+     455.0,
+     -970.0,
+     0.0
+    ],
+    [
+     521.6,
+     -929.0,
+     37.0
+    ]
+   ],
+   "error_cm": 0.0,
+   "slots": [
+    "SF_SM_assy_raw_27_white",
+    "SF_SM_assy_raw_27_black",
+    "SF_SM_assy_raw_27_tote_blue",
+    "SF_SM_assy_raw_27_tag_부품"
+   ],
+   "materials": [
+    "MI_1f764eed0cb2",
+    "MI_3da1ea8aedc0",
+    "MI_Shop_Blue",
+    "MI_5ed06af1184e"
+   ],
+   "tags": [],
+   "position": [
+    485.0,
+    -950.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "simple_shapes": 1,
+   "collision": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+  },
+  "Prop_041_SM_assy_done_28": {
+   "mesh": "SM_assy_done_28",
+   "bounds": [
+    [
+     759.0,
+     -1005.0,
+     0.0
+    ],
+    [
+     871.0,
+     -891.4,
+     77.2
+    ]
+   ],
+   "error_cm": 0.0,
+   "slots": [
+    "SF_SM_assy_done_28_white",
+    "SF_SM_assy_done_28_wood",
+    "SF_SM_assy_done_28_cardboard_dark",
+    "SF_SM_assy_done_28_tape",
+    "SF_SM_assy_done_28_cardboard",
+    "SF_SM_assy_done_28_tag_완제품"
+   ],
+   "materials": [
+    "MI_1f764eed0cb2",
+    "MI_Shop_Timber",
+    "MI_Shop_Timber",
+    "MI_bddb16361c1c",
+    "MI_Shop_Boxes",
+    "MI_307dc50d3f56"
+   ],
+   "tags": [],
+   "position": [
+    815.0,
+    -950.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "simple_shapes": 1,
+   "collision": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+  },
+  "Prop_042_SM_workbench_26": {
+   "mesh": "SM_workbench_26",
+   "bounds": [
+    [
+     560.0,
+     -337.5,
+     0.0
+    ],
+    [
+     740.0,
+     -255.5,
+     181.0
+    ]
+   ],
+   "error_cm": 0.0,
+   "slots": [
+    "SF_SM_workbench_26_bench_top",
+    "SF_SM_workbench_26_cardboard",
+    "SF_SM_workbench_26_paint_grey",
+    "SF_SM_workbench_26_red",
+    "SF_SM_workbench_26_steel",
+    "SF_SM_workbench_26_steel_dark",
+    "SF_SM_workbench_26_tape"
+   ],
+   "materials": [
+    "MI_Shop_Timber",
+    "MI_Shop_Boxes",
+    "MI_3d8d20aeb9d1",
+    "MI_f2d0fa8e41a5",
+    "MI_Shop_Steel",
+    "MI_Shop_Joint",
+    "MI_bddb16361c1c"
+   ],
+   "tags": [],
+   "position": [
+    650.0,
+    -300.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "simple_shapes": 1,
+   "collision": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+  },
+  "Prop_043_SM_assy_raw_27": {
+   "mesh": "SM_assy_raw_27",
+   "bounds": [
+    [
+     455.0,
+     -270.0,
+     0.0
+    ],
+    [
+     521.6,
+     -229.0,
+     37.0
+    ]
+   ],
+   "error_cm": 0.0,
+   "slots": [
+    "SF_SM_assy_raw_27_white",
+    "SF_SM_assy_raw_27_black",
+    "SF_SM_assy_raw_27_tote_blue",
+    "SF_SM_assy_raw_27_tag_부품"
+   ],
+   "materials": [
+    "MI_1f764eed0cb2",
+    "MI_3da1ea8aedc0",
+    "MI_Shop_Blue",
+    "MI_5ed06af1184e"
+   ],
+   "tags": [],
+   "position": [
+    485.0,
+    -250.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "simple_shapes": 1,
+   "collision": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+  },
+  "Prop_044_SM_assy_done_29": {
+   "mesh": "SM_assy_done_29",
+   "bounds": [
+    [
+     759.0,
+     -305.0,
+     0.0
+    ],
+    [
+     871.0,
+     -191.4,
+     77.2
+    ]
+   ],
+   "error_cm": 0.0,
+   "slots": [
+    "SF_SM_assy_done_29_white",
+    "SF_SM_assy_done_29_wood",
+    "SF_SM_assy_done_29_cardboard_dark",
+    "SF_SM_assy_done_29_tape",
+    "SF_SM_assy_done_29_cardboard",
+    "SF_SM_assy_done_29_tag_완제품"
+   ],
+   "materials": [
+    "MI_1f764eed0cb2",
+    "MI_Shop_Timber",
+    "MI_Shop_Timber",
+    "MI_bddb16361c1c",
+    "MI_Shop_Boxes",
+    "MI_307dc50d3f56"
+   ],
+   "tags": [],
+   "position": [
+    815.0,
+    -250.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "simple_shapes": 1,
+   "collision": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+  },
+  "Prop_045_SM_workbench_26": {
+   "mesh": "SM_workbench_26",
+   "bounds": [
+    [
+     560.0,
+     362.5,
+     0.0
+    ],
+    [
+     740.0,
+     444.5,
+     181.0
+    ]
+   ],
+   "error_cm": 0.0,
+   "slots": [
+    "SF_SM_workbench_26_bench_top",
+    "SF_SM_workbench_26_cardboard",
+    "SF_SM_workbench_26_paint_grey",
+    "SF_SM_workbench_26_red",
+    "SF_SM_workbench_26_steel",
+    "SF_SM_workbench_26_steel_dark",
+    "SF_SM_workbench_26_tape"
+   ],
+   "materials": [
+    "MI_Shop_Timber",
+    "MI_Shop_Boxes",
+    "MI_3d8d20aeb9d1",
+    "MI_f2d0fa8e41a5",
+    "MI_Shop_Steel",
+    "MI_Shop_Joint",
+    "MI_bddb16361c1c"
+   ],
+   "tags": [],
+   "position": [
+    650.0,
+    400.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "simple_shapes": 1,
+   "collision": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+  },
+  "Prop_046_SM_assy_raw_27": {
+   "mesh": "SM_assy_raw_27",
+   "bounds": [
+    [
+     455.0,
+     430.0,
+     0.0
+    ],
+    [
+     521.6,
+     471.0,
+     37.0
+    ]
+   ],
+   "error_cm": 0.0,
+   "slots": [
+    "SF_SM_assy_raw_27_white",
+    "SF_SM_assy_raw_27_black",
+    "SF_SM_assy_raw_27_tote_blue",
+    "SF_SM_assy_raw_27_tag_부품"
+   ],
+   "materials": [
+    "MI_1f764eed0cb2",
+    "MI_3da1ea8aedc0",
+    "MI_Shop_Blue",
+    "MI_5ed06af1184e"
+   ],
+   "tags": [],
+   "position": [
+    485.0,
+    450.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "simple_shapes": 1,
+   "collision": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+  },
+  "Prop_047_SM_assy_done_29": {
+   "mesh": "SM_assy_done_29",
+   "bounds": [
+    [
+     759.0,
+     395.0,
+     0.0
+    ],
+    [
+     871.0,
+     508.6,
+     77.2
+    ]
+   ],
+   "error_cm": 0.0,
+   "slots": [
+    "SF_SM_assy_done_29_white",
+    "SF_SM_assy_done_29_wood",
+    "SF_SM_assy_done_29_cardboard_dark",
+    "SF_SM_assy_done_29_tape",
+    "SF_SM_assy_done_29_cardboard",
+    "SF_SM_assy_done_29_tag_완제품"
+   ],
+   "materials": [
+    "MI_1f764eed0cb2",
+    "MI_Shop_Timber",
+    "MI_Shop_Timber",
+    "MI_bddb16361c1c",
+    "MI_Shop_Boxes",
+    "MI_307dc50d3f56"
+   ],
+   "tags": [],
+   "position": [
+    815.0,
+    450.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "simple_shapes": 1,
+   "collision": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+  },
+  "Prop_048_SM_pallet_rack_30": {
+   "mesh": "SM_pallet_rack_30",
+   "bounds": [
+    [
+     -1099.0,
+     -1439.0,
+     0.0
+    ],
+    [
+     -981.0,
+     -1161.0,
+     471.317
+    ]
+   ],
+   "error_cm": 0.0,
+   "slots": [
+    "SF_SM_pallet_rack_30_blue",
+    "SF_SM_pallet_rack_30_cardboard",
+    "SF_SM_pallet_rack_30_cardboard_dark",
+    "SF_SM_pallet_rack_30_orange",
+    "SF_SM_pallet_rack_30_stretch_wrap",
+    "SF_SM_pallet_rack_30_tape",
+    "SF_SM_pallet_rack_30_wood"
+   ],
+   "materials": [
+    "MI_Shop_Blue",
+    "MI_Shop_Boxes",
+    "MI_Shop_Timber",
+    "MI_Shop_Orange",
+    "MI_Shop_Film",
+    "MI_bddb16361c1c",
+    "MI_Shop_Timber"
+   ],
+   "tags": [],
+   "position": [
+    -1040.0,
+    -1300.0,
+    0.0
+   ],
+   "yaw": -90.00000000000001,
+   "simple_shapes": 1,
+   "collision": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+  },
+  "Prop_049_SM_pallet_rack_30": {
+   "mesh": "SM_pallet_rack_30",
+   "bounds": [
+    [
+     -1099.0,
+     -939.0,
+     0.0
+    ],
+    [
+     -981.0,
+     -661.0,
+     471.317
+    ]
+   ],
+   "error_cm": 0.0,
+   "slots": [
+    "SF_SM_pallet_rack_30_blue",
+    "SF_SM_pallet_rack_30_cardboard",
+    "SF_SM_pallet_rack_30_cardboard_dark",
+    "SF_SM_pallet_rack_30_orange",
+    "SF_SM_pallet_rack_30_stretch_wrap",
+    "SF_SM_pallet_rack_30_tape",
+    "SF_SM_pallet_rack_30_wood"
+   ],
+   "materials": [
+    "MI_Shop_Blue",
+    "MI_Shop_Boxes",
+    "MI_Shop_Timber",
+    "MI_Shop_Orange",
+    "MI_Shop_Film",
+    "MI_bddb16361c1c",
+    "MI_Shop_Timber"
+   ],
+   "tags": [],
+   "position": [
+    -1040.0,
+    -800.0,
+    0.0
+   ],
+   "yaw": -90.00000000000001,
+   "simple_shapes": 1,
+   "collision": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+  },
+  "Prop_050_SM_pallet_rack_30": {
+   "mesh": "SM_pallet_rack_30",
+   "bounds": [
+    [
+     -1099.0,
+     -439.0,
+     0.0
+    ],
+    [
+     -981.0,
+     -161.0,
+     471.317
+    ]
+   ],
+   "error_cm": 0.0,
+   "slots": [
+    "SF_SM_pallet_rack_30_blue",
+    "SF_SM_pallet_rack_30_cardboard",
+    "SF_SM_pallet_rack_30_cardboard_dark",
+    "SF_SM_pallet_rack_30_orange",
+    "SF_SM_pallet_rack_30_stretch_wrap",
+    "SF_SM_pallet_rack_30_tape",
+    "SF_SM_pallet_rack_30_wood"
+   ],
+   "materials": [
+    "MI_Shop_Blue",
+    "MI_Shop_Boxes",
+    "MI_Shop_Timber",
+    "MI_Shop_Orange",
+    "MI_Shop_Film",
+    "MI_bddb16361c1c",
+    "MI_Shop_Timber"
+   ],
+   "tags": [],
+   "position": [
+    -1040.0,
+    -300.0,
+    0.0
+   ],
+   "yaw": -90.00000000000001,
+   "simple_shapes": 1,
+   "collision": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+  },
+  "Prop_051_SM_pallet_rack_30": {
+   "mesh": "SM_pallet_rack_30",
+   "bounds": [
+    [
+     -1099.0,
+     61.0,
+     0.0
+    ],
+    [
+     -981.0,
+     339.0,
+     471.317
+    ]
+   ],
+   "error_cm": 0.0,
+   "slots": [
+    "SF_SM_pallet_rack_30_blue",
+    "SF_SM_pallet_rack_30_cardboard",
+    "SF_SM_pallet_rack_30_cardboard_dark",
+    "SF_SM_pallet_rack_30_orange",
+    "SF_SM_pallet_rack_30_stretch_wrap",
+    "SF_SM_pallet_rack_30_tape",
+    "SF_SM_pallet_rack_30_wood"
+   ],
+   "materials": [
+    "MI_Shop_Blue",
+    "MI_Shop_Boxes",
+    "MI_Shop_Timber",
+    "MI_Shop_Orange",
+    "MI_Shop_Film",
+    "MI_bddb16361c1c",
+    "MI_Shop_Timber"
+   ],
+   "tags": [],
+   "position": [
+    -1040.0,
+    200.0,
+    0.0
+   ],
+   "yaw": -90.00000000000001,
+   "simple_shapes": 1,
+   "collision": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+  },
+  "Prop_052_SM_pallet_rack_30": {
+   "mesh": "SM_pallet_rack_30",
+   "bounds": [
+    [
+     -1099.0,
+     561.0,
+     0.0
+    ],
+    [
+     -981.0,
+     839.0,
+     471.317
+    ]
+   ],
+   "error_cm": 0.0,
+   "slots": [
+    "SF_SM_pallet_rack_30_blue",
+    "SF_SM_pallet_rack_30_cardboard",
+    "SF_SM_pallet_rack_30_cardboard_dark",
+    "SF_SM_pallet_rack_30_orange",
+    "SF_SM_pallet_rack_30_stretch_wrap",
+    "SF_SM_pallet_rack_30_tape",
+    "SF_SM_pallet_rack_30_wood"
+   ],
+   "materials": [
+    "MI_Shop_Blue",
+    "MI_Shop_Boxes",
+    "MI_Shop_Timber",
+    "MI_Shop_Orange",
+    "MI_Shop_Film",
+    "MI_bddb16361c1c",
+    "MI_Shop_Timber"
+   ],
+   "tags": [],
+   "position": [
+    -1040.0,
+    700.0,
+    0.0
+   ],
+   "yaw": -90.00000000000001,
+   "simple_shapes": 1,
+   "collision": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+  },
+  "Prop_053_SM_tool_cabinet_31": {
+   "mesh": "SM_tool_cabinet_31",
+   "bounds": [
+    [
+     384.0,
+     -1514.0,
+     0.0
+    ],
+    [
+     459.0,
+     -1466.0,
+     95.5
+    ]
+   ],
+   "error_cm": 0.0,
+   "slots": [
+    "SF_SM_tool_cabinet_31_black",
+    "SF_SM_tool_cabinet_31_drawer_line",
+    "SF_SM_tool_cabinet_31_red",
+    "SF_SM_tool_cabinet_31_steel"
+   ],
+   "materials": [
+    "MI_3da1ea8aedc0",
+    "MI_44d011d80489",
+    "MI_f2d0fa8e41a5",
+    "MI_Shop_Steel"
+   ],
+   "tags": [],
+   "position": [
+    420.0,
+    -1490.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "simple_shapes": 1,
+   "collision": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+  },
+  "Prop_054_SM_tool_cabinet_31": {
+   "mesh": "SM_tool_cabinet_31",
+   "bounds": [
+    [
+     384.0,
+     1136.0,
+     0.0
+    ],
+    [
+     459.0,
+     1184.0,
+     95.5
+    ]
+   ],
+   "error_cm": 0.0,
+   "slots": [
+    "SF_SM_tool_cabinet_31_black",
+    "SF_SM_tool_cabinet_31_drawer_line",
+    "SF_SM_tool_cabinet_31_red",
+    "SF_SM_tool_cabinet_31_steel"
+   ],
+   "materials": [
+    "MI_3da1ea8aedc0",
+    "MI_44d011d80489",
+    "MI_f2d0fa8e41a5",
+    "MI_Shop_Steel"
+   ],
+   "tags": [],
+   "position": [
+    420.0,
+    1160.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "simple_shapes": 1,
+   "collision": "<CollisionTraceFlag.CTF_USE_DEFAULT: 0>"
+  }
+ },
+ "lights": {
+  "Ceiling_00": {
+   "xyz": [
+    -600.0,
+    -1500.0,
+    494.0
+   ],
+   "radius": 870.0,
+   "intensity": 1360.0
+  },
+  "Ceiling_01": {
+   "xyz": [
+    -600.0,
+    -900.0,
+    494.0
+   ],
+   "radius": 870.0,
+   "intensity": 1110.0
+  },
+  "Ceiling_02": {
+   "xyz": [
+    -600.0,
+    -300.0,
+    494.0
+   ],
+   "radius": 870.0,
+   "intensity": 1440.0
+  },
+  "Ceiling_03": {
+   "xyz": [
+    -600.0,
+    300.0,
+    494.0
+   ],
+   "radius": 870.0,
+   "intensity": 1140.0
+  },
+  "Ceiling_04": {
+   "xyz": [
+    -600.0,
+    900.0,
+    494.0
+   ],
+   "radius": 870.0,
+   "intensity": 1410.0
+  },
+  "Ceiling_05": {
+   "xyz": [
+    -600.0,
+    1500.0,
+    494.0
+   ],
+   "radius": 870.0,
+   "intensity": 1200.0
+  },
+  "Ceiling_06": {
+   "xyz": [
+    0.0,
+    -1500.0,
+    494.0
+   ],
+   "radius": 870.0,
+   "intensity": 1360.0
+  },
+  "Ceiling_07": {
+   "xyz": [
+    0.0,
+    -900.0,
+    494.0
+   ],
+   "radius": 870.0,
+   "intensity": 1110.0
+  },
+  "Ceiling_08": {
+   "xyz": [
+    0.0,
+    -300.0,
+    494.0
+   ],
+   "radius": 870.0,
+   "intensity": 1440.0
+  },
+  "Ceiling_09": {
+   "xyz": [
+    0.0,
+    300.0,
+    494.0
+   ],
+   "radius": 870.0,
+   "intensity": 1140.0
+  },
+  "Ceiling_10": {
+   "xyz": [
+    0.0,
+    900.0,
+    494.0
+   ],
+   "radius": 870.0,
+   "intensity": 1410.0
+  },
+  "Ceiling_11": {
+   "xyz": [
+    0.0,
+    1500.0,
+    494.0
+   ],
+   "radius": 870.0,
+   "intensity": 1200.0
+  },
+  "Ceiling_12": {
+   "xyz": [
+    600.0,
+    -1500.0,
+    494.0
+   ],
+   "radius": 870.0,
+   "intensity": 1360.0
+  },
+  "Ceiling_13": {
+   "xyz": [
+    600.0,
+    -900.0,
+    494.0
+   ],
+   "radius": 870.0,
+   "intensity": 1110.0
+  },
+  "Ceiling_14": {
+   "xyz": [
+    600.0,
+    -300.0,
+    494.0
+   ],
+   "radius": 870.0,
+   "intensity": 1440.0
+  },
+  "Ceiling_15": {
+   "xyz": [
+    600.0,
+    300.0,
+    494.0
+   ],
+   "radius": 870.0,
+   "intensity": 1140.0
+  },
+  "Ceiling_16": {
+   "xyz": [
+    600.0,
+    900.0,
+    494.0
+   ],
+   "radius": 870.0,
+   "intensity": 1410.0
+  },
+  "Ceiling_17": {
+   "xyz": [
+    600.0,
+    1500.0,
+    494.0
+   ],
+   "radius": 870.0,
+   "intensity": 1200.0
+  }
+ },
+ "missing": [],
+ "starts": 1,
+ "services": {
+  "mesh": "SM_Gallery",
+  "materials": [
+   "MI_Shop_Nickel",
+   "MI_Shop_Joint",
+   "MI_Shop_Pipe",
+   "MI_Shop_Ochre",
+   "MI_Shop_Paper",
+   "MI_Shop_Enamel",
+   "MI_Shop_Strap"
+  ]
+ },
+ "cameras": 1
+}

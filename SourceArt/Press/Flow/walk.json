@@ -1,0 +1,11 @@
+{
+ "spawn": [
+  -328,
+  998,
+  90.15
+ ],
+ "eye": 73.85,
+ "walk": 172,
+ "fast": 308,
+ "operator": "BP_FloorOperator_C"
+}

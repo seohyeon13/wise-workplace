@@ -1,0 +1,51 @@
+{
+ "measure": "Additional edge length in cm at sampled poses",
+ "samples": "Every 79th frame and hand contacts",
+ "roles": {
+  "Press": {
+   "worst": 1.815,
+   "extreme": 0,
+   "p99": 1.031
+  },
+  "Assembly": {
+   "worst": 1.745,
+   "extreme": 0,
+   "p99": 0.96
+  },
+  "Packing": {
+   "worst": 1.732,
+   "extreme": 0,
+   "p99": 0.972
+  },
+  "Line": {
+   "worst": 1.941,
+   "extreme": 0,
+   "p99": 1.042
+  },
+  "Service": {
+   "worst": 1.601,
+   "extreme": 0,
+   "p99": 0.921
+  },
+  "Runner": {
+   "worst": 1.726,
+   "extreme": 0,
+   "p99": 1.004
+  },
+  "Quality": {
+   "worst": 1.707,
+   "extreme": 0,
+   "p99": 0.984
+  },
+  "First": {
+   "worst": 1.813,
+   "extreme": 0,
+   "p99": 1.035
+  },
+  "Dispatch": {
+   "worst": 1.889,
+   "extreme": 0,
+   "p99": 1.067
+  }
+ }
+}

@@ -1,0 +1,469 @@
+import {chromium} from 'playwright-core'
+import fs from 'node:fs'
+import {resolve} from 'node:path'
+import assert from 'node:assert/strict'
+const root=process.env.SF_QA_URL||'http://127.0.0.1:8793'
+if(!/^http:\/\/127\.0\.0\.1:879[1-9]$/.test(root))throw new Error('Run only on a private test port (8791 to 8799).')
+const dir=resolve('../runtime/proofs')
+fs.mkdirSync(dir,{recursive:true})
+const chrome=process.env.SF_CHROME||['C:/Program Files/Google/Chrome/Application/chrome.exe','C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe','/usr/bin/google-chrome','/usr/bin/chromium'].find(x=>fs.existsSync(x))
+const b=await chromium.launch({executablePath:chrome,headless:true,args:['--disable-background-networking','--enable-unsafe-swiftshader','--renderer-process-limit=2']})
+const ctx=await b.newContext({viewport:{width:1280,height:720},locale:'ko-KR',timezoneId:'Asia/Seoul',acceptDownloads:false})
+const p=await ctx.newPage()
+
+let log=[],defects=[],session,cs,id,vu={}
+const mode=process.argv[2]||'gate'
+const qa=process.env.SF_QA_NAME||mode
+assert.ok(/^[a-zA-Z0-9_-]{1,60}$/.test(qa))
+assert.ok(['gate','interaction','work','mouse','restore','visit','transition','joinery'].includes(mode),'Unknown browser test')
+const clock=Date.now()
+const write=(...words)=>{
+ const line=[((Date.now()-clock)/1000).toFixed(1),...words.map(v=>typeof v=='string'?v:JSON.stringify(v))].join(' ')
+ console.log(line)
+ log.push(line)
+ fs.writeFileSync(resolve(dir,qa+'-events.txt'),log.join('\n'))
+}
+function clean(s){
+ return String(s).replace(/(ws:\/\/[^/]+\/play\/)[a-zA-Z0-9_-]+/g,'$1...').slice(0,220)
+}
+p.on('websocket',sock=>{
+ for(const act of ['framesent','framereceived'])sock.on(act,evt=>{
+   try{
+    const m=JSON.parse(String(evt.payload))
+    if(!['ping','pong'].includes(m.type))write(act==='framesent'?'web>':'UE>',m.type,m.ids||'',m.playerId||'',m.sdp?.length||'')
+   }catch{}
+ })
+})
+p.on('pageerror',e=>{write('ui',clean(e.message));defects.push(clean(e.message))})
+p.on('console',e=>{if(e.type()==='error'||e.type()==='warning')write('browser',clean(e.text()))})
+p.on('response',async r=>{
+ if(r.status()>=400)write('http',r.status(),clean(r.url()))
+ if(r.url().endsWith('/api/native')){
+  try{
+   let body=await r.json()
+   if(body.id){id=body.id;vu=body}
+   if(body.error)write('srv',body.error)
+  }catch{}
+ }
+})
+const delay=ms=>p.waitForTimeout(ms)
+const state=()=>[vu.running,vu.connected,vu.view?.ready,vu.view?.page,vu.view?.case,vu.view?.pointer,vu.view?.pod,vu.view?.mask,vu.view?.mistakes,vu.view?.waiting,!!vu.assessment]
+async function snap(name,wait=450){
+ await delay(wait)
+ const values=await p.evaluate(async()=>{
+  const v=document.querySelector('video')
+  const a=window.audio?.[window.audio.length-1]
+  const result=[v?.videoWidth,v?.videoHeight,v?.currentTime?.toFixed(1),v?.getVideoPlaybackQuality?.().totalVideoFrames,!!document.pointerLockElement,document.activeElement?.tagName,a?.muted,a?.paused]
+  for(let pc of window.pc||[]){
+   if(pc.connectionState!=='connected')continue
+   try{
+    const stats=await pc.getStats()
+    stats.forEach(d=>{if(d.type==='inbound-rtp'){
+      result.push(d.kind,d.packetsReceived,d.framesPerSecond||d.totalAudioEnergy?.toFixed(4),d.framesDropped||0)
+    }})
+   }catch{}
+  }
+  return result
+ })
+ write(name,state(),values)
+ if(process.env.SF_TIMING_ONLY!=='1')await p.screenshot({path:resolve(dir,qa+'-'+name+'.jpg'),quality:93,timeout:12000})
+}
+const key=async(k,ms=360)=>{await p.keyboard.press(k);await delay(ms)}
+const walk=async(k,ms=1000)=>{await p.keyboard.down(k);await delay(ms);await p.keyboard.up(k);await delay(430)}
+const waitState=async (name,check,timeout=10500)=>{
+ const end=Date.now()+timeout
+ while(!check(vu.view||{},vu)){
+   if(Date.now()>end||vu.error||vu.running===false)throw Error('failed '+name+' '+JSON.stringify(state())+' '+(vu.error||''))
+   await delay(110)
+ }
+}
+const click=async(name)=>{await p.getByRole('button',{name,exact:true}).first().click()}
+const frame=async()=>{
+ await waitState('loading',(v,s)=>v.ready&&s.connected,62000)
+ await p.locator('.ue-load').waitFor({state:'hidden',timeout:12500})
+ await delay(700)
+}
+const stop=async()=>{
+ if(!id||!cs)return
+ const stopres=await ctx.request.post(root+'/api/native',{headers:{'X-CSRFToken':cs},data:{mode:'end',id}})
+ write('end',stopres.status())
+}
+async function go(n=0,film=false){
+ if(!n){
+   await click('점검 시작하기')
+   await p.locator('.title-panel-exam').click()
+ }else{
+   await click('설정')
+   await click('관리자 화면')
+   await p.getByLabel('시나리오 검색').fill('S'+String(n).padStart(2,'0'))
+   await p.locator('.admin-row').first().getByRole('button',{name:film?/재연/:/현장/}).click()
+ }
+ await frame()
+}
+// In the isolated QA launcher, the map is a synchronization point for the
+// existing fixtureStep script. No public input performs a player teleport.
+async function placeForTest(){
+ await key('m',60)
+ await waitState('QA map',v=>v.page===6,7000)
+ await waitState('QA positioning (use qa_integrated.py with SF_QA_FIXTURES=1)',v=>v.page===0,11500)
+ await delay(920)
+}
+async function pod(prompt='어디로 가야 해?'){
+ await key('q')
+ await waitState('pod',v=>v.pod)
+ await snap('Pod')
+ const f=p.getByRole('textbox',{name:'포드에게 질문'})
+ await f.fill(prompt)
+ await delay(690)
+ await snap('Text')
+ await f.press('Enter')
+ await delay(1100)
+ await waitState('answer',v=>!v.waiting)
+ await snap('Answer',1000)
+ await key('Escape')
+ await waitState('pod closed',v=>!v.pod)
+}
+try{
+ await p.addInitScript(()=>{
+  window.audio=[];window.pc=[]
+  const RP=window.RTCPeerConnection
+  window.RTCPeerConnection=class extends RP{
+   constructor(...args){super(...args);window.pc.push(this);for(const name of ['connectionstatechange','iceconnectionstatechange','signalingstatechange'])this.addEventListener(name,()=>console.warn('peer',name,this.signalingState,this.iceConnectionState,this.connectionState))}
+  }
+  const make=document.createElement.bind(document)
+  document.createElement=(tag,...args)=>{
+    const el=make(tag,...args)
+    if(String(tag).toLowerCase()==='audio')window.audio.push(el)
+    return el
+  }
+ })
+ // Rendering the button can finish before an async response event handler.
+ const initialSession=p.waitForResponse(r=>r.url()===root+'/api/session')
+ await p.goto(root)
+ const response=await initialSession
+ assert.ok(response.ok(), 'Session endpoint returned '+response.status())
+ session=await response.json()
+ cs=session.csrf
+ await p.getByRole('button',{name:'점검 시작하기'}).waitFor()
+ await p.waitForFunction(()=>document.querySelector('.factory-title nav button')?.disabled===false)
+ assert.ok(session&&!session.ai&&session.native.enabled,'Start the game server with --offline using an empty QA directory.')
+ write('title')
+if(mode==='gate'){
+ await snap('Title')
+ await go()
+ await snap('Entrance')
+ await p.mouse.click(745,460)
+ await walk('w',2100)
+ await snap('Walk')
+ await key('v',1000)
+ await snap('View')
+ await p.mouse.move(860,440,{steps:10})
+ await snap('Pan')
+ await key('v')
+ await pod()
+ await snap('Return')
+ await key('F10')
+ await snap('Menu')
+ await click('계속하기')
+ await snap('Resume')
+}
+if(mode==='interaction'){
+ await go(1)
+ await snap('Press')
+ await pod('어디를 먼저 확인할까?')
+ await placeForTest()
+ await snap('Worker')
+ await key('e',1050)
+ await snap('Talk')
+}
+const pageIs=v=>vu.view?.page===v
+const atPage=async(v,delayMs=0,ms=12000)=>{await waitState('page '+v,r=>r.page===v,ms);if(delayMs)await delay(delayMs)}
+async function reason(tag,first=1){
+ await atPage(9,680)
+ await snap(tag+'Reason',300)
+ for(let i=0;i<4&&pageIs(9);i++){
+   await key(String((i+first-1)%4+1),830)
+ }
+ await atPage(0,350)
+}
+async function worker(tag){
+ await placeForTest()
+ await key('e',600)
+ await atPage(7,700)
+ await snap(tag+'Talk')
+ await key('1')
+ await reason(tag)
+ await snap(tag+'Halt')
+ await atPage(10,720,18000)
+ await snap(tag+'Cleared')
+ await key('e',710)
+ await atPage(0)
+}
+async function object(tag,x,y){
+ await placeForTest()
+ await snap(tag+'Target')
+ if(x){
+   await p.mouse.move(x,y,{steps:14})
+   await delay(570)
+   await p.mouse.dblclick(x,y,{delay:70})
+ }else{
+   await key('e',235)
+   await key('e',510)
+ }
+ await delay(960)
+ await snap(tag+'Activate')
+ const need=pageIs(9)
+ if(need)await reason(tag)
+ await snap(tag+'Act',630)
+ if(need)await atPage(10,620,20000)
+ else await delay(3300)
+ if(pageIs(10))await key('e',620)
+ else if(!pageIs(0))throw Error('Unknown state for '+tag+': '+JSON.stringify(state()))
+ await atPage(0)
+ await snap(tag+'Next')
+}
+
+if(mode==='joinery'){
+ // A private, pre-update S20 test slot has both cans stored and the cone
+ // placed. Resuming should leave exactly the two manual fence interactions.
+ assert.ok(session.native.resume,'Expected the S20 fixture')
+ await click('점검 시작하기')
+ await p.locator('.route-resume').click()
+ await frame()
+ await atPage(0,680)
+ assert.equal(vu.view.case,20)
+ assert.equal(vu.view.mask,129)
+ await pod('울타리 어디 있어?')
+ assert.equal(vu.view.mistakes,1)
+ await object('FoldedFence')
+ assert.equal(vu.view.mask,129)
+ await placeForTest()
+ await key('e',235)
+ await key('e',510)
+ await atPage(9,400)
+ assert.equal(vu.view.mask,129)
+ await p.evaluate(()=>{
+   const v=document.querySelector('.ue-canvas video')
+   window.woodSamples=[]
+   const next=(t,f)=>{
+     window.woodSamples.push([t,f.presentedFrames])
+     window.frameId=v.requestVideoFrameCallback(next)
+   }
+   window.frameId=v.requestVideoFrameCallback(next)
+ })
+ await reason('Anchor')
+ await atPage(10,300,20000)
+ const x=await p.evaluate(()=>{
+   document.querySelector('.ue-canvas video').cancelVideoFrameCallback(window.frameId)
+   return window.woodSamples
+ })
+ const seconds=(x.at(-1)[0]-x[0][0])/1000
+ const presented=x.at(-1)[1]-x[0][1]
+ const gaps=x.slice(1).map(([t],i)=>t-x[i][0])
+ assert.ok(seconds>=6)
+ assert.equal(vu.view.mask,131)
+ write('FENCE',{seconds:+seconds.toFixed(2),presented,fps:+(presented/seconds).toFixed(1),
+   longestMs:Math.round(Math.max(...gaps)),over100ms:gaps.filter(t=>t>=100).length})
+ await key('e',710)
+ await atPage(0)
+}
+if(mode==='transition'){
+ // Observe frames that reach the browser. Capturing screenshots inside the
+ // sample would add GPU readback time to the very pauses this test measures.
+ const n=Number(process.env.SF_CASE||1)
+ assert.ok(Number.isInteger(n)&&n>=1&&n<=24)
+ const intro=await p.locator('.assembly-video').elementHandle()
+ await go(n,true)
+ // Chrome keeps the last currentSrc URL after the media buffer is empty.
+ const released=await intro.evaluate(v=>!v.isConnected&&v.paused&&!v.hasAttribute('src')&&
+   v.readyState===v.HAVE_NOTHING&&v.networkState===v.NETWORK_EMPTY&&v.buffered.length===0)
+ await intro.dispose()
+ assert.ok(released,'The menu video must release its decoder before entering the game')
+ await atPage(18)
+ await p.evaluate(()=>{
+   const video=document.querySelector('.ue-canvas video')
+   const samples=[]
+   const tick=(ts,frame)=>{
+     samples.push([ts,frame.presentedFrames])
+     callback=video.requestVideoFrameCallback(tick)
+   }
+   let callback=video.requestVideoFrameCallback(tick)
+   window.finishSample=()=>{
+     video.cancelVideoFrameCallback(callback)
+     return samples
+   }
+ })
+ await atPage(19,680,65000)
+ await key('Enter',330)
+ await atPage(0,1400,50000)
+ await walk('d',1350)
+ await walk('a',1350)
+ await delay(850)
+ const samples=await p.evaluate(()=>window.finishSample())
+ assert.ok(samples.length>1,'No decoded frames')
+ const seconds=(samples.at(-1)[0]-samples[0][0])/1000
+ const frames=samples.at(-1)[1]-samples[0][1]
+ const gaps=samples.slice(1).map(([t],i)=>t-samples[i][0])
+ write('STATS',{scenario:n,seconds:+seconds.toFixed(2),frames,fps:+(frames/seconds).toFixed(1),
+     longestMs:Math.round(Math.max(...gaps)),over150ms:gaps.filter(x=>x>150).length})
+ await snap('Field')
+ await key('h',540)
+ await snap('Hidden')
+ await key('h',540)
+ await snap('Restored')
+ await key('Escape')
+ await p.getByRole('dialog',{name:'현장 메뉴'}).waitFor()
+ await click('현장 수첩')
+ await atPage(1,520)
+ await snap('Notes')
+ await key('e')
+ await atPage(0)
+ await key('m')
+ await atPage(6,520)
+ await snap('Map')
+ await key('Escape')
+ await atPage(0)
+ await key('g')
+ await key('j')
+ await key('r',650)
+ await snap('NoShortcut')
+ assert.equal(vu.view.case,n)
+ assert.equal(vu.view.page,0)
+ assert.equal(vu.view.mistakes,0)
+}
+if(mode==='work'){
+ await go(1)
+ await delay(2200);await snap('Press')
+ await pod('어디를 먼저 확인할까?')
+ assert.equal(vu.view.mistakes,1)
+ await worker('A')
+ await object('B',640,340)
+ for(const k of ['C','D','E','F','G','H']){
+   if(vu.view.mask===135)break
+   await object(k,null,null)
+ }
+ assert.equal(vu.view.mask,135)
+ const cost=vu.view.mistakes
+ await placeForTest()
+ await key('e',620)
+ await atPage(11,795)
+ await snap('Chief')
+ await key('1')
+ await reason('Chief')
+ await atPage(10,980,18000)
+ await key('e',720)
+ await waitState('final',(v,s)=>v.finish&&s.assessment)
+ await snap('Final')
+ const received=vu.assessment
+ const correct=await ctx.request.get(root+'/api/exam/'+received)
+ const grade=await correct.json()
+ write('result',grade.total,grade.channel,grade.cases?.[0]?.actions?.map(e=>e.kind))
+ assert.equal(grade.channel,'ue')
+ assert.equal(grade.total,Math.max(0,10-vu.view.mistakes))
+ assert.equal(grade.cases[0].hints,1)
+ assert.equal(grade.cases[0].actions.filter(e=>e.kind==='pick').length,2)
+ assert.equal(grade.cases[0].actions.filter(e=>e.kind==='apply').length,3)
+ await key('b',1650)
+ await snap('Ledger')
+ await p.locator('.results').waitFor()
+}
+if(mode==='mouse'){
+ await go(1)
+ await delay(2400)
+ await snap('Floor')
+ await placeForTest()
+ await key('e')
+ await atPage(7,1200)
+ await p.mouse.move(318,437,{steps:4})
+ await snap('Dialogue')
+ await key('1')
+ await reason('Guide')
+ await atPage(10,620,20000)
+ await key('e',850)
+ await atPage(0)
+ await placeForTest()
+ await snap('Target')
+ const hit=async(x,y)=>{
+   await p.mouse.move(x,y,{steps:9})
+   await delay(510)
+   await p.mouse.dblclick(x,y,{delay:70})
+   await delay(880)
+ }
+ await hit(680,279)
+ await snap('Click')
+ if(pageIs(0)){
+   await hit(642,340)
+   await snap('ClickTwo')
+ }
+ if(pageIs(9))await reason('Power')
+ await delay(4700)
+ await snap('Effect')
+}
+if(mode==='restore'){
+ await go()
+ await snap('Gate')
+ // The entrance is a saved checkpoint. No gameplay shortcut is used.
+ await atPage(0,650)
+ const scenario=vu.view.case
+ const run=vu.view.key
+ await key('m')
+ await atPage(6,450)
+ await key('Escape')
+ await atPage(0,820)
+ await snap('Here')
+ const sessionId=vu.id
+ await p.reload({waitUntil:'domcontentloaded'})
+ await p.locator('.ue-canvas video').waitFor({state:'attached'})
+ await frame()
+ assert.equal(vu.id,sessionId)
+ assert.equal(vu.view.case,scenario)
+ await snap('Again')
+ const previousStream=await p.locator('.ue-canvas video').elementHandle()
+ await key('F10',430)
+ await p.locator('.ue-pause').waitFor()
+ await click('시작 화면으로')
+ await p.locator('nav').waitFor()
+ const released=await previousStream.evaluate(v=>!v.isConnected&&v.paused&&!v.srcObject)
+ await previousStream.dispose()
+ assert.ok(released,'A completed game must release the old stream')
+ await delay(3200)
+ await click('점검 시작하기')
+ await p.locator('.route-resume').waitFor()
+ await snap('Choose')
+ await p.locator('.route-resume').click()
+ await waitState('different engine',(v,s)=>s.id&&s.id!==sessionId&&s.running,34000)
+ await frame()
+ await snap('Restored')
+ assert.equal(vu.view.case,scenario)
+ assert.equal(vu.view.key,run)
+ assert.equal(vu.view.page,0)
+ write('Restored exam')
+}
+if(mode==='visit'){
+ await click('점검 시작하기')
+ await click('자유 탐방 →')
+ await frame()
+ await atPage(2)
+ await key('1')
+ await atPage(3,540)
+ await snap('Destinations')
+ await key('9')
+ await atPage(0,700)
+ assert.equal(vu.view.phase,0)
+ await walk('w',970)
+ await snap('Visit')
+ await pod()
+ assert.equal(vu.view.mistakes,0)
+ await snap('Walk')
+}
+ 
+ if(defects.length)throw Error('Page errors: '+defects.join(' | '))
+ write('OK')
+}catch(e){
+ write('fail',clean(e.stack))
+ await snap('Error').catch(()=>{})
+ process.exitCode=1
+}finally{
+ await stop().catch(()=>{})
+ await b.close()
+}

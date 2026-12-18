@@ -1,0 +1,661 @@
+{
+  "id": "s11",
+  "title": "CO₂ 드럼 절단 작업장",
+  "camera": [
+    -620.0,
+    -340.0,
+    260.0
+  ],
+  "target": [
+    -930.0,
+    -710.0,
+    100
+  ],
+  "actors": [
+    {
+      "key": "Hazard",
+      "model": "hazards/co2_drum.glb",
+      "available": true,
+      "xyz": [
+        -1060.0,
+        -600,
+        0
+      ],
+      "yaw": -90,
+      "state": {
+        "power_on": true,
+        "cleaned": false,
+        "gas_checked": false
+      }
+    },
+    {
+      "key": "Prop_001",
+      "model": "props/exit_sign.glb",
+      "available": true,
+      "xyz": [
+        300,
+        -1978.0,
+        485.0
+      ],
+      "yaw": 0,
+      "state": {}
+    },
+    {
+      "key": "Prop_002",
+      "model": "props/exit_sign.glb",
+      "available": true,
+      "xyz": [
+        -1176.0,
+        1100,
+        295.0
+      ],
+      "yaw": -90,
+      "state": {}
+    },
+    {
+      "key": "Prop_003",
+      "model": "props/exit_sign_l.glb",
+      "available": true,
+      "xyz": [
+        1176.0,
+        1100,
+        295.0
+      ],
+      "yaw": 90,
+      "state": {}
+    },
+    {
+      "key": "Prop_004",
+      "model": "props/bollard.glb",
+      "available": true,
+      "xyz": [
+        30.0,
+        -1920.0,
+        0.0
+      ],
+      "yaw": 0,
+      "state": {}
+    },
+    {
+      "key": "Prop_005",
+      "model": "props/bollard.glb",
+      "available": true,
+      "xyz": [
+        570.0,
+        -1920.0,
+        0.0
+      ],
+      "yaw": 0,
+      "state": {}
+    },
+    {
+      "key": "Prop_006",
+      "model": "props/hydrant.glb",
+      "available": true,
+      "xyz": [
+        -1175.0,
+        1700,
+        0.0
+      ],
+      "yaw": -90,
+      "state": {}
+    },
+    {
+      "key": "Prop_007",
+      "model": "props/hydrant.glb",
+      "available": true,
+      "xyz": [
+        1175.0,
+        1700,
+        0.0
+      ],
+      "yaw": 90,
+      "state": {}
+    },
+    {
+      "key": "Prop_008",
+      "model": "props/safety_board.glb",
+      "available": true,
+      "xyz": [
+        -820.0,
+        1930.0,
+        0.0
+      ],
+      "yaw": -180,
+      "state": {}
+    },
+    {
+      "key": "Prop_009",
+      "model": "props/trash_bins.glb",
+      "available": true,
+      "xyz": [
+        -1030.0,
+        1880.0,
+        0.0
+      ],
+      "yaw": -180,
+      "state": {}
+    },
+    {
+      "key": "Prop_010",
+      "model": "props/sign_stand.glb",
+      "available": true,
+      "xyz": [
+        -50.0,
+        1590.0,
+        0.0
+      ],
+      "yaw": -180,
+      "state": {}
+    },
+    {
+      "key": "Prop_011",
+      "model": "props/wall_sign.glb",
+      "available": true,
+      "xyz": [
+        -1175.0,
+        -1690.0,
+        0.0
+      ],
+      "yaw": -90,
+      "state": {}
+    },
+    {
+      "key": "Prop_012",
+      "model": "props/fire_ext.glb",
+      "available": true,
+      "xyz": [
+        -1030.0,
+        -1590.0,
+        0.0
+      ],
+      "yaw": 0,
+      "state": {}
+    },
+    {
+      "key": "Prop_013",
+      "model": "props/fire_ext.glb",
+      "available": true,
+      "xyz": [
+        1030.0,
+        -1590.0,
+        0.0
+      ],
+      "yaw": 0,
+      "state": {}
+    },
+    {
+      "key": "Prop_014",
+      "model": "characters/worker_reach.glb",
+      "available": true,
+      "xyz": [
+        820.0,
+        1780.0,
+        0.0
+      ],
+      "yaw": -180,
+      "state": {
+        "hair": false,
+        "helmet": true,
+        "harness": false
+      }
+    },
+    {
+      "key": "Prop_015",
+      "model": "props/pallet_jack.glb",
+      "available": true,
+      "xyz": [
+        -490.0,
+        1670.0,
+        0.0
+      ],
+      "yaw": -180,
+      "state": {}
+    },
+    {
+      "key": "Prop_016",
+      "model": "props/pallet_jack.glb",
+      "available": true,
+      "xyz": [
+        -360.0,
+        1670.0,
+        0.0
+      ],
+      "yaw": -180,
+      "state": {}
+    },
+    {
+      "key": "Prop_017",
+      "model": "props/hand_cart.glb",
+      "available": true,
+      "xyz": [
+        -60.0,
+        1800,
+        0.0
+      ],
+      "yaw": 0,
+      "state": {}
+    },
+    {
+      "key": "Prop_018",
+      "model": "characters/worker_walk.glb",
+      "available": true,
+      "xyz": [
+        250.0,
+        -1550.0,
+        0.0
+      ],
+      "yaw": 0,
+      "state": {
+        "hair": false,
+        "helmet": true,
+        "harness": false
+      }
+    },
+    {
+      "key": "Prop_019",
+      "model": "characters/worker_walk.glb",
+      "available": true,
+      "xyz": [
+        -50.0,
+        850.0,
+        0.0
+      ],
+      "yaw": 0,
+      "state": {
+        "hair": false,
+        "helmet": true,
+        "harness": false
+      }
+    },
+    {
+      "key": "Prop_020",
+      "model": "hazards/gas_cylinders.glb",
+      "available": true,
+      "xyz": [
+        -1060.0,
+        -150.0,
+        0.0
+      ],
+      "yaw": -90,
+      "state": {
+        "chain": true,
+        "cap": true
+      }
+    },
+    {
+      "key": "Prop_021",
+      "model": "hazards/gas_cylinders.glb",
+      "available": true,
+      "xyz": [
+        -1060.0,
+        300,
+        0.0
+      ],
+      "yaw": -90,
+      "state": {
+        "chain": true,
+        "cap": true
+      }
+    },
+    {
+      "key": "Prop_022",
+      "model": "props/workbench.glb",
+      "available": true,
+      "xyz": [
+        -640.0,
+        -1200,
+        0.0
+      ],
+      "yaw": 0,
+      "state": {}
+    },
+    {
+      "key": "Prop_023",
+      "model": "props/assy_raw.glb",
+      "available": true,
+      "xyz": [
+        -805.0,
+        -1150.0,
+        0.0
+      ],
+      "yaw": 0,
+      "state": {
+        "fill_1": true,
+        "fill_2": false,
+        "fill_3": false,
+        "fill_4": false
+      }
+    },
+    {
+      "key": "Prop_024",
+      "model": "props/assy_done.glb",
+      "available": true,
+      "xyz": [
+        -475.0,
+        -1150.0,
+        0.0
+      ],
+      "yaw": 0,
+      "state": {
+        "fill_1": true,
+        "fill_2": true,
+        "fill_3": true,
+        "fill_4": true,
+        "fill_5": false,
+        "fill_6": false,
+        "fill_7": false,
+        "fill_8": false
+      }
+    },
+    {
+      "key": "Prop_025",
+      "model": "props/workbench.glb",
+      "available": true,
+      "xyz": [
+        -640.0,
+        800,
+        0.0
+      ],
+      "yaw": 0,
+      "state": {}
+    },
+    {
+      "key": "Prop_026",
+      "model": "props/assy_raw.glb",
+      "available": true,
+      "xyz": [
+        -805.0,
+        850.0,
+        0.0
+      ],
+      "yaw": 0,
+      "state": {
+        "fill_1": true,
+        "fill_2": false,
+        "fill_3": false,
+        "fill_4": false
+      }
+    },
+    {
+      "key": "Prop_027",
+      "model": "props/assy_done.glb",
+      "available": true,
+      "xyz": [
+        -475.0,
+        850.0,
+        0.0
+      ],
+      "yaw": 0,
+      "state": {
+        "fill_1": true,
+        "fill_2": true,
+        "fill_3": true,
+        "fill_4": true,
+        "fill_5": false,
+        "fill_6": false,
+        "fill_7": false,
+        "fill_8": false
+      }
+    },
+    {
+      "key": "Prop_028",
+      "model": "hazards/welding_zone.glb",
+      "available": true,
+      "xyz": [
+        700,
+        -1000,
+        0.0
+      ],
+      "yaw": 0,
+      "state": {
+        "flammable": false,
+        "fire_blanket": false
+      }
+    },
+    {
+      "key": "Prop_029",
+      "model": "props/weld_raw.glb",
+      "available": true,
+      "xyz": [
+        440.0,
+        -950.0,
+        0.0
+      ],
+      "yaw": 0,
+      "state": {
+        "fill_1": true,
+        "fill_2": true,
+        "fill_3": true,
+        "fill_4": false
+      }
+    },
+    {
+      "key": "Prop_030",
+      "model": "props/weld_done.glb",
+      "available": true,
+      "xyz": [
+        960.0,
+        -950.0,
+        0.0
+      ],
+      "yaw": 0,
+      "state": {
+        "fill_1": true,
+        "fill_2": true,
+        "fill_3": true,
+        "fill_4": false
+      }
+    },
+    {
+      "key": "Prop_031",
+      "model": "props/weld_screen.glb",
+      "available": true,
+      "xyz": [
+        590.0,
+        -1220.0,
+        0.0
+      ],
+      "yaw": 0,
+      "state": {}
+    },
+    {
+      "key": "Prop_032",
+      "model": "props/weld_screen.glb",
+      "available": true,
+      "xyz": [
+        810.0,
+        -1220.0,
+        0.0
+      ],
+      "yaw": 0,
+      "state": {}
+    },
+    {
+      "key": "Prop_033",
+      "model": "hazards/welding_zone.glb",
+      "available": true,
+      "xyz": [
+        700,
+        -200,
+        0.0
+      ],
+      "yaw": 0,
+      "state": {
+        "flammable": false,
+        "fire_blanket": false
+      }
+    },
+    {
+      "key": "Prop_034",
+      "model": "props/weld_raw.glb",
+      "available": true,
+      "xyz": [
+        440.0,
+        -150.0,
+        0.0
+      ],
+      "yaw": 0,
+      "state": {
+        "fill_1": true,
+        "fill_2": true,
+        "fill_3": false,
+        "fill_4": false
+      }
+    },
+    {
+      "key": "Prop_035",
+      "model": "props/weld_done.glb",
+      "available": true,
+      "xyz": [
+        960.0,
+        -150.0,
+        0.0
+      ],
+      "yaw": 0,
+      "state": {
+        "fill_1": true,
+        "fill_2": true,
+        "fill_3": false,
+        "fill_4": false
+      }
+    },
+    {
+      "key": "Prop_036",
+      "model": "props/weld_screen.glb",
+      "available": true,
+      "xyz": [
+        590.0,
+        -420.0,
+        0.0
+      ],
+      "yaw": 0,
+      "state": {}
+    },
+    {
+      "key": "Prop_037",
+      "model": "props/weld_screen.glb",
+      "available": true,
+      "xyz": [
+        810.0,
+        -420.0,
+        0.0
+      ],
+      "yaw": 0,
+      "state": {}
+    },
+    {
+      "key": "Prop_038",
+      "model": "hazards/welding_zone.glb",
+      "available": true,
+      "xyz": [
+        700,
+        600,
+        0.0
+      ],
+      "yaw": 0,
+      "state": {
+        "flammable": false,
+        "fire_blanket": false
+      }
+    },
+    {
+      "key": "Prop_039",
+      "model": "props/weld_raw.glb",
+      "available": true,
+      "xyz": [
+        440.0,
+        650.0,
+        0.0
+      ],
+      "yaw": 0,
+      "state": {
+        "fill_1": true,
+        "fill_2": true,
+        "fill_3": true,
+        "fill_4": false
+      }
+    },
+    {
+      "key": "Prop_040",
+      "model": "props/weld_done.glb",
+      "available": true,
+      "xyz": [
+        960.0,
+        650.0,
+        0.0
+      ],
+      "yaw": 0,
+      "state": {
+        "fill_1": true,
+        "fill_2": true,
+        "fill_3": true,
+        "fill_4": true
+      }
+    },
+    {
+      "key": "Prop_041",
+      "model": "props/weld_screen.glb",
+      "available": true,
+      "xyz": [
+        590.0,
+        380.0,
+        0.0
+      ],
+      "yaw": 0,
+      "state": {}
+    },
+    {
+      "key": "Prop_042",
+      "model": "props/weld_screen.glb",
+      "available": true,
+      "xyz": [
+        810.0,
+        380.0,
+        0.0
+      ],
+      "yaw": 0,
+      "state": {}
+    },
+    {
+      "key": "Prop_043",
+      "model": "characters/worker.glb",
+      "available": true,
+      "xyz": [
+        -760.0,
+        -380.0,
+        0.0
+      ],
+      "yaw": 90,
+      "state": {
+        "hair": false,
+        "helmet": true,
+        "harness": false
+      }
+    },
+    {
+      "key": "Prop_044",
+      "model": "props/tool_cabinet.glb",
+      "available": true,
+      "xyz": [
+        420.0,
+        -1490.0,
+        0.0
+      ],
+      "yaw": 0,
+      "state": {}
+    },
+    {
+      "key": "Prop_045",
+      "model": "props/tool_cabinet.glb",
+      "available": true,
+      "xyz": [
+        420.0,
+        1160.0,
+        0.0
+      ],
+      "yaw": 0,
+      "state": {}
+    }
+  ]
+}

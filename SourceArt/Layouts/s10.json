@@ -1,0 +1,642 @@
+{
+  "id": "s10",
+  "title": "자재 창고",
+  "camera": [
+    200,
+    500,
+    280.0
+  ],
+  "target": [
+    -490.0,
+    -500,
+    100.0
+  ],
+  "actors": [
+    {
+      "key": "Hazard",
+      "model": "hazards/stack.glb",
+      "available": true,
+      "xyz": [
+        -490.0,
+        -500,
+        0
+      ],
+      "yaw": 0,
+      "state": {
+        "stack_bad": true,
+        "stack_good": false
+      }
+    },
+    {
+      "key": "Prop_001",
+      "model": "props/exit_sign.glb",
+      "available": true,
+      "xyz": [
+        300,
+        -1978.0,
+        485.0
+      ],
+      "yaw": 0,
+      "state": {}
+    },
+    {
+      "key": "Prop_002",
+      "model": "props/exit_sign.glb",
+      "available": true,
+      "xyz": [
+        -1176.0,
+        1100,
+        295.0
+      ],
+      "yaw": -90,
+      "state": {}
+    },
+    {
+      "key": "Prop_003",
+      "model": "props/exit_sign_l.glb",
+      "available": true,
+      "xyz": [
+        1176.0,
+        1100,
+        295.0
+      ],
+      "yaw": 90,
+      "state": {}
+    },
+    {
+      "key": "Prop_004",
+      "model": "props/bollard.glb",
+      "available": true,
+      "xyz": [
+        30.0,
+        -1920.0,
+        0.0
+      ],
+      "yaw": 0,
+      "state": {}
+    },
+    {
+      "key": "Prop_005",
+      "model": "props/bollard.glb",
+      "available": true,
+      "xyz": [
+        570.0,
+        -1920.0,
+        0.0
+      ],
+      "yaw": 0,
+      "state": {}
+    },
+    {
+      "key": "Prop_006",
+      "model": "props/hydrant.glb",
+      "available": true,
+      "xyz": [
+        -1175.0,
+        1700,
+        0.0
+      ],
+      "yaw": -90,
+      "state": {}
+    },
+    {
+      "key": "Prop_007",
+      "model": "props/hydrant.glb",
+      "available": true,
+      "xyz": [
+        1175.0,
+        1700,
+        0.0
+      ],
+      "yaw": 90,
+      "state": {}
+    },
+    {
+      "key": "Prop_008",
+      "model": "props/safety_board.glb",
+      "available": true,
+      "xyz": [
+        -820.0,
+        1930.0,
+        0.0
+      ],
+      "yaw": -180,
+      "state": {}
+    },
+    {
+      "key": "Prop_009",
+      "model": "props/trash_bins.glb",
+      "available": true,
+      "xyz": [
+        -1030.0,
+        1880.0,
+        0.0
+      ],
+      "yaw": -180,
+      "state": {}
+    },
+    {
+      "key": "Prop_010",
+      "model": "props/sign_stand.glb",
+      "available": true,
+      "xyz": [
+        -50.0,
+        1590.0,
+        0.0
+      ],
+      "yaw": -180,
+      "state": {}
+    },
+    {
+      "key": "Prop_011",
+      "model": "props/wall_sign.glb",
+      "available": true,
+      "xyz": [
+        -1175.0,
+        -1690.0,
+        0.0
+      ],
+      "yaw": -90,
+      "state": {}
+    },
+    {
+      "key": "Prop_012",
+      "model": "props/fire_ext.glb",
+      "available": true,
+      "xyz": [
+        -1030.0,
+        -1590.0,
+        0.0
+      ],
+      "yaw": 0,
+      "state": {}
+    },
+    {
+      "key": "Prop_013",
+      "model": "props/fire_ext.glb",
+      "available": true,
+      "xyz": [
+        1030.0,
+        -1590.0,
+        0.0
+      ],
+      "yaw": 0,
+      "state": {}
+    },
+    {
+      "key": "Prop_014",
+      "model": "characters/worker_reach.glb",
+      "available": true,
+      "xyz": [
+        820.0,
+        1780.0,
+        0.0
+      ],
+      "yaw": -180,
+      "state": {
+        "hair": false,
+        "helmet": true,
+        "harness": false
+      }
+    },
+    {
+      "key": "Prop_015",
+      "model": "props/pallet_jack.glb",
+      "available": true,
+      "xyz": [
+        -490.0,
+        1670.0,
+        0.0
+      ],
+      "yaw": -180,
+      "state": {}
+    },
+    {
+      "key": "Prop_016",
+      "model": "props/pallet_jack.glb",
+      "available": true,
+      "xyz": [
+        -360.0,
+        1670.0,
+        0.0
+      ],
+      "yaw": -180,
+      "state": {}
+    },
+    {
+      "key": "Prop_017",
+      "model": "props/hand_cart.glb",
+      "available": true,
+      "xyz": [
+        -60.0,
+        1800,
+        0.0
+      ],
+      "yaw": 0,
+      "state": {}
+    },
+    {
+      "key": "Prop_018",
+      "model": "characters/worker_walk.glb",
+      "available": true,
+      "xyz": [
+        250.0,
+        -1550.0,
+        0.0
+      ],
+      "yaw": 0,
+      "state": {
+        "hair": false,
+        "helmet": true,
+        "harness": false
+      }
+    },
+    {
+      "key": "Prop_019",
+      "model": "props/pallet_rack.glb",
+      "available": true,
+      "xyz": [
+        -1040.0,
+        -1300,
+        0.0
+      ],
+      "yaw": -90,
+      "state": {}
+    },
+    {
+      "key": "Prop_020",
+      "model": "props/pallet_rack.glb",
+      "available": true,
+      "xyz": [
+        -1040.0,
+        -800,
+        0.0
+      ],
+      "yaw": -90,
+      "state": {}
+    },
+    {
+      "key": "Prop_021",
+      "model": "props/pallet_rack.glb",
+      "available": true,
+      "xyz": [
+        -1040.0,
+        -300,
+        0.0
+      ],
+      "yaw": -90,
+      "state": {}
+    },
+    {
+      "key": "Prop_022",
+      "model": "props/pallet_rack.glb",
+      "available": true,
+      "xyz": [
+        -1040.0,
+        200,
+        0.0
+      ],
+      "yaw": -90,
+      "state": {}
+    },
+    {
+      "key": "Prop_023",
+      "model": "props/pallet_rack.glb",
+      "available": true,
+      "xyz": [
+        -1040.0,
+        700,
+        0.0
+      ],
+      "yaw": -90,
+      "state": {}
+    },
+    {
+      "key": "Prop_024",
+      "model": "hazards/stack.glb",
+      "available": true,
+      "xyz": [
+        -750.0,
+        -1300,
+        0.0
+      ],
+      "yaw": 0,
+      "state": {
+        "stack_bad": false,
+        "stack_good": true
+      }
+    },
+    {
+      "key": "Prop_025",
+      "model": "hazards/stack.glb",
+      "available": true,
+      "xyz": [
+        -750.0,
+        -900,
+        0.0
+      ],
+      "yaw": 0,
+      "state": {
+        "stack_bad": false,
+        "stack_good": true
+      }
+    },
+    {
+      "key": "Prop_026",
+      "model": "hazards/stack.glb",
+      "available": true,
+      "xyz": [
+        -750.0,
+        -500,
+        0.0
+      ],
+      "yaw": 0,
+      "state": {
+        "stack_bad": false,
+        "stack_good": true
+      }
+    },
+    {
+      "key": "Prop_027",
+      "model": "hazards/stack.glb",
+      "available": true,
+      "xyz": [
+        -750.0,
+        0,
+        0.0
+      ],
+      "yaw": 0,
+      "state": {
+        "stack_bad": false,
+        "stack_good": true
+      }
+    },
+    {
+      "key": "Prop_028",
+      "model": "hazards/stack.glb",
+      "available": true,
+      "xyz": [
+        -750.0,
+        400,
+        0.0
+      ],
+      "yaw": 0,
+      "state": {
+        "stack_bad": false,
+        "stack_good": true
+      }
+    },
+    {
+      "key": "Prop_029",
+      "model": "hazards/stack.glb",
+      "available": true,
+      "xyz": [
+        -750.0,
+        800,
+        0.0
+      ],
+      "yaw": 0,
+      "state": {
+        "stack_bad": false,
+        "stack_good": true
+      }
+    },
+    {
+      "key": "Prop_030",
+      "model": "hazards/stack.glb",
+      "available": true,
+      "xyz": [
+        -490.0,
+        -1300,
+        0.0
+      ],
+      "yaw": 0,
+      "state": {
+        "stack_bad": false,
+        "stack_good": true
+      }
+    },
+    {
+      "key": "Prop_031",
+      "model": "hazards/stack.glb",
+      "available": true,
+      "xyz": [
+        -490.0,
+        -900,
+        0.0
+      ],
+      "yaw": 0,
+      "state": {
+        "stack_bad": false,
+        "stack_good": true
+      }
+    },
+    {
+      "key": "Prop_032",
+      "model": "hazards/stack.glb",
+      "available": true,
+      "xyz": [
+        -490.0,
+        0,
+        0.0
+      ],
+      "yaw": 0,
+      "state": {
+        "stack_bad": false,
+        "stack_good": true
+      }
+    },
+    {
+      "key": "Prop_033",
+      "model": "hazards/stack.glb",
+      "available": true,
+      "xyz": [
+        -490.0,
+        400,
+        0.0
+      ],
+      "yaw": 0,
+      "state": {
+        "stack_bad": false,
+        "stack_good": true
+      }
+    },
+    {
+      "key": "Prop_034",
+      "model": "hazards/stack.glb",
+      "available": true,
+      "xyz": [
+        -490.0,
+        800,
+        0.0
+      ],
+      "yaw": 0,
+      "state": {
+        "stack_bad": false,
+        "stack_good": true
+      }
+    },
+    {
+      "key": "Prop_035",
+      "model": "props/forklift.glb",
+      "available": true,
+      "xyz": [
+        700,
+        700,
+        0.0
+      ],
+      "yaw": -180,
+      "state": {}
+    },
+    {
+      "key": "Prop_036",
+      "model": "props/forklift.glb",
+      "available": true,
+      "xyz": [
+        700,
+        -800,
+        0.0
+      ],
+      "yaw": -180,
+      "state": {}
+    },
+    {
+      "key": "Prop_037",
+      "model": "props/guard_fence.glb",
+      "available": true,
+      "xyz": [
+        420.0,
+        -1100,
+        0.0
+      ],
+      "yaw": -90,
+      "state": {}
+    },
+    {
+      "key": "Prop_038",
+      "model": "props/guard_fence.glb",
+      "available": true,
+      "xyz": [
+        420.0,
+        -700,
+        0.0
+      ],
+      "yaw": -90,
+      "state": {}
+    },
+    {
+      "key": "Prop_039",
+      "model": "props/guard_fence.glb",
+      "available": true,
+      "xyz": [
+        420.0,
+        -300,
+        0.0
+      ],
+      "yaw": -90,
+      "state": {}
+    },
+    {
+      "key": "Prop_040",
+      "model": "props/guard_fence.glb",
+      "available": true,
+      "xyz": [
+        420.0,
+        100,
+        0.0
+      ],
+      "yaw": -90,
+      "state": {}
+    },
+    {
+      "key": "Prop_041",
+      "model": "props/guard_fence.glb",
+      "available": true,
+      "xyz": [
+        420.0,
+        500,
+        0.0
+      ],
+      "yaw": -90,
+      "state": {}
+    },
+    {
+      "key": "Prop_042",
+      "model": "props/guard_fence.glb",
+      "available": true,
+      "xyz": [
+        420.0,
+        900,
+        0.0
+      ],
+      "yaw": -90,
+      "state": {}
+    },
+    {
+      "key": "Prop_043",
+      "model": "characters/worker.glb",
+      "available": true,
+      "xyz": [
+        -260.0,
+        -1200,
+        0.0
+      ],
+      "yaw": 90,
+      "state": {
+        "hair": false,
+        "helmet": true,
+        "harness": false
+      }
+    },
+    {
+      "key": "Prop_044",
+      "model": "props/workbench.glb",
+      "available": true,
+      "xyz": [
+        700,
+        -1400,
+        0.0
+      ],
+      "yaw": 0,
+      "state": {}
+    },
+    {
+      "key": "Prop_045",
+      "model": "props/assy_raw.glb",
+      "available": true,
+      "xyz": [
+        535.0,
+        -1350.0,
+        0.0
+      ],
+      "yaw": 0,
+      "state": {
+        "fill_1": true,
+        "fill_2": false,
+        "fill_3": false,
+        "fill_4": false
+      }
+    },
+    {
+      "key": "Prop_046",
+      "model": "props/assy_done.glb",
+      "available": true,
+      "xyz": [
+        865.0,
+        -1350.0,
+        0.0
+      ],
+      "yaw": 0,
+      "state": {
+        "fill_1": true,
+        "fill_2": true,
+        "fill_3": false,
+        "fill_4": false,
+        "fill_5": false,
+        "fill_6": false,
+        "fill_7": false,
+        "fill_8": false
+      }
+    }
+  ]
+}

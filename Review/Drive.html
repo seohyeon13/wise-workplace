@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>차량과 주행 · SafeFactoryUE</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#12191e;--line:#3b464e;--quiet:#b0bbc3;--accent:#ffc651;--shade:#19242b;--mint:#95e4c9;--page:min(1560px,94vw)}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:#f6f8fa;font-family:"Pretendard","Malgun Gothic","맑은 고딕",sans-serif;letter-spacing:-.025em;word-break:keep-all;text-rendering:optimizeLegibility}
+button,a{font:inherit;color:inherit;letter-spacing:inherit;cursor:pointer;text-decoration:none}
+button{border:0;background:none;padding:0}
+button:hover,a:hover{color:var(--accent)}
+button:focus-visible,a:focus-visible,video:focus-visible{outline:3px solid #f49021;outline-offset:4px}
+svg{width:18px;height:18px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+header{display:flex;align-items:center;min-height:68px;border-bottom:1px solid var(--line)}
+.wrap{width:var(--page);margin:auto}
+nav,.brand,.line,.tool,.ctrl,.cta,.tags,.keys,footer .wrap,.pager{display:flex;align-items:center}
+nav,.line,footer .wrap{justify-content:space-between}
+.brand{font:800 16px/1 "Arial",sans-serif;letter-spacing:.03em;gap:10px}
+.brand svg{height:25px;width:34px;stroke:none;fill:var(--accent)}
+.brand em{font:600 14px/1.1 "Malgun Gothic",sans-serif;font-style:normal;border-left:1px solid #5c6770;padding-left:18px;margin-left:10px;color:#cad3da;letter-spacing:-.045em}
+.tool{gap:25px;font-weight:600;font-size:14px}
+.tool svg{margin-left:5px;width:15px}
+main.wrap{padding:clamp(20px,2.6vw,44px) 0 clamp(24px,3.5vw,54px)}
+#focus{display:grid;grid-template-columns:minmax(0,2.56fr) minmax(302px,1fr);gap:clamp(24px,3.3vw,54px)}
+#stage{aspect-ratio:16/9;align-self:center;background:#080b0e;position:relative;overflow:hidden}
+#stage img,#stage video{display:block;width:100%;height:100%;object-fit:contain;background:#090d10}
+#stage:fullscreen,#stage.full{aspect-ratio:auto;width:100%;height:100%;background:#090d10}
+#stage.full{position:fixed;inset:0;z-index:5}
+#stage>button{position:absolute;right:14px;top:14px;background:#131b20cf;color:white;width:40px;height:40px;border-radius:4px;backdrop-filter:blur(8px);z-index:1}
+#stage>button:hover{background:#172329;color:var(--accent)}
+#stage>button:focus-visible{outline-offset:-3px}
+#story{display:flex;flex-direction:column;justify-content:space-between;align-self:stretch;gap:18px;padding:3px 0 1px;min-width:0}
+.tags{gap:12px;font-size:14px;font-weight:700;color:var(--mint)}
+.tags:before{content:"";width:23px;height:2px;background:currentColor}
+h1{margin:14px 0 13px;font-size:clamp(26px,2.45vw,40px);font-weight:800;line-height:1.25;letter-spacing:-.065em}
+p{margin:0;line-height:1.78;font-size:clamp(14px,1.09vw,17px)}
+#story p{color:#c6d0d7}
+.cta{justify-content:center;gap:10px;background:var(--accent);color:#161b1f;padding:15px 18px;font-weight:800;border-radius:3px;font-size:15px;min-height:50px}
+.cta:hover{color:#090e13;background:#ffd683}
+.cta svg{fill:currentColor;stroke:none;flex-shrink:0}
+.route{border-top:1px solid var(--line);padding-top:18px}
+.route .line{font-size:16px;font-weight:700;gap:10px;justify-content:flex-start}
+.road{height:1px;background:#99a9b3;flex:1;max-width:114px;position:relative}
+.road:after{content:"";position:absolute;width:6px;height:6px;right:0;top:-3px;transform:rotate(45deg);border:solid #99a9b3;border-width:1px 1px 0 0}
+.route p{margin:8px 0;font-size:14px}
+.ctrl{gap:9px;font-size:14px}
+.ctrl b{font-size:13px;font-weight:500;color:#9aa9b4}
+kbd{display:inline-grid;place-items:center;min-width:28px;height:27px;padding:0 6px;border:1px solid #64737e;border-bottom-width:2px;border-radius:4px;background:#263137;font:600 14px/1 Consolas,monospace;color:#fff;white-space:nowrap}
+.line.tools{margin:24px 0 13px}
+.tools strong{font-size:16px}
+#idx{margin-left:13px;color:var(--quiet);font:14px/1 Consolas,monospace;font-variant-numeric:tabular-nums;letter-spacing:.05em}
+.pager{gap:9px}
+.pager button{border:1px solid #51606a;border-radius:4px;width:39px;height:32px}
+.pager button:hover{color:var(--accent);border-color:var(--accent)}
+#thumbs{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(7px,.86vw,15px);scrollbar-width:thin;scrollbar-color:#86939b #28353d}
+#thumbs button{font-size:13px;color:#c0cad1;white-space:nowrap;min-width:0}
+.preview{display:block;aspect-ratio:16/10;position:relative;border:2px solid transparent;margin-bottom:7px;overflow:hidden}
+.preview img{height:100%;width:100%;object-fit:cover;display:block;opacity:.74}
+#thumbs button:hover img,#thumbs button[aria-current=true] img{opacity:1}
+#thumbs button[aria-current=true]{font-weight:700;color:var(--accent)}
+#thumbs button[aria-current=true] .preview{border-color:var(--accent)}
+.preview svg{position:absolute;inset:0;margin:auto;width:25px;height:25px;fill:white;stroke:none;background:#0b1219ba;border-radius:50%;padding:5px}
+.sheet{background:#e9edec;color:#192329;padding:clamp(36px,4vw,65px) 0}
+.sheet .wrap{display:grid;grid-template-columns:1fr 1fr;gap:7%}
+.sheet a{border-bottom:1px solid #94a3a9;color:#23565e}
+.sheet a:hover{color:#80460a}
+h2{margin:0 0 14px;font-size:23px;letter-spacing:-.045em}
+.sheet p{color:#404f55;font-size:15px}
+dl{margin:18px 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.keys{gap:6px}
+dd,dt{margin:0;font-size:14px}
+dd{margin-left:3px}
+.sheet kbd{background:#f7faf9;color:#20313b;border-color:#a9b5ba}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:left;margin:15px 0}
+th,td{padding:10px 6px;border-bottom:1px solid #b8c3c9;font-variant-numeric:tabular-nums}
+td:last-child,th:last-child{text-align:right}
+th{color:#43545d;border-top:1px solid #9cadaf}
+td:first-child{font-weight:700}
+small{font-size:13px;display:block;line-height:1.7;color:#506168}
+footer{border-top:1px solid #c1cccf;padding:24px 0;background:#e9edec;color:#52656e;font-size:13px}
+footer a:hover{color:#112c37}
+@media(max-width:1150px){
+ #thumbs{display:flex;overflow-x:auto;gap:10px;padding-bottom:9px}
+ #thumbs button{flex:0 0 91px}
+ #focus{gap:23px;grid-template-columns:minmax(0,2.36fr) minmax(278px,1fr)}
+ #story{gap:12px}
+ .cta{min-height:46px;padding:11px}
+ .route{padding-top:12px}
+ h1{margin:8px 0}
+ .sheet .wrap{gap:4%}
+}
+@media(max-width:900px){
+ #focus{display:flex;flex-direction:column;gap:24px}
+ #stage{width:100%}
+ #story{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:16px 28px}
+ #summary{grid-row:span 2;align-self:start}
+ .route{border:0;padding:0;grid-column:2;grid-row:1}
+ .sheet .wrap{display:block}
+ article+article{margin-top:38px}
+ .tool{font-size:13px;gap:15px}
+}
+@media(max-width:655px){
+ :root{--page:92vw}
+ header{min-height:57px}
+ .brand{font-size:13px;gap:6px}
+ .brand svg{width:25px;height:20px}
+ .brand em,.tool .long,.tool svg{display:none}
+ .tool{font-size:12px;gap:15px}
+ main.wrap{padding-top:0}
+ #stage{width:100vw}
+ #focus{gap:20px}
+ #story{display:flex;gap:16px;align-items:stretch}
+ #summary{width:100%}
+ .cta{width:100%}
+ .route{padding-top:14px;border-top:1px solid var(--line)}
+ .route .line{font-size:14px}
+ #stage>button{width:32px;height:32px;right:8px;top:8px}
+ #thumbs button{flex-basis:86px}
+ .sheet p{font-size:14px}
+ .sheet .wrap{max-width:520px}
+ .keys{gap:3px}
+ kbd{font-size:13px;min-width:24px;height:24px;padding:0 4px}
+ dt,dd{font-size:13px}
+ dl{column-gap:6px}
+ td,th{font-size:13px;padding:9px 2px}
+ footer .wrap{display:block}
+ footer a{display:inline-block;margin-top:10px}
+}
+@media(max-width:375px){dl{grid-template-columns:1fr}.tool{gap:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#compare{background:#18242c;border-top:1px solid var(--line);padding:clamp(28px,3.1vw,54px) 0}
+.compareBody{display:grid;grid-template-columns:minmax(0,2fr) minmax(258px,1fr);align-items:center;gap:clamp(24px,4vw,70px)}
+.comparePane{min-width:0}
+.comparePane p{font-size:15px;margin:17px 0;color:#d5dee4;line-height:1.8}
+.comparePane small{font-size:13px;color:#a7b8c1}
+.comparePane h2{font-size:clamp(22px,2vw,31px);margin:16px 0}
+.picker{display:flex;gap:5px}
+.picker button{font-size:14px;font-weight:700;border:1px solid #63717b;line-height:1.3;padding:10px 15px;color:#e4ecee;border-radius:5px}
+.picker button[aria-pressed=true]{border-color:#95e4c9;background:#95e4c9;color:#163331}
+.compareScene{margin:0;isolation:isolate;position:relative;aspect-ratio:16/9;overflow:hidden;background:#10191f;--split:43%}
+.compareScene img{display:block;position:absolute;width:100%;height:100%;object-fit:contain;inset:0;pointer-events:none}
+#oldFrame{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.compareScene input{display:block;opacity:0;margin:0;position:absolute;width:100%;height:100%;inset:0;cursor:ew-resize;touch-action:pan-y}
+.compareScene input::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:1px;height:40px}
+.compareScene:focus-within{outline:3px solid var(--accent);outline-offset:4px}
+.divider{position:absolute;width:2px;inset:0 auto 0 var(--split);transform:translateX(-1px);background:#fcfcf6;box-shadow:0 0 15px #10191f99;pointer-events:none}
+.divider::after{position:absolute;display:grid;place-items:center;top:50%;left:50%;transform:translate(-50%,-50%);width:42px;height:42px;font-size:21px;font-weight:600;background:#fffffc;color:#142732;border-radius:50%;content:'↔';box-shadow:0 2px 12px #10191f99}
+.badge{position:absolute;top:12px;font-size:12px;padding:5px 11px;line-height:1.5;background:#101a22ea;border-radius:4px;font-weight:700}
+.before{left:12px;color:white}.after{right:12px;color:#9df3d6}
+@media(max-width:900px){.compareBody{display:flex;flex-direction:column-reverse;align-items:stretch}.comparePane p{font-size:14px;margin:9px 0}.comparePane h2{margin:10px 0}}
+@media(max-width:655px){.divider::after{width:31px;height:31px;font-size:17px}.badge{padding:3px 6px;top:6px;font-size:11px}.before{left:6px}.after{right:6px}.tool .sourceAsset{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+ <symbol id="play" viewBox="0 0 24 24"><path d="M6 3 21 12 6 21Z"/></symbol>
+ <symbol id="open" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+ <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19"/></symbol>
+</svg>
+<header>
+<nav class="wrap" aria-label="관련 자료">
+ <div class="brand"><svg viewBox="0 0 40 32" aria-hidden="true"><path d="M1 30V13l12-7v8l12-7v8l6-3V2h6l2 28H1zm7-6h5v-5H8v5zm9 0h5v-5h-5v5zm9 0h5v-5h-5v5z" fill-rule="evenodd"/></svg>SAFEFACTORY <em>차량과 주행</em></div>
+ <div class="tool">
+ <a href="#compare" id="jump-compare">전후 비교</a>
+ <a href="#sprint" id="jump-run">달리기<span class="long"> 비교</span></a>
+ <a href="../SafeFactoryUE_UIUX_Picker.html#F03"><span class="long">전체 </span>UI/UX<svg aria-hidden="true"><use href="#open"/></svg></a>
+ <a class="sourceAsset" href="../SourceArt/Field/Veyron/Veyron.blend" download>블렌더 원본<svg aria-hidden="true"><path d="M12 3v12m-6-6 6 6 6-6M4 15v5h16v-5"/></svg></a>
+ </div>
+</nav>
+</header>
+<main class="wrap">
+ <div id="focus">
+  <div id="stage">
+   <img id="media" src="Drive/Front.png" alt="본단지 G1에 주차한 검은색 베이론">
+   <button id="zoom" type="button" aria-label="전체 화면" title="전체 화면"><svg aria-hidden="true"><use href="#expand"/></svg></button>
+  </div>
+  <section id="story">
+   <div id="summary" aria-live="polite" aria-atomic="true">
+    <div class="tags" id="tag">게임 화면</div>
+    <h1 id="title">부가티 베이론 16.4</h1>
+    <p id="desc"></p>
+   </div>
+   <a id="watch" class="cta" href="Drive/Departure.mp4"><svg aria-hidden="true"><use href="#play"/></svg><span>주행 영상 보기　00:50</span></a>
+   <div class="route">
+    <div class="line">본단지 G1 <span class="road" aria-hidden="true"></span> 해진조선</div>
+    <p>점검 시작하기 → 자유 탐방 → 본단지(1)</p>
+    <div class="ctrl"><kbd>1</kbd><b>→</b><kbd>9</kbd><b>→</b><kbd>E</kbd> 탑승 <span style="margin-left:7px"><kbd>W</kbd> 출발</span></div>
+   </div>
+  </section>
+ </div>
+ <div class="line tools"><div><strong>사진과 영상</strong><span id="idx"></span></div><div class="pager">
+  <button id="prev" aria-label="이전 자료" title="이전 자료 (←)"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button id="next" aria-label="다음 자료" title="다음 자료 (→)"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+ </div></div>
+ <div id="thumbs" role="group" aria-label="사진과 영상 선택"></div>
+</main>
+<section id="compare" aria-labelledby="compareTitle">
+ <div class="wrap compareBody">
+  <figure class="compareScene">
+   <img id="newFrame" src="Drive/Street.png" alt="변경 후 도로">
+   <img id="oldFrame" src="Drive/StreetBefore.png" alt="변경 전 도로">
+   <span class="badge before">이전</span><span class="badge after">현재</span>
+   <div class="divider" aria-hidden="true"></div>
+   <input id="compareRange" type="range" min="0" max="100" step="1" value="43" aria-label="이전 화면을 표시할 비율">
+  </figure>
+  <div class="comparePane">
+   <div class="picker" aria-label="비교할 장면" role="group">
+    <button type="button" aria-pressed="true" data-lens="street">외부 도로</button>
+    <button type="button" aria-pressed="false" data-lens="person">플레이어</button>
+   </div>
+   <div aria-live="polite">
+    <h2 id="compareTitle">G1 밖에서 본 해진조선</h2>
+    <p id="compareNote">도로의 노면과 차선, 가로수, 화물차와 공장 외벽을 비교해 보세요. 왼쪽이 이전 버전입니다.</p>
+   </div>
+   <small>가운데 손잡이를 끌거나 선택한 뒤 ← → 키로 움직이세요. 두 화면의 출력은 1280×720이며 내부 렌더링 비율은 이전 70%, 현재 100%입니다.</small>
+  </div>
+ </div>
+</section>
+<div class="sheet">
+ <div class="wrap">
+ <article>
+  <h2>직접 운전하려면</h2>
+  <p>게임 폴더에서 <a href="../Play-SafeFactory.cmd">Play-SafeFactory.cmd</a>를 실행하세요. 종합 점검에서는 다섯 번째 현장을 나와 <strong>E</strong>로 전화를 받고 지도에 표시된 G1 승차장까지 걸어갑니다. 운전만 해 보려면 자유 탐방에서 <strong>1(본단지) → 9(출장 차량) → E</strong>를 차례로 누르세요.</p>
+  <dl>
+   <div class="keys"><dt><kbd>W</kbd> <kbd>S</kbd></dt><dd>가속 · 제동 후 후진</dd></div>
+   <div class="keys"><dt><kbd>A</kbd> <kbd>D</kbd></dt><dd>좌우 조향</dd></div>
+   <div class="keys"><dt><kbd>V</kbd></dt><dd>시점 전환</dd></div>
+   <div class="keys"><dt><kbd>Space</kbd></dt><dd>급제동</dd></div>
+   <div class="keys"><dt><kbd>W</kbd> + <kbd>G</kbd></dt><dd>조향 보조</dd></div>
+   <div class="keys"><dt><kbd>E</kbd></dt><dd>탑승 · 정차 후 하차</dd></div>
+   <div class="keys"><dt><kbd>R</kbd></dt><dd>승차장 복귀</dd></div>
+   <div class="keys"><dt><kbd>Esc</kbd></dt><dd>일시정지</dd></div>
+  </dl>
+  <small>G1 출구를 지나 우회전하세요. 큰길 왼쪽에 해진조선이 보입니다. Y1 정문으로 좌회전해 차가 문을 완전히 통과하면 화면이 전환됩니다. 도착하면 방문 주차면에 차를 세운 상태입니다. V로 둘러보고 E로 내리세요.</small>
+ </article>
+ <article>
+  <h2>웹판에서 측정한 프레임률</h2>
+  <p>기본값인 화질 우선으로 플레이할 때 Chrome이 표시한 평균 fps입니다. 이 PC에서는 1280×720으로 전송합니다. 본단지에서 가속 중 약 8.5초와 교차로 우회전 후 약 7.8초를 측정했습니다.</p>
+  <table>
+   <thead><tr><th scope="col">측정 조건</th><th scope="col">본단지</th><th scope="col">외부 도로</th></tr></thead>
+   <tbody>
+    <tr><td>12월 18일 이전 버전</td><td>15.2</td><td>9.7</td></tr>
+    <tr><td>12월 17일 주행</td><td>10.9</td><td>9.2</td></tr>
+    <tr><td>12월 17일 캡처 포함</td><td>5.2</td><td>5.5</td></tr>
+   </tbody>
+  </table>
+  <small>Intel Iris Xe · 메모리 8GB · <a href="Drive/Release-measurement.json">배포본 기록</a> · <a href="Drive/Web-measurement.json">이전 기록</a><br>
+  <a href="Frame35.md">영상 전송 개선 후 측정</a>도 확인할 수 있습니다. 아래 수치와 표는 전송 개선 전 기록입니다. 당시 엔진은 본단지 평균 23.5fps, 외부 도로 평균 27.8fps를 기록했습니다. 브라우저와 엔진의 측정 구간에는 차이가 있습니다. 이 PC에서는 30fps가 안정적으로 유지되지 않았습니다.</small>
+  <small style="margin-top:12px">주행 영상은 내부 렌더링 비율 100%로 별도 촬영하고 게임의 주행 기록에 맞춰 엔진음과 문소리를 합성했습니다. 화면 전환 시간은 평균에서 제외했습니다.</small>
+ </article>
+ </div>
+</div>
+<footer><div class="wrap"><span>SafeFactoryUE　/　G1 → 해진조선</span><div><a href="Drive.md">제작 기록과 실차 자료 ↗</a>　·　<a href="Realism.md">화질과 성능 개선안 ↗</a></div></div></footer>
+<script>
+const files = [
+ ['front','차체','Front.png','게임 화면','부가티 베이론 16.4','본단지 G1에 세워 둔 차량입니다. 검은 도장과 크롬 테두리, 유리의 반사에 주변 건물과 하늘이 비칩니다.'],
+ ['ride','운전 영상','Departure.mp4','게임 주행  ·  50초','두 공장을 잇는 도로','조향 보조 없이 G1에서 출발합니다. 정문 밖으로 나와 해진조선에 진입하고, 단지 안에 차를 세운 뒤 내리는 장면까지 담았습니다.','Street.png'],
+ ['side','옆모습','Side.png','게임 화면','도어와 흡기구','차체 아래로 이어지는 곡면과 뒷바퀴 앞쪽의 흡기구를 확인해 보세요. 휠 앞뒤 규격과 주유구도 구분했습니다.'],
+ ['wheel','휠','WheelDetail.png','게임 화면','휠과 브레이크','12개 스포크 사이로 디스크와 캘리퍼가 보입니다. 움직일 때 휠은 이동 거리에 맞춰 회전하고 캘리퍼는 제자리에 남습니다.'],
+ ['entry','탑승','Threshold.png','게임 화면','문을 열고 타기','운전석 옆에서 E를 누르면 손잡이를 잡고 문을 연 뒤 오른발부터 차 안으로 넣습니다. 자리에 앉으면 왼발을 거두고 문을 닫습니다.'],
+ ['cockpit','운전석','InCab.png','게임 화면','운전자 시점','운전 중 V를 누르면 운전자의 눈높이에서 도로가 보입니다. 핸들을 돌릴 때 양손과 손목이 함께 따라갑니다.'],
+ ['turn','우회전','Round.png','게임 화면','출구로 크게 돌기','앞 도로까지 직진한 다음 D를 누르고 오른쪽으로 반원을 그립니다. 나가는 차로와 정렬되면 D를 놓고 직진하세요.'],
+ ['barrier','본단지 출구','Web-Barrier.jpg','웹 배포본  ·  화질 우선','G1 나가는 곳','출구에 접근하면 차단기와 철문이 열립니다. 문을 지나 교차로에 진입할 때까지 직진하세요.'],
+ ['public','교차로','Cross.png','게임 화면  ·  G1','교차로에서 우회전','초록색 해진조선 방향 표지를 따라 D를 누르고 큰길로 진입합니다. 필요하면 W와 G를 함께 눌러 조향을 보조받으세요.'],
+ ['street','외부 도로','Street.png','게임 화면  ·  연결 도로','큰길 너머의 조선소','왼쪽에 조선소 건물과 크레인이 보입니다. 정문 표지가 보일 때까지 직진하세요.'],
+ ['turnin','좌회전','Turn.png','게임 화면  ·  해진조선','Y1 방문 차량 입구','A로 좌회전하면 해진조선 정문으로 진입합니다. 정문 앞 큰길을 그대로 지나가면 현장이 바뀌지 않습니다.'],
+ ['approach','입차 차로','Entrance.png','게임 화면  ·  해진조선','방문 차량 입차','정문 지붕 아래 방문 차량 입차 표지를 찾으세요. 차로에 맞춰 접근하면 차단기가 올라갑니다.'],
+ ['y1','정문 진입','InGate.png','게임 화면  ·  Y1','정문 안쪽까지 직진','차단기가 올라가면 그대로 전진하세요. 차의 뒷부분까지 정문을 넘으면 화면이 어두워집니다.'],
+ ['arrival','주차','Arrival.png','게임 화면  ·  Y1 방문 주차장','해진조선에 주차 완료','화면이 밝아지면 해진조선 안에 주차되어 있습니다. 기어가 P에 고정되어 있어 가속 키를 계속 누르고 있어도 차가 움직이지 않습니다.'],
+ ['seated','도착 후 시점','ParkCabin.png','게임 화면  ·  Y1 방문 주차장','창밖으로 보이는 선박','도착 후에도 운전석에 앉아 있습니다. V로 실내와 외부 시점을 바꾸거나 마우스로 주변을 둘러보세요.'],
+ ['foot','하차','FootPort.png','게임 화면  ·  해진조선','여섯 번째 현장으로','E로 차에서 내립니다. 종합 점검에서는 앞서 끝낸 다섯 현장의 기록이 유지되고 여섯 번째 점검이 이어집니다.'],
+ ['studio','스튜디오','Studio.png','Blender  ·  전면','스튜디오 조명 아래','게임과 같은 곡면을 블렌더 조명 아래에서 렌더링했습니다. 블렌더 원본에서 카메라, 재질, 조명과 문 동작을 편집할 수 있습니다.'],
+ ['rear','후면','Rear.png','Blender  ·  후면','윙과 원형 후미등','뒤에서 바라본 차량입니다. 윙 아래의 반사와 엔진 덮개, 양쪽에 두 개씩 달린 원형 후미등과 중앙 배기구를 볼 수 있습니다.'],
+ ['sprint','달리기 비교','Sprint.mp4','게임 화면  ·  10초','달리기 전후 비교','같은 출발점에서 왼쪽은 9.24 m/s, 오른쪽은 4.62 m/s로 달립니다. 두 장면 모두 참고 프로젝트의 Mixamo Standard Run을 썼습니다. 앞으로 달리려면 W를 빠르게 두 번 누르고 두 번째 입력을 유지하세요.','Sprint.jpg']
+]
+const el = id => document.getElementById(id)
+const thumbs = el('thumbs'), stage = el('stage')
+const pad = n => String(n).padStart(2,'0')
+let current = -1
+files.forEach(([key, label, path, tag, title, text, poster],i) => {
+ const item = document.createElement('button')
+ item.type = 'button'
+ item.setAttribute('aria-label',label+' · '+title)
+ item.innerHTML = '<span class="preview"><img alt="" src="Drive/'+(poster || path)+'">'+(poster?'<svg aria-hidden="true"><use href="#play"/></svg>':'')+'</span>'+label
+ item.onclick = () => show(i,Boolean(poster))
+ thumbs.append(item)
+})
+function playVideo(video) {
+ const started = video.play()
+ if(started) started.catch(()=>{if(video.isConnected)video.controls=true})
+}
+function show(n, play=false, update=true){
+ const i = (n+files.length)%files.length
+ const [key,label,src,tag,title,text,poster] = files[i]
+ if(i!==current){
+  const old=el('media')
+  if(old.tagName==='VIDEO')old.pause()
+  const media=document.createElement(poster?'video':'img')
+  media.id='media'
+  if(poster){
+   media.controls=true
+   media.playsInline=true
+   media.preload='metadata'
+   media.poster='Drive/'+poster
+   media.setAttribute('aria-label',title)
+  }else media.alt=title+' · '+tag
+  media.src='Drive/'+src
+  old.replaceWith(media)
+  current=i
+  el('tag').textContent=tag
+  el('title').textContent=title
+  el('desc').textContent=text
+  el('idx').textContent=pad(i+1)+' / '+pad(files.length)
+  document.title=title+' · SafeFactoryUE'
+  const cta=el('watch')
+  if(poster){
+   cta.href='Drive/'+src
+   cta.querySelector('span').textContent='영상 재생'
+   media.addEventListener('play',()=>{if(media.isConnected)cta.querySelector('span').textContent='영상 일시정지'})
+   media.addEventListener('pause',()=>{if(media.isConnected)cta.querySelector('span').textContent=media.ended?'처음부터 재생':'영상 재생'})
+   media.addEventListener('ended',()=>{if(media.isConnected)cta.querySelector('span').textContent='처음부터 재생'})
+  }else{
+   cta.href='Drive/Departure.mp4'
+   cta.querySelector('span').textContent='주행 영상 보기　00:50'
+  }
+  for(const [j,b] of Array.from(thumbs.children).entries())b.setAttribute('aria-current',String(i===j))
+  const btn=thumbs.children[i]
+  const a=btn.getBoundingClientRect(), b=thumbs.getBoundingClientRect()
+  if(a.left<b.left||a.right>b.right) thumbs.scrollLeft+=a.left-b.left-(b.width-a.width)/2
+  if(update)try{history.replaceState(null,'','#'+key)}catch(e){location.hash=key}
+ }
+ if(play&&poster)playVideo(el('media'))
+}
+const initial=()=>show(Math.max(0,files.findIndex(f=>f[0]===location.hash.slice(1))),false,false)
+window.addEventListener('hashchange',initial)
+el('watch').onclick=e=>{
+ e.preventDefault()
+ const m=el('media')
+ if(m.tagName!=='VIDEO')show(1,true)
+ else if(m.paused)playVideo(m)
+ else m.pause()
+}
+el('jump-run').onclick=e=>{e.preventDefault();show(files.findIndex(f=>f[0]==='sprint'),true)}
+el('prev').onclick=()=>show(current-1)
+el('next').onclick=()=>show(current+1)
+function icon(){
+ const large=stage.classList.contains('full')||document.fullscreenElement===stage
+ const btn=el('zoom')
+ btn.title=large?'전체 화면 닫기':'전체 화면'
+ btn.setAttribute('aria-label',btn.title)
+ btn.querySelector('use').setAttribute('href',large?'#close':'#expand')
+}
+el('zoom').onclick=async()=>{
+ if(document.fullscreenElement)await document.exitFullscreen()
+ else if(stage.classList.contains('full'))stage.classList.remove('full')
+ else try{await stage.requestFullscreen()}catch(e){stage.classList.add('full')}
+ icon()
+}
+document.addEventListener('fullscreenchange',icon)
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&stage.classList.contains('full')){stage.classList.remove('full');icon();return}
+ if(e.altKey||e.ctrlKey||e.metaKey||e.target.tagName==='VIDEO'||e.target.tagName==='INPUT')return
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+  e.preventDefault()
+  show(current+(e.key==='ArrowLeft'?-1:1))
+  if(thumbs.contains(e.target))thumbs.children[current].focus({preventScroll:true})
+ }
+})
+const range=el('compareRange')
+function slide(){
+ range.parentElement.style.setProperty('--split',range.value+'%')
+ range.setAttribute('aria-valuetext','이전 화면 '+range.value+'%, 현재 화면 '+(100-Number(range.value))+'%')
+}
+range.addEventListener('input',slide)
+const lenses=[...document.querySelectorAll('[data-lens]')]
+for(const lens of lenses)lens.onclick=()=>{
+ const person=lens.dataset.lens==='person'
+ for(const item of lenses)item.setAttribute('aria-pressed',String(lens===item))
+ const base=person?'Park':'Street'
+ for(const [id,src,label] of [['newFrame',base,'변경 후'],['oldFrame',base+'Before','변경 전']]){
+  el(id).src='Drive/'+src+'.png'
+  el(id).alt=label+' '+lens.textContent
+ }
+ el('compareTitle').textContent=person?'안전점검 담당자':'G1 밖에서 본 해진조선'
+ el('compareNote').textContent=person?'일반 작업자와 구별되는 네이비 점검복과 라임색 반사띠를 입습니다. K로 배색을 바꿔도 등판의 안전점검 표시는 유지됩니다. 승하차에는 E만 사용합니다.':'도로의 노면과 차선, 가로수, 화물차와 공장 외벽을 비교해 보세요. 왼쪽이 이전 버전입니다.'
+ range.value=person?33:43
+ slide()
+}
+slide()
+el('jump-compare').addEventListener('click',()=>{if(el('media').tagName==='VIDEO')el('media').pause()})
+initial()
+</script>
+</body>
+</html>

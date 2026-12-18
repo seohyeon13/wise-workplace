@@ -1,0 +1,747 @@
+{
+ "version": "D",
+ "workers": {
+  "Press": {
+   "mesh": "SK_ShiftPressU03",
+   "physics": "PH_ShiftPressU03",
+   "vertices": [
+    37056,
+    17273,
+    7501
+   ],
+   "bodies": [
+    "belt",
+    "vest",
+    "head",
+    "armL",
+    "gloveL",
+    "armR",
+    "gloveR",
+    "thighL",
+    "shinL",
+    "thighR",
+    "shinR"
+   ],
+   "collision": true
+  },
+  "Runner": {
+   "mesh": "SK_ShiftRunnerU03",
+   "physics": "PH_ShiftRunnerU03",
+   "vertices": [
+    40756,
+    19147,
+    8460
+   ],
+   "bodies": [
+    "belt",
+    "vest",
+    "head",
+    "armL",
+    "gloveL",
+    "armR",
+    "gloveR",
+    "thighL",
+    "shinL",
+    "thighR",
+    "shinR"
+   ],
+   "collision": true
+  },
+  "Quality": {
+   "mesh": "SK_ShiftQualityU03",
+   "physics": "PH_ShiftQualityU03",
+   "vertices": [
+    35541,
+    16578,
+    7177
+   ],
+   "bodies": [
+    "belt",
+    "vest",
+    "head",
+    "armL",
+    "gloveL",
+    "armR",
+    "gloveR",
+    "thighL",
+    "shinL",
+    "thighR",
+    "shinR"
+   ],
+   "collision": true
+  },
+  "Dispatch": {
+   "mesh": "SK_ShiftDispatchU03",
+   "physics": "PH_ShiftDispatchU03",
+   "vertices": [
+    43016,
+    20308,
+    9031
+   ],
+   "bodies": [
+    "belt",
+    "vest",
+    "head",
+    "armL",
+    "gloveL",
+    "armR",
+    "gloveR",
+    "thighL",
+    "shinL",
+    "thighR",
+    "shinR"
+   ],
+   "collision": true
+  },
+  "Packing": {
+   "mesh": "SK_ShiftPackingU03",
+   "physics": "PH_ShiftPackingU03",
+   "vertices": [
+    35556,
+    16608,
+    7195
+   ],
+   "bodies": [
+    "belt",
+    "vest",
+    "head",
+    "armL",
+    "gloveL",
+    "armR",
+    "gloveR",
+    "thighL",
+    "shinL",
+    "thighR",
+    "shinR"
+   ],
+   "collision": true
+  },
+  "Service": {
+   "mesh": "SK_ShiftServiceU03",
+   "physics": "PH_ShiftServiceU03",
+   "vertices": [
+    43493,
+    20739,
+    9257
+   ],
+   "bodies": [
+    "belt",
+    "vest",
+    "head",
+    "armL",
+    "gloveL",
+    "armR",
+    "gloveR",
+    "thighL",
+    "shinL",
+    "thighR",
+    "shinR"
+   ],
+   "collision": true
+  },
+  "Assembly": {
+   "mesh": "SK_ShiftAssemblyU03",
+   "physics": "PH_ShiftAssemblyU03",
+   "vertices": [
+    37173,
+    17369,
+    7533
+   ],
+   "bodies": [
+    "belt",
+    "vest",
+    "head",
+    "armL",
+    "gloveL",
+    "armR",
+    "gloveR",
+    "thighL",
+    "shinL",
+    "thighR",
+    "shinR"
+   ],
+   "collision": true
+  },
+  "Line": {
+   "mesh": "SK_ShiftLineU03",
+   "physics": "PH_ShiftLineU03",
+   "vertices": [
+    35544,
+    16619,
+    7199
+   ],
+   "bodies": [
+    "belt",
+    "vest",
+    "head",
+    "armL",
+    "gloveL",
+    "armR",
+    "gloveR",
+    "thighL",
+    "shinL",
+    "thighR",
+    "shinR"
+   ],
+   "collision": true
+  },
+  "First": {
+   "mesh": "SK_ShiftFirstU03",
+   "physics": "PH_ShiftFirstU03",
+   "vertices": [
+    40388,
+    18924,
+    8285
+   ],
+   "bodies": [
+    "belt",
+    "vest",
+    "head",
+    "armL",
+    "gloveL",
+    "armR",
+    "gloveR",
+    "thighL",
+    "shinL",
+    "thighR",
+    "shinR"
+   ],
+   "collision": true
+  },
+  "Signed": {
+   "mesh": "SK_ShiftSignedU03",
+   "physics": "PH_ShiftSignedU03",
+   "vertices": [
+    43493,
+    20737,
+    9254
+   ],
+   "bodies": [
+    "belt",
+    "vest",
+    "head",
+    "armL",
+    "gloveL",
+    "armR",
+    "gloveR",
+    "thighL",
+    "shinL",
+    "thighR",
+    "shinR"
+   ],
+   "collision": false
+  }
+ },
+ "props": [
+  {
+   "name": "SM_LineRestCrownD",
+   "triangles": [
+    38678,
+    22162,
+    10752,
+    4797
+   ],
+   "sizes": [
+    1.0,
+    0.449,
+    0.231,
+    0.109
+   ]
+  },
+  {
+   "name": "SM_Cast02",
+   "triangles": [
+    36662,
+    21007,
+    10192,
+    4547
+   ],
+   "sizes": [
+    1.0,
+    0.449,
+    0.231,
+    0.109
+   ]
+  },
+  {
+   "name": "SM_UBPick03B",
+   "triangles": [
+    36478,
+    20902,
+    10140,
+    4522
+   ],
+   "sizes": [
+    1.0,
+    0.449,
+    0.231,
+    0.109
+   ]
+  },
+  {
+   "name": "SM_UBPick02B",
+   "triangles": [
+    35902,
+    20572,
+    9980,
+    4449
+   ],
+   "sizes": [
+    1.0,
+    0.449,
+    0.231,
+    0.109
+   ]
+  },
+  {
+   "name": "SM_UBPick01B",
+   "triangles": [
+    35742,
+    20481,
+    9936,
+    4432
+   ],
+   "sizes": [
+    1.0,
+    0.449,
+    0.231,
+    0.109
+   ]
+  },
+  {
+   "name": "SM_Cast01FrameD",
+   "triangles": [
+    35030,
+    20073,
+    9738,
+    4343
+   ],
+   "sizes": [
+    1.0,
+    0.449,
+    0.231,
+    0.109
+   ]
+  },
+  {
+   "name": "SM_UBPick04B",
+   "triangles": [
+    34222,
+    19609,
+    9513,
+    4243
+   ],
+   "sizes": [
+    1.0,
+    0.449,
+    0.231,
+    0.109
+   ]
+  },
+  {
+   "name": "SM_CabinetCabinetC",
+   "triangles": [
+    33661,
+    19174,
+    9246,
+    4159
+   ],
+   "sizes": [
+    1.0,
+    0.326,
+    0.164,
+    0.082
+   ]
+  },
+  {
+   "name": "SM_UBBins04B",
+   "triangles": [
+    30038,
+    17195,
+    8335,
+    3724
+   ],
+   "sizes": [
+    1.0,
+    0.449,
+    0.231,
+    0.109
+   ]
+  },
+  {
+   "name": "SM_UBBins03B",
+   "triangles": [
+    29158,
+    16692,
+    8090,
+    3615
+   ],
+   "sizes": [
+    1.0,
+    0.449,
+    0.231,
+    0.109
+   ]
+  },
+  {
+   "name": "SM_UBBins01B",
+   "triangles": [
+    28278,
+    16188,
+    7845,
+    3507
+   ],
+   "sizes": [
+    1.0,
+    0.449,
+    0.231,
+    0.109
+   ]
+  },
+  {
+   "name": "SM_UBBins02B",
+   "triangles": [
+    28278,
+    16187,
+    7846,
+    3506
+   ],
+   "sizes": [
+    1.0,
+    0.449,
+    0.231,
+    0.109
+   ]
+  },
+  {
+   "name": "SM_Bay01",
+   "triangles": [
+    27856,
+    15962,
+    7744,
+    3454
+   ],
+   "sizes": [
+    1.0,
+    0.449,
+    0.231,
+    0.109
+   ]
+  },
+  {
+   "name": "SM_Bay04",
+   "triangles": [
+    27674,
+    15858,
+    7694,
+    3432
+   ],
+   "sizes": [
+    1.0,
+    0.449,
+    0.231,
+    0.109
+   ]
+  },
+  {
+   "name": "SM_LineRestFixtureD",
+   "triangles": [
+    25452,
+    14580,
+    7075,
+    3156
+   ],
+   "sizes": [
+    1.0,
+    0.449,
+    0.231,
+    0.109
+   ]
+  },
+  {
+   "name": "SM_Bay05",
+   "triangles": [
+    25070,
+    14366,
+    6970,
+    3108
+   ],
+   "sizes": [
+    1.0,
+    0.449,
+    0.231,
+    0.109
+   ]
+  },
+  {
+   "name": "SM_Bay02",
+   "triangles": [
+    24412,
+    13988,
+    6786,
+    3028
+   ],
+   "sizes": [
+    1.0,
+    0.449,
+    0.231,
+    0.109
+   ]
+  },
+  {
+   "name": "SM_Bay03",
+   "triangles": [
+    20598,
+    11802,
+    5726,
+    2554
+   ],
+   "sizes": [
+    1.0,
+    0.449,
+    0.231,
+    0.109
+   ]
+  },
+  {
+   "name": "SM_Flow_Coils",
+   "triangles": [
+    19350,
+    11088,
+    5380,
+    2400
+   ],
+   "sizes": [
+    1.0,
+    0.449,
+    0.231,
+    0.109
+   ]
+  },
+  {
+   "name": "SM_UBInfeedB",
+   "triangles": [
+    17260,
+    9890,
+    4798,
+    2140
+   ],
+   "sizes": [
+    1.0,
+    0.449,
+    0.231,
+    0.109
+   ]
+  },
+  {
+   "name": "SM_Photo_workbench_26",
+   "triangles": [
+    14920,
+    8550,
+    4148,
+    1850
+   ],
+   "sizes": [
+    1.0,
+    0.449,
+    0.231,
+    0.109
+   ]
+  },
+  {
+   "name": "SM_Photo_die_rack_23",
+   "triangles": [
+    13248,
+    7592,
+    3682,
+    1642
+   ],
+   "sizes": [
+    1.0,
+    0.449,
+    0.231,
+    0.109
+   ]
+  },
+  {
+   "name": "SM_Flow_OilStoreC",
+   "triangles": [
+    12590,
+    7210,
+    3500,
+    1561
+   ],
+   "sizes": [
+    1.0,
+    0.449,
+    0.231,
+    0.109
+   ]
+  },
+  {
+   "name": "SM_LineRestLevelerD",
+   "triangles": [
+    11836,
+    6782,
+    3291,
+    1468
+   ],
+   "sizes": [
+    1.0,
+    0.449,
+    0.231,
+    0.109
+   ]
+  },
+  {
+   "name": "SM_Flow_HardhatsC",
+   "triangles": [
+    11582,
+    6636,
+    3220,
+    1437
+   ],
+   "sizes": [
+    1.0,
+    0.449,
+    0.231,
+    0.109
+   ]
+  },
+  {
+   "name": "SM_Photo_die_rack_21",
+   "triangles": [
+    9504,
+    5446,
+    2642,
+    1178
+   ],
+   "sizes": [
+    1.0,
+    0.449,
+    0.231,
+    0.109
+   ]
+  },
+  {
+   "name": "SM_Photo_die_rack_25",
+   "triangles": [
+    8256,
+    4730,
+    2296,
+    1024
+   ],
+   "sizes": [
+    1.0,
+    0.449,
+    0.231,
+    0.109
+   ]
+  },
+  {
+   "name": "SM_Photo_fire_ext_9",
+   "triangles": [
+    7838,
+    4492,
+    2178,
+    972
+   ],
+   "sizes": [
+    1.0,
+    0.449,
+    0.231,
+    0.109
+   ]
+  },
+  {
+   "name": "SM_LineRestReelD",
+   "triangles": [
+    6814,
+    3902,
+    1894,
+    845
+   ],
+   "sizes": [
+    1.0,
+    0.449,
+    0.231,
+    0.109
+   ]
+  },
+  {
+   "name": "SM_LineRestPackingD",
+   "triangles": [
+    6512,
+    3732,
+    1810,
+    808
+   ],
+   "sizes": [
+    1.0,
+    0.449,
+    0.231,
+    0.109
+   ]
+  },
+  {
+   "name": "SM_Flow_Packed",
+   "triangles": [
+    6328,
+    4030,
+    2608,
+    1760
+   ],
+   "sizes": [
+    1.0,
+    0.425,
+    0.206,
+    0.104
+   ]
+  },
+  {
+   "name": "SM_Photo_die_rack_24",
+   "triangles": [
+    5760,
+    3300,
+    1602,
+    714
+   ],
+   "sizes": [
+    1.0,
+    0.449,
+    0.231,
+    0.109
+   ]
+  },
+  {
+   "name": "SM_LineRestPressFanD",
+   "triangles": [
+    4658,
+    3908,
+    3321,
+    2813
+   ],
+   "sizes": [
+    1.0,
+    0.417,
+    0.207,
+    0.106
+   ]
+  },
+  {
+   "name": "SM_LineRestSideFanD",
+   "triangles": [
+    4658,
+    3908,
+    3321,
+    2813
+   ],
+   "sizes": [
+    1.0,
+    0.417,
+    0.207,
+    0.106
+   ]
+  }
+ ]
+}

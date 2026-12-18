@@ -1,0 +1,1152 @@
+{
+ "Reel": {
+  "title": "코일 전개기",
+  "mesh": "SM_Flow_Reel",
+  "zone": "auto",
+  "physics": "box",
+  "pos": [
+   -13.0,
+   -987.0,
+   0.0
+  ],
+  "bounds": [
+   [
+    -90.5,
+    -1070.0,
+    0.0
+   ],
+   [
+    64.5,
+    -904.5,
+    173.78900146484375
+   ]
+  ],
+  "sections": 2,
+  "quads": 3452
+ },
+ "Strip": {
+  "title": "코일과 교정기 사이의 강대",
+  "mesh": "SM_Flow_Strip",
+  "zone": "auto",
+  "physics": "none",
+  "pos": [
+   -39.0,
+   -690.0,
+   0.0
+  ],
+  "bounds": [
+   [
+    -56.900001525878906,
+    -984.0,
+    99.80000305175781
+   ],
+   [
+    -21.100000381469727,
+    -396.95001220703125,
+    153.6199951171875
+   ]
+  ],
+  "sections": 1,
+  "quads": 202
+ },
+ "Leveler": {
+  "title": "강판 교정기와 롤 피더",
+  "mesh": "SM_Flow_Leveler",
+  "zone": "auto",
+  "physics": "box",
+  "pos": [
+   -50.0,
+   -753.0,
+   0.0
+  ],
+  "bounds": [
+   [
+    -117.69499969482422,
+    -808.719970703125,
+    0.0
+   ],
+   [
+    17.5,
+    -697.280029296875,
+    174.0
+   ]
+  ],
+  "sections": 2,
+  "quads": 5993
+ },
+ "Crown": {
+  "title": "자동 프레스 P–05",
+  "mesh": "SM_Flow_Crown",
+  "zone": "auto",
+  "physics": "box",
+  "pos": [
+   -27.0,
+   -457.0,
+   0.0
+  ],
+  "bounds": [
+   [
+    -137.9550018310547,
+    -595.0,
+    0.0
+   ],
+   [
+    84.58999633789062,
+    -318.3599853515625,
+    396.25
+   ]
+  ],
+  "sections": 2,
+  "quads": 19543
+ },
+ "Transfer": {
+  "title": "배출 컨베이어와 가공물",
+  "mesh": "SM_Flow_Transfer",
+  "zone": "auto",
+  "physics": "box",
+  "pos": [
+   -44.0,
+   -221.0,
+   0.0
+  ],
+  "bounds": [
+   [
+    -92.69999694824219,
+    -355.50299072265625,
+    0.0
+   ],
+   [
+    4.0,
+    -85.5,
+    117.03900146484375
+   ]
+  ],
+  "sections": 2,
+  "quads": 2065
+ },
+ "Fixture": {
+  "title": "2차 성형 프레스 P–06",
+  "mesh": "SM_Flow_Fixture",
+  "zone": "auto",
+  "physics": "box",
+  "pos": [
+   -31.0,
+   526.0,
+   0.0
+  ],
+  "bounds": [
+   [
+    -117.0,
+    400.92498779296875,
+    0.0
+   ],
+   [
+    55.92300033569336,
+    650.5,
+    336.5
+   ]
+  ],
+  "sections": 2,
+  "quads": 12870
+ },
+ "BenchDress1": {
+  "title": "조립대 국부 조명과 공구 1",
+  "mesh": "SM_Flow_BenchDress1",
+  "zone": "assembly",
+  "physics": "none",
+  "pos": [
+   712.0,
+   -362.0,
+   0.0
+  ],
+  "bounds": [
+   [
+    615.5,
+    -460.0,
+    0.0
+   ],
+   [
+    809.0,
+    -264.0,
+    339.5
+   ]
+  ],
+  "sections": 2,
+  "quads": 1388
+ },
+ "BenchDress2": {
+  "title": "조립대 국부 조명과 공구 2",
+  "mesh": "SM_Flow_BenchDress2",
+  "zone": "assembly",
+  "physics": "none",
+  "pos": [
+   712.0,
+   99.0,
+   0.0
+  ],
+  "bounds": [
+   [
+    615.5,
+    1.0,
+    0.0
+   ],
+   [
+    809.0,
+    197.0,
+    339.5
+   ]
+  ],
+  "sections": 2,
+  "quads": 1310
+ },
+ "BenchDress3": {
+  "title": "조립대 국부 조명과 공구 3",
+  "mesh": "SM_Flow_BenchDress3",
+  "zone": "assembly",
+  "physics": "none",
+  "pos": [
+   712.0,
+   553.0,
+   0.0
+  ],
+  "bounds": [
+   [
+    615.5,
+    455.0,
+    0.0
+   ],
+   [
+    809.0,
+    651.0,
+    339.5
+   ]
+  ],
+  "sections": 2,
+  "quads": 1388
+ },
+ "BenchStool": {
+  "title": "조립대 이동식 의자",
+  "mesh": "SM_Flow_BenchStool",
+  "zone": "assembly",
+  "physics": "complex",
+  "pos": [
+   648.0,
+   58.0,
+   0.0
+  ],
+  "bounds": [
+   [
+    630.2239990234375,
+    40.2239990234375,
+    0.009999999776482582
+   ],
+   [
+    665.7760009765625,
+    75.7760009765625,
+    49.5
+   ]
+  ],
+  "sections": 1,
+  "quads": 456
+ },
+ "BenchStool2": {
+  "title": "조립대 의자 2",
+  "mesh": "SM_Flow_BenchStool2",
+  "zone": "assembly",
+  "physics": "complex",
+  "pos": [
+   644.0,
+   -413.0,
+   0.0
+  ],
+  "bounds": [
+   [
+    626.2109985351562,
+    -430.78900146484375,
+    0.009999999776482582
+   ],
+   [
+    661.7890014648438,
+    -395.21099853515625,
+    49.5
+   ]
+  ],
+  "sections": 1,
+  "quads": 456
+ },
+ "AssemblySupply": {
+  "title": "조립 부자재 선반",
+  "mesh": "SM_Flow_AssemblySupply",
+  "zone": "assembly",
+  "physics": "complex",
+  "pos": [
+   1054.0,
+   14.0,
+   0.0
+  ],
+  "bounds": [
+   [
+    1013.5,
+    -525.5,
+    0.0
+   ],
+   [
+    1094.5,
+    552.5,
+    207.0
+   ]
+  ],
+  "sections": 2,
+  "quads": 3903
+ },
+ "Metrology": {
+  "title": "정반과 측정기 · 품질 검사",
+  "mesh": "SM_Flow_Metrology",
+  "zone": "assembly",
+  "physics": "box",
+  "pos": [
+   744.0,
+   858.0,
+   0.0
+  ],
+  "bounds": [
+   [
+    700.0,
+    774.5,
+    0.0
+   ],
+   [
+    788.0,
+    941.5,
+    208.0
+   ]
+  ],
+  "sections": 2,
+  "quads": 1796
+ },
+ "Parts": {
+  "title": "프레스 작업 매트",
+  "mesh": "SM_Flow_Parts",
+  "zone": "press",
+  "physics": "none",
+  "pos": [
+   -500.0,
+   -195.0,
+   0.0
+  ],
+  "bounds": [
+   [
+    -549.0,
+    -992.5,
+    0.0
+   ],
+   [
+    -443.0,
+    703.5,
+    1.6649999618530273
+   ]
+  ],
+  "sections": 1,
+  "quads": 684
+ },
+ "TrolleyA": {
+  "title": "자동 프레스 배출 대차",
+  "mesh": "SM_Flow_TrolleyA",
+  "zone": "auto",
+  "physics": "box",
+  "pos": [
+   -53.0,
+   -32.0,
+   0.0
+  ],
+  "bounds": [
+   [
+    -83.5,
+    -77.0,
+    0.029999999329447746
+   ],
+   [
+    -22.5,
+    13.0,
+    86.0199966430664
+   ]
+  ],
+  "sections": 2,
+  "quads": 1727
+ },
+ "TrolleyB": {
+  "title": "공정 대기 대차",
+  "mesh": "SM_Flow_TrolleyB",
+  "zone": "auto",
+  "physics": "box",
+  "pos": [
+   -37.0,
+   770.0,
+   0.0
+  ],
+  "bounds": [
+   [
+    -67.5,
+    725.0,
+    0.029999999329447746
+   ],
+   [
+    -6.5,
+    815.0,
+    86.0199966430664
+   ]
+  ],
+  "sections": 2,
+  "quads": 1727
+ },
+ "PressFan": {
+  "title": "작업용 선풍기",
+  "mesh": "SM_Flow_PressFan",
+  "zone": "press",
+  "physics": "box",
+  "pos": [
+   -675.0,
+   335.0,
+   0.0
+  ],
+  "bounds": [
+   [
+    -700.2969970703125,
+    305.2749938964844,
+    0.04500000178813934
+   ],
+   [
+    -650.5339965820312,
+    365.3330078125,
+    143.00999450683594
+   ]
+  ],
+  "sections": 2,
+  "quads": 2329
+ },
+ "SideFan": {
+  "title": "조립대 선풍기",
+  "mesh": "SM_Flow_SideFan",
+  "zone": "assembly",
+  "physics": "box",
+  "pos": [
+   604.0,
+   -101.0,
+   0.0
+  ],
+  "bounds": [
+   [
+    578.780029296875,
+    -130.83599853515625,
+    0.04500000178813934
+   ],
+   [
+    629.2689819335938,
+    -71.01300048828125,
+    143.00999450683594
+   ]
+  ],
+  "sections": 2,
+  "quads": 2329
+ },
+ "GaugeCart": {
+  "title": "가공품 측정대",
+  "mesh": "SM_Flow_GaugeCart",
+  "zone": "auto",
+  "physics": "box",
+  "pos": [
+   -32.0,
+   291.0,
+   0.0
+  ],
+  "bounds": [
+   [
+    -64.0,
+    245.5,
+    0.03500000014901161
+   ],
+   [
+    0.0,
+    336.5,
+    130.5
+   ]
+  ],
+  "sections": 2,
+  "quads": 1819
+ },
+ "Coils": {
+  "title": "받침대와 입고 코일",
+  "mesh": "SM_Flow_Coils",
+  "zone": "inbound",
+  "physics": "box",
+  "pos": [
+   -574.0,
+   -1563.0,
+   0.0
+  ],
+  "bounds": [
+   [
+    -755.5,
+    -1624.0,
+    0.0
+   ],
+   [
+    -392.5,
+    -1502.0,
+    115.14299774169922
+   ]
+  ],
+  "sections": 2,
+  "quads": 9747
+ },
+ "Blanks": {
+  "title": "입고 강판 적치대",
+  "mesh": "SM_Flow_Blanks",
+  "zone": "inbound",
+  "physics": "box",
+  "pos": [
+   -231.0,
+   -1612.0,
+   0.0
+  ],
+  "bounds": [
+   [
+    -318.5,
+    -1745.0,
+    0.0
+   ],
+   [
+    -143.5,
+    -1479.0,
+    55.86000061035156
+   ]
+  ],
+  "sections": 2,
+  "quads": 904
+ },
+ "Bins": {
+  "title": "금속 스크랩 수거함",
+  "mesh": "SM_Flow_Bins",
+  "zone": "inbound",
+  "physics": "box",
+  "pos": [
+   -984.0,
+   -1265.0,
+   0.0
+  ],
+  "bounds": [
+   [
+    -1050.0,
+    -1317.5,
+    0.0
+   ],
+   [
+    -917.8200073242188,
+    -1211.989990234375,
+    89.0
+   ]
+  ],
+  "sections": 2,
+  "quads": 1238
+ },
+ "Packed": {
+  "title": "출하 팔레트",
+  "mesh": "SM_Flow_Packed",
+  "zone": "shipping",
+  "physics": "box",
+  "pos": [
+   847.0,
+   -1620.0,
+   0.0
+  ],
+  "bounds": [
+   [
+    721.0,
+    -1743.5,
+    0.0
+   ],
+   [
+    973.0,
+    -1497.5,
+    106.12000274658203
+   ]
+  ],
+  "sections": 2,
+  "quads": 3260
+ },
+ "Packing": {
+  "title": "포장용 밴딩기와 롤러대",
+  "mesh": "SM_Flow_Packing",
+  "zone": "shipping",
+  "physics": "box",
+  "pos": [
+   820.0,
+   -950.0,
+   0.0
+  ],
+  "bounds": [
+   [
+    746.0449829101562,
+    -1097.5,
+    0.0
+   ],
+   [
+    891.5,
+    -785.5,
+    191.5
+   ]
+  ],
+  "sections": 2,
+  "quads": 3294
+ },
+ "Weight": {
+  "title": "출하 저울과 라벨 프린터",
+  "mesh": "SM_Flow_Weight",
+  "zone": "shipping",
+  "physics": "box",
+  "pos": [
+   787.0,
+   -1275.0,
+   0.0
+  ],
+  "bounds": [
+   [
+    716.0,
+    -1344.5,
+    0.0
+   ],
+   [
+    858.8920288085938,
+    -1206.0,
+    151.5
+   ]
+  ],
+  "sections": 2,
+  "quads": 1117
+ },
+ "ShippingDesk": {
+  "title": "송장 출력대 및 포장 자재",
+  "mesh": "SM_Flow_ShippingDesk",
+  "zone": "shipping",
+  "physics": "box",
+  "pos": [
+   1021.0,
+   -1226.0,
+   0.0
+  ],
+  "bounds": [
+   [
+    979.0,
+    -1309.0,
+    0.0
+   ],
+   [
+    1062.5,
+    -1143.0,
+    178.0
+   ]
+  ],
+  "sections": 2,
+  "quads": 578
+ },
+ "Lift": {
+  "title": "전동 스태커 대기 구역",
+  "mesh": "SM_Flow_Lift",
+  "zone": "store",
+  "physics": "box",
+  "pos": [
+   -686.0,
+   1513.0,
+   0.0
+  ],
+  "bounds": [
+   [
+    -744.5819702148438,
+    1407.6280517578125,
+    0.0
+   ],
+   [
+    -626.8460083007812,
+    1618.9759521484375,
+    228.5
+   ]
+  ],
+  "sections": 2,
+  "quads": 2140
+ },
+ "RailW1": {
+  "title": "운반 통로 난간 RailW1",
+  "mesh": "SM_Flow_RailW1",
+  "zone": "auto",
+  "physics": "box",
+  "pos": [
+   99.0,
+   -912.0,
+   0.0
+  ],
+  "bounds": [
+   [
+    90.0,
+    -1091.0,
+    0.0
+   ],
+   [
+    108.0,
+    -732.0,
+    102.4000015258789
+   ]
+  ],
+  "sections": 1,
+  "quads": 1416
+ },
+ "RailW2": {
+  "title": "운반 통로 난간 RailW2",
+  "mesh": "SM_Flow_RailW2",
+  "zone": "auto",
+  "physics": "box",
+  "pos": [
+   99.0,
+   -490.0,
+   0.0
+  ],
+  "bounds": [
+   [
+    90.0,
+    -677.0,
+    0.0
+   ],
+   [
+    108.0,
+    -303.0,
+    102.4000015258789
+   ]
+  ],
+  "sections": 1,
+  "quads": 1416
+ },
+ "RailW3": {
+  "title": "운반 통로 난간 RailW3",
+  "mesh": "SM_Flow_RailW3",
+  "zone": "auto",
+  "physics": "box",
+  "pos": [
+   99.0,
+   -140.0,
+   0.0
+  ],
+  "bounds": [
+   [
+    90.0,
+    -266.0,
+    0.0
+   ],
+   [
+    108.0,
+    -14.0,
+    102.4000015258789
+   ]
+  ],
+  "sections": 1,
+  "quads": 1416
+ },
+ "RailW4": {
+  "title": "운반 통로 난간 RailW4",
+  "mesh": "SM_Flow_RailW4",
+  "zone": "auto",
+  "physics": "box",
+  "pos": [
+   99.0,
+   583.0,
+   0.0
+  ],
+  "bounds": [
+   [
+    90.0,
+    346.0,
+    0.0
+   ],
+   [
+    108.0,
+    820.0,
+    102.4000015258789
+   ]
+  ],
+  "sections": 1,
+  "quads": 1766
+ },
+ "RailE1": {
+  "title": "운반 통로 난간 RailE1",
+  "mesh": "SM_Flow_RailE1",
+  "zone": "assembly",
+  "physics": "box",
+  "pos": [
+   498.0,
+   -924.0,
+   0.0
+  ],
+  "bounds": [
+   [
+    489.0,
+    -1062.0,
+    0.0
+   ],
+   [
+    507.0,
+    -787.0,
+    102.4000015258789
+   ]
+  ],
+  "sections": 1,
+  "quads": 1416
+ },
+ "RailE2": {
+  "title": "운반 통로 난간 RailE2",
+  "mesh": "SM_Flow_RailE2",
+  "zone": "assembly",
+  "physics": "box",
+  "pos": [
+   498.0,
+   -559.0,
+   0.0
+  ],
+  "bounds": [
+   [
+    489.0,
+    -694.0,
+    0.0
+   ],
+   [
+    507.0,
+    -424.0,
+    102.4000015258789
+   ]
+  ],
+  "sections": 1,
+  "quads": 1416
+ },
+ "RailE3": {
+  "title": "운반 통로 난간 RailE3",
+  "mesh": "SM_Flow_RailE3",
+  "zone": "assembly",
+  "physics": "box",
+  "pos": [
+   498.0,
+   355.0,
+   0.0
+  ],
+  "bounds": [
+   [
+    489.0,
+    237.0,
+    0.0
+   ],
+   [
+    507.0,
+    473.0,
+    102.4000015258789
+   ]
+  ],
+  "sections": 1,
+  "quads": 1416
+ },
+ "RailE4": {
+  "title": "운반 통로 난간 RailE4",
+  "mesh": "SM_Flow_RailE4",
+  "zone": "assembly",
+  "physics": "box",
+  "pos": [
+   498.0,
+   792.0,
+   0.0
+  ],
+  "bounds": [
+   [
+    489.0,
+    673.0,
+    0.0
+   ],
+   [
+    507.0,
+    910.0,
+    102.4000015258789
+   ]
+  ],
+  "sections": 1,
+  "quads": 1416
+ },
+ "SideDoorWest": {
+  "title": "측면 출입문",
+  "mesh": "SM_Flow_SideDoorWest",
+  "zone": "cross",
+  "physics": "box",
+  "pos": [
+   -1158.0,
+   1100.0,
+   0.0
+  ],
+  "bounds": [
+   [
+    -1173.5,
+    1014.5,
+    0.0
+   ],
+   [
+    -1141.7349853515625,
+    1185.5,
+    258.0
+   ]
+  ],
+  "sections": 2,
+  "quads": 1136
+ },
+ "SideDoorEast": {
+  "title": "측면 출입문",
+  "mesh": "SM_Flow_SideDoorEast",
+  "zone": "cross",
+  "physics": "box",
+  "pos": [
+   1158.0,
+   1100.0,
+   0.0
+  ],
+  "bounds": [
+   [
+    1141.7349853515625,
+    1014.5,
+    0.0
+   ],
+   [
+    1173.5,
+    1185.5,
+    258.0
+   ]
+  ],
+  "sections": 2,
+  "quads": 1136
+ },
+ "FeedBus": {
+  "title": "자동 라인 배선과 전력 덕트",
+  "mesh": "SM_Flow_FeedBus",
+  "zone": "auto",
+  "physics": "none",
+  "pos": [
+   572.0,
+   -109.0,
+   0.0
+  ],
+  "bounds": [
+   [
+    0.5,
+    -1098.0,
+    0.0
+   ],
+   [
+    1144.5,
+    879.4119873046875,
+    431.1000061035156
+   ]
+  ],
+  "sections": 2,
+  "quads": 4693
+ },
+ "Pier1": {
+  "title": "배선 지주 1",
+  "mesh": "SM_Flow_Pier1",
+  "zone": "auto",
+  "physics": "box",
+  "pos": [
+   72.0,
+   -1084.0,
+   0.0
+  ],
+  "bounds": [
+   [
+    64.87000274658203,
+    -1091.1300048828125,
+    8.0
+   ],
+   [
+    79.12999725341797,
+    -1076.8699951171875,
+    94.0
+   ]
+  ],
+  "sections": 1,
+  "quads": 32
+ },
+ "Pier2": {
+  "title": "배선 지주 2",
+  "mesh": "SM_Flow_Pier2",
+  "zone": "auto",
+  "physics": "box",
+  "pos": [
+   56.0,
+   -674.0,
+   0.0
+  ],
+  "bounds": [
+   [
+    33.5,
+    -702.5,
+    8.0
+   ],
+   [
+    79.12999725341797,
+    -645.5,
+    141.5
+   ]
+  ],
+  "sections": 1,
+  "quads": 38
+ },
+ "Pier3": {
+  "title": "배선 지주 3",
+  "mesh": "SM_Flow_Pier3",
+  "zone": "auto",
+  "physics": "box",
+  "pos": [
+   72.0,
+   -212.0,
+   0.0
+  ],
+  "bounds": [
+   [
+    64.87000274658203,
+    -219.1300048828125,
+    8.0
+   ],
+   [
+    79.12999725341797,
+    -204.8699951171875,
+    94.0
+   ]
+  ],
+  "sections": 1,
+  "quads": 32
+ },
+ "Pier4": {
+  "title": "배선 지주 4",
+  "mesh": "SM_Flow_Pier4",
+  "zone": "auto",
+  "physics": "box",
+  "pos": [
+   56.0,
+   365.0,
+   0.0
+  ],
+  "bounds": [
+   [
+    33.5,
+    336.5,
+    8.0
+   ],
+   [
+    79.12999725341797,
+    393.5,
+    141.5
+   ]
+  ],
+  "sections": 1,
+  "quads": 38
+ },
+ "Pier5": {
+  "title": "배선 지주 5",
+  "mesh": "SM_Flow_Pier5",
+  "zone": "auto",
+  "physics": "box",
+  "pos": [
+   72.0,
+   835.0,
+   0.0
+  ],
+  "bounds": [
+   [
+    64.87000274658203,
+    827.8699951171875,
+    8.0
+   ],
+   [
+    79.12999725341797,
+    842.1300048828125,
+    94.0
+   ]
+  ],
+  "sections": 1,
+  "quads": 32
+ },
+ "DepartmentSigns": {
+  "title": "공정 구역 표지와 브래킷",
+  "mesh": "SM_Flow_DepartmentSigns",
+  "zone": "structure",
+  "physics": "none",
+  "pos": [
+   -73.0,
+   0.0,
+   0.0
+  ],
+  "bounds": [
+   [
+    -1063.050048828125,
+    -1983.0,
+    107.5
+   ],
+   [
+    917.0,
+    1983.5,
+    409.6910095214844
+   ]
+  ],
+  "sections": 2,
+  "quads": 1261
+ },
+ "OilStore": {
+  "title": "윤활유 드럼과 받침대",
+  "mesh": "SM_Flow_OilStore",
+  "zone": "dies",
+  "physics": "box",
+  "pos": [
+   -1066.0,
+   845.0,
+   0.0
+  ],
+  "bounds": [
+   [
+    -1109.0,
+    766.5,
+    0.0
+   ],
+   [
+    -1023.0,
+    923.5,
+    185.5
+   ]
+  ],
+  "sections": 2,
+  "quads": 6342
+ },
+ "Hardhats": {
+  "title": "출입구 보호구 보관대",
+  "mesh": "SM_Flow_Hardhats",
+  "zone": "assembly",
+  "physics": "box",
+  "pos": [
+   1075.0,
+   1492.0,
+   0.0
+  ],
+  "bounds": [
+   [
+    1045.0,
+    1419.3499755859375,
+    0.041999999433755875
+   ],
+   [
+    1105.0,
+    1564.6500244140625,
+    192.0
+   ]
+  ],
+  "sections": 2,
+  "quads": 5847
+ }
+}

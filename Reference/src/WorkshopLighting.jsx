@@ -1,0 +1,112 @@
+import { useEffect, useMemo, useRef } from 'react'
+import { useFrame, useThree } from '@react-three/fiber'
+import { EquirectangularReflectionMapping, Object3D, PMREMGenerator, Vector3 } from 'three'
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
+import { RGBELoader } from 'three/examples/jsm/loaders/RGBELoader.js'
+import { installShadowLod } from './shadowLod.js'
+
+const HDRI_URL = '/hdri/factory_1k.hdr' // Poly Haven empty_warehouse_01 (CC0)
+
+// HDRI 가 늦게 오더라도 RoomEnvironment 로 먼저 그려 두고 교체한다.
+function useWorkshopEnvironment() {
+  const { gl, scene } = useThree()
+  useEffect(() => {
+    const generator = new PMREMGenerator(gl)
+    const room = new RoomEnvironment()
+    let target = generator.fromScene(room, 0.04)
+    room.dispose()
+    const previous = scene.environment, previousIntensity = scene.environmentIntensity, previousRotation = scene.environmentRotation?.y ?? 0
+    scene.environment = target.texture
+    scene.environmentIntensity = 0.4
+    let alive = true
+    new RGBELoader().load(HDRI_URL, (hdr) => {
+      if (!alive) { hdr.dispose(); return }
+      hdr.mapping = EquirectangularReflectionMapping
+      const next = generator.fromEquirectangular(hdr)
+      hdr.dispose()
+      target.dispose()
+      target = next
+      scene.environment = target.texture
+      scene.environmentIntensity = 0.55
+      if (scene.environmentRotation) scene.environmentRotation.y = 1.2 // 밝은 창 쪽을 햇빛 방향(+x)에 맞춤
+    }, undefined, () => { /* HDRI 없으면 RoomEnvironment 유지 */ })
+    return () => {
+      alive = false
+      scene.environment = previous; scene.environmentIntensity = previousIntensity
+      if (scene.environmentRotation) scene.environmentRotation.y = previousRotation
+      target.dispose(); generator.dispose()
+    }
+  }, [gl, scene])
+}
+
+// 24 × 40 m 공장의 벽과 지붕을 한 장의 고정 그림자 맵에 담는다.
+const SUN_DIR = new Vector3(10, 8, 5).normalize() // 대상 → 해 방향 (Atmosphere 의 빛줄기와 같은 방향)
+const SUN_DIST = 30
+const SHADOW_HALF = 24 // m
+const SHADOW_MAP = 2048
+const SUN_TARGET = [0, 4.25, 0] // 벽 높이 8.5 m의 중간
+const SUN_POSITION = new Vector3(...SUN_TARGET).addScaledVector(SUN_DIR, SUN_DIST).toArray()
+
+const RECORDING = typeof location !== 'undefined' && new URLSearchParams(location.search).has('record')
+const _scale = new Vector3()
+function dropTinyCasters(scene) {
+  scene.traverse((o) => {
+    if (!o.isMesh || !o.castShadow || o.isSkinnedMesh || o.isInstancedMesh) return
+    const g = o.geometry
+    if (!g.boundingSphere) g.computeBoundingSphere()
+    o.getWorldScale(_scale)
+    if (g.boundingSphere.radius * Math.max(_scale.x, _scale.y, _scale.z) < 0.12) o.castShadow = false
+  })
+}
+
+function WorkshopSun() {
+  const light = useRef()
+  const target = useMemo(() => new Object3D(), [])
+  const tick = useRef({ frame: 0, sweep: 0 })
+  // 그림자 지도는 단순한 모양으로 그린다 (shadowLod.js: 오차 1.2 cm 이내, 화면에는 원래 모양)
+  const gl = useThree((s) => s.gl)
+  const shadowLod = useRef(null)
+  useEffect(() => {
+    const lod = installShadowLod(gl)
+    shadowLod.current = lod
+    if (import.meta.env.DEV) window.__shadowLodStats = () => lod.stats()
+    return () => { lod.dispose(); shadowLod.current = null }
+  }, [gl])
+  useFrame(({ scene }, dt) => {
+    const l = light.current
+    if (!l) return
+    shadowLod.current?.work()
+    // 실시간으로 움직이는 물체의 그림자는 두 프레임에 한 번 갱신한다.
+    // 컷신 녹화 중에는 매 프레임 그린다.
+    const k = tick.current
+    l.shadow.autoUpdate = false
+    l.shadow.needsUpdate = RECORDING || (k.frame++ & 1) === 0
+    // 12 cm 보다 작은 물체(볼트·라벨·손잡이 등)는 그림자를 드리우지 않게 한다: 2048 맵에서 그림자가 1~2칸이라 보이지 않는다
+    k.sweep -= dt
+    if (k.sweep <= 0) { k.sweep = 2; dropTinyCasters(scene); shadowLod.current?.sweep(scene) }
+  })
+  return (
+    <>
+      <primitive object={target} position={SUN_TARGET} />
+      {/* +x 쪽 창으로 들어오는 오후 햇빛 (유일한 그림자 광원) */}
+      <directionalLight ref={light} target={target} position={SUN_POSITION}
+        intensity={1.65} color="#fff0d9" castShadow
+        shadow-mapSize={[SHADOW_MAP, SHADOW_MAP]} shadow-bias={-0.00035} shadow-normalBias={0.022}
+        shadow-radius={1.65} shadow-blurSamples={8}
+        shadow-camera-left={-SHADOW_HALF} shadow-camera-right={SHADOW_HALF} shadow-camera-top={SHADOW_HALF} shadow-camera-bottom={-SHADOW_HALF}
+        shadow-camera-near={1} shadow-camera-far={SUN_DIST + 30} />
+    </>
+  )
+}
+
+export default function WorkshopLighting() {
+  useWorkshopEnvironment()
+  return (
+    <>
+      {/* 천장 등 아래의 차가운 실내광 + 바닥에서 튀는 초록빛 반사 */}
+      <hemisphereLight args={['#dae8f7', '#596659', 0.21]} />
+      <WorkshopSun />
+      <directionalLight position={[-10, 5, -10]} intensity={0.16} color="#d9e7ff" />
+    </>
+  )
+}

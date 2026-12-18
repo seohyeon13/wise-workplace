@@ -1,0 +1,87 @@
+{
+ "version": "F02",
+ "hz": 24,
+ "seconds": 120.0,
+ "samples": 2881,
+ "deliveryCycles": 2,
+ "maxWheelDegPerSec": 288.125629,
+ "maxForwardKmh": 8.33,
+ "maxReverseKmh": 4.82,
+ "rearGuardMarginCm": 87.27,
+ "frontGuardMarginCm": 145.0,
+ "fit": {
+  "kneeL": 0.0,
+  "reachL": 0.0,
+  "wristL": 7.105427357601002e-15,
+  "kneeR": 0.0,
+  "reachR": 0.0,
+  "wristR": 7.944109290391274e-15
+ },
+ "joints": {
+  "head": {
+   "maxDeltaDegrees": 7.172228,
+   "maxDeltaCm": 0.318979
+  },
+  "gloveL": {
+   "maxDeltaDegrees": 2.561311,
+   "maxDeltaCm": 2.398901
+  },
+  "gloveR": {
+   "maxDeltaDegrees": 9.731484,
+   "maxDeltaCm": 4.12152
+  },
+  "sleeveL": {
+   "maxDeltaDegrees": 2.523787,
+   "maxDeltaCm": 2.313576
+  },
+  "sleeveR": {
+   "maxDeltaDegrees": 11.075077,
+   "maxDeltaCm": 2.1301
+  },
+  "armL": {
+   "maxDeltaDegrees": 4.586941,
+   "maxDeltaCm": 0.525094
+  },
+  "armR": {
+   "maxDeltaDegrees": 4.064136,
+   "maxDeltaCm": 0.57781
+  },
+  "bootL": {
+   "maxDeltaDegrees": 1.149026,
+   "maxDeltaCm": 0.175832
+  },
+  "bootR": {
+   "maxDeltaDegrees": 0.937344,
+   "maxDeltaCm": 0.14344
+  }
+ },
+ "graspOffsetMm": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "rearCheckDeg": [
+  -103.3,
+  115.1
+ ],
+ "forkEntryCm": {
+  "belowTip": 2.65,
+  "aboveTip": 3.6,
+  "sideClearance": 12.85,
+  "insertion": 104.0,
+  "lift": 13.0
+ },
+ "lotIds": [
+  "A-07",
+  "A-08"
+ ],
+ "PIE": {
+  "poses": 43,
+  "cargoErrorMmMax": 0.93976,
+  "cargoSamples": 26,
+  "worstBoneErrorCm": {
+   "driver": 0.096089,
+   "truck": 0.009774
+  }
+ }
+}

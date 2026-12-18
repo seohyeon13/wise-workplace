@@ -1,0 +1,15 @@
+{
+ "audio": {
+  "cues": 32,
+  "rms": 0.170167,
+  "peak": 0.774089
+ },
+ "seconds": 60,
+ "frames": 1800,
+ "fps": 30,
+ "cameras": 18,
+ "maxTimeError": 0.0,
+ "peakCameraErrorCm": 0.15000017446557606,
+ "revision": "F02",
+ "bytes": 38427089
+}

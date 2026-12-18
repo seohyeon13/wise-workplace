@@ -1,0 +1,1402 @@
+[
+  {
+    "action": "third",
+    "player": [
+      -328.0,
+      998.0,
+      90.15
+    ],
+    "velocity": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "camera": [
+      -243.38,
+      1305.63,
+      172.79
+    ],
+    "distance": 329.58,
+    "yaw": -97.45,
+    "camera_yaw": -97.45,
+    "fov": 84.0,
+    "radius": 34.0,
+    "height": 88.0,
+    "hand": [
+      29.04,
+      -12.42,
+      -5.18
+    ],
+    "boot": [
+      11.79,
+      -5.27,
+      -81.76
+    ],
+    "head": [
+      3.42,
+      -0.81,
+      62.16
+    ],
+    "mesh": [
+      0.0,
+      0.0,
+      -90.1
+    ],
+    "progress": 0,
+    "first": false,
+    "head_off": false,
+    "anim": {
+      "MoveAlpha": 0.0,
+      "RunAlpha": 0.0,
+      "LowAlpha": 0.0,
+      "AirAlpha": 0.0,
+      "StepPhase": 0.226,
+      "ActionTime": 0.0,
+      "ActionAlpha": 0.0
+    }
+  },
+  {
+    "action": "orbit",
+    "player": [
+      -328.0,
+      998.0,
+      90.15
+    ],
+    "velocity": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "camera": [
+      -618.04,
+      865.07,
+      172.79
+    ],
+    "distance": 329.58,
+    "yaw": -97.45,
+    "camera_yaw": 32.55,
+    "fov": 84.0,
+    "radius": 34.0,
+    "height": 88.0,
+    "hand": [
+      28.26,
+      -13.01,
+      -6.37
+    ],
+    "boot": [
+      11.79,
+      -5.27,
+      -81.76
+    ],
+    "head": [
+      3.71,
+      -3.2,
+      61.88
+    ],
+    "mesh": [
+      0.0,
+      0.0,
+      -90.1
+    ],
+    "progress": 0,
+    "first": false,
+    "head_off": false,
+    "anim": {
+      "MoveAlpha": 0.0,
+      "RunAlpha": 0.0,
+      "LowAlpha": 0.0,
+      "AirAlpha": 0.0,
+      "StepPhase": 0.226,
+      "ActionTime": 0.0,
+      "ActionAlpha": 0.0
+    }
+  },
+  {
+    "action": "first",
+    "player": [
+      -328.0,
+      998.0,
+      90.15
+    ],
+    "velocity": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "camera": [
+      -316.62,
+      1005.26,
+      164.0
+    ],
+    "distance": 75.07,
+    "yaw": 32.55,
+    "camera_yaw": 32.55,
+    "fov": 90.0,
+    "radius": 34.0,
+    "height": 88.0,
+    "hand": [
+      -12.04,
+      25.97,
+      -5.47
+    ],
+    "boot": [
+      0.55,
+      12.59,
+      -81.61
+    ],
+    "head": [
+      1.14,
+      1.64,
+      60.86
+    ],
+    "mesh": [
+      0.0,
+      0.0,
+      -90.1
+    ],
+    "progress": 0,
+    "first": true,
+    "head_off": true,
+    "anim": {
+      "MoveAlpha": 0.0,
+      "RunAlpha": 0.0,
+      "LowAlpha": 0.0,
+      "AirAlpha": 0.0,
+      "StepPhase": 0.226,
+      "ActionTime": 0.0,
+      "ActionAlpha": 0.0
+    }
+  },
+  {
+    "action": "inspect",
+    "player": [
+      -328.0,
+      998.0,
+      90.15
+    ],
+    "velocity": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "camera": [
+      -316.62,
+      1005.26,
+      164.0
+    ],
+    "distance": 75.07,
+    "yaw": 32.55,
+    "camera_yaw": 32.55,
+    "fov": 71.0,
+    "radius": 34.0,
+    "height": 88.0,
+    "hand": [
+      -10.21,
+      26.86,
+      -3.17
+    ],
+    "boot": [
+      -3.54,
+      12.42,
+      -81.76
+    ],
+    "head": [
+      0.55,
+      -0.13,
+      62.46
+    ],
+    "mesh": [
+      0.0,
+      0.0,
+      -90.1
+    ],
+    "progress": 0,
+    "first": true,
+    "head_off": true,
+    "anim": {
+      "MoveAlpha": 0.0,
+      "RunAlpha": 0.0,
+      "LowAlpha": 0.0,
+      "AirAlpha": 0.0,
+      "StepPhase": 0.226,
+      "ActionTime": 0.0,
+      "ActionAlpha": 0.0
+    }
+  },
+  {
+    "action": "crouch",
+    "player": [
+      -328.0,
+      998.0,
+      71.15
+    ],
+    "velocity": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "camera": [
+      -305.66,
+      1012.26,
+      128.0
+    ],
+    "distance": 62.72,
+    "yaw": 32.55,
+    "camera_yaw": 32.55,
+    "fov": 90.0,
+    "radius": 34.0,
+    "height": 69.0,
+    "hand": [
+      7.54,
+      36.25,
+      -8.88
+    ],
+    "boot": [
+      -3.54,
+      12.42,
+      -62.76
+    ],
+    "head": [
+      9.46,
+      6.52,
+      46.92
+    ],
+    "mesh": [
+      0.0,
+      0.0,
+      -71.1
+    ],
+    "progress": 0,
+    "first": true,
+    "head_off": true,
+    "anim": {
+      "MoveAlpha": 0.0,
+      "RunAlpha": 0.0,
+      "LowAlpha": 1.0,
+      "AirAlpha": 0.0,
+      "StepPhase": 0.226,
+      "ActionTime": 0.0,
+      "ActionAlpha": 0.0
+    }
+  },
+  {
+    "action": "crouch third",
+    "player": [
+      -328.0,
+      998.0,
+      71.15
+    ],
+    "velocity": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "camera": [
+      -618.04,
+      865.07,
+      136.79
+    ],
+    "distance": 325.74,
+    "yaw": 32.55,
+    "camera_yaw": 32.55,
+    "fov": 84.0,
+    "radius": 34.0,
+    "height": 69.0,
+    "hand": [
+      8.07,
+      36.53,
+      -8.55
+    ],
+    "boot": [
+      -3.54,
+      12.42,
+      -62.76
+    ],
+    "head": [
+      9.68,
+      6.56,
+      46.88
+    ],
+    "mesh": [
+      0.0,
+      0.0,
+      -71.1
+    ],
+    "progress": 0,
+    "first": false,
+    "head_off": false,
+    "anim": {
+      "MoveAlpha": 0.0,
+      "RunAlpha": 0.0,
+      "LowAlpha": 1.0,
+      "AirAlpha": 0.0,
+      "StepPhase": 0.226,
+      "ActionTime": 0.0,
+      "ActionAlpha": 0.0
+    }
+  },
+  {
+    "action": "sneak",
+    "player": [
+      -328.0,
+      951.13,
+      71.15
+    ],
+    "velocity": [
+      0.0,
+      -93.0,
+      0.0
+    ],
+    "camera": [
+      -284.0,
+      1263.1,
+      14.73
+    ],
+    "distance": 320.07,
+    "yaw": -90.0,
+    "camera_yaw": -90.0,
+    "fov": 84.0,
+    "radius": 34.0,
+    "height": 69.0,
+    "hand": [
+      9.77,
+      -67.24,
+      48.7
+    ],
+    "boot": [
+      11.25,
+      11.46,
+      -62.51
+    ],
+    "head": [
+      -1.76,
+      -12.63,
+      46.44
+    ],
+    "mesh": [
+      0.0,
+      0.0,
+      -71.1
+    ],
+    "progress": 0,
+    "first": false,
+    "head_off": false,
+    "anim": {
+      "MoveAlpha": 1.0,
+      "RunAlpha": 0.0,
+      "LowAlpha": 1.0,
+      "AirAlpha": 0.0,
+      "StepPhase": 0.8913,
+      "ActionTime": 35.0833,
+      "ActionAlpha": 1.0
+    }
+  },
+  {
+    "action": "stand",
+    "player": [
+      -328.0,
+      944.55,
+      90.15
+    ],
+    "velocity": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "camera": [
+      -284.0,
+      1256.51,
+      50.73
+    ],
+    "distance": 317.51,
+    "yaw": -90.0,
+    "camera_yaw": -90.0,
+    "fov": 84.0,
+    "radius": 34.0,
+    "height": 88.0,
+    "hand": [
+      27.73,
+      -8.81,
+      -4.28
+    ],
+    "boot": [
+      12.37,
+      -3.7,
+      -81.76
+    ],
+    "head": [
+      0.5,
+      -0.44,
+      62.45
+    ],
+    "mesh": [
+      0.0,
+      0.0,
+      -90.1
+    ],
+    "progress": 0,
+    "first": false,
+    "head_off": false,
+    "anim": {
+      "MoveAlpha": 0.0,
+      "RunAlpha": 0.0,
+      "LowAlpha": 0.0,
+      "AirAlpha": 0.0,
+      "StepPhase": 0.726,
+      "ActionTime": 36.0,
+      "ActionAlpha": 0.0
+    }
+  },
+  {
+    "action": "low before shift",
+    "player": [
+      -328.0,
+      944.55,
+      71.15
+    ],
+    "velocity": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "camera": [
+      -284.0,
+      1256.51,
+      14.73
+    ],
+    "distance": 320.07,
+    "yaw": -90.0,
+    "camera_yaw": -90.0,
+    "fov": 84.0,
+    "radius": 34.0,
+    "height": 69.0,
+    "hand": [
+      24.81,
+      -23.87,
+      -10.49
+    ],
+    "boot": [
+      12.37,
+      -3.7,
+      -62.76
+    ],
+    "head": [
+      -0.75,
+      -11.02,
+      46.99
+    ],
+    "mesh": [
+      0.0,
+      0.0,
+      -71.1
+    ],
+    "progress": 0,
+    "first": false,
+    "head_off": false,
+    "anim": {
+      "MoveAlpha": 0.0,
+      "RunAlpha": 0.0,
+      "LowAlpha": 1.0,
+      "AirAlpha": 0.0,
+      "StepPhase": 0.726,
+      "ActionTime": 36.0,
+      "ActionAlpha": 0.0
+    }
+  },
+  {
+    "action": "shift to stand",
+    "player": [
+      -328.0,
+      944.55,
+      90.15
+    ],
+    "velocity": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "camera": [
+      -284.0,
+      1256.51,
+      50.73
+    ],
+    "distance": 317.51,
+    "yaw": -90.0,
+    "camera_yaw": -90.0,
+    "fov": 84.0,
+    "radius": 34.0,
+    "height": 88.0,
+    "hand": [
+      25.38,
+      -9.48,
+      -2.85
+    ],
+    "boot": [
+      12.37,
+      -3.7,
+      -81.76
+    ],
+    "head": [
+      -2.86,
+      -2.93,
+      62.16
+    ],
+    "mesh": [
+      0.0,
+      0.0,
+      -90.1
+    ],
+    "progress": 0,
+    "first": false,
+    "head_off": false,
+    "anim": {
+      "MoveAlpha": 0.0,
+      "RunAlpha": 0.0,
+      "LowAlpha": 0.0,
+      "AirAlpha": 0.0,
+      "StepPhase": 0.726,
+      "ActionTime": 36.0,
+      "ActionAlpha": 0.0
+    }
+  },
+  {
+    "action": "walk",
+    "player": [
+      -328.0,
+      868.9,
+      90.15
+    ],
+    "velocity": [
+      0.0,
+      -164.0,
+      0.0
+    ],
+    "camera": [
+      -284.0,
+      1180.86,
+      50.73
+    ],
+    "distance": 317.51,
+    "yaw": -90.0,
+    "camera_yaw": -90.0,
+    "fov": 84.0,
+    "radius": 34.0,
+    "height": 88.0,
+    "hand": [
+      33.87,
+      -31.92,
+      67.31
+    ],
+    "boot": [
+      10.23,
+      19.42,
+      -68.9
+    ],
+    "head": [
+      -2.19,
+      -3.94,
+      61.46
+    ],
+    "mesh": [
+      0.0,
+      0.0,
+      -90.1
+    ],
+    "progress": 0,
+    "first": false,
+    "head_off": false,
+    "anim": {
+      "MoveAlpha": 1.0,
+      "RunAlpha": 0.0,
+      "LowAlpha": 0.0,
+      "AirAlpha": 0.0,
+      "StepPhase": 0.227,
+      "ActionTime": 33.25,
+      "ActionAlpha": 1.0
+    }
+  },
+  {
+    "action": "run",
+    "player": [
+      -328.0,
+      723.91,
+      90.15
+    ],
+    "velocity": [
+      0.0,
+      -308.0,
+      0.0
+    ],
+    "camera": [
+      -284.0,
+      1035.88,
+      50.73
+    ],
+    "distance": 317.51,
+    "yaw": -90.0,
+    "camera_yaw": -90.0,
+    "fov": 84.0,
+    "radius": 34.0,
+    "height": 88.0,
+    "hand": [
+      37.0,
+      -39.96,
+      62.67
+    ],
+    "boot": [
+      9.42,
+      47.22,
+      -61.61
+    ],
+    "head": [
+      0.67,
+      -10.67,
+      57.44
+    ],
+    "mesh": [
+      0.0,
+      0.0,
+      -90.1
+    ],
+    "progress": 0,
+    "first": false,
+    "head_off": false,
+    "anim": {
+      "MoveAlpha": 1.0,
+      "RunAlpha": 1.0,
+      "LowAlpha": 0.0,
+      "AirAlpha": 0.0,
+      "StepPhase": 0.9444,
+      "ActionTime": 33.7917,
+      "ActionAlpha": 1.0
+    }
+  },
+  {
+    "action": "jump",
+    "player": [
+      -328.0,
+      608.41,
+      153.28
+    ],
+    "velocity": [
+      0.0,
+      -308.0,
+      130.0
+    ],
+    "camera": [
+      -284.0,
+      920.38,
+      92.74
+    ],
+    "distance": 320.82,
+    "yaw": -90.0,
+    "camera_yaw": -90.0,
+    "fov": 84.0,
+    "radius": 34.0,
+    "height": 88.0,
+    "hand": [
+      30.63,
+      -56.93,
+      21.67
+    ],
+    "boot": [
+      8.79,
+      29.89,
+      -68.59
+    ],
+    "head": [
+      -0.34,
+      -13.48,
+      53.93
+    ],
+    "mesh": [
+      0.0,
+      0.0,
+      -90.1
+    ],
+    "progress": 0,
+    "first": false,
+    "head_off": false,
+    "anim": {
+      "MoveAlpha": 1.0,
+      "RunAlpha": 1.0,
+      "LowAlpha": 0.0,
+      "AirAlpha": 1.0,
+      "StepPhase": 0.1186,
+      "ActionTime": 34.1667,
+      "ActionAlpha": 1.0
+    }
+  },
+  {
+    "action": "land first",
+    "player": [
+      -328.0,
+      338.91,
+      90.15
+    ],
+    "velocity": [
+      0.0,
+      -308.0,
+      0.0
+    ],
+    "camera": [
+      -328.0,
+      325.41,
+      164.0
+    ],
+    "distance": 75.07,
+    "yaw": -90.0,
+    "camera_yaw": -90.0,
+    "fov": 90.0,
+    "radius": 34.0,
+    "height": 88.0,
+    "hand": [
+      29.84,
+      4.9,
+      4.73
+    ],
+    "boot": [
+      7.12,
+      -14.96,
+      -81.73
+    ],
+    "head": [
+      0.34,
+      -15.05,
+      55.58
+    ],
+    "mesh": [
+      0.0,
+      0.0,
+      -90.1
+    ],
+    "progress": 0,
+    "first": true,
+    "head_off": true,
+    "anim": {
+      "MoveAlpha": 1.0,
+      "RunAlpha": 1.0,
+      "LowAlpha": 0.0,
+      "AirAlpha": 0.0,
+      "StepPhase": 0.5366,
+      "ActionTime": 34.4667,
+      "ActionAlpha": 0.0
+    }
+  },
+  {
+    "action": "F",
+    "player": [
+      -328.0,
+      299.03,
+      90.15
+    ],
+    "velocity": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "camera": [
+      -284.0,
+      610.99,
+      50.73
+    ],
+    "distance": 317.51,
+    "yaw": -90.0,
+    "camera_yaw": -90.0,
+    "fov": 84.0,
+    "radius": 34.0,
+    "height": 88.0,
+    "hand": [
+      28.1,
+      -34.89,
+      65.98
+    ],
+    "boot": [
+      12.37,
+      -3.7,
+      -81.76
+    ],
+    "head": [
+      -2.02,
+      -3.58,
+      62.04
+    ],
+    "mesh": [
+      0.0,
+      0.0,
+      -90.1
+    ],
+    "progress": 0,
+    "first": false,
+    "head_off": false,
+    "anim": {
+      "MoveAlpha": 0.0,
+      "RunAlpha": 0.0,
+      "LowAlpha": 0.0,
+      "AirAlpha": 0.0,
+      "StepPhase": 0.726,
+      "ActionTime": 33.1667,
+      "ActionAlpha": 1.0
+    }
+  },
+  {
+    "action": "Q",
+    "player": [
+      -328.0,
+      299.03,
+      90.15
+    ],
+    "velocity": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "camera": [
+      -284.0,
+      610.99,
+      50.73
+    ],
+    "distance": 317.51,
+    "yaw": -90.0,
+    "camera_yaw": -90.0,
+    "fov": 84.0,
+    "radius": 34.0,
+    "height": 88.0,
+    "hand": [
+      9.04,
+      -67.54,
+      61.62
+    ],
+    "boot": [
+      12.37,
+      -3.7,
+      -81.76
+    ],
+    "head": [
+      -1.98,
+      -6.09,
+      61.9
+    ],
+    "mesh": [
+      0.0,
+      0.0,
+      -90.1
+    ],
+    "progress": 0,
+    "first": false,
+    "head_off": false,
+    "anim": {
+      "MoveAlpha": 0.0,
+      "RunAlpha": 0.0,
+      "LowAlpha": 0.0,
+      "AirAlpha": 0.0,
+      "StepPhase": 0.726,
+      "ActionTime": 35.0,
+      "ActionAlpha": 1.0
+    }
+  },
+  {
+    "action": "idle",
+    "player": [
+      -328.0,
+      299.03,
+      90.15
+    ],
+    "velocity": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "camera": [
+      -284.0,
+      610.99,
+      50.73
+    ],
+    "distance": 317.51,
+    "yaw": -90.0,
+    "camera_yaw": -90.0,
+    "fov": 84.0,
+    "radius": 34.0,
+    "height": 88.0,
+    "hand": [
+      25.01,
+      -10.44,
+      -2.56
+    ],
+    "boot": [
+      12.37,
+      -3.7,
+      -81.76
+    ],
+    "head": [
+      -3.39,
+      -3.36,
+      62.03
+    ],
+    "mesh": [
+      0.0,
+      0.0,
+      -90.1
+    ],
+    "progress": 0,
+    "first": false,
+    "head_off": false,
+    "anim": {
+      "MoveAlpha": 0.0,
+      "RunAlpha": 0.0,
+      "LowAlpha": 0.0,
+      "AirAlpha": 0.0,
+      "StepPhase": 0.726,
+      "ActionTime": 36.0,
+      "ActionAlpha": 0.0
+    }
+  },
+  {
+    "action": "One",
+    "player": [
+      -345.0,
+      -280.0,
+      90.15
+    ],
+    "velocity": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "camera": [
+      -40.01,
+      -186.33,
+      172.79
+    ],
+    "distance": 329.58,
+    "yaw": -177.52,
+    "camera_yaw": -155.0,
+    "fov": 84.0,
+    "radius": 34.0,
+    "height": 88.0,
+    "hand": [
+      -59.05,
+      -14.93,
+      40.11
+    ],
+    "boot": [
+      -2.06,
+      -12.69,
+      -81.76
+    ],
+    "head": [
+      -4.76,
+      -0.33,
+      61.66
+    ],
+    "mesh": [
+      0.0,
+      0.0,
+      -90.1
+    ],
+    "progress": 1,
+    "first": false,
+    "head_off": false,
+    "anim": {
+      "MoveAlpha": 0.0,
+      "RunAlpha": 0.0,
+      "LowAlpha": 0.0,
+      "AirAlpha": 0.0,
+      "StepPhase": 0.726,
+      "ActionTime": 34.7917,
+      "ActionAlpha": 1.0
+    }
+  },
+  {
+    "action": "Two",
+    "player": [
+      -345.0,
+      -280.0,
+      90.15
+    ],
+    "velocity": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "camera": [
+      -40.01,
+      -186.33,
+      172.79
+    ],
+    "distance": 329.58,
+    "yaw": -178.96,
+    "camera_yaw": -155.0,
+    "fov": 84.0,
+    "radius": 34.0,
+    "height": 88.0,
+    "hand": [
+      -67.67,
+      -12.87,
+      45.86
+    ],
+    "boot": [
+      -3.47,
+      -12.44,
+      -81.76
+    ],
+    "head": [
+      -6.09,
+      -0.31,
+      61.6
+    ],
+    "mesh": [
+      0.0,
+      0.0,
+      -90.1
+    ],
+    "progress": 2,
+    "first": false,
+    "head_off": false,
+    "anim": {
+      "MoveAlpha": 0.0,
+      "RunAlpha": 0.0,
+      "LowAlpha": 0.0,
+      "AirAlpha": 0.0,
+      "StepPhase": 0.726,
+      "ActionTime": 35.1217,
+      "ActionAlpha": 1.0
+    }
+  },
+  {
+    "action": "lock first",
+    "player": [
+      -345.0,
+      -280.0,
+      90.15
+    ],
+    "velocity": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "camera": [
+      -357.24,
+      -285.71,
+      164.0
+    ],
+    "distance": 75.07,
+    "yaw": -155.0,
+    "camera_yaw": -155.0,
+    "fov": 90.0,
+    "radius": 34.0,
+    "height": 88.0,
+    "hand": [
+      -57.95,
+      -16.13,
+      46.09
+    ],
+    "boot": [
+      1.87,
+      -12.78,
+      -81.76
+    ],
+    "head": [
+      -5.74,
+      -2.11,
+      61.83
+    ],
+    "mesh": [
+      0.0,
+      0.0,
+      -90.1
+    ],
+    "progress": 2,
+    "first": true,
+    "head_off": true,
+    "anim": {
+      "MoveAlpha": 0.0,
+      "RunAlpha": 0.0,
+      "LowAlpha": 0.0,
+      "AirAlpha": 0.0,
+      "StepPhase": 0.726,
+      "ActionTime": 35.455,
+      "ActionAlpha": 1.0
+    }
+  },
+  {
+    "action": "Three",
+    "player": [
+      -345.0,
+      -280.0,
+      90.15
+    ],
+    "velocity": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "camera": [
+      -357.24,
+      -285.71,
+      164.0
+    ],
+    "distance": 75.07,
+    "yaw": -155.0,
+    "camera_yaw": -155.0,
+    "fov": 90.0,
+    "radius": 34.0,
+    "height": 88.0,
+    "hand": [
+      -50.42,
+      -31.59,
+      40.14
+    ],
+    "boot": [
+      1.87,
+      -12.78,
+      -81.76
+    ],
+    "head": [
+      -5.38,
+      0.24,
+      61.93
+    ],
+    "mesh": [
+      0.0,
+      0.0,
+      -90.1
+    ],
+    "progress": 3,
+    "first": true,
+    "head_off": true,
+    "anim": {
+      "MoveAlpha": 0.0,
+      "RunAlpha": 0.0,
+      "LowAlpha": 0.0,
+      "AirAlpha": 0.0,
+      "StepPhase": 0.726,
+      "ActionTime": 34.7917,
+      "ActionAlpha": 1.0
+    }
+  },
+  {
+    "action": "reset",
+    "player": [
+      -345.0,
+      -280.0,
+      90.15
+    ],
+    "velocity": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "camera": [
+      -357.24,
+      -285.71,
+      164.0
+    ],
+    "distance": 75.07,
+    "yaw": -155.0,
+    "camera_yaw": -155.0,
+    "fov": 90.0,
+    "radius": 34.0,
+    "height": 88.0,
+    "hand": [
+      -43.89,
+      -39.47,
+      27.17
+    ],
+    "boot": [
+      1.87,
+      -12.78,
+      -81.76
+    ],
+    "head": [
+      -4.06,
+      -1.61,
+      62.17
+    ],
+    "mesh": [
+      0.0,
+      0.0,
+      -90.1
+    ],
+    "progress": 0,
+    "first": true,
+    "head_off": true,
+    "anim": {
+      "MoveAlpha": 0.0,
+      "RunAlpha": 0.0,
+      "LowAlpha": 0.0,
+      "AirAlpha": 0.0,
+      "StepPhase": 0.726,
+      "ActionTime": 35.6667,
+      "ActionAlpha": 0.7146
+    }
+  },
+  {
+    "action": "station",
+    "player": [
+      -244.0,
+      -485.0,
+      90.15
+    ],
+    "velocity": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "camera": [
+      -230.71,
+      -482.66,
+      164.0
+    ],
+    "distance": 75.07,
+    "yaw": 10.0,
+    "camera_yaw": 10.0,
+    "fov": 90.0,
+    "radius": 34.0,
+    "height": 88.0,
+    "hand": [
+      56.28,
+      28.57,
+      39.84
+    ],
+    "boot": [
+      1.5,
+      12.82,
+      -81.76
+    ],
+    "head": [
+      4.78,
+      0.33,
+      61.97
+    ],
+    "mesh": [
+      0.0,
+      0.0,
+      -90.1
+    ],
+    "progress": 0,
+    "first": true,
+    "head_off": true,
+    "anim": {
+      "MoveAlpha": 0.0,
+      "RunAlpha": 0.0,
+      "LowAlpha": 0.0,
+      "AirAlpha": 0.0,
+      "StepPhase": 0.726,
+      "ActionTime": 34.7917,
+      "ActionAlpha": 1.0
+    }
+  },
+  {
+    "action": "wall",
+    "player": [
+      -1107.62,
+      1100.0,
+      90.15
+    ],
+    "velocity": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "camera": [
+      -1128.74,
+      1102.94,
+      125.53
+    ],
+    "distance": 41.31,
+    "yaw": 180.0,
+    "camera_yaw": 0.0,
+    "fov": 84.0,
+    "radius": 34.0,
+    "height": 88.0,
+    "hand": [
+      -8.78,
+      -29.83,
+      -4.69
+    ],
+    "boot": [
+      -3.7,
+      -12.37,
+      -81.76
+    ],
+    "head": [
+      -0.59,
+      -2.78,
+      62.24
+    ],
+    "mesh": [
+      0.0,
+      0.0,
+      -90.1
+    ],
+    "progress": 0,
+    "first": false,
+    "head_off": true,
+    "anim": {
+      "MoveAlpha": 0.0,
+      "RunAlpha": 0.0,
+      "LowAlpha": 0.0,
+      "AirAlpha": 0.0,
+      "StepPhase": 0.226,
+      "ActionTime": 34.8333,
+      "ActionAlpha": 0.0
+    }
+  },
+  {
+    "action": "restored",
+    "player": [
+      -839.27,
+      1100.0,
+      90.15
+    ],
+    "velocity": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "camera": [
+      -1128.74,
+      1140.3,
+      168.54
+    ],
+    "distance": 302.59,
+    "yaw": 0.0,
+    "camera_yaw": 0.0,
+    "fov": 84.0,
+    "radius": 34.0,
+    "height": 88.0,
+    "hand": [
+      9.46,
+      24.65,
+      -2.24
+    ],
+    "boot": [
+      3.7,
+      12.37,
+      -81.76
+    ],
+    "head": [
+      2.23,
+      -4.1,
+      62.05
+    ],
+    "mesh": [
+      0.0,
+      0.0,
+      -90.1
+    ],
+    "progress": 0,
+    "first": false,
+    "head_off": false,
+    "anim": {
+      "MoveAlpha": 0.0,
+      "RunAlpha": 0.0,
+      "LowAlpha": 0.0,
+      "AirAlpha": 0.0,
+      "StepPhase": 0.226,
+      "ActionTime": 34.8333,
+      "ActionAlpha": 0.0
+    }
+  }
+]

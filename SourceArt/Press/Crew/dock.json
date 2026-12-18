@@ -1,0 +1,221 @@
+{
+ "truck": {
+  "mesh": "SK_DockTruckF02",
+  "origin": [
+   0.0,
+   -2760.0,
+   0.0
+  ],
+  "slots": [
+   "SFCloth",
+   "SFTrace",
+   "SFShadow",
+   "DockGlow"
+  ],
+  "vertices": 83913,
+  "faces": 32571,
+  "rest": [
+   [
+    -877.8599853515625,
+    -91.0,
+    0.07396027445793152
+   ],
+   [
+    877.8599853515625,
+    381.0,
+    227.1699981689453
+   ]
+  ],
+  "bones": [
+   "root",
+   "truck",
+   "steering",
+   "lever",
+   "pedalL",
+   "pedalR",
+   "frontL",
+   "frontR",
+   "rearL",
+   "rearR",
+   "beacon",
+   "reverse",
+   "brake",
+   "tilt",
+   "barrelL",
+   "pistonL",
+   "barrelR",
+   "pistonR",
+   "slide",
+   "cargo1",
+   "shadeCargo1",
+   "cargo2",
+   "shadeCargo2",
+   "gateA",
+   "rollA00",
+   "rollA02",
+   "rollA04",
+   "rollA06",
+   "rollA08",
+   "rollA10",
+   "rollA12",
+   "rollA14",
+   "rollA16",
+   "rollA18",
+   "rollA20",
+   "rollA22",
+   "rollA24",
+   "rollA26",
+   "rollA28",
+   "rollA30",
+   "gateB",
+   "rollB00",
+   "rollB02",
+   "rollB04",
+   "rollB06",
+   "rollB08",
+   "rollB10",
+   "rollB12",
+   "rollB14",
+   "rollB16",
+   "rollB18",
+   "rollB20"
+  ],
+  "frames": 2881
+ },
+ "driver": {
+  "mesh": "SK_DockDriverF02",
+  "origin": [
+   0.0,
+   -2760.0,
+   0.0
+  ],
+  "slots": [
+   "SFCloth",
+   "SFTrace",
+   "SFShadow",
+   "SFLens",
+   "ShiftFabric",
+   "ShiftHead"
+  ],
+  "station": "FL-01",
+  "uniform": "SF01",
+  "title": "팔레트 이송",
+  "suitHeight": 0.977,
+  "metrics": {
+   "kneeL": 0.0,
+   "reachL": 0.0,
+   "wristL": 7.105427357601002e-15,
+   "kneeR": 0.0,
+   "reachR": 0.0,
+   "wristR": 7.944109290391274e-15
+  },
+  "driverMaterial": "Quality"
+ },
+ "bay": {
+  "mesh": "SM_StationDockF02",
+  "origin": [
+   0.0,
+   -2760.0,
+   0.0
+  ],
+  "slots": [
+   "SFCloth",
+   "SFTrace",
+   "SFShadow",
+   "DockGlow"
+  ],
+  "vertices": 152640,
+  "faces": 53924,
+  "rest": [
+   [
+    -1269.0,
+    -741.0,
+    0.0
+   ],
+   [
+    1269.0,
+    1622.0,
+    866.8080444335938
+   ]
+  ]
+ },
+ "slab": {
+  "mesh": "SM_StationDockSlabF01",
+  "slots": [
+   "DockGround",
+   "DockAmber",
+   "DockWhite"
+  ],
+  "origin": [
+   0.0,
+   -2760.0,
+   0.0
+  ]
+ },
+ "floorVersion": "F01",
+ "atlas": "T_DockF02",
+ "revision": "F02",
+ "link": "SM_DockLinkF01",
+ "period": 120.0,
+ "pitch": 60.0,
+ "fps": 24,
+ "version": "F02",
+ "origin": [
+  0.0,
+  -2760.0,
+  0.0
+ ],
+ "lights": [
+  [
+   -687.0,
+   -3090.0,
+   491.0
+  ],
+  [
+   -687.0,
+   -2422.0,
+   491.0
+  ],
+  [
+   0.0,
+   -3090.0,
+   491.0
+  ],
+  [
+   0.0,
+   -2422.0,
+   491.0
+  ],
+  [
+   687.0,
+   -3090.0,
+   491.0
+  ],
+  [
+   687.0,
+   -2422.0,
+   491.0
+  ]
+ ],
+ "footprint": [
+  2400,
+  1500
+ ],
+ "galleryY": -2256.0,
+ "times": {
+  "dock": 6.23,
+  "contact": 7.38,
+  "raiseEnd": 8.63,
+  "reverse": 10.87,
+  "forward": 19.01,
+  "approach": 25.59,
+  "stop": 32.1,
+  "release": 34.96,
+  "withdraw": 36.73,
+  "handoff": 39.88,
+  "clear": 45.44,
+  "supply": 52.28,
+  "settle": 58.39
+ },
+ "sound": "F01"
+}

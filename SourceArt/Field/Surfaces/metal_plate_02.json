@@ -1,0 +1,22 @@
+{
+  "source": "https://polyhaven.com/a/metal_plate_02",
+  "license": "CC0 1.0",
+  "terms": "https://polyhaven.com/license",
+  "files": {
+    "metal_plate_02_diff_1k.jpg": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate_02/metal_plate_02_diff_1k.jpg",
+      "md5": "531b7e067dc537e0b3c7962175e04ffd",
+      "size": 625917
+    },
+    "metal_plate_02_arm_1k.jpg": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate_02/metal_plate_02_arm_1k.jpg",
+      "md5": "ff6e0499763d76c76b1568b16f5f93f6",
+      "size": 1075839
+    },
+    "metal_plate_02_nor_dx_1k.jpg": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate_02/metal_plate_02_nor_dx_1k.jpg",
+      "md5": "02714bb17f2c62e03dd0f685757d7721",
+      "size": 183934
+    }
+  }
+}

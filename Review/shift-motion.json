@@ -1,0 +1,2142 @@
+{
+  "Press": {
+    "before": {
+      "name": "SK_ShiftPressD",
+      "frames": 2881,
+      "linked": false,
+      "worstBootTwist": [
+        154.059,
+        92.417
+      ],
+      "minLateralCm": -31.01,
+      "minAnkleDistanceCm": 1.51,
+      "crossedFrames": 127,
+      "wristBend": [
+        83.841,
+        5.208
+      ],
+      "wristBentOver60Sec": 9.708,
+      "minPelvisNormalizedCm": 77.98,
+      "anglePerFrame": {
+        "belt": [
+          14.084,
+          34.167
+        ],
+        "vest": [
+          14.927,
+          34.208
+        ],
+        "head": [
+          15.19,
+          91.875
+        ],
+        "armL": [
+          15.852,
+          34.208
+        ],
+        "sleeveL": [
+          16.332,
+          34.208
+        ],
+        "gloveL": [
+          15.098,
+          34.208
+        ],
+        "thighL": [
+          15.088,
+          34.167
+        ],
+        "shinL": [
+          17.042,
+          34.167
+        ],
+        "bootL": [
+          17.554,
+          34.125
+        ],
+        "armR": [
+          15.182,
+          34.208
+        ],
+        "sleeveR": [
+          15.346,
+          34.208
+        ],
+        "gloveR": [
+          14.646,
+          34.208
+        ],
+        "thighR": [
+          13.999,
+          34.208
+        ],
+        "shinR": [
+          14.969,
+          100.708
+        ],
+        "bootR": [
+          15.182,
+          14.458
+        ]
+      },
+      "accelerationCmPerFrame2": {
+        "belt": [
+          2.56,
+          5.167
+        ],
+        "bootL": [
+          3.076,
+          14.792
+        ],
+        "bootR": [
+          2.947,
+          15.375
+        ],
+        "gloveL": [
+          5.304,
+          42.792
+        ],
+        "gloveR": [
+          4.14,
+          72.0
+        ]
+      },
+      "loopErrorCm": 0.0
+    },
+    "after": {
+      "name": "SK_ShiftPressU03",
+      "frames": 2881,
+      "linked": true,
+      "worstBootTwist": [
+        55.104,
+        52.583
+      ],
+      "minLateralCm": 13.8,
+      "minAnkleDistanceCm": 16.42,
+      "crossedFrames": 0,
+      "wristBend": [
+        54.459,
+        8.125
+      ],
+      "wristBentOver60Sec": 0.0,
+      "minPelvisNormalizedCm": 87.01,
+      "anglePerFrame": {
+        "belt": [
+          8.656,
+          34.208
+        ],
+        "vest": [
+          8.323,
+          34.375
+        ],
+        "head": [
+          8.232,
+          34.25
+        ],
+        "armL": [
+          8.395,
+          34.375
+        ],
+        "sleeveL": [
+          9.308,
+          41.792
+        ],
+        "gloveL": [
+          9.299,
+          41.792
+        ],
+        "thighL": [
+          10.621,
+          92.917
+        ],
+        "shinL": [
+          19.909,
+          34.458
+        ],
+        "bootL": [
+          19.649,
+          34.417
+        ],
+        "armR": [
+          8.193,
+          34.375
+        ],
+        "sleeveR": [
+          10.216,
+          41.667
+        ],
+        "gloveR": [
+          11.19,
+          42.583
+        ],
+        "thighR": [
+          10.397,
+          35.5
+        ],
+        "shinR": [
+          18.293,
+          35.625
+        ],
+        "bootR": [
+          17.515,
+          35.583
+        ]
+      },
+      "accelerationCmPerFrame2": {
+        "belt": [
+          1.251,
+          34.958
+        ],
+        "bootL": [
+          5.369,
+          14.917
+        ],
+        "bootR": [
+          5.017,
+          35.667
+        ],
+        "gloveL": [
+          3.459,
+          92.75
+        ],
+        "gloveR": [
+          3.129,
+          35.0
+        ]
+      },
+      "loopErrorCm": 0.0,
+      "stance": {
+        "flatIntervals": 4358,
+        "maxDriftCm": 0.00404,
+        "minSoleCm": -3e-05,
+        "maxSupportGapCm": 0.00803
+      }
+    }
+  },
+  "Runner": {
+    "before": {
+      "name": "SK_ShiftRunnerD",
+      "frames": 2881,
+      "linked": false,
+      "worstBootTwist": [
+        154.074,
+        23.958
+      ],
+      "minLateralCm": -21.18,
+      "minAnkleDistanceCm": 0.43,
+      "crossedFrames": 43,
+      "wristBend": [
+        106.263,
+        99.542
+      ],
+      "wristBentOver60Sec": 38.917,
+      "minPelvisNormalizedCm": 77.56,
+      "anglePerFrame": {
+        "belt": [
+          14.856,
+          23.708
+        ],
+        "vest": [
+          12.96,
+          23.75
+        ],
+        "head": [
+          13.894,
+          23.708
+        ],
+        "armL": [
+          13.033,
+          23.75
+        ],
+        "sleeveL": [
+          13.953,
+          23.833
+        ],
+        "gloveL": [
+          14.45,
+          23.708
+        ],
+        "thighL": [
+          15.588,
+          45.5
+        ],
+        "shinL": [
+          23.86,
+          23.667
+        ],
+        "bootL": [
+          23.586,
+          23.583
+        ],
+        "armR": [
+          13.129,
+          23.75
+        ],
+        "sleeveR": [
+          14.275,
+          23.958
+        ],
+        "gloveR": [
+          14.45,
+          23.708
+        ],
+        "thighR": [
+          15.455,
+          24.0
+        ],
+        "shinR": [
+          27.993,
+          24.083
+        ],
+        "bootR": [
+          22.934,
+          24.125
+        ]
+      },
+      "accelerationCmPerFrame2": {
+        "belt": [
+          4.512,
+          85.833
+        ],
+        "bootL": [
+          5.773,
+          45.417
+        ],
+        "bootR": [
+          5.223,
+          49.042
+        ],
+        "gloveL": [
+          6.776,
+          45.458
+        ],
+        "gloveR": [
+          8.542,
+          85.958
+        ]
+      },
+      "loopErrorCm": 0.0
+    },
+    "after": {
+      "name": "SK_ShiftRunnerU03",
+      "frames": 2881,
+      "linked": true,
+      "worstBootTwist": [
+        53.739,
+        66.792
+      ],
+      "minLateralCm": 14.49,
+      "minAnkleDistanceCm": 16.55,
+      "crossedFrames": 0,
+      "wristBend": [
+        39.869,
+        96.417
+      ],
+      "wristBentOver60Sec": 0.0,
+      "minPelvisNormalizedCm": 86.68,
+      "anglePerFrame": {
+        "belt": [
+          7.505,
+          24.0
+        ],
+        "vest": [
+          7.575,
+          24.083
+        ],
+        "head": [
+          7.49,
+          24.042
+        ],
+        "armL": [
+          7.781,
+          47.0
+        ],
+        "sleeveL": [
+          12.077,
+          47.333
+        ],
+        "gloveL": [
+          12.05,
+          47.333
+        ],
+        "thighL": [
+          12.269,
+          46.917
+        ],
+        "shinL": [
+          18.45,
+          24.0
+        ],
+        "bootL": [
+          19.437,
+          24.0
+        ],
+        "armR": [
+          8.99,
+          47.0
+        ],
+        "sleeveR": [
+          13.677,
+          47.25
+        ],
+        "gloveR": [
+          14.864,
+          47.25
+        ],
+        "thighR": [
+          12.149,
+          34.583
+        ],
+        "shinR": [
+          18.815,
+          12.542
+        ],
+        "bootR": [
+          18.91,
+          12.542
+        ]
+      },
+      "accelerationCmPerFrame2": {
+        "belt": [
+          1.07,
+          24.5
+        ],
+        "bootL": [
+          8.004,
+          47.083
+        ],
+        "bootR": [
+          6.942,
+          34.792
+        ],
+        "gloveL": [
+          3.939,
+          47.417
+        ],
+        "gloveR": [
+          5.283,
+          47.083
+        ]
+      },
+      "loopErrorCm": 0.0,
+      "stance": {
+        "flatIntervals": 2828,
+        "maxDriftCm": 0.00396,
+        "minSoleCm": -3e-05,
+        "maxSupportGapCm": 0.00756
+      }
+    }
+  },
+  "Quality": {
+    "before": {
+      "name": "SK_ShiftQualityD",
+      "frames": 2881,
+      "linked": false,
+      "worstBootTwist": [
+        123.992,
+        64.708
+      ],
+      "minLateralCm": -6.76,
+      "minAnkleDistanceCm": 0.58,
+      "crossedFrames": 58,
+      "wristBend": [
+        87.991,
+        59.875
+      ],
+      "wristBentOver60Sec": 57.958,
+      "minPelvisNormalizedCm": 76.94,
+      "anglePerFrame": {
+        "belt": [
+          11.228,
+          64.375
+        ],
+        "vest": [
+          10.498,
+          64.375
+        ],
+        "head": [
+          12.278,
+          64.25
+        ],
+        "armL": [
+          10.757,
+          64.375
+        ],
+        "sleeveL": [
+          10.915,
+          64.375
+        ],
+        "gloveL": [
+          11.17,
+          64.375
+        ],
+        "thighL": [
+          11.39,
+          64.375
+        ],
+        "shinL": [
+          13.682,
+          60.083
+        ],
+        "bootL": [
+          13.127,
+          61.375
+        ],
+        "armR": [
+          10.787,
+          64.375
+        ],
+        "sleeveR": [
+          10.741,
+          64.375
+        ],
+        "gloveR": [
+          11.096,
+          64.375
+        ],
+        "thighR": [
+          11.61,
+          64.375
+        ],
+        "shinR": [
+          16.36,
+          47.042
+        ],
+        "bootR": [
+          13.569,
+          59.542
+        ]
+      },
+      "accelerationCmPerFrame2": {
+        "belt": [
+          2.482,
+          47.333
+        ],
+        "bootL": [
+          2.6,
+          46.083
+        ],
+        "bootR": [
+          2.67,
+          47.333
+        ],
+        "gloveL": [
+          5.051,
+          46.208
+        ],
+        "gloveR": [
+          4.41,
+          47.167
+        ]
+      },
+      "loopErrorCm": 0.0
+    },
+    "after": {
+      "name": "SK_ShiftQualityU03",
+      "frames": 2881,
+      "linked": true,
+      "worstBootTwist": [
+        44.557,
+        45.875
+      ],
+      "minLateralCm": 15.87,
+      "minAnkleDistanceCm": 16.42,
+      "crossedFrames": 0,
+      "wristBend": [
+        32.664,
+        57.083
+      ],
+      "wristBentOver60Sec": 0.0,
+      "minPelvisNormalizedCm": 89.26,
+      "anglePerFrame": {
+        "belt": [
+          6.721,
+          59.833
+        ],
+        "vest": [
+          6.225,
+          45.833
+        ],
+        "head": [
+          6.766,
+          45.792
+        ],
+        "armL": [
+          6.998,
+          46.042
+        ],
+        "sleeveL": [
+          8.412,
+          57.875
+        ],
+        "gloveL": [
+          8.26,
+          57.375
+        ],
+        "thighL": [
+          10.142,
+          45.917
+        ],
+        "shinL": [
+          17.224,
+          46.042
+        ],
+        "bootL": [
+          16.21,
+          46.0
+        ],
+        "armR": [
+          7.217,
+          66.042
+        ],
+        "sleeveR": [
+          9.675,
+          47.333
+        ],
+        "gloveR": [
+          10.448,
+          47.333
+        ],
+        "thighR": [
+          9.79,
+          61.667
+        ],
+        "shinR": [
+          16.161,
+          47.458
+        ],
+        "bootR": [
+          15.135,
+          47.417
+        ]
+      },
+      "accelerationCmPerFrame2": {
+        "belt": [
+          0.903,
+          46.625
+        ],
+        "bootL": [
+          5.486,
+          46.125
+        ],
+        "bootR": [
+          4.531,
+          47.542
+        ],
+        "gloveL": [
+          2.352,
+          46.167
+        ],
+        "gloveR": [
+          2.798,
+          65.25
+        ]
+      },
+      "loopErrorCm": 0.0,
+      "stance": {
+        "flatIntervals": 4907,
+        "maxDriftCm": 0.00376,
+        "minSoleCm": -2e-05,
+        "maxSupportGapCm": 0.00692
+      }
+    }
+  },
+  "Dispatch": {
+    "before": {
+      "name": "SK_ShiftDispatchD",
+      "frames": 2881,
+      "linked": false,
+      "worstBootTwist": [
+        156.681,
+        96.667
+      ],
+      "minLateralCm": -52.47,
+      "minAnkleDistanceCm": 0.75,
+      "crossedFrames": 67,
+      "wristBend": [
+        105.888,
+        24.833
+      ],
+      "wristBentOver60Sec": 45.25,
+      "minPelvisNormalizedCm": 77.98,
+      "anglePerFrame": {
+        "belt": [
+          14.665,
+          70.0
+        ],
+        "vest": [
+          14.583,
+          13.042
+        ],
+        "head": [
+          14.53,
+          118.792
+        ],
+        "armL": [
+          17.187,
+          13.042
+        ],
+        "sleeveL": [
+          18.317,
+          13.042
+        ],
+        "gloveL": [
+          15.33,
+          13.042
+        ],
+        "thighL": [
+          16.652,
+          13.167
+        ],
+        "shinL": [
+          27.638,
+          70.375
+        ],
+        "bootL": [
+          23.195,
+          12.917
+        ],
+        "armR": [
+          15.18,
+          13.083
+        ],
+        "sleeveR": [
+          15.659,
+          13.083
+        ],
+        "gloveR": [
+          14.279,
+          70.0
+        ],
+        "thighR": [
+          15.433,
+          69.958
+        ],
+        "shinR": [
+          26.932,
+          13.417
+        ],
+        "bootR": [
+          23.057,
+          13.458
+        ]
+      },
+      "accelerationCmPerFrame2": {
+        "belt": [
+          4.278,
+          65.625
+        ],
+        "bootL": [
+          5.821,
+          66.958
+        ],
+        "bootR": [
+          5.896,
+          66.0
+        ],
+        "gloveL": [
+          6.42,
+          22.208
+        ],
+        "gloveR": [
+          9.172,
+          46.208
+        ]
+      },
+      "loopErrorCm": 0.0
+    },
+    "after": {
+      "name": "SK_ShiftDispatchU03",
+      "frames": 2881,
+      "linked": true,
+      "worstBootTwist": [
+        55.674,
+        98.625
+      ],
+      "minLateralCm": 16.32,
+      "minAnkleDistanceCm": 17.4,
+      "crossedFrames": 0,
+      "wristBend": [
+        39.366,
+        8.875
+      ],
+      "wristBentOver60Sec": 0.0,
+      "minPelvisNormalizedCm": 88.46,
+      "anglePerFrame": {
+        "belt": [
+          7.839,
+          72.833
+        ],
+        "vest": [
+          7.499,
+          70.333
+        ],
+        "head": [
+          7.626,
+          118.5
+        ],
+        "armL": [
+          8.417,
+          15.833
+        ],
+        "sleeveL": [
+          10.951,
+          65.875
+        ],
+        "gloveL": [
+          10.85,
+          13.75
+        ],
+        "thighL": [
+          14.829,
+          72.792
+        ],
+        "shinL": [
+          19.571,
+          70.333
+        ],
+        "bootL": [
+          19.615,
+          70.292
+        ],
+        "armR": [
+          9.567,
+          118.292
+        ],
+        "sleeveR": [
+          11.76,
+          115.5
+        ],
+        "gloveR": [
+          12.813,
+          66.583
+        ],
+        "thighR": [
+          10.86,
+          16.167
+        ],
+        "shinR": [
+          19.718,
+          118.708
+        ],
+        "bootR": [
+          19.592,
+          118.667
+        ]
+      },
+      "accelerationCmPerFrame2": {
+        "belt": [
+          1.107,
+          115.333
+        ],
+        "bootL": [
+          8.085,
+          72.75
+        ],
+        "bootR": [
+          6.469,
+          15.583
+        ],
+        "gloveL": [
+          4.129,
+          118.083
+        ],
+        "gloveR": [
+          4.663,
+          15.958
+        ]
+      },
+      "loopErrorCm": 0.0,
+      "stance": {
+        "flatIntervals": 2849,
+        "maxDriftCm": 0.0042,
+        "minSoleCm": -3e-05,
+        "maxSupportGapCm": 0.00839
+      }
+    }
+  },
+  "Packing": {
+    "before": {
+      "name": "SK_ShiftPackingD",
+      "frames": 2881,
+      "linked": false,
+      "worstBootTwist": [
+        123.911,
+        35.167
+      ],
+      "minLateralCm": -24.46,
+      "minAnkleDistanceCm": 2.83,
+      "crossedFrames": 92,
+      "wristBend": [
+        82.184,
+        23.042
+      ],
+      "wristBentOver60Sec": 46.208,
+      "minPelvisNormalizedCm": 80.87,
+      "anglePerFrame": {
+        "belt": [
+          10.874,
+          97.375
+        ],
+        "vest": [
+          10.637,
+          98.333
+        ],
+        "head": [
+          12.782,
+          97.25
+        ],
+        "armL": [
+          11.151,
+          98.333
+        ],
+        "sleeveL": [
+          12.281,
+          96.292
+        ],
+        "gloveL": [
+          10.9,
+          97.375
+        ],
+        "thighL": [
+          13.126,
+          94.917
+        ],
+        "shinL": [
+          19.235,
+          96.208
+        ],
+        "bootL": [
+          14.95,
+          95.167
+        ],
+        "armR": [
+          11.23,
+          16.5
+        ],
+        "sleeveR": [
+          12.146,
+          16.5
+        ],
+        "gloveR": [
+          10.839,
+          97.375
+        ],
+        "thighR": [
+          12.007,
+          97.75
+        ],
+        "shinR": [
+          16.696,
+          94.625
+        ],
+        "bootR": [
+          14.89,
+          94.625
+        ]
+      },
+      "accelerationCmPerFrame2": {
+        "belt": [
+          3.659,
+          96.417
+        ],
+        "bootL": [
+          4.567,
+          96.0
+        ],
+        "bootR": [
+          4.231,
+          95.458
+        ],
+        "gloveL": [
+          5.528,
+          96.333
+        ],
+        "gloveR": [
+          5.628,
+          97.708
+        ]
+      },
+      "loopErrorCm": 0.0
+    },
+    "after": {
+      "name": "SK_ShiftPackingU03",
+      "frames": 2881,
+      "linked": true,
+      "worstBootTwist": [
+        45.813,
+        26.292
+      ],
+      "minLateralCm": 14.65,
+      "minAnkleDistanceCm": 16.6,
+      "crossedFrames": 0,
+      "wristBend": [
+        49.772,
+        109.667
+      ],
+      "wristBentOver60Sec": 0.0,
+      "minPelvisNormalizedCm": 85.23,
+      "anglePerFrame": {
+        "belt": [
+          7.372,
+          95.042
+        ],
+        "vest": [
+          7.384,
+          96.375
+        ],
+        "head": [
+          6.991,
+          96.375
+        ],
+        "armL": [
+          8.613,
+          96.333
+        ],
+        "sleeveL": [
+          10.856,
+          95.75
+        ],
+        "gloveL": [
+          10.727,
+          95.708
+        ],
+        "thighL": [
+          11.946,
+          95.958
+        ],
+        "shinL": [
+          16.79,
+          96.125
+        ],
+        "bootL": [
+          15.536,
+          35.042
+        ],
+        "armR": [
+          8.916,
+          95.375
+        ],
+        "sleeveR": [
+          12.368,
+          95.625
+        ],
+        "gloveR": [
+          13.428,
+          95.625
+        ],
+        "thighR": [
+          11.856,
+          95.625
+        ],
+        "shinR": [
+          18.205,
+          95.042
+        ],
+        "bootR": [
+          16.804,
+          95.0
+        ]
+      },
+      "accelerationCmPerFrame2": {
+        "belt": [
+          1.243,
+          98.167
+        ],
+        "bootL": [
+          7.804,
+          96.167
+        ],
+        "bootR": [
+          6.792,
+          95.792
+        ],
+        "gloveL": [
+          3.275,
+          96.125
+        ],
+        "gloveR": [
+          5.325,
+          96.167
+        ]
+      },
+      "loopErrorCm": 0.0,
+      "stance": {
+        "flatIntervals": 4462,
+        "maxDriftCm": 0.0036,
+        "minSoleCm": -3e-05,
+        "maxSupportGapCm": 0.00673
+      }
+    }
+  },
+  "Service": {
+    "before": {
+      "name": "SK_ShiftServiceD",
+      "frames": 2881,
+      "linked": false,
+      "worstBootTwist": [
+        7.215,
+        9.375
+      ],
+      "minLateralCm": 21.67,
+      "minAnkleDistanceCm": 22.17,
+      "crossedFrames": 0,
+      "wristBend": [
+        68.708,
+        107.375
+      ],
+      "wristBentOver60Sec": 64.208,
+      "minPelvisNormalizedCm": 92.25,
+      "anglePerFrame": {
+        "belt": [
+          0.046,
+          27.0
+        ],
+        "vest": [
+          0.333,
+          93.708
+        ],
+        "head": [
+          3.073,
+          67.042
+        ],
+        "armL": [
+          0.601,
+          0.333
+        ],
+        "sleeveL": [
+          1.408,
+          0.375
+        ],
+        "gloveL": [
+          0.55,
+          53.708
+        ],
+        "thighL": [
+          0.056,
+          11.208
+        ],
+        "shinL": [
+          0.047,
+          6.083
+        ],
+        "bootL": [
+          0.0,
+          0.0
+        ],
+        "armR": [
+          1.924,
+          0.417
+        ],
+        "sleeveR": [
+          2.586,
+          0.375
+        ],
+        "gloveR": [
+          1.17,
+          107.042
+        ],
+        "thighR": [
+          0.051,
+          79.417
+        ],
+        "shinR": [
+          0.057,
+          80.333
+        ],
+        "bootR": [
+          0.0,
+          0.0
+        ]
+      },
+      "accelerationCmPerFrame2": {
+        "belt": [
+          0.006,
+          107.292
+        ],
+        "bootL": [
+          0.0,
+          0.0
+        ],
+        "bootR": [
+          0.0,
+          0.0
+        ],
+        "gloveL": [
+          0.109,
+          107.292
+        ],
+        "gloveR": [
+          0.292,
+          84.333
+        ]
+      },
+      "loopErrorCm": 0.0
+    },
+    "after": {
+      "name": "SK_ShiftServiceU03",
+      "frames": 2881,
+      "linked": true,
+      "worstBootTwist": [
+        6.177,
+        110.5
+      ],
+      "minLateralCm": 21.68,
+      "minAnkleDistanceCm": 22.17,
+      "crossedFrames": 0,
+      "wristBend": [
+        52.049,
+        68.5
+      ],
+      "wristBentOver60Sec": 0.0,
+      "minPelvisNormalizedCm": 92.84,
+      "anglePerFrame": {
+        "belt": [
+          0.071,
+          0.375
+        ],
+        "vest": [
+          0.345,
+          0.375
+        ],
+        "head": [
+          3.144,
+          67.042
+        ],
+        "armL": [
+          0.464,
+          0.333
+        ],
+        "sleeveL": [
+          0.841,
+          0.375
+        ],
+        "gloveL": [
+          0.422,
+          53.708
+        ],
+        "thighL": [
+          0.065,
+          53.667
+        ],
+        "shinL": [
+          0.058,
+          27.042
+        ],
+        "bootL": [
+          0.0,
+          0.0
+        ],
+        "armR": [
+          2.405,
+          67.042
+        ],
+        "sleeveR": [
+          2.689,
+          80.292
+        ],
+        "gloveR": [
+          1.099,
+          107.042
+        ],
+        "thighR": [
+          0.061,
+          0.417
+        ],
+        "shinR": [
+          0.063,
+          80.333
+        ],
+        "bootR": [
+          0.0,
+          0.0
+        ]
+      },
+      "accelerationCmPerFrame2": {
+        "belt": [
+          0.007,
+          0.083
+        ],
+        "bootL": [
+          0.0,
+          0.0
+        ],
+        "bootR": [
+          0.0,
+          0.0
+        ],
+        "gloveL": [
+          0.074,
+          107.292
+        ],
+        "gloveR": [
+          0.32,
+          81.208
+        ]
+      },
+      "loopErrorCm": 0.0,
+      "stance": {
+        "flatIntervals": 5760,
+        "maxDriftCm": 0.0,
+        "minSoleCm": -0.0,
+        "maxSupportGapCm": -0.0
+      }
+    }
+  },
+  "Assembly": {
+    "before": {
+      "name": "SK_ShiftAssemblyD",
+      "frames": 2881,
+      "linked": false,
+      "worstBootTwist": [
+        7.327,
+        1.375
+      ],
+      "minLateralCm": 20.46,
+      "minAnkleDistanceCm": 20.99,
+      "crossedFrames": 0,
+      "wristBend": [
+        59.74,
+        5.917
+      ],
+      "wristBentOver60Sec": 0.0,
+      "minPelvisNormalizedCm": 88.76,
+      "anglePerFrame": {
+        "belt": [
+          0.152,
+          77.667
+        ],
+        "vest": [
+          1.319,
+          92.708
+        ],
+        "head": [
+          2.318,
+          89.25
+        ],
+        "armL": [
+          3.501,
+          109.167
+        ],
+        "sleeveL": [
+          5.972,
+          108.917
+        ],
+        "gloveL": [
+          1.11,
+          79.0
+        ],
+        "thighL": [
+          0.756,
+          31.833
+        ],
+        "shinL": [
+          0.65,
+          31.792
+        ],
+        "bootL": [
+          0.0,
+          0.0
+        ],
+        "armR": [
+          5.939,
+          77.875
+        ],
+        "sleeveR": [
+          5.599,
+          77.542
+        ],
+        "gloveR": [
+          4.587,
+          31.958
+        ],
+        "thighR": [
+          0.741,
+          61.625
+        ],
+        "shinR": [
+          0.585,
+          61.583
+        ],
+        "bootR": [
+          0.0,
+          0.0
+        ]
+      },
+      "accelerationCmPerFrame2": {
+        "belt": [
+          0.032,
+          32.333
+        ],
+        "bootL": [
+          0.0,
+          0.0
+        ],
+        "bootR": [
+          0.0,
+          0.0
+        ],
+        "gloveL": [
+          0.418,
+          17.625
+        ],
+        "gloveR": [
+          0.689,
+          62.167
+        ]
+      },
+      "loopErrorCm": 0.0
+    },
+    "after": {
+      "name": "SK_ShiftAssemblyU03",
+      "frames": 2881,
+      "linked": true,
+      "worstBootTwist": [
+        6.582,
+        52.083
+      ],
+      "minLateralCm": 20.46,
+      "minAnkleDistanceCm": 20.99,
+      "crossedFrames": 0,
+      "wristBend": [
+        39.5,
+        19.042
+      ],
+      "wristBentOver60Sec": 0.0,
+      "minPelvisNormalizedCm": 88.57,
+      "anglePerFrame": {
+        "belt": [
+          0.261,
+          107.625
+        ],
+        "vest": [
+          1.232,
+          107.625
+        ],
+        "head": [
+          3.125,
+          88.792
+        ],
+        "armL": [
+          2.519,
+          26.042
+        ],
+        "sleeveL": [
+          4.491,
+          87.417
+        ],
+        "gloveL": [
+          3.518,
+          102.167
+        ],
+        "thighL": [
+          0.858,
+          31.75
+        ],
+        "shinL": [
+          0.689,
+          31.708
+        ],
+        "bootL": [
+          0.0,
+          0.0
+        ],
+        "armR": [
+          3.925,
+          49.625
+        ],
+        "sleeveR": [
+          5.636,
+          92.417
+        ],
+        "gloveR": [
+          4.316,
+          61.75
+        ],
+        "thighR": [
+          0.822,
+          104.125
+        ],
+        "shinR": [
+          0.677,
+          104.167
+        ],
+        "bootR": [
+          0.0,
+          0.0
+        ]
+      },
+      "accelerationCmPerFrame2": {
+        "belt": [
+          0.07,
+          115.958
+        ],
+        "bootL": [
+          0.0,
+          0.0
+        ],
+        "bootR": [
+          0.0,
+          0.0
+        ],
+        "gloveL": [
+          0.388,
+          102.708
+        ],
+        "gloveR": [
+          0.812,
+          16.292
+        ]
+      },
+      "loopErrorCm": 0.0,
+      "stance": {
+        "flatIntervals": 5760,
+        "maxDriftCm": 0.0,
+        "minSoleCm": -0.0,
+        "maxSupportGapCm": -0.0
+      }
+    }
+  },
+  "Line": {
+    "before": {
+      "name": "SK_ShiftLineD",
+      "frames": 2881,
+      "linked": false,
+      "worstBootTwist": [
+        134.908,
+        108.333
+      ],
+      "minLateralCm": -25.36,
+      "minAnkleDistanceCm": 1.18,
+      "crossedFrames": 62,
+      "wristBend": [
+        90.204,
+        26.708
+      ],
+      "wristBentOver60Sec": 9.875,
+      "minPelvisNormalizedCm": 80.52,
+      "anglePerFrame": {
+        "belt": [
+          11.306,
+          108.0
+        ],
+        "vest": [
+          11.668,
+          55.5
+        ],
+        "head": [
+          12.681,
+          55.375
+        ],
+        "armL": [
+          11.705,
+          55.5
+        ],
+        "sleeveL": [
+          11.728,
+          55.5
+        ],
+        "gloveL": [
+          11.673,
+          22.583
+        ],
+        "thighL": [
+          11.384,
+          108.0
+        ],
+        "shinL": [
+          15.831,
+          24.667
+        ],
+        "bootL": [
+          15.006,
+          107.917
+        ],
+        "armR": [
+          12.284,
+          55.5
+        ],
+        "sleeveR": [
+          12.654,
+          55.5
+        ],
+        "gloveR": [
+          11.744,
+          22.583
+        ],
+        "thighR": [
+          11.747,
+          108.0
+        ],
+        "shinR": [
+          16.42,
+          55.458
+        ],
+        "bootR": [
+          15.628,
+          55.417
+        ]
+      },
+      "accelerationCmPerFrame2": {
+        "belt": [
+          2.613,
+          13.25
+        ],
+        "bootL": [
+          2.841,
+          13.833
+        ],
+        "bootR": [
+          2.984,
+          26.625
+        ],
+        "gloveL": [
+          4.829,
+          75.375
+        ],
+        "gloveR": [
+          5.203,
+          86.75
+        ]
+      },
+      "loopErrorCm": 0.0
+    },
+    "after": {
+      "name": "SK_ShiftLineU03",
+      "frames": 2881,
+      "linked": true,
+      "worstBootTwist": [
+        55.981,
+        15.375
+      ],
+      "minLateralCm": 13.96,
+      "minAnkleDistanceCm": 15.96,
+      "crossedFrames": 0,
+      "wristBend": [
+        50.59,
+        18.333
+      ],
+      "wristBentOver60Sec": 0.0,
+      "minPelvisNormalizedCm": 86.83,
+      "anglePerFrame": {
+        "belt": [
+          6.772,
+          25.042
+        ],
+        "vest": [
+          6.379,
+          55.667
+        ],
+        "head": [
+          7.028,
+          55.625
+        ],
+        "armL": [
+          6.417,
+          108.25
+        ],
+        "sleeveL": [
+          9.162,
+          75.583
+        ],
+        "gloveL": [
+          9.311,
+          75.583
+        ],
+        "thighL": [
+          9.147,
+          24.875
+        ],
+        "shinL": [
+          17.347,
+          25.0
+        ],
+        "bootL": [
+          16.599,
+          24.958
+        ],
+        "armR": [
+          7.363,
+          75.542
+        ],
+        "sleeveR": [
+          9.399,
+          76.292
+        ],
+        "gloveR": [
+          10.355,
+          76.333
+        ],
+        "thighR": [
+          9.45,
+          77.167
+        ],
+        "shinR": [
+          16.921,
+          108.292
+        ],
+        "bootR": [
+          16.699,
+          55.75
+        ]
+      },
+      "accelerationCmPerFrame2": {
+        "belt": [
+          0.951,
+          9.667
+        ],
+        "bootL": [
+          5.04,
+          25.083
+        ],
+        "bootR": [
+          4.383,
+          77.333
+        ],
+        "gloveL": [
+          2.658,
+          75.667
+        ],
+        "gloveR": [
+          3.347,
+          76.958
+        ]
+      },
+      "loopErrorCm": 0.0,
+      "stance": {
+        "flatIntervals": 4273,
+        "maxDriftCm": 0.00415,
+        "minSoleCm": -3e-05,
+        "maxSupportGapCm": 0.0081
+      }
+    }
+  },
+  "First": {
+    "before": {
+      "name": "SK_ShiftFirstD",
+      "frames": 2881,
+      "linked": false,
+      "worstBootTwist": [
+        159.273,
+        92.875
+      ],
+      "minLateralCm": -23.32,
+      "minAnkleDistanceCm": 3.66,
+      "crossedFrames": 45,
+      "wristBend": [
+        91.952,
+        4.875
+      ],
+      "wristBentOver60Sec": 10.167,
+      "minPelvisNormalizedCm": 77.51,
+      "anglePerFrame": {
+        "belt": [
+          13.213,
+          92.542
+        ],
+        "vest": [
+          12.61,
+          92.5
+        ],
+        "head": [
+          13.873,
+          92.375
+        ],
+        "armL": [
+          12.7,
+          92.5
+        ],
+        "sleeveL": [
+          12.731,
+          61.917
+        ],
+        "gloveL": [
+          13.019,
+          92.542
+        ],
+        "thighL": [
+          13.239,
+          92.542
+        ],
+        "shinL": [
+          15.575,
+          41.25
+        ],
+        "bootL": [
+          16.113,
+          41.25
+        ],
+        "armR": [
+          12.653,
+          92.542
+        ],
+        "sleeveR": [
+          12.597,
+          92.542
+        ],
+        "gloveR": [
+          13.011,
+          92.542
+        ],
+        "thighR": [
+          13.611,
+          92.5
+        ],
+        "shinR": [
+          16.418,
+          92.458
+        ],
+        "bootR": [
+          17.37,
+          92.458
+        ]
+      },
+      "accelerationCmPerFrame2": {
+        "belt": [
+          2.854,
+          51.792
+        ],
+        "bootL": [
+          3.253,
+          106.958
+        ],
+        "bootR": [
+          3.217,
+          105.208
+        ],
+        "gloveL": [
+          7.145,
+          51.958
+        ],
+        "gloveR": [
+          6.012,
+          63.792
+        ]
+      },
+      "loopErrorCm": 0.0
+    },
+    "after": {
+      "name": "SK_ShiftFirstU03",
+      "frames": 2881,
+      "linked": true,
+      "worstBootTwist": [
+        56.342,
+        5.0
+      ],
+      "minLateralCm": 15.04,
+      "minAnkleDistanceCm": 16.27,
+      "crossedFrames": 0,
+      "wristBend": [
+        55.832,
+        7.917
+      ],
+      "wristBentOver60Sec": 0.0,
+      "minPelvisNormalizedCm": 86.68,
+      "anglePerFrame": {
+        "belt": [
+          6.874,
+          92.667
+        ],
+        "vest": [
+          6.661,
+          92.792
+        ],
+        "head": [
+          6.699,
+          94.667
+        ],
+        "armL": [
+          7.167,
+          41.958
+        ],
+        "sleeveL": [
+          9.755,
+          62.458
+        ],
+        "gloveL": [
+          9.733,
+          62.458
+        ],
+        "thighL": [
+          9.6,
+          51.708
+        ],
+        "shinL": [
+          17.295,
+          92.833
+        ],
+        "bootL": [
+          17.084,
+          92.792
+        ],
+        "armR": [
+          8.315,
+          62.417
+        ],
+        "sleeveR": [
+          10.542,
+          63.125
+        ],
+        "gloveR": [
+          11.425,
+          63.125
+        ],
+        "thighR": [
+          10.477,
+          63.917
+        ],
+        "shinR": [
+          17.117,
+          41.625
+        ],
+        "bootR": [
+          16.653,
+          41.583
+        ]
+      },
+      "accelerationCmPerFrame2": {
+        "belt": [
+          0.942,
+          107.0
+        ],
+        "bootL": [
+          4.832,
+          51.917
+        ],
+        "bootR": [
+          4.883,
+          64.083
+        ],
+        "gloveL": [
+          3.046,
+          62.542
+        ],
+        "gloveR": [
+          4.195,
+          63.75
+        ]
+      },
+      "loopErrorCm": 0.0,
+      "stance": {
+        "flatIntervals": 4382,
+        "maxDriftCm": 0.00401,
+        "minSoleCm": -3e-05,
+        "maxSupportGapCm": 0.00779
+      }
+    }
+  },
+  "Signed": {
+    "before": {
+      "name": "SK_ShiftSignedD",
+      "frames": 2881,
+      "linked": false,
+      "worstBootTwist": [
+        7.215,
+        16.875
+      ],
+      "minLateralCm": 21.67,
+      "minAnkleDistanceCm": 22.17,
+      "crossedFrames": 0,
+      "wristBend": [
+        97.215,
+        36.917
+      ],
+      "wristBentOver60Sec": 92.333,
+      "minPelvisNormalizedCm": 92.25,
+      "anglePerFrame": {
+        "belt": [
+          0.046,
+          100.25
+        ],
+        "vest": [
+          0.331,
+          0.208
+        ],
+        "head": [
+          3.016,
+          30.208
+        ],
+        "armL": [
+          0.595,
+          0.167
+        ],
+        "sleeveL": [
+          1.446,
+          110.208
+        ],
+        "gloveL": [
+          0.542,
+          100.208
+        ],
+        "thighL": [
+          0.057,
+          11.208
+        ],
+        "shinL": [
+          0.047,
+          6.083
+        ],
+        "bootL": [
+          0.0,
+          0.0
+        ],
+        "armR": [
+          8.686,
+          36.875
+        ],
+        "sleeveR": [
+          9.041,
+          36.875
+        ],
+        "gloveR": [
+          1.492,
+          20.208
+        ],
+        "thighR": [
+          0.053,
+          26.792
+        ],
+        "shinR": [
+          0.059,
+          80.167
+        ],
+        "bootR": [
+          0.0,
+          0.0
+        ]
+      },
+      "accelerationCmPerFrame2": {
+        "belt": [
+          0.005,
+          29.917
+        ],
+        "bootL": [
+          0.0,
+          0.0
+        ],
+        "bootR": [
+          0.0,
+          0.0
+        ],
+        "gloveL": [
+          0.101,
+          59.917
+        ],
+        "gloveR": [
+          0.292,
+          75.625
+        ]
+      },
+      "loopErrorCm": 0.0
+    },
+    "after": {
+      "name": "SK_ShiftSignedU03",
+      "frames": 2881,
+      "linked": true,
+      "worstBootTwist": [
+        6.177,
+        110.5
+      ],
+      "minLateralCm": 21.68,
+      "minAnkleDistanceCm": 22.17,
+      "crossedFrames": 0,
+      "wristBend": [
+        52.049,
+        68.5
+      ],
+      "wristBentOver60Sec": 0.0,
+      "minPelvisNormalizedCm": 92.84,
+      "anglePerFrame": {
+        "belt": [
+          0.071,
+          0.375
+        ],
+        "vest": [
+          0.345,
+          0.375
+        ],
+        "head": [
+          3.144,
+          67.042
+        ],
+        "armL": [
+          0.464,
+          0.333
+        ],
+        "sleeveL": [
+          0.841,
+          0.375
+        ],
+        "gloveL": [
+          0.422,
+          53.708
+        ],
+        "thighL": [
+          0.065,
+          53.667
+        ],
+        "shinL": [
+          0.058,
+          27.042
+        ],
+        "bootL": [
+          0.0,
+          0.0
+        ],
+        "armR": [
+          2.405,
+          67.042
+        ],
+        "sleeveR": [
+          2.689,
+          80.292
+        ],
+        "gloveR": [
+          1.099,
+          107.042
+        ],
+        "thighR": [
+          0.061,
+          0.417
+        ],
+        "shinR": [
+          0.063,
+          80.333
+        ],
+        "bootR": [
+          0.0,
+          0.0
+        ]
+      },
+      "accelerationCmPerFrame2": {
+        "belt": [
+          0.007,
+          0.083
+        ],
+        "bootL": [
+          0.0,
+          0.0
+        ],
+        "bootR": [
+          0.0,
+          0.0
+        ],
+        "gloveL": [
+          0.074,
+          107.292
+        ],
+        "gloveR": [
+          0.32,
+          81.208
+        ]
+      },
+      "loopErrorCm": 0.0,
+      "stance": {
+        "flatIntervals": 5760,
+        "maxDriftCm": 0.0,
+        "minSoleCm": -0.0,
+        "maxSupportGapCm": -0.0
+      }
+    }
+  }
+}

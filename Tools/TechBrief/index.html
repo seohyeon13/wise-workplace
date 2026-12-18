@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>슬기로운 현장생활 · 외부 API와 AI 에이전트, 웹 구조</title>
+<style>@@CSS@@</style>
+</head>
+<body>
+<a href="#data" class="skip">본문으로 이동</a>
+<header><div class="wrap mast">
+ <a href="#home" class="brand">@@MARK@@<span>슬기로운 현장생활</span></a>
+ <nav aria-label="발표 목차"><a href="#data">외부 API</a><a href="#agents">AI 에이전트</a><a href="#stack">웹 구조</a><a href="#trace">사례 근거</a></nav>
+ <button id="print" class="print"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6m-12 9H3V9h18v9h-3M6 14h12v7H6zm10-2h2"/></svg>인쇄 · PDF</button>
+</div></header>
+<main>
+<section id="home" aria-labelledby="title">
+ <img class="hero" src="@@HERO@@" alt="">
+ <div class="wrap">
+  <div class="intro">
+   <div class="eyebrow"><b></b> SAFE FACTORY  /  기술 소개</div>
+   <h1 id="title">실제 사고에서<br><em>3D 안전교육</em>까지</h1>
+   <p>현장에서 놓친 위험을 직접 찾고, 조치한 이유를 설명합니다. <br>그 과정을 돕는 데이터와 두 에이전트를 소개합니다.</p>
+   <a class="primary" href="#data">데이터 출처 보기 <span>↓</span></a><a class="secondary" href="#stack">시스템 구조 보기 <span>↗</span></a>
+  </div>
+  <div class="figures" aria-label="프로젝트 규모">
+   <div><b>05</b>외부 데이터 API</div><div><b>02</b>AI 에이전트</div><div><b>24</b>사고 시나리오</div><div><b>06</b>실습 사업장</div>
+  </div>
+ </div>
+</section>
+<section id="data" class="paper" aria-labelledby="data-title"><div class="wrap">
+ <div class="sectionTitle"><div><div class="eyebrow"><b>01</b> EXTERNAL API</div>
+ <h2 id="data-title">교육에 쓰인 외부 API 5종</h2></div>
+ <p>공공데이터는 시나리오 제작 전에 수집합니다. <br>게임은 검토를 마친 현장 교재를 읽습니다.</p></div>
+ <div class="apis">
+  <div id="apiList" class="apiList" aria-label="외부 API 선택"></div>
+  <div id="apiDetails" aria-live="polite"></div>
+ </div>
+ <div class="sourceFoot"><span>수집 기록 기준일은 2026년 11월 30일입니다. 국내재해사례는 12월 1일 재수집 기록을 함께 반영했습니다.</span>
+ <a href="#trace">사례 연결 확인 <span>↓</span></a></div>
+ <div class="note">출처는 원본 SafeFactory의 <code>data/SOURCES.md</code>, <code>docs/scenarios-24.md</code>와 <code>agent/app/collectors/</code>입니다. 수치는 당시 기록이며 현재 포털의 누적 건수와 다를 수 있습니다.</div>
+</div></section>
+<section id="agents" aria-labelledby="agents-title"><div class="wrap">
+ <div class="sectionTitle"><div><div class="eyebrow"><b>02</b> AI AGENT</div>
+ <h2 id="agents-title">현장을 돕는 포드와 보고서 에이전트</h2></div>
+ <p>포드는 다음 행동에 필요한 단서를 찾습니다. <br>보고서 에이전트는 다시 볼 장면을 고릅니다.</p></div>
+ <div class="switch" id="which"><button data-agent="pod" aria-pressed="true">현장 도우미 포드</button><button data-agent="report" aria-pressed="false">보고서 에이전트</button></div>
+ <article class="agent" id="pod">
+  <figure><button class="photo"><img src="@@POD@@" alt="S01 프레스 연습 중 포드의 질문과 답변"><span>화면 확대 ＋</span></button><figcaption>실제 웹 실행 화면 · S01 프레스 비정형 작업 · 현장 자료로 응답한 예시</figcaption></figure>
+  <div><h3>“어디를 먼저 확인할까?”</h3>
+  <ol><li><strong>질문과 현재 위치를 받습니다.</strong>플레이어가 Q로 포드를 열면 질문과 현재 작업, 가능한 행동이 서버로 전달됩니다.</li>
+  <li><strong>진행 기록과 현장 단서를 조회합니다.</strong>AI 연결 시 모델은 <code>inspect_progress</code>로 소지품·대화 이력을, <code>inspect_evidence</code>로 단서·선행 조건을 확인할 수 있습니다.</li>
+  <li><strong>지금 할 수 있는 행동을 안내합니다.</strong>선택한 행동과 이동 방향을 게임 자료에서 확인해 보여 줍니다. 수신한 새 사고 힌트는 채점 규칙에 반영됩니다.</li></ol>
+  <div class="files">Web/academy/native.py &nbsp;→&nbsp; coach.py</div></div>
+ </article>
+ <article class="agent" id="report" hidden>
+  <figure><button class="photo"><img src="@@REPORT@@" alt="Vue 보고서 작성 화면과 교육용 발급 예시"><span>화면 확대 ＋</span></button><figcaption>Vue 보고서 화면 · 별도 교육용 예시 기록 · A4 4쪽</figcaption></figure>
+  <div><h3>어떤 장면부터 복습할까?</h3>
+  <ol><li><strong>여섯 현장의 기록을 모읍니다.</strong>실제 조치 순서, 다시 고른 이유, 잘못한 행동, 받은 힌트와 점수를 정리합니다.</li>
+  <li><strong>복습할 세 사례를 고릅니다.</strong><code>pick_focus</code>가 기록을 비교해 대상을 정합니다. AI 연결 시 모델은 선정된 사례의 요약과 복습 이유를 작성합니다.</li>
+  <li><strong>작성자의 의견과 행동을 대조합니다.</strong>작성자가 느낀 점과 향후 조치를 제출하면 검토 의견을 만들고, 발급 이력을 버전별로 저장합니다.</li></ol>
+  <div class="files">Web/academy/report_agent.py &nbsp;→&nbsp; Report.vue</div></div>
+ </article>
+ <aside class="modes"><div><h4><i></i>기본 실행</h4><p>현장 교재와 판정 규칙으로 안내와 검토 문장을 만듭니다. 생성형 모델을 호출하지 않습니다.</p></div>
+ <div><h4><i></i>AI 연결 시</h4><p>서버에 설정한 키로 별도의 OpenAI Responses API를 호출합니다. 연결 실패 시 현장 자료로 돌아갑니다.</p></div>
+ <div><h4><i></i>채점과 이수</h4><p>점수와 이수 여부는 플레이 기록과 채점 규칙으로 결정합니다. 모델은 점수나 이수 판정을 수정할 수 없습니다.</p></div></aside>
+</div></section>
+<section id="stack" class="paper" aria-labelledby="stack-title"><div class="wrap">
+ <div class="sectionTitle"><div><div class="eyebrow"><b>03</b> WEB ARCHITECTURE</div>
+ <h2 id="stack-title">브라우저에서 공장까지</h2></div>
+ <p>Web은 사용자가 접속하는 환경입니다. <br>이 프로젝트는 그 안에서 Vue와 Django를 함께 씁니다.</p></div>
+ <div class="techs">
+  <article><div class="sign"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="12"/><ellipse cx="15" cy="15" rx="5" ry="12"/><path d="M4 11h22M4 19h22"/></svg></div><h3>Web <small>접속과 전달</small></h3><p>Chrome이나 Edge에서 로컬 주소를 엽니다. HTTP로 화면과 기록을 받고, WebRTC로 게임 영상과 소리를 받아 키보드·마우스 입력을 보냅니다.</p><code>Web/start.py · academy/cast.py</code></article>
+  <article><div class="sign"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M2 5h7l6 10 6-10h7L15 27Z"/><path d="M9 5h3l3 5 3-5h3"/></svg></div><h3>Vue 3 <small>화면과 입력</small></h3><p>화면을 재사용 가능한 컴포넌트로 나누는 프런트엔드 프레임워크입니다. 세션과 진행 상태에 맞춰 시작 화면, 3D 플레이 화면, 점검 결과와 보고서를 바꿉니다.</p><code>App.vue · LiveGame.vue · Report.vue</code></article>
+  <article><div class="sign"><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="4" width="24" height="9" rx="2"/><rect x="3" y="17" width="24" height="9" rx="2"/><path d="M7 8.5h4m-4 13h4"/></svg></div><h3>Django <small>서버와 기록</small></h3><p>Python 웹 프레임워크입니다. 사용자 세션과 기록 접근 권한을 확인하고, 게임 실행을 관리합니다. 결과를 검증하고 SQLite에 기록과 보고서를 저장합니다.</p><code>portal/urls.py · academy/views.py</code></article>
+ </div>
+ <div class="arch" role="group" aria-label="웹 서비스 구성도">
+  <div class="archHead"><h3>전체 구성도</h3><span>한 대의 Windows PC에서 실행</span></div>
+  <div class="topology">
+   <div class="node web"><small>WEB · 브라우저</small><strong>Vue 3</strong>화면과 게임 입력</div>
+   <div class="arrow request"><span>HTTP · JSON</span><i></i></div>
+   <div class="node dj"><small>PYTHON · 서버</small><strong>Django</strong>세션과 점검 관리</div>
+   <div class="arrow dbLink"><span>조회 · 저장</span><i></i></div>
+   <div class="node db"><small>DATA · 기록</small><strong>SQLite</strong>시도와 발급 이력</div>
+   <div class="vert rtc"><i></i><span>WebRTC · 영상, 소리, 입력</span></div>
+   <div class="vert bridge"><i></i><span>기록 전달 · 검토</span></div>
+   <div class="node ue"><small>3D · PIXEL STREAMING</small><strong>Unreal Engine</strong>공장과 작업자를 렌더링하고 행동을 기록</div>
+   <div class="arrow gameData"><span>진행 상태 · 힌트</span><i></i></div>
+   <div class="node ai"><small>DJANGO · AGENT</small><strong>포드 · 보고서</strong>교재 조회와 복습 지원</div>
+   <div class="arrow optional"><span>선택 연결</span><i></i></div>
+   <div class="node openai"><small>EXTERNAL · AI</small><strong>OpenAI</strong>Responses API</div>
+  </div>
+  <p class="minor">실시간 영상과 입력은 브라우저와 언리얼 엔진이 직접 주고받습니다. Django는 게임 실행을 관리하고 WebSocket으로 브라우저와 엔진의 연결 설정을 중계합니다.</p>
+ </div>
+ <div class="flowbar"><h3>요청이 오가는 순서</h3>
+ <div id="pathSwitch" class="switch"><button data-path="launch" aria-pressed="true">현장 시작</button><button data-path="hint" aria-pressed="false">포드 질문</button><button data-path="draft" aria-pressed="false">보고서 발급</button></div></div>
+ <div id="paths" aria-live="polite"></div>
+</div></section>
+<section id="trace" aria-labelledby="trace-title"><div class="wrap">
+ <div class="sectionTitle"><div><div class="eyebrow"><b>04</b> CASE LIBRARY</div>
+ <h2 id="trace-title">이 장면은 어디에서 왔을까?</h2></div>
+ <p>24건 모두 원본의 API 게시번호와 제목이<br>현재 웹 교재에 저장된 정보와 일치합니다.</p></div>
+ <div class="caseLayout">
+  <figure><button class="photo"><img id="still" alt=""><span>장면 확대 ＋</span></button><figcaption id="stillText"></figcaption></figure>
+  <div class="caseR">
+   <div class="caseNav"><button id="prev" aria-label="이전 사례">←</button><select id="caseIndex" aria-label="사례 선택"></select><button id="next" aria-label="다음 사례">→</button></div>
+   <div id="evidence" aria-live="polite"></div>
+  </div>
+ </div>
+ <div class="dots" id="dots" aria-label="사례 번호로 찾기"></div>
+ <div class="note">사례는 교육용으로 재구성했습니다. 조문은 프로젝트 교재의 연결 정보를 보여 줍니다. 실제 적용 범위와 시행일은 연결한 국가법령정보센터 원문에서 확인하세요.</div>
+ <details id="proof"><summary>수집 기록과 구현 경로 확인하기</summary>
+ <div class="proofs"><p><b>공공데이터 수집</b>원본 프로젝트의 <code>agent/app/collectors/</code>에서 5종을 일괄 수집합니다. 원본 응답은 별도 보관 대상입니다. 이 파일에는 API 키와 원문 응답을 넣지 않았습니다.</p>
+ <p><b>교재와 출처 대조</b><code>Reference/shared/scenarios/s01.json</code>부터 <code>s24.json</code>까지의 게시번호와 제목을 <code>Web/academy/data/book.json</code>의 기록과 비교했습니다. 조문 링크는 같은 교재의 근거 목록에서 가져옵니다.</p>
+ <p><b>현재 게임에서의 활용</b>국내재해사례와 법령은 장면별로 연결되어 있습니다. SIF, 자료 링크, MSDS는 수집 기록이 있는 참고 자료입니다. 통계 CSV는 별도의 수동 수집 자료입니다.</p>
+ <p><b>발표와 실행</b>이 문서는 오프라인에서 열립니다. 원문 링크를 열 때만 인터넷이 필요합니다. 게임은 프로젝트의 <code>Play-SafeFactory.cmd</code>로 실행합니다.</p></div>
+ </details>
+</div></section>
+</main>
+<footer><div class="wrap"><a class="brand" href="#home">@@MARK@@ 슬기로운 현장생활</a><span>SafeFactoryUE · 2026. 12. 18.</span><a href="#home">맨 위로 ↑</a></div></footer>
+<dialog id="zoom"><button type="button" aria-label="확대 닫기">닫기 ×</button><img alt=""></dialog>
+<script type="application/json" id="apiData">@@API@@</script>
+<script type="application/json" id="caseData">@@CASES@@</script>
+<script>@@JS@@</script>
+</body>
+</html>

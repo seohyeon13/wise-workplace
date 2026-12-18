@@ -1,0 +1,30 @@
+{
+ "failed": [],
+ "passed": [
+  "logistics",
+  "cross",
+  "press_walk",
+  "die_access",
+  "stock_access",
+  "press_06",
+  "west_door",
+  "stock",
+  "aisle_north",
+  "qa",
+  "lesson",
+  "east_door",
+  "press_05",
+  "manual_assembly",
+  "feeder",
+  "dies",
+  "receiving",
+  "shipping",
+  "aisle_south"
+ ],
+ "sweeps": 219,
+ "controls": [
+  "Hazard_SM_press_0",
+  "Flow_Crown",
+  "Prop_051_SM_pallet_rack_30"
+ ]
+}

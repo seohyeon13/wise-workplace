@@ -1,0 +1,104 @@
+{
+  "Prop_048_SM_pallet_rack_30": {
+    "name": "SM_Bay01",
+    "bounds": [
+      [
+        -142.5,
+        -60.0,
+        0.0
+      ],
+      [
+        142.5,
+        64.4000015258789,
+        471.32000732421875
+      ]
+    ],
+    "new_slots": [
+      "StockMetal",
+      "StockPaper",
+      "StockPrint",
+      "StockFilm"
+    ]
+  },
+  "Prop_049_SM_pallet_rack_30": {
+    "name": "SM_Bay02",
+    "bounds": [
+      [
+        -142.5,
+        -60.0,
+        0.0
+      ],
+      [
+        142.5,
+        64.4000015258789,
+        471.32000732421875
+      ]
+    ],
+    "new_slots": [
+      "StockMetal",
+      "StockPaper",
+      "StockPrint"
+    ]
+  },
+  "Prop_050_SM_pallet_rack_30": {
+    "name": "SM_Bay03",
+    "bounds": [
+      [
+        -142.5,
+        -60.0,
+        0.0
+      ],
+      [
+        142.5,
+        64.4000015258789,
+        471.32000732421875
+      ]
+    ],
+    "new_slots": [
+      "StockMetal",
+      "StockPaper",
+      "StockPrint"
+    ]
+  },
+  "Prop_051_SM_pallet_rack_30": {
+    "name": "SM_Bay04",
+    "bounds": [
+      [
+        -142.5,
+        -60.0,
+        0.0
+      ],
+      [
+        142.5,
+        64.4000015258789,
+        471.32000732421875
+      ]
+    ],
+    "new_slots": [
+      "StockMetal",
+      "StockPaper",
+      "StockPrint"
+    ]
+  },
+  "Prop_052_SM_pallet_rack_30": {
+    "name": "SM_Bay05",
+    "bounds": [
+      [
+        -142.5,
+        -60.0,
+        0.0
+      ],
+      [
+        142.5,
+        64.4000015258789,
+        471.32000732421875
+      ]
+    ],
+    "new_slots": [
+      "StockMetal",
+      "StockPaper",
+      "StockPrint",
+      "StockFilm"
+    ]
+  }
+}

@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>현장 조치 근거집 | 세이프팩토리</title>
+<style>
+:root{--ink:#122b3a;--quiet:#496271;--pine:#00685b;--mint:#9de8cb;--rim:#d6dfe2;--soft:#f2f5f4;--navy:#0c2839;--gold:#ffcb64}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:15px/1.62 'Malgun Gothic','Apple SD Gothic Neo',sans-serif;background:var(--soft);word-break:keep-all;letter-spacing:-.025em}
+button,input,select{font:inherit;color:inherit;letter-spacing:inherit}
+a{color:#00685b;text-underline-offset:3px}
+a:hover{color:#0c2839}
+button{padding:0;cursor:pointer;border:none;background:none}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid #ed9821;outline-offset:2px}
+header{background:#092536;color:white}
+.wrap{max-width:1440px;margin:auto;padding:0 clamp(16px,3.3vw,58px)}
+.top{display:flex;align-items:center;gap:23px;min-height:78px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.028em;font-size:13px}
+.brand svg{width:39px;height:39px;flex:none}
+.brand small{display:block;color:#aaccda;font-size:11px;letter-spacing:.17em}
+nav{display:flex;gap:4px;margin-left:auto;align-self:stretch}
+nav button{position:relative;color:#bfd0db;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;padding:0 22px}
+nav button.on{color:white;background:#163548}
+nav button.on:after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:#6dd6b6}
+#day{color:#bbced7;font-size:12px}
+#day b{display:block;color:#f8fbfc}
+main{display:grid;grid-template-columns:302px minmax(0,1fr);gap:32px;align-items:start;padding:28px 0}
+aside{position:sticky;top:10px;max-height:calc(100vh - 24px);display:flex;flex-direction:column}
+aside h2{font-size:19px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between}
+#cnt{font:600 13px/1.5 Consolas,monospace;color:var(--pine)}
+input{background:#fff;border:1px solid #bacbd3;border-radius:6px;padding:10px 14px;width:100%}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 15px}
+.filters button{border-radius:4px;background:#fff;border:1px solid #c8d5d8;font-size:13px;padding:4px 10px;color:#3e5b68}
+.filters .on{background:var(--navy);border-color:var(--navy);color:white}
+#cases{min-height:200px;overflow:auto;scrollbar-width:thin;padding-right:5px;scroll-padding:22px}
+.case{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:11px 9px;border-radius:7px}
+.case:hover{background:#e3ebec}
+.case.on{background:#d4eee5;color:#064c40;box-shadow:inset 3px 0 #038268}
+.case .num{font:700 15px Consolas,monospace;border:1px solid #d1dddf;background:#fff;height:38px;width:38px;display:grid;place-items:center;border-radius:5px;flex:none}
+.case.on .num{background:var(--pine);color:#fff;border-color:var(--pine)}
+.case strong,.case small{display:block}
+.case small{font-size:12px;color:#506874;margin-top:1px}
+.case b{font-size:15px}
+.site{font-size:12px;color:#446171;font-weight:bold;display:flex;gap:10px;align-items:center;margin:16px 0 3px;letter-spacing:.01em}
+.site:after{content:'';height:1px;background:#cbd7db;flex:1}
+article{min-width:0}
+.box{border:1px solid var(--rim);background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 4px rgba(15,53,70,.02)}
+.banner{position:relative;isolation:isolate;background:#12374b;color:white;padding:28px 32px 25px;overflow:hidden}
+.banner:before{content:'';position:absolute;inset:0;z-index:-1;background-image:linear-gradient(90deg,transparent calc(100% - 1px),#33607153 1px),linear-gradient(0deg,transparent calc(100% - 1px),#33607153 1px);background-size:32px 32px;mask-image:linear-gradient(to right,transparent 2%,black 90%)}
+.banner svg{position:absolute;right:32px;top:50%;transform:translateY(-50%);width:187px;color:#7fb5c8;opacity:.75;z-index:-1}
+.under{font-size:13px;color:var(--mint);font-weight:bold;letter-spacing:.055em;display:flex;align-items:center;gap:11px}
+.under b{color:var(--gold)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(25px,2.45vw,36px);line-height:1.25;letter-spacing:-.061em;margin:9px 0 12px}
+.banner p{color:#d6e8ef;font-size:14px;max-width:80%}
+.panel{padding:23px 30px}
+.lead{font-size:16px;font-weight:700}
+.grey{color:var(--quiet);font-size:14px}
+.ref{font-weight:bold;font-size:13px}
+.rule{display:flex;gap:8px 18px;align-items:baseline;flex-wrap:wrap;margin-top:4px}
+.rule span{font-size:13px;color:var(--quiet)}
+.rule b{font:500 12px Consolas,monospace;letter-spacing:.01em}
+hr{border:0;border-top:1px solid #dee7e9;margin:16px 0}
+.summary{display:flex;align-items:center;gap:10px;justify-content:space-between;margin:26px 0 10px}
+.summary h2{font-size:21px;letter-spacing:-.05em}
+.summary h2 strong{color:var(--pine);font:600 16px monospace}
+.btn{font-weight:bold;border-radius:5px;padding:7px 13px;border:1px solid #bdcdd4;background:white;font-size:13px;white-space:nowrap}
+.btn:hover{background:#edf4f5}
+.btn.dark{color:#fff;background:var(--pine);border-color:var(--pine)}
+.notice{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#dfefe9;border-left:4px solid #31896f;padding:14px 16px;font-size:14px;color:#125341;border-radius:0 6px 6px 0;margin-bottom:13px}
+.notice.warn{background:#fff2d6;border-color:#e1990f;color:#644106}
+.row{padding:20px 24px;display:flex;gap:17px;background:white}
+.row+.row{border-top:1px solid var(--rim)}
+.row .main{flex:1;min-width:0}
+.row h3{font-size:17px;line-height:1.47}
+.row p{margin:6px 0 7px;font-size:14px;color:#354e5d}
+.row .go{height:34px;width:34px;flex:none;display:grid;place-items:center;border-radius:50%;border:1px solid #b9d2cf;color:#08745d;font:700 14px Consolas,monospace;background:#f7fbfa}
+.row .go:hover{color:#fff;background:var(--pine)}
+.row.done{background:#f4faf7}
+.row.done .go{background:var(--pine);color:white;font-size:18px}
+.row.wait .go{color:#657880;background:#f3f5f6;border-color:#c9d5d9}
+.row .status{font-size:12px;display:inline-block;color:#006655;font-weight:700;margin:0 0 5px}
+.row.wait .status{color:#865001}
+.links{display:flex;gap:10px;flex-wrap:wrap}
+.links a{font-size:13px;font-weight:700}
+.links small{font-size:12px;color:#607987}
+.book{margin:16px 0}
+.book summary{cursor:pointer;font-weight:bold;padding:18px 22px}
+.book[open] summary{border-bottom:1px solid var(--rim)}
+.source{display:flex;align-items:start;gap:15px;margin:0 20px;padding:10px 0;font-size:14px}
+.source+.source{border-top:1px solid #e4eced}
+.source span{color:#4d6670;font-size:12px;min-width:83px}
+.source a{white-space:normal}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.print{margin-left:auto}
+.disclaimer{font-size:13px;color:#576e78;margin:18px 0}
+#overview{margin:30px 0 54px}
+.grid{overflow:auto;margin-top:16px}
+table{border-spacing:0;width:100%;font-size:14px}
+td,th{padding:9px 6px;text-align:center;border-right:1px solid #dbe5e7;border-bottom:1px solid #dbe5e7}
+tr:last-child>*{border-bottom:0}
+tr>*:last-child{border-right:0}
+thead{background:#12374b;color:white}
+tbody th{white-space:nowrap;background:#eef4f5;text-align:left;padding-left:20px}
+td button{display:block;min-width:54px;padding:5px 0;width:100%;font-weight:bold;border-radius:4px}
+td button:hover{background:#dcefe9}
+td button.active{color:#fff;background:#007160}
+td button span{display:block;font-size:12px;font-weight:500}
+td button b{font:700 17px Consolas,monospace}
+td.dim{color:#b7c5ca;background:#f8fafb}
+.rounds{display:flex;gap:9px;flex-wrap:wrap}
+.rounds button.on{background:var(--navy);color:white;border-color:var(--navy)}
+.deck{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:15px 0}
+.ticket{padding:16px;text-align:left;position:relative}
+.ticket>.eyebrow{font-size:12px;color:#39616b;font-weight:bold;margin-bottom:8px}
+.ticket strong{font-size:17px;display:block}
+.ticket .badge{font-size:12px;background:#d9ede5;display:inline-block;padding:2px 8px;margin-top:12px;border-radius:4px;color:#006551;font-weight:bold}
+.ticket:hover{border-color:#008165}
+.ticket i{position:absolute;bottom:18px;right:16px;color:#00745a;font-style:normal}
+[hidden]{display:none!important}
+@media(max-width:1080px){main{grid-template-columns:256px minmax(0,1fr);gap:20px}.banner svg{opacity:.27;right:12px}.panel,.banner{padding:21px}.row{padding:16px}.row h3{font-size:16px}.banner p{max-width:100%}#day{display:none}}
+@media(max-width:770px){
+.top{gap:9px;min-height:68px}nav button{font-size:13px;padding:0 9px}
+.brand{gap:7px;font-size:11px}.brand svg{width:29px}.brand small{font-size:9px}
+main{display:block;padding:15px 0}aside{position:static;max-height:none;margin-bottom:15px}
+aside h2{display:none}.filters{margin:9px 0}.filters button{padding:4px 9px}
+#cases{display:flex;gap:5px;overflow:auto;min-height:0;padding:0 0 6px}
+.site{display:none}.case{min-width:max-content;width:auto;font-size:13px;gap:7px;padding:6px}.case small{display:none}
+.case .num{height:26px;width:28px;font-size:13px}.case b{font-size:13px}
+.row{gap:11px;padding:16px 13px}.row .go{width:30px;height:30px}
+.banner,.panel{padding:18px}.banner p,.grey,.lead{font-size:14px}.under{font-size:12px}
+.foot button{white-space:normal}.summary h2{font-size:18px}.source{gap:5px;margin:0 12px}.deck{grid-template-columns:repeat(2,minmax(0,1fr))}
+td button span{display:none}tbody th{padding-left:10px}tr th:first-child{position:sticky;left:0}thead th{background:#12374b}
+}
+@media(max-width:500px){.notice{align-items:flex-start;flex-direction:column;gap:6px}.nav{flex:1}.banner p{font-size:13px}.under{letter-spacing:0;gap:5px}.source{flex-direction:column}.grid{overflow-x:auto}.links{gap:6px 11px}.brand small{letter-spacing:.06em}}@media print{header,aside,.foot,.go,.btn,.filters,.notice{display:none}main{display:block;padding:0}.wrap{max-width:none;padding:0}.row,.box{break-inside:avoid}.banner{color:#000;background:white;padding:12px}.banner svg{display:none}.banner p,.under,.under b{color:#000}.panel,.row{padding:10px}.links a{color:#111}.book{display:block}.book *{display:block}.book .source{padding:5px}}
+</style></head>
+<body>
+<header><div class="wrap top">
+<div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#85e7c4" d="M3 12L24 3l21 9v16L24 46 3 28Z"/><path d="M12 28V18l8 4v-5l9 5v-9h7v15Z" fill="#0c2a3b"/><path stroke="#0c2a3b" stroke-width="3" d="M18 33h12"/></svg><div>SAFE FACTORY<small>현장 조치 근거집</small></div></div>
+<nav><button id="library" class="on">사례별 근거</button><button id="cycle">시험 배정표</button></nav>
+<div id="day">자료 대조일<b>2026. 12. 15</b></div></div></header>
+<div class="wrap">
+<main id="read">
+<aside>
+<h2>현장 사례 <span id="cnt"></span></h2>
+<input type="search" id="search" aria-label="사례 검색" placeholder="검색할 작업이나 조항을 입력하세요">
+<div class="filters" id="filters"></div>
+<div id="cases"></div>
+</aside>
+<article id="text"></article>
+</main>
+<section id="overview" hidden></section>
+</div>
+<script id="reviewData" type="application/json">__REVIEW_DATA__</script>
+<script>
+const D=JSON.parse(document.querySelector('#reviewData').textContent), $=id=>document.getElementById(id);
+const all=D.cases, sites=D.floors, refs=D.library, kinds=['기계','추락','운반','화재·폭발','전기','화학'];
+const z=n=>String(n).padStart(2,'0'), get=n=>all[n-1], at=c=>sites[c.facility];
+const el=(tag,css,s)=>'<'+tag+' class="'+css+'">'+s+'</'+tag+'>';
+const esc=s=>String(s).replace(/[&<>"]/g,k=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[k]));
+const link=(url,t,cls='')=>'<a class="'+cls+'" href="'+esc(url)+'" rel="noopener noreferrer" target="_blank">'+esc(t)+' ↗</a>';
+const act=(n,t,css='btn')=>'<button class="'+css+'" data-n="'+n+'">'+t+'</button>';
+const outline=[
+'M13 123h150V53h-18V21h-17v42l-35-21v21L54 42v21L13 42z M28 83h19v18H28z M59 83h19v18H59z M94 83h19v18H94z M137 32h18 M3 128h174 M109 23v-8m-9 8h18',
+'M6 95h159l-19 26H26z M16 89l8-39h40v39 M20 50l-4-11h53l-4 11 M28 64h7m6 0h7m6 0h7 M33 39V22h15v17 M74 89V76h28v13m6 0V76h28v13M84 76V21h58v55M77 21V12h72v9zM89 34h47m-23-13v25m-6 7c-3 12 18 12 10 0l-4-7M5 130c24 11 36-10 57 0s34-9 53 0s36-10 54 0'
+];
+const art=port=>'<svg viewBox="0 0 180 146" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><path d="'+outline[port?1:0]+'"/></svg>';
+let which=0, type='전체', mask=0, message='', schedule=D.cycles[0], turn=0;
+const literature=(keys)=>'<div class="links">'+keys.map(k=>link(refs[k].url,refs[k].short)).join('')+'</div>';
+const disclaimer='<p class="disclaimer">'+esc(D.note)+'<br>안전보건규칙은 '+esc(D.rulesEdition)+'을 대조했습니다. 링크는 현행 조문을 열며, 공단 예방대책과 해외 지침은 적용 방법을 설명하는 참고 자료입니다. 자료를 열 때만 인터넷이 필요합니다.</p>';
+function list(reveal=false){
+  const query=$('search').value.replace(/\s/g,'').toLowerCase();
+  const selected=all.filter(c=>(type==='전체'||c.category===type)&&[z(c.number),c.id,c.name,c.area,c.caseTitle,c.scope,c.reference,at(c).title,...c.referenceList.map(k=>refs[k].title),...c.fixes.map(f=>f.label)].join('').replace(/\s/g,'').toLowerCase().includes(query));
+  $('cnt').textContent=selected.length+' / 24';
+  $('filters').innerHTML=['전체',...kinds].map(t=>'<button data-type="'+t+'" class="'+(t===type?'on':'')+'" aria-pressed="'+(t===type)+'">'+t+'</button>').join('');
+  $('cases').innerHTML=sites.map(s=>{
+    const rows=s.choices.filter(i=>selected.includes(get(i)));
+    if(!rows.length)return '';
+    return el('div','site',s.code+'　'+s.title)+rows.map(i=>{
+      const c=get(i);
+      return act(i,el('span','num',z(i))+'<span><b>'+esc(c.name)+'</b><small>'+c.category+' &nbsp;·&nbsp; '+esc(c.area)+'</small></span>','case'+(i===which?' on':''));
+    }).join('');
+  }).join('')||'<p class="grey">일치하는 사례가 없습니다.</p>';
+  if(reveal){
+    const q=$('cases').querySelector('.on');
+    if(q){let a=q.getBoundingClientRect(),b=$('cases').getBoundingClientRect();if(a.top<b.top||a.bottom>b.bottom)$('cases').scrollTop+=a.top-b.top-41;if(a.right>b.right||a.left<b.left)$('cases').scrollLeft+=a.left-b.left-6}
+  }
+}
+function render(){
+ const c=get(which),f=at(c), tasks=[...c.helper,...c.fixes].sort((a,b)=>a.needs-b.needs||a.bit-b.bit), total=c.fullMask, stopped=!!(mask&128);
+ const work=[{label:'위험 작업 중지·작업자 대피와 보고',...D.stop,bit:128,needs:0},...tasks,{...c.close,bit:512,needs:total}];
+ const completed=work.filter(w=>mask&w.bit).length;
+ function row(d,j){
+    const done=!!(mask&d.bit), missing=d.needs&~mask;
+    let status=done?'확인 완료':!j?'공통 조치':!stopped?'먼저 작업 중지':d.bit===512?'담당자 인계':missing?'선행 조건 있음':'확인 가능';
+    const why=d.bit===512?'관련 조치 완료 후 인계':d.needs===0?j?'작업 중지 후 바로 선택 가능':'24건 모두 급박한 위험에 노출된 시점에서 시작합니다. 작업자에게 직접 다가가 대화하는 것은 게임의 진행 방식입니다.':'필요한 조치　'+tasks.filter(t=>t.bit&d.needs).map(t=>t.label).join(' / ');
+    const kind=done?'done':j&&(!stopped||missing)?'wait':'';
+    let b='<button class="go" aria-label="'+esc(d.label)+' 확인" data-step="'+d.bit+'" '+(done?'disabled':'')+'>'+(done?'✓':j===0?'!':j===work.length-1?'✓':String.fromCharCode(64+j))+'</button>';
+    return el('div','row '+kind,b+el('div','main',el('span','status',esc(status)+'　·　'+esc(why))+el('h3','',esc(d.label))+(d.other?.length?el('p','', '같은 목표로 인정　'+esc(d.other[0].label)):'')+el('p','',esc(d.why))+literature(d.refs)));
+ }
+ const quote=el('p','lead','“'+esc(c.speech)+'”')+el('p','grey',esc(c.scope));
+ const flag=c.csvRow?'공단 CSV의 재해예방 대책 대조':c.caseSources.length?'공단 재해사례 자료 대조':'원본 API 기록 · 공식 조항 대조';
+ const src=el('div','rule',link(c.caseURL,c.caseTitle,'ref')+el('span','',flag)+el('b','',c.reference))+'<div class="grey">기존 프로젝트에 저장된 국내재해사례 API 게시번호'+(c.csvRow?'　·　'+link(D.caseRelease.source,'2026.09.03 자료 '+c.csvRow+'번째 기록'):'')+'</div>';
+ const seq=tasks.some(d=>d.needs)?'작업 중지 후 필수 선행 조건만 확인합니다.':'작업 중지 후 현장 조치는 어느 것부터 선택해도 됩니다.';
+ const count=tasks.length===1?'현장 목표 1개':'가능한 순서 '+c.routes.length+'가지';
+ const k=el('div','banner',art(c.facility===5)+el('div','under','<b>사례 '+z(which)+'</b>　/　'+c.category+'　·　'+esc(f.title))+el('h1','',esc(c.name))+el('p','',esc(c.area)+'　 /　 '+esc(f.route)));
+ const feedback=message||(mask&512?'모든 조치와 인계를 확인했습니다.':seq+' 왼쪽 원을 눌러 확인해 보세요.');
+ const ids=[...new Set([...D.stop.refs,...c.referenceList])];
+ const open=$('refs')?.open;
+ $('text').innerHTML=el('div','box',k+el('div','panel',quote+'<hr>'+src))+
+ el('div','summary','<h2>조치 근거 <strong>'+completed+' / '+work.length+'</strong></h2><button class="btn" id="clear">초기화</button>')+
+ '<div id="msg" role="status" class="notice '+(message?'warn':'')+'"><span>'+esc(feedback)+'</span><b style="white-space:nowrap">'+count+'</b></div>'+
+ el('div','box',work.map(row).join(''))+
+ '<details id="refs" class="box book"'+(open?' open':'')+'><summary>근거 자료 '+ids.length+'건 모두 보기</summary>'+ids.map(k=>{const r=refs[k];return el('div','source',el('span','',r.kind)+link(r.url,r.org+' · '+r.title))}).join('')+'</details>'+
+ el('div','foot',act(which===1?24:which-1,'← 이전 사례')+'<button class="btn" id="print">인쇄 / PDF</button>'+act(which===24?1:which+1,'다음 사례 →','btn dark'))+disclaimer;
+ $('clear').onclick=()=>{mask=0;message='';render()};
+ $('print').onclick=()=>{const d=$('refs'),prev=d.open;d.open=true;window.print();d.open=prev};
+ $('text').querySelectorAll('[data-step]').forEach(btn=>btn.onclick=()=>{
+    const bit=+btn.dataset.step,d=work.find(w=>w.bit===bit);
+    message='';
+    if(bit!==128&&!stopped)message='급박한 위험이 남아 있습니다. 작업 중지와 안전구역 대피부터 확인하세요.';
+    else if((d.needs&mask)!==d.needs)message='먼저 확인할 내용　'+tasks.filter(q=>q.bit&d.needs&~mask).map(q=>q.label).join(' / ');
+    else mask|=bit;
+    render();
+    const q=document.querySelector('[data-step="'+bit+'"]');
+    if(message){$('msg').scrollIntoView({block:'nearest'});q.focus({preventScroll:true})}
+    else {let next=[...document.querySelectorAll('.row:not(.wait) [data-step]:not(:disabled)')][0];if(next)next.focus({preventScroll:true})}
+ });
+}
+function show(n,scroll=true){
+ if(!(n>=1&&n<=24))n=1;
+ if(which!==n){mask=0;message='';which=n}
+ $('read').hidden=false;$('overview').hidden=true;$('library').className='on';$('cycle').className='';
+ if(type!=='전체'&&type!==get(n).category)type='전체';
+ if(scroll)$('search').value='';
+ list(true);render();
+ if(scroll)window.scrollTo(0,0);
+ history.replaceState(null,'','#s'+z(n))
+}
+function plane(){
+ const paper=schedule.slice(6*turn,6*turn+6);
+ $('read').hidden=true;$('overview').hidden=false;$('library').className='';$('cycle').className='on';
+ const hd=el('div','banner',art(true)+el('div','under','<b>본단지 5개 공장</b>　/　협력사 해진조선')+el('h1','','여섯 공장, 여섯 가지 위험')+el('p','','유형별 4건을 배정합니다. 한 회차에 공장마다 1건, 각 유형도 1건씩 나옵니다.'));
+ const head='<thead><tr><th>현장</th>'+kinds.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead>';
+ const cells=sites.map(s=>'<tr><th>'+s.code+'　'+s.title+'</th>'+kinds.map(t=>{
+   let c=s.choices.map(get).find(q=>q.category===t);
+   return c?'<td>'+act(c.number,'<b>'+z(c.number)+'</b><span>'+esc(c.name)+'</span>',paper.includes(c.number)?'active':'')+'</td>':'<td class="dim">—</td>'
+ }).join('')+'</tr>').join('');
+ const buttons=el('div','rounds',[0,1,2,3].map(i=>'<button class="btn '+(turn===i?'on':'')+'" data-r="'+i+'">'+(i+1)+'회차</button>').join(''));
+ const deck=paper.map((n,i)=>act(n,el('div','eyebrow',(i+1)+'　'+at(get(n)).title)+(el('strong','',esc(get(n).name)))+el('span','badge',get(n).category)+'<i>'+z(n)+' →</i>','box ticket')).join('');
+ $('overview').innerHTML=el('div','box',hd)+el('div','summary',buttons+'<button class="btn dark" id="reroll">배정 다시 뽑기</button>')+el('div','box grid','<table aria-label="회차별 현장 배정표">'+head+'<tbody>'+cells+'</tbody></table>')+
+ el('div','summary','<h2>'+(turn+1)+'회차　출동 순서</h2>')+
+ el('p','grey','본단지 다섯 곳의 인계를 마치면 해진조선의 지원 전화를 받고 정문에서 출동합니다. 표와 아래 사례를 누르면 조치 근거를 볼 수 있습니다.')+
+ el('div','deck',deck)+el('p','grey','이 표는 미리보기로 게임 기록에 영향을 주지 않습니다. 한 회 조합 '+D.sheets.length+'개, 중복 없는 네 회 묶음 '+D.cycles.length+'개 중 하나를 뽑습니다. 회차 순서는 무작위입니다.')+disclaimer;
+ $('reroll').onclick=()=>{const rand=n=>Math.floor(Math.random()*n);let q;do{let group=D.cycles[rand(D.cycles.length)];let bag=[0,1,2,3];q=[];while(bag.length){const i=bag.splice(rand(bag.length),1)[0];q.push(...group.slice(i*6,i*6+6))}}while(q.join()===schedule.join());schedule=q;turn=0;plane()};
+ $('overview').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{turn=+b.dataset.r;plane()});
+}
+document.addEventListener('click',e=>{
+ const a=e.target.closest('[data-n]');if(a){show(+a.dataset.n);return}
+ const b=e.target.closest('[data-type]');if(b){type=b.dataset.type;list();let first=$('cases').querySelector('[data-n]');if(first&&!$('cases').querySelector('.on'))show(+first.dataset.n,false)}
+});
+$('search').oninput=()=>{list();const a=$('cases').querySelector('[data-n]');if(a&&!$('cases').querySelector('.on'))show(+a.dataset.n,false)};
+$('library').onclick=()=>show(which);
+$('cycle').onclick=()=>{plane();window.scrollTo(0,0)};
+show(Number(location.hash.slice(2))||1);
+</script></body></html>

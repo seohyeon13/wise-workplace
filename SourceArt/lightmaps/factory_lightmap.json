@@ -1,0 +1,24 @@
+{
+  "version": 1797179311,
+  "samples": 256,
+  "files": {
+    "floor": {
+      "file": "floor_lightmap.jpg",
+      "size": 512,
+      "intensity": 0.69126,
+      "mean": 0.2522
+    },
+    "walls": {
+      "file": "walls_lightmap.jpg",
+      "size": 1024,
+      "intensity": 0.44288,
+      "mean": 0.0373
+    },
+    "roof": {
+      "file": "roof_lightmap.jpg",
+      "size": 512,
+      "intensity": 1.08986,
+      "mean": 0.1847
+    }
+  }
+}
