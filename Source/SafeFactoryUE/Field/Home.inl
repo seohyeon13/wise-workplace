@@ -84,7 +84,7 @@
         b.Rect(rx,ry,280,65,b.Ink);
         b.Rect(rx,ry,4.,65.,b.Gold);
         b.Text(TEXT("사고 상황 5건   /   각 10점"),rx+18,ry+9.,16.,b.White,248.);
-        b.Text(TEXT("총 40점 이상   ·   중대 위험 사례별 1점 이상"),rx+18,ry+37.,13.5,b.Mint,248.);
+        b.Text(TEXT("매 사례 6점 이상   ·   한 건이라도 미달 시 재시험"),rx+18,ry+37.,13.5,b.Mint,248.);
     }
     void ExitPage(const Paint& b)const
     {

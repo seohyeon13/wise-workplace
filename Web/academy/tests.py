@@ -82,7 +82,7 @@ class Training(TestCase):
         self.assertEqual([c['score'] for c in r['cases']],[10,10,10,10,5])
         self.assertEqual(r['total'],45)
         self.assertEqual(r['max'],50)
-        self.assertTrue(r['passed'])
+        self.assertFalse(r['passed'])
         self.assertEqual(len({c['scenario'] for c in r['cases']}),5)
 
     def test_every_site_either_order(self):

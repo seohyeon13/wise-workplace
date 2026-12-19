@@ -13,7 +13,7 @@ from . import book, native
 from .cast import Signaller
 
 log = logging.getLogger('field')
-MODES = {'exam', 'resume', 'visit', 'yard', 'practice', 'film', 'field'}
+MODES = {'exam', 'retry', 'resume', 'visit', 'yard', 'practice', 'film', 'field'}
 CASE_MODES = {'practice', 'film', 'field'}
 BINARY = 'SafeFactoryUE/Binaries/Win64/SafeFactoryUE.exe'
 SLOT = 'SafeFactoryUE/Saved/Field/Training.json'
@@ -330,7 +330,7 @@ class InputQueue:
             self._queue.popleft()
 
 class Instance:
-    def __init__(self, bridge, owner, mode, number, quality=DEFAULT_QUALITY):
+    def __init__(self, bridge, owner, mode, number, quality=DEFAULT_QUALITY, *, retry_types=None):
         self.bridge, self.owner = bridge, owner
         self.mode, self.number = mode, number
         self.id = uuid.uuid4().hex
@@ -338,7 +338,7 @@ class Instance:
         self.link = self.home / 'sessions' / self.id
         self.link.mkdir(parents=True, exist_ok=False)
         self.save = self.home / 'Training.json'
-        self.types=book.policy()
+        self.types=retry_types or book.policy()
         write(self.link / 'session.json', {'mode':mode, 'case':number, 'types':self.types})
         self.sig = Signaller(bridge.origin)
         self.touched = time.monotonic()
@@ -570,7 +570,14 @@ class Bridge:
             try:
                 if mode=='resume':
                     resume_checkpoint(self.home(owner)/'Training.json')
-                self.active = Instance(self,owner,mode,number,quality)
+                if mode=='retry':
+                    from .engine import owned,assessment_summary
+                    previous_exam=owned(owner,native.field_id(data.get('assessment')))
+                    book.require(assessment_summary(previous_exam)['passed'] is False,
+                                 '재시험 대상인 점검을 선택해 주세요.',409)
+                    self.active=Instance(self,owner,mode,0,quality,retry_types=previous_exam.types or book.policy())
+                else:
+                    self.active = Instance(self,owner,mode,number,quality)
             except OSError:
                 raise book.Rejected('게임을 시작할 수 없습니다. 저장 경로와 게임 파일을 확인해 주세요.',503)
             return self.status(owner)

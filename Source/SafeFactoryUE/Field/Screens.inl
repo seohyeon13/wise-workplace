@@ -208,7 +208,7 @@
         }
         if(!paper.Closed.IsValidIndex(SelectedRow)){
             SelectedRow=0;
-            for(int i=0;i<paper.Closed.Num();++i)if(paper.Closed[i].Points()<10){SelectedRow=i;break;}
+            for(int i=0;i<paper.Closed.Num();++i)if(paper.Failed(paper.Closed[i])){SelectedRow=i;break;}
         }
         const double rowH=324./paper.Closed.Num();
         for(int i=0;i<paper.Closed.Num();++i){
@@ -221,17 +221,18 @@
             b.Text(Ito(i+1),X+12.,top+16.,16.,grey);
             b.Text(Card(paper.Case(row.Scenario)),X+36.,top+14.,18.,ink,218.,0.,i==SelectedRow);
             b.Text(Str(paper.Floor(row.Floor),TEXT("title")),X+277.,top+14.,18.,ink,222.);
-            b.Text(Ito(row.Points()),X+558.,top+14.,19.,row.Points()<10?red:ink,55.,.5,row.Points()<10);
+            b.Text(Ito(row.Points()),X+558.,top+14.,19.,paper.Failed(row)?red:ink,55.,.5,paper.Failed(row));
+            if(paper.Failed(row))b.Center(TEXT("과락"),X+558.,top+36.,13.,red,64.);
             b.Rect(X,top,600.,1.,rule);
         }
         for(double pos:{0.,264.,516.,600.})b.Rect(X+pos,Y,1.,372.,rule);
         b.Rect(X,Y,601.,1.,rule);b.Rect(X,Y+372.,601.,1.,rule);
-        b.Text(TEXT("이수 기준   ")+Ito(paper.PassLine())+TEXT("점 이상, 중대 위험 현장별 1점 이상"),X,y+600.,16.,grey,585.);
-        if(paper.Critical())b.Text(TEXT("중대 위험 현장에 0점이 있어 다시 점검해야 합니다."),X,y+627.,15.,red,582.);
+        b.Text(paper.Legacy?TEXT("이전 평가   ·   총 40점 이상, 중대 위험 현장별 1점 이상"):TEXT("이수 기준   ·   5건 모두 각각 6점 이상"),X,y+600.,16.,grey,585.);
+        if(!paper.Passed())b.Text(TEXT("재시험 시 5건을 새로 배정합니다."),X,y+627.,15.,red,582.);
         bool back=MenuTarget(EKeys::E,X,y+648.,190.,49.);
         bool again=MenuTarget(EKeys::Nine,X+398.,y+648.,202.,49.);
         b.Text((Home||OnShelf)?TEXT("E   수첩으로"):TEXT("E   현장 복귀"),X,y+661.,17.,back?red:ink);
-        b.End(TEXT("9   새 점검 시작"),X+600.,y+661.,17.,again?red:ink);
+        b.End(paper.Passed()?TEXT("9   새 점검 시작"):TEXT("9   재시험 시작"),X+600.,y+661.,17.,again?red:ink);
         const Round& r=paper.Closed[SelectedRow];
         if(PrintId!=r.Scenario){
             PrintId=r.Scenario;
@@ -270,7 +271,7 @@
         FString total=Ito(score)+TEXT("  /  ")+Ito(paper.Closed.Num()*10)+TEXT("점");
         b.Frame(x,y,w,h,paper.Practice?TEXT("개별 연습   /   조치 기록"):TEXT("현장 평가   /   제 ")+Ito(paper.Sheet+1)+TEXT(" 회"),
                !full?TEXT("진행 중인 평가"):paper.Practice?TEXT("현장 연습 완료"):paper.Passed()?TEXT("평가 통과"):TEXT("다시 확인이 필요합니다"),total);
-        b.Text(paper.Practice?TEXT("연습 점수는 평가 기록에 포함되지 않습니다."):TEXT("통과 기준   ")+Ito(paper.PassLine())+TEXT(" / 50점 이상  ·  중대위험 사례 중 0점이 없어야 합니다."),x+24,y+106,15.,paper.Critical()?b.Brick:b.Fog,w-48);
+        b.Text(paper.Practice?TEXT("연습 점수는 평가 기록에 포함되지 않습니다."):TEXT("통과 기준   5건 모두 각각 6점 이상  ·  한 건이라도 미달하면 재시험"),x+24,y+106,15.,paper.Critical()?b.Brick:b.Fog,w-48);
         int row=0;
         for(const auto& r:paper.Closed){
             const int id=r.Scenario;
@@ -281,7 +282,7 @@
             b.Text(Str(paper.Floor(r.Floor),TEXT("code"))+TEXT("   ")+Card(c),x+79,a+6.,17.,b.White,380.);
             b.Text(Id(id)+TEXT("   /   ")+Str(c,TEXT("category"))+TEXT("   ·   ")+Str(c,TEXT("primaryArticle")),x+79,a+31,13.5,b.Fog,380.);
             b.End(FString::Printf(TEXT("조치 %d   선행 %d   이유 %d   힌트 %d"),r.Actions,r.Premature,r.Reasons,r.Hints.Num()),x+w-142,a+18.,13.5,r.Mistakes?b.Gold:b.Fog,234.);
-            b.End(Ito(r.Points())+TEXT(" / 10"),x+w-38,a+14,21.,r.Points()==0?b.Brick:b.Mint,92.);
+            b.End(Ito(r.Points())+TEXT(" / 10"),x+w-38,a+14,21.,paper.Failed(r)?b.Brick:b.Mint,92.);
             row++;
         }
         b.Line(x+24,y+h-97.,x+w-24,y+h-97.,b.Stem);
@@ -398,7 +399,7 @@
                 {TEXT("포드"),TEXT("Q   안전 도우미    질문을 입력하거나 예시를 고른 뒤 Enter로 전송합니다. 새 사고 힌트 한 건당 1점 감점, Esc로 닫기")},
                 {TEXT("진행"),TEXT("현장 도착 후 사고를 재연합니다. Tab   재연 건너뛰기    E 또는 Enter   점검 시작")},
                 {TEXT("판정"),TEXT("조치·선행조건·이유 오류는 각각 1점씩 감점합니다. 서로 독립인 조치는 순서와 관계없이 인정합니다.")},
-                {TEXT("평가"),TEXT("각 사례 10점, 총 50점입니다. ")+Ito(Test.PassLine())+TEXT("점 이상이고 중대위험 사례 중 0점이 없으면 통과합니다.")},
+                {TEXT("평가"),TEXT("5건 모두 각각 10점 만점에 6점 이상이면 이수합니다. 하나라도 미달하면 전체 재시험입니다.")},
                 {TEXT("출처"),TEXT("규칙 조문은 산업안전보건기준에 관한 규칙입니다. 조치별 원문 링크는 동봉된 현장 조치 근거집에서 확인할 수 있습니다.")}
             };
             for(int i=0;i<int(UE_ARRAY_COUNT(lines));i++){

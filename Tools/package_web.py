@@ -119,7 +119,7 @@ def verify_game(dst):
     book=json.loads((WEB/'academy/data/book.json').read_text('utf8'))
     training=json.loads((data/'Training.json').read_text('utf8'))
     shots=json.loads((data/'Shots.json').read_text('utf8'))['sequences']
-    assert book['pass']==training['pass']==40 and len(book['cases'])==24
+    assert book['pass']==training['pass']==6 and len(book['cases'])==24
     assert book['examSize']==training['examSize']==5
     assert training['library']==book['library']
     # UE uses S01 for its take names. The web catalogue uses s01 in URLs.

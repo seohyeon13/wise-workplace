@@ -4,8 +4,17 @@ import {still,dateText} from './api'
 import Proof from './Proof.vue'
 import Icon from './Icon.vue'
 const props=defineProps({exam:Object,session:Object})
-const emit=defineEmits(['home','open','draft'])
-const first=props.exam.cases.findIndex(c=>c.points<10)
+const emit=defineEmits(['home','open','draft','retry'])
+function low(c){
+  return !props.exam.practice&&(props.exam.legacy?c.sif&&c.points===0:c.points<props.exam.minimum)
+}
+const failed=props.exam.cases.filter(low)
+const first=props.exam.cases.findIndex(failed.length?low:c=>c.points<10)
+const retry=!props.exam.practice&&!props.exam.passed
+function nextExam(){
+  if(retry)emit('retry')
+  else emit('open',null)
+}
 const pick=ref(Math.max(0,first))
 const entry=computed(()=>props.exam.cases[pick.value])
 const mistakes=computed(()=>entry.value.actions.filter(x=>x.kind==='mistake'))
@@ -14,7 +23,7 @@ const feedback=computed(()=>{
   const c=entry.value
   const parts=[['wrong','행동 오류'],['missed','순서 오류'],['reasons','이유 오답'],['hints','포드 힌트']]
     .filter(([k])=>c[k]).map(([k,label])=>label+' '+c[k]+'회')
-  if(c.sif&&c.points===0)parts.unshift('중대 위험 현장 0점')
+  if(low(c))parts.unshift('과락 · '+c.points+'점')
   return parts.join(' · ')||'기록된 오류와 힌트 사용이 없습니다.'
 })
 const day=computed(()=>new Date(props.exam.updated).toLocaleDateString('ko-KR',{year:'numeric',month:'2-digit',day:'2-digit'}))
@@ -36,15 +45,17 @@ const day=computed(()=>new Date(props.exam.updated).toLocaleDateString('ko-KR',{
           <button v-for="(c,i) in exam.cases" :key="i" @click="pick=i" :aria-pressed="i===pick" aria-controls="case-preview">
             <span>{{c.name}}</span>
             <span>{{session.catalogue.plants[c.facility].title}}</span>
-            <span class="case-score" :class="{improve:c.points<10}">{{c.points}}</span>
+            <span class="case-score" :class="{improve:low(c)}">{{c.points}}<small v-if="low(c)">과락</small></span>
           </button>
         </div>
-        <p class="pass-line">{{exam.practice?'연습 점수는 종합 점검에 반영되지 않습니다.':'이수 기준은 '+exam.count*10+'점 중 '+(exam.minimum??session.catalogue.limit)+'점 이상, 중대 위험 현장별 1점 이상입니다.'}}</p>
-        <p class="risk-zero" v-if="!exam.practice&&exam.cases.some(c=>c.sif&&c.points===0)">중대 위험 현장에 0점이 있어 다시 점검해야 합니다.</p>
+        <p class="pass-line" v-if="exam.practice">연습 점수는 종합 점검에 반영되지 않습니다.</p>
+        <p class="pass-line" v-else-if="exam.legacy">이전 평가 기준 · 60점 중 40점 이상, 중대 위험 현장별 1점 이상</p>
+        <p class="pass-line" v-else>5건 모두 각각 {{exam.minimum}}점 이상이어야 이수합니다.</p>
+        <p class="risk-zero" v-if="retry">{{failed.length?failed.length+'건 과락 · ':''}}5건을 새로 배정받아 재시험을 진행하세요.</p>
         <nav class="result-nav">
           <button @click="emit('home','')"><Icon name="home" size="16"/> 시작 화면</button>
           <button @click="emit('home','history')"><Icon name="tag" size="15"/> 내 점검 기록</button>
-          <button @click="emit('open',null)">{{exam.practice?'종합 점검 시작':'새 시험 시작'}} <Icon name="arrow" size="16"/></button>
+          <button @click="nextExam">{{retry?'재시험 시작':exam.practice?'종합 점검 시작':'새 시험 시작'}} <Icon name="arrow" size="16"/></button>
         </nav>
       </section>
       <section class="result-side">
@@ -98,7 +109,7 @@ const day=computed(()=>new Date(props.exam.updated).toLocaleDateString('ko-KR',{
       </article>
     </section>
     <div class="result-footer wide-row"><p class="muted small">{{session.catalogue.note}}</p>
-      <button class="btn" @click="emit('open',null)">{{exam.practice?'종합 점검 시작':'새 시험 시작'}} <Icon name="arrow" size="17"/></button></div>
+      <button class="btn" @click="nextExam">{{retry?'재시험 시작':exam.practice?'종합 점검 시작':'새 시험 시작'}} <Icon name="arrow" size="17"/></button></div>
   </main>
 </template>
 <style>
@@ -116,6 +127,7 @@ const day=computed(()=>new Date(props.exam.updated).toLocaleDateString('ko-KR',{
 .case-tabs{margin:clamp(15px,2.65vh,24px) 0 0;border-left:1px solid #595d60;border-top:1px solid #595d60}
 .case-tabs>*{display:grid;grid-template-columns:minmax(0,44fr) minmax(0,42fr) minmax(0,14fr);width:100%;background:transparent;border:0;text-align:left;padding:0;font-size:clamp(14px,1.39vw,21px);line-height:1.35}
 .case-tabs span{display:flex;align-items:center;padding:7px clamp(8px,.95vw,14px);border-right:1px solid #595d60;border-bottom:1px solid #595d60;min-height:clamp(40px,min(7.3vh,4.6vw),71px)}
+.case-tabs .case-score{flex-direction:column}.case-score small{font-size:.72em}
 .case-tabs span:last-child{justify-content:center;padding-inline:2px}
 .case-tabs .case-label{background:#eff0ed;font:600 clamp(15px,1.56vw,24px)/1.4 var(--game-font)}
 .case-label span{min-height:clamp(37px,min(6.6vh,4.2vw),62px)}

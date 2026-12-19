@@ -385,7 +385,7 @@
                 Start(practice);
             }
             else if(ok)Back();
-            else if(number==9&&!Paper().Practice)Start();
+            else if(number==9&&!Paper().Practice)Start(0,false,Paper().Types);
             else if(k==EKeys::N&&Paper().Practice&&Paper().Phase==Stage::Results)Start();
             break;
         case Page::Review:
