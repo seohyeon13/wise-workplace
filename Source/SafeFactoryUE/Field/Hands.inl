@@ -176,7 +176,6 @@
             Go(Point(stand,Real(x,TEXT("yaw")),Str(x,TEXT("label"))));
         }
         LookAtObject(Aim);
-        Message(Str(x,TEXT("label"))+TEXT("    ·    표시를 더블클릭하세요."),false,1.74);
         return true;
     }
     void UseObject()
@@ -192,7 +191,6 @@
         LookAtObject(Aim);
         FreeLook=false;LastMove=Now-.54;
         SetPointer(true);
-        Message(TEXT("물체나 이름표를 더블클릭하세요."),false,1.76);
     }
     bool MouseContext()const
     {
@@ -224,31 +222,27 @@
         const JO x=Object(token);
         if(!VisibleObject(x))return;
         PinGoal=token;
-        if(!CanReach(x)){
-            Notify(Notice::Near,Str(x,TEXT("label"))+TEXT(" 가까이로 이동하세요"),TEXT("아직 손이 닿지 않습니다."));return;
-        }
+        if(!CanReach(x))return;
         const int bit=Num(x,TEXT("bit"));
         if(!Pick(x)){
             const int miss=Test.Missing(bit);
             if(miss){
                 const int score=Test.Current.Points();
                 Test.Fault(1,bit);
-                const bool lost=Test.Current.Points()<score;
-                const FString prior=Test.Active()==1&&miss==1?TEXT("전원 차단을 먼저 요청하세요"):TEXT("먼저 할 일  ·  ")+Missing(miss);
-                Notify(lost?Notice::Minus:Notice::Order,prior,
-                    lost?TEXT("순서를 건너뛰어 1점이 줄었습니다."):TEXT("선행 조치를 마친 뒤 다시 시도하세요."),lost);
+                if(Test.Current.Points()<score){
+                    const FString prior=Test.Active()==1&&miss==1?TEXT("전원 차단을 먼저 요청하세요"):TEXT("먼저 할 일  ·  ")+Missing(miss);
+                    ShowPenalty(prior);
+                }
                 PinGoal=-1;return;
             }
             const int need=Num(x,TEXT("depend"))&~Test.Current.Placed;
             if(need){
                 for(int j=0;j<Parts().Num();j++)if(need&Tile(j)){
-                    Notify(Notice::Order,TEXT("먼저 ")+Str(Object(j),TEXT("verb")),TEXT("다음 조치  ·  ")+Str(x,TEXT("verb")));PinGoal=j;break;
+                    PinGoal=j;break;
                 }
                 return;
             }
             if(Source(x)>=0&&!Held(Source(x))){
-                auto src=Object(Source(x));
-                Notify(Notice::Order,Str(src,TEXT("name"))+TEXT(" 먼저 집기"),TEXT("위치  ·  ")+Str(src,TEXT("where")));
                 PinGoal=Source(x);return;
             }
         }
@@ -289,7 +283,6 @@
             if(Drag>=0&&slot<0&&token>=0&&V2::DistSquared(DragOrigin,e.Pt)>64.){
                 const auto op=Object(token);
                 if(Source(op)>=0&&Str(Object(Source(op)),TEXT("item"))==Str(Object(Drag),TEXT("item")))RequestObject(token);
-                else Message(TEXT("이곳에 맞는 물건을 확인하세요."),true,1.85);
             }
             Drag=-1;return;
         }

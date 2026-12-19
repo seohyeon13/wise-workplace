@@ -60,7 +60,7 @@ struct FFieldShift : TSharedFromThis<FFieldShift>
     double Now=0.,Delta=0.,ToastEnd=0.,MotionStart=-20.,Settle=0.,Compass=0.,Yaw=0.;
     Point Target,Last;
     int Performing=0,LastMask=0;
-    bool AltPerform=false,Warning=false;
+    bool AltPerform=false,PenaltyVisible=false;
     JO Seen,Dialog;
     JO Where() const {return Test.Floor();}
     JO Job() const {return Area.Jobs.FindRef(Test.Active());}
@@ -109,32 +109,16 @@ struct FFieldShift : TSharedFromThis<FFieldShift>
         }
         return names;
     }
-    enum class Notice : uint8 { Info, Minus, Order, Near, Got, Radio, Route };
-    Notice NoticeType=Notice::Info;
-    FString NoticeDetail,NoticeItem;
+    // Only an actual point loss opens the E06 banner. A technical failure
+    // uses a separate warning style and never claims a deduction.
     double NoticeAt=0.;
-    void Notify(Notice kind,const FString& title,const FString& detail=FString(),bool red=false,double seconds=4.,const FString& item=FString())
+    void ShowPenalty(const FString& title)
     {
-        NoticeType=kind;
-        Toast=title;NoticeDetail=detail;NoticeItem=item;
-        NoticeAt=Now;ToastEnd=Now+seconds;Warning=red;
+        Toast=title;NoticeAt=Now;ToastEnd=Now+4.;PenaltyVisible=true;
     }
-    void Message(const FString& text,bool red=false,double seconds=4.)
+    void SystemWarning(const FString& text,double seconds=4.)
     {
-        Notify(Notice::Info,text,FString(),red,seconds);
-    }
-    void ShowBrief()
-    {
-        const auto item=Case();
-        if(!item)return;
-        const FString brief=Str(item,TEXT("brief"));
-        if(brief.IsEmpty())return;
-        if(Test.Active()==1&&brief==TEXT("정비 요청이 들어온 프레스 라인을 확인해 주세요.")){
-            Notify(Notice::Radio,TEXT("프레스 라인을 확인해 주세요"),TEXT("정비 요청이 들어왔습니다."));return;
-        }
-        const int stop=brief.Find(TEXT(". "));
-        if(stop>0&&stop+2<brief.Len())Notify(Notice::Radio,brief.Mid(stop+2),brief.Left(stop+1));
-        else Notify(Notice::Radio,brief,Str(Job(),TEXT("zone")));
+        Toast=text;ToastEnd=Now+seconds;PenaltyVisible=false;
     }
     void ErrorOut(const FString& e)
     {
@@ -245,12 +229,11 @@ struct FFieldShift : TSharedFromThis<FFieldShift>
     }
     void Goto(const FString& key)
     {
-        if(!Campus.Spots.Contains(key)){Message(TEXT("위치를 찾을 수 없습니다."),true);return;}
+        if(!Campus.Spots.Contains(key)){SystemWarning(TEXT("위치를 찾을 수 없습니다."));return;}
         Point at=Campus.Spot(key);
         if(Test.Phase==Stage::Off&&!FocusZone(WalkZone(at.At)))return;
         at.At-=Area.Origin;
         Go(at);
-        Notify(Notice::Route,at.Caption,FString(),false,2.2);
     }
     bool Open(bool port)
     {
@@ -319,10 +302,7 @@ struct FFieldShift : TSharedFromThis<FFieldShift>
         if(shortcut && !board && (Range(Here,step.At,725.,206.)||
                V::Dist2D(Here,Pos(dest))<738.)){
             Go(Point(dest));
-        }else{
-            Go(step);
-            Notify(Notice::Route,Str(dest,TEXT("text")),Str(dest,TEXT("hint")));
-        }
+        }else Go(step);
     }
     void GoFree(bool port)
     {
@@ -365,8 +345,7 @@ struct FFieldShift : TSharedFromThis<FFieldShift>
         }else Goto(TEXT("Gate"));
         if(!drill){
             if(!resume)UE_LOG(LogTemp,Display,TEXT("SF_NEW_ASSESSMENT gate=%s"),*Here.ToString());
-            if(resume)Message(TEXT("저장한 평가를 이어갑니다."));
-            else ToastEnd=0.;
+            ToastEnd=0.;
         }
     }
     void ApproachWorker(const JO& j)
@@ -395,14 +374,13 @@ struct FFieldShift : TSharedFromThis<FFieldShift>
             ||FMath::Abs(Here.Z-Real(bounds,TEXT("level"))-93)>63)return;
         Test.Enter();
         if(!Job()){ErrorOut(TEXT("작업 구역 자료 확인 필요   ")+Id(Test.Active()));return;}
-        ShowBrief();
         UE_LOG(LogTemp,Display,TEXT("SF_ZONE %s : %s %s %.0f %.0f %.0f"),*Code(),*Id(Test.Active()),*Str(bounds,TEXT("text")),Here.X,Here.Y,Here.Z);
         if(!Test.Practice)Reminder();
         RollFilm();
     }
     void Reminder()
     {
-        if(!Test.Healthy)Message(TEXT("진행 상태를 저장하지 못했습니다. 저장 폴더의 권한과 용량을 확인해 주세요."),true,9.);
+        if(!Test.Healthy)SystemWarning(TEXT("진행 상태를 저장하지 못했습니다. 저장 폴더의 권한과 용량을 확인해 주세요."),9.);
     }
     static V Face(const JO& j,const TCHAR* name,double h)
     {

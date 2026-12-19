@@ -116,7 +116,6 @@
             Test.Current.Heard|=1<<Partner;Test.Save();Reminder();
             WriteFlag(P,TEXT("IsPointing"),false);
             Performing=0;ConfirmOther=false;
-            Message(TEXT("두 작업을 멈췄습니다. 옆 작업자와도 직접 대화해 대피를 요청하세요."),false,4.);
             return;
         }
         if(Performing==STOP){
@@ -148,8 +147,6 @@
     {
         Show(Page::Game);
         if(Test.Phase==Stage::Results)Show(Page::Finish);
-        else if(Test.Phase==Stage::Entrance)
-            Notify(Notice::Route,TEXT("다음 점검   ·   ")+NameOf(Test.Current.Floor),Str(Arrival(),TEXT("text")));
     }
     bool DoorHere() const
     {
@@ -185,12 +182,11 @@
     }
     // C05-1. Resolve the same target for the key and for the prompt.
     // Object interaction stays with Hands and Pockets, including both taps.
-    enum class ActionKind : uint8 { None,Talk,Lead,Contact,Report,Door,Crew };
+    enum class ActionKind : uint8 { None,Talk,Lead,Contact,Report,Door };
     struct FieldAction {
         ActionKind Kind=ActionKind::None;
         V Anchor=V::ZeroVector;
         FString Title,Verb;
-        int Index=-1;
         bool CanPress=true;
     };
     FieldAction NearbyAction() const
@@ -224,23 +220,11 @@
             FString name=Campus.Doors.FindRef(Door);
             int sep=INDEX_NONE;
             if(name.FindChar(' ',sep)&&sep==2&&FChar::IsDigit(name[1]))name=name.Mid(3).TrimStartAndEnd();
-            return {K::Door,at,name,DoorAction(),-1,Hint<2};
-        }
-        double d=232.;
-        int picked=INDEX_NONE;
-        for(int i=0;i<Area.Crowd.Num();++i){
-            const auto& person=Area.Crowd[i];
-            if(person.Show(Test.Active())&&Range(Here,person.At,d,193.)){
-                picked=i;d=V::Dist2D(Here,person.At);
-            }
-        }
-        if(picked>=0){
-            const auto& a=Area.Crowd[picked];
-            return {K::Crew,a.At+V(0.,0.,141.),a.Key,TEXT("확인하기"),picked};
+            return {K::Door,at,name,DoorAction(),Hint<2};
         }
         return {};
     }
-    void Use(FKey key)
+    void Use()
     {
         using K=ActionKind;
         const auto target=NearbyAction();
@@ -250,15 +234,9 @@
         case K::Contact:Contact();return;
         case K::Report:Show(Page::Finish);return;
         case K::Door:
-            if(Hint==4){Notify(Notice::Near,TEXT("문에서 한 걸음 물러나 주세요."),TEXT("통로를 비운 뒤 닫을 수 있습니다."));return;}
             if(Hint<2)WriteNumber(HUD,TEXT("DoorPulse"),ReadNumber(HUD,TEXT("DoorPulse"))+1.);
             return;
-        case K::Crew:{
-            const auto& person=Area.Crowd[target.Index];
-            Notify(Notice::Radio,person.Key,Str(Area.Jobs.FindRef(person.Story),TEXT("zone")));
-            return;
-        }
-        default:Message(IsGoal?Task:TEXT("Esc로 현장 메뉴를 열고 수첩에서 점검이나 연습을 시작하세요."));break;
+        default:break;
         }
     }
     void Back()
@@ -315,7 +293,7 @@
         if(k==EKeys::M){Show(State==Page::Map?Page::Game:Page::Map);return;}
         switch(State){
         case Page::Game:
-            if(ok)Use(k);
+            if(ok)Use();
             else if(InField()&&Slots.IsValidIndex(i))SetTool(Slots[i].Token);
             break;
         case Page::Map:if(ok)Show(Page::Game);break;
