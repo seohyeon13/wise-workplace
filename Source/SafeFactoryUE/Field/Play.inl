@@ -3,7 +3,7 @@
 using namespace SF;
 struct FFieldShift : TSharedFromThis<FFieldShift>
 {
-    enum class Page:uint8 { Game, Notes, Sites, Explore, Drills, Cases, Map, Stop, Reason=9, Result, Sign, Call, Finish, Review, Proof, Travel, Help, Film, Briefing, Exit, Pod=22, Settings };
+    enum class Page:uint8 { Game, Notes, Sites, Explore, Drills, Cases, Map, Stop, Reason=9, Result, Sign, Call, Finish, Review, Proof, Travel, Help, Film, Briefing, Exit, Pod=22, Settings, Types, Manual };
     TWeakObjectPtr<UWorld> World;
     TStrongObjectPtr<UCanvas> Slate;
     int PressBits=-999;

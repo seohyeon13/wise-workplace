@@ -133,8 +133,8 @@
     }
     void Overlay(const Paint& b)
     {
-        if(Trip.Inside()){DrivePanel(b);return;}
         if(State==Page::Pod){PodLight(b);return;}
+        if(Trip.Inside()){DrivePanel(b);return;}
         if(State==Page::Film||State==Page::Briefing){
             // Only isolated offline takes replace the HUD with timed captions.
             if(!Quiet||Script.IsEmpty()||!Arg(TEXT("FieldLineQA")))RenderMovie(b);

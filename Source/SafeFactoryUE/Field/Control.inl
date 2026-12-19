@@ -305,8 +305,8 @@
     void Press(FKey k)
     {
         if(ShowingCorrectReason())return;
-        if(Trip.Inside()){DrivePress(k);return;}
         if(State==Page::Pod){if(k==EKeys::Escape)Show(Page::Game);return;}
+        if(Trip.Inside()){DrivePress(k);return;}
         if(State==Page::Call){SupportKey(k);return;}
         if(State==Page::Film||State==Page::Briefing){ReelControl(k);return;}
         const int number=Digit(k);
@@ -371,6 +371,7 @@
             break;
         case Page::Reason:Step(i);break;
         case Page::Result:if(ok)Next();break;
+        case Page::Types:case Page::Manual:break;
         case Page::Call:case Page::Pod:break;
         case Page::Travel:
             if(k==EKeys::E){

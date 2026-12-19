@@ -31,6 +31,7 @@
     void LoseInput()
     {
         if(Trip.Inside())Trip.Halt();
+        // Discard pending input even when no pawn is available.
         ClearMovement();Keys.Reset();
     }
     void ClearMovement()
