@@ -200,15 +200,15 @@ item('F05','자유 탐방','세이프팩토리 본단지 입구에서 바로 시
 item('F06','작업 위치 찾기','본단지 32곳과 해진조선 18곳을 찾습니다.',
  '왼쪽에서 구역을, 오른쪽에서 공정과 거리를 확인합니다. 선택 행 아래에 작업 설명과 관찰·길 안내 버튼을 둡니다.',
  '자유 탐방 중 T 다음에 J를 누릅니다. 방향키나 숫자로 구역과 공정을 고르고 E로 관찰하거나 G로 길 안내를 시작합니다.',
- 'FL-12를 선택한 목록에서 E로 시료 계량을 관찰해 보세요.','Observe.inl Works.inl','시료 계량 선택|u:SampleList;본단지 목록|u:Directory;해진조선 목록|u:YardList')
+ 'FL-12를 선택한 목록에서 E로 시료 계량을 관찰해 보세요.','Tools/UIUX/Stage.vue Works.inl','시료 계량 선택|u:SampleList;본단지 목록|u:Directory;해진조선 목록|u:YardList')
 item('F07','공정 관찰','작업을 자동 시점 또는 고정 시점으로 관찰합니다.',
  '작업자와 설비를 크게 보여 주고 하단에 공정명, 현재 동작과 시점 번호를 놓습니다.',
  '자동 시점은 작업을 따라갑니다. 가능한 번호 키로 고정하고 Space로 자동 시점에 돌아갑니다. H는 안내, T는 관찰을 전환합니다.',
- '4로 배출구, 5로 절단면을 보고 Space로 자동 시점에 돌아가세요.','Observe.inl Works.inl','시료 계량|u:Sample;배출구|u:Outlet;절단면|u:Cut;안내 숨김|u:CutClean;자동 시점|u:Auto;해진조선|u:YardObserve')
+ '4로 배출구, 5로 절단면을 보고 Space로 자동 시점에 돌아가세요.','Tools/UIUX/Stage.vue Works.inl','시료 계량|u:Sample;배출구|u:Outlet;절단면|u:Cut;안내 숨김|u:CutClean;자동 시점|u:Auto;해진조선|u:YardObserve')
 item('F08','공정까지 길 안내','관찰하던 공정을 도보 목적지로 정합니다.',
  '왼쪽 상단에 선택한 공정과 목적지까지의 안내를, 오른쪽 하단에 미니맵과 남은 거리를 표시합니다.',
  '공정을 보는 중 G를 누르면 플레이어 시점으로 돌아가 길을 안내합니다. M으로 전체 경로를 확인하고 Backspace로 안내를 끝냅니다.',
- 'M으로 이동 경로를 확인하거나 Backspace로 안내를 종료해 보세요.','Observe.inl Navigation.inl Loop.inl','안내 중|u:Guide;전체 경로|u:GuideMap;안내 종료|u:Unpin')
+ 'M으로 이동 경로를 확인하거나 Backspace로 안내를 종료해 보세요.','Tools/UIUX/Stage.vue Navigation.inl Loop.inl','안내 중|u:Guide;전체 경로|u:GuideMap;안내 종료|u:Unpin')
 // G–I. Field records, offline Vue result fixtures, reports and Windows-only UI.
 item('G01','현장 연습 완료','한 사례의 점수와 감점 내역을 확인합니다.',
  '한 번만 표시되는 연습 점수 아래에 조치·순서·이유 오류와 힌트 사용 횟수를 나란히 보여 줍니다.',
