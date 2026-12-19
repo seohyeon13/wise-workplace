@@ -1,0 +1,62 @@
+/* Login, sign-up, manager page and trainee course panel. */
+.role-card,.role-page{--role-accent:#ffd257;--role-ok:#8fe3b8;--role-muted:#c9d2d4;font-family:var(--ui,"Malgun Gothic",sans-serif);letter-spacing:-.02em;word-break:keep-all}
+.role-card button,.role-page button{font:inherit;cursor:pointer}
+.role-card button:focus-visible,.role-page button:focus-visible,.role-card input:focus-visible{outline:2px solid #d9e87a;outline-offset:2px}
+
+.auth-screen .title-content{max-width:52vw}
+.auth-lead{font-size:clamp(15px,1.3vw,20px);line-height:1.6;color:#dfe6e2;margin:0}
+.auth-card{position:absolute;top:50%;right:6vw;transform:translateY(-50%);width:min(420px,88vw);box-sizing:border-box;max-height:92vh;overflow-y:auto;
+  display:grid;gap:12px;padding:28px;border-radius:18px;background:#0e1a16e6;border:1px solid #ffffff22;backdrop-filter:blur(14px);box-shadow:0 20px 60px #0008;color:#fff}
+.auth-card h2{margin:0 0 4px;font-size:26px}
+.auth-card label{display:grid;gap:6px;font-size:14px;color:var(--role-muted)}
+.auth-card input{font:inherit;font-size:16px;color:#fff;background:#ffffff12;border:1px solid #ffffff38;border-radius:9px;padding:10px 12px}
+.auth-card input::placeholder{color:#ffffff66}
+.auth-switch{margin:4px 0 0;font-size:14px;color:var(--role-muted)}
+.auth-switch button{background:none;border:0;color:var(--role-accent);text-decoration:underline;padding:0}
+@media(max-width:800px){.auth-screen .title-content{display:none}.auth-card{right:50%;transform:translate(50%,-50%)}}
+
+.role-tabs{display:flex;gap:6px;padding:4px;border-radius:11px;background:#ffffff10}
+.role-tabs button{flex:1;padding:9px 12px;border:0;border-radius:8px;background:none;color:var(--role-muted);font-weight:700}
+.role-tabs button[aria-selected=true]{background:var(--role-accent);color:#111619}
+.role-tabs button:disabled{opacity:.4;cursor:not-allowed}
+.role-tabs.wide{max-width:640px}
+.role-primary{border:0;border-radius:10px;padding:12px 20px;background:var(--role-accent);color:#111619;font-weight:800}
+.role-primary:disabled{opacity:.45;cursor:not-allowed}
+.role-error{color:#ff9f8f;margin:0;font-size:14px}
+.role-ok{color:var(--role-ok);margin:0;font-size:14px}
+.role-note{color:var(--role-muted);margin:0;font-size:14px;line-height:1.6}
+.role-callout{margin:0;padding:12px 14px;border-radius:10px;background:#ffd25722;border:1px solid #ffd25766;color:#fff;line-height:1.6}
+
+.role-page{position:fixed;inset:0;overflow-y:auto;box-sizing:border-box;padding:4vh 6vw 6vh;display:grid;align-content:start;gap:18px;
+  background:linear-gradient(#0b1215e6,#0b1215f7),url('/assembly-hall.jpg') center/cover;color:#fff}
+.role-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.role-kicker{color:var(--role-ok);font-weight:800}
+.role-head h1{margin:4px 0 0;font-size:clamp(26px,3vw,40px)}
+.role-head-actions{display:flex;gap:8px}
+.role-head-actions button{border:1px solid #ffffff40;background:none;color:#fff;border-radius:50px;padding:7px 15px}
+.role-head-actions button:hover{background:#ffffff18}
+.role-section{display:grid;gap:14px;max-width:1100px}
+.type-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.type-card{position:relative;text-align:left;padding:16px 16px 12px;border-radius:14px;border:2px solid #ffffff26;background:#ffffff0d;color:#fff}
+.type-card:hover{border-color:#ffffff60}
+.type-card[aria-pressed=true]{border-color:var(--role-accent);background:#ffd25718}
+.type-card b{font-size:20px}
+.type-card ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:5px;font-size:14px}
+.type-card small{display:block;color:var(--role-muted);font-size:12px}
+.type-check{position:absolute;top:14px;right:14px;width:24px;height:24px;border-radius:6px;border:2px solid #ffffff60;display:grid;place-items:center;font-weight:900;color:#111619}
+.type-card[aria-pressed=true] .type-check{background:var(--role-accent);border-color:var(--role-accent)}
+.role-save{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 16px;border-radius:12px;background:#ffffff0d}
+.role-save p:first-child{flex:1;margin:0;min-width:220px}
+.role-table{width:100%;border-collapse:collapse;font-size:15px}
+.role-table th,.role-table td{text-align:left;padding:10px 8px;border-bottom:1px solid #ffffff25}
+.role-table th{color:var(--role-muted);font-weight:600;font-size:13px}
+.role-table td.fail{color:#ff9f8f}
+.invite{display:flex;gap:12px;align-items:center}
+.invite code{font-size:32px;letter-spacing:.15em;padding:10px 18px;border-radius:10px;background:#ffffff14;user-select:all}
+
+/* Trainee course panel inside the title screen. */
+.course-types{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 .8em}
+.course-types span{font-size:.75em;padding:.2em .7em;border-radius:50px;background:#ffffff1c;color:#fff}
+.title-user{position:absolute;top:18px;left:7vw;font-size:14px;color:#dfe6e2;z-index:2}
+.title-user b{color:#fff}
+.course-panel .route-list li:last-child{margin-top:0}

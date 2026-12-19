@@ -5,6 +5,8 @@ import Proof from './Proof.vue'
 import Icon from './Icon.vue'
 const props=defineProps({exam:Object,session:Object})
 const emit=defineEmits(['home','open','draft'])
+const trainee=props.session?.user?.role==='trainee'
+const nextLabel=props.exam.practice?(trainee?'교육 이어하기':'종합 점검 시작'):'새 시험 시작'
 const first=props.exam.cases.findIndex(c=>c.points<10)
 const pick=ref(Math.max(0,first))
 const entry=computed(()=>props.exam.cases[pick.value])
@@ -39,12 +41,12 @@ const day=computed(()=>new Date(props.exam.updated).toLocaleDateString('ko-KR',{
             <span class="case-score" :class="{improve:c.points<10}">{{c.points}}</span>
           </button>
         </div>
-        <p class="pass-line">{{exam.practice?'연습 점수는 종합 점검에 반영되지 않습니다.':'이수 기준은 '+exam.count*10+'점 중 '+(exam.minimum??session.catalogue.limit)+'점 이상, 중대 위험 현장별 1점 이상입니다.'}}</p>
+        <p class="pass-line">{{exam.practice?(trainee?'교육 과정의 현장이면 이 점수가 교육 결과에 합산됩니다.':'연습 점수는 종합 점검에 반영되지 않습니다.'):'이수 기준은 '+exam.count*10+'점 중 '+(exam.minimum??session.catalogue.limit)+'점 이상, 중대 위험 현장별 1점 이상입니다.'}}</p>
         <p class="risk-zero" v-if="!exam.practice&&exam.cases.some(c=>c.sif&&c.points===0)">중대 위험 현장에 0점이 있어 다시 점검해야 합니다.</p>
         <nav class="result-nav">
           <button @click="emit('home','')"><Icon name="home" size="16"/> 시작 화면</button>
           <button @click="emit('home','history')"><Icon name="tag" size="15"/> 내 점검 기록</button>
-          <button @click="emit('open',null)">{{exam.practice?'종합 점검 시작':'새 시험 시작'}} <Icon name="arrow" size="16"/></button>
+          <button @click="emit('open',null)">{{nextLabel}} <Icon name="arrow" size="16"/></button>
         </nav>
       </section>
       <section class="result-side">
@@ -61,7 +63,7 @@ const day=computed(()=>new Date(props.exam.updated).toLocaleDateString('ko-KR',{
           <div>
             <button @click="emit('open',entry.number)">다시 연습</button>
             <button v-if="!exam.practice" class="primary" @click="emit('draft')">{{exam.reportId?'보고서 열기':'보고서 작성'}}</button>
-            <button v-else class="primary" @click="emit('open',null)">종합 점검 시작</button>
+            <button v-else class="primary" @click="emit('open',null)">{{nextLabel}}</button>
           </div>
         </div>
       </section>
@@ -98,7 +100,7 @@ const day=computed(()=>new Date(props.exam.updated).toLocaleDateString('ko-KR',{
       </article>
     </section>
     <div class="result-footer wide-row"><p class="muted small">{{session.catalogue.note}}</p>
-      <button class="btn" @click="emit('open',null)">{{exam.practice?'종합 점검 시작':'새 시험 시작'}} <Icon name="arrow" size="17"/></button></div>
+      <button class="btn" @click="emit('open',null)">{{nextLabel}} <Icon name="arrow" size="17"/></button></div>
   </main>
 </template>
 <style>

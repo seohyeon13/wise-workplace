@@ -114,7 +114,7 @@ class Controls(SimpleTestCase):
                         request['quality']=selected
                     game.active=None
                     game.launch(None,request)
-                    start.assert_called_once_with(game,None,'exam',0,selected or 'clear')
+                    start.assert_called_once_with(game,None,'exam',0,selected or 'clear',None)
                     start.reset_mock()
 
     def test_invalid_quality_cannot_launch_or_modify_a_checkpoint(self):
@@ -270,6 +270,13 @@ class GameApi(TestCase):
         client=Client(enforce_csrf_checks=True)
         self.assertEqual(client.get('/api/history').status_code,401)
         session=client.get('/api/session').json()
+        self.assertIsNone(session['user'])
+        self.assertNotIn('entries',session)
+        signup={'role':'manager','username':'safety01','password':'password123','name':'관리자','company':'테스트'}
+        cred={'HTTP_X_CSRFTOKEN':session['csrf']}
+        self.assertEqual(client.post('/api/auth/signup',signup,content_type='application/json',**cred).status_code,200)
+        session=client.get('/api/session').json()
+        self.assertEqual(session['user']['role'],'manager')
         self.assertEqual(len(session['catalogue']['cases']),24)
         self.assertFalse(session['ai'])
         self.assertFalse(session['native']['enabled'])
@@ -289,7 +296,8 @@ class GameApi(TestCase):
         e=native.finish(owner,payload(*[sample(n)for n in book.BOOK['cycles'][0][:6]]))
         r=report_agent.draft(owner,e['assessment'])
         c=Client()
-        c.get('/api/session')
+        c.post('/api/auth/signup',{'role':'manager','username':'other01','password':'password123','name':'타인','company':'다른 회사'},
+               content_type='application/json')
         for p in ('/api/exam/'+e['assessment'],'/api/report/'+r['id']):
             self.assertEqual(c.get(p).status_code,404)
         self.assertEqual(c.post('/api/report/'+r['id']+'/publish',{'version':0},content_type='application/json').status_code,404)

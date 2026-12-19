@@ -1,15 +1,21 @@
 <script setup>
-import {ref,onMounted,onBeforeUnmount,defineAsyncComponent} from 'vue'
+import {ref,computed,onMounted,onBeforeUnmount,defineAsyncComponent} from 'vue'
 import TitleScreen from './TitleScreen.vue'
+import AuthScreen from './AuthScreen.vue'
 import Icon from './Icon.vue'
 import './live.css'
 import {api,readPref,readQuality,setPref,fullscreen,syncEscape} from './api'
 const LiveGame=defineAsyncComponent(()=>import('./LiveGame.vue'))
 const Result=defineAsyncComponent(()=>import('./Result.vue'))
 const Report=defineAsyncComponent(()=>import('./Report.vue'))
+const ManagerPage=defineAsyncComponent(()=>import('./ManagerPage.vue'))
 const session=ref(null),game=ref(null),exam=ref(null),report=ref(null),panel=ref(''),pending=ref(''),error=ref('')
 const sound=ref(readPref('sound',true))
 const quality=ref(readQuality())
+const manage=ref(false)
+const role=computed(()=>session.value?.user?.role||'')
+// A new manager chooses the company's accident types before anything else.
+const firstSetup=computed(()=>role.value==='manager'&&(session.value.user.company?.types||[]).length<2)
 function chooseQuality(value){
   quality.value=value
   setPref('quality',value)
@@ -25,14 +31,16 @@ async function secure(line,task){
   }finally{pending.value=''}
 }
 async function refresh(){
-  if(session.value)Object.assign(session.value,await api('history'))
+  if(!session.value?.user)return
+  Object.assign(session.value,await api('history'))
+  if(role.value==='trainee')session.value.training=await api('course')
 }
 function setPage(path,replace=false){
   if(location.hash==='#/'+path)return
   window.history[replace?'replaceState':'pushState']({},'','#/'+path)
 }
 function home(place='',replace=true){
-  game.value=null;exam.value=null;report.value=null
+  game.value=null;exam.value=null;report.value=null;manage.value=false
   panel.value=place
   setPage(place,replace)
   refresh().catch(e=>error.value=e.message)
@@ -50,8 +58,19 @@ function launch(mode,n){
     play(await api('native',{mode,case:n,quality:quality.value}))
   })
 }
+// A trainee plays the next case of the course their manager's types define.
+function course(){
+  secure(starting,async()=>{
+    let current=session.value.training?.current
+    if(!current){
+      session.value.training=await api('course/start',{})
+      current=session.value.training.current
+    }
+    play(await api('native',{mode:'course',course:current.id,quality:quality.value}))
+  })
+}
 function open(practice=null,field=false){
-  if(practice==null)return launch('exam')
+  if(practice==null)return role.value==='trainee'?course():launch('exam')
   launch(field?'field':'film',practice)
 }
 async function resume(id,replace=false){
@@ -77,9 +96,32 @@ function getReport(id,replace=false){
   secure('보고서를 불러옵니다',async()=>{goReport(await api('report/'+id),replace)})
 }
 function toggle(){sound.value=!sound.value;setPref('sound',sound.value)}
+function goManage(){manage.value=true;setPage('manage')}
+async function signedIn(){
+  session.value=await api('session')
+  window.history.replaceState({},'','#/')
+  await route()
+}
+function logout(){
+  secure('로그아웃합니다',async()=>{
+    if(game.value)await api('native',{mode:'end',id:game.value.id}).catch(()=>{})
+    await api('auth/logout',{})
+    game.value=exam.value=report.value=null;manage.value=false;panel.value=''
+    window.history.replaceState({},'','#/')
+    session.value=await api('session')
+  })
+}
+async function typesChanged(){
+  // Stay on the manager page after the first save so the result is visible.
+  if(firstSetup.value){manage.value=true;setPage('manage',true)}
+  const fresh=await api('session').catch(()=>null)
+  if(fresh)session.value=fresh
+}
 async function route(){
   const [view,id]=location.hash.slice(1).split('/').filter(Boolean)
-  if(!session.value)return
+  if(!session.value?.user)return
+  manage.value=view==='manage'&&role.value==='manager'
+  if(manage.value)return
   if(view==='play'){
     await refresh()
     const s=session.value.native
@@ -129,14 +171,19 @@ onBeforeUnmount(()=>{
 })
 </script>
 <template>
-  <LiveGame v-if="game" :key="game.id" :game="game" :sound="sound" :ai="session.ai"
+  <div v-if="!session&&!error" class="busy-cover" role="status"><span><i/>연결 중</span></div>
+  <AuthScreen v-else-if="session&&!session.user" @done="signedIn"/>
+  <ManagerPage v-else-if="session&&(manage||firstSetup)&&!game" :session="session" :first="firstSetup"
+       @home="home()" @changed="typesChanged" @logout="logout"/>
+  <LiveGame v-else-if="game" :key="game.id" :game="game" :sound="sound" :ai="session.ai"
         @sound="toggle" @result="resume($event,true)" @leave="home()"/>
   <Report v-else-if="report" :key="report.id" :record="report" :ai="session.ai"
        @change="report=$event" @leave="resume(report.draft.assessmentId)" @home="home('history')"/>
   <Result v-else-if="exam" :key="exam.id" :exam="exam" :session="session"
        @open="open" @draft="draft" @home="home" @report="getReport"/>
   <TitleScreen v-else :session="session" :sound="sound" :quality="quality" @quality="chooseQuality" :initial="panel" :key="panel"
-       @refresh="refresh" @open="open" @native="launch" @sound="toggle" @resume="resume" @report="getReport"/>
+       @refresh="refresh" @open="open" @native="launch" @sound="toggle" @resume="resume" @report="getReport"
+       @course="course" @manage="goManage" @logout="logout"/>
   <aside v-if="pending===starting" class="ue-load commuting session-start" role="status">
     <div class="ue-journey">
       <h2>{{starting}}</h2>

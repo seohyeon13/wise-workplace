@@ -3,9 +3,20 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { dateText, code, DEFAULT_QUALITY } from './api'
 import Icon from './Icon.vue'
 import './titleScreen.css'
+import './roles.css'
 
 const props=defineProps({session:Object,sound:Boolean,initial:String,quality:{type:String,default:DEFAULT_QUALITY}})
-const emit=defineEmits(['sound','quality','open','resume','native','refresh','report'])
+const emit=defineEmits(['sound','quality','open','resume','native','refresh','report','course','manage','logout'])
+const user=computed(()=>props.session?.user||null)
+const trainee=computed(()=>user.value?.role==='trainee')
+const roleName=computed(()=>trainee.value?'교육생':'안전 관리자')
+const training=computed(()=>props.session?.training||{})
+const course=computed(()=>training.value.current||null)
+const lastCourse=computed(()=>training.value.history?.[0]||null)
+const typeNames=computed(()=>{
+  const names=Object.fromEntries((props.session?.types||[]).map(t=>[t.id,t.name]))
+  return (course.value?.types||training.value.types||[]).map(id=>names[id]||id)
+})
 const page=ref(props.initial==='history'?'history':['settings','practice','admin','quality'].includes(props.initial)?'settings':'main')
 const panel=ref(['admin','practice','start','quality'].includes(props.initial)?props.initial:'')
 const presets=[
@@ -15,10 +26,14 @@ const presets=[
 ]
 const qualityName=computed(()=>presets.find(p=>p.id===props.quality)?.label)
 const open=ref(''), filter=ref('all'),query=ref(''),recordFilter=ref('recent'),video=ref(null)
-const rows=computed(()=>props.session?.catalogue.cases||[])
+const rows=computed(()=>{
+  const all=props.session?.catalogue.cases||[]
+  // Trainees practise only the accident types their manager chose.
+  return trainee.value?all.filter(r=>(training.value.types||[]).includes(r.typeId)):all
+})
 const kinds=computed(()=>[...new Set(rows.value.map(r=>r.category))])
 const plants=computed(()=>props.session?.catalogue.plants||[])
-const groups=computed(()=>plants.value.map((p,i)=>({...p,rows:rows.value.filter(r=>r.facility===i)})))
+const groups=computed(()=>plants.value.map((p,i)=>({...p,rows:rows.value.filter(r=>r.facility===i)})).filter(g=>g.rows.length))
 const site=ref('all'),list=ref(null)
 function normal(s){return String(s).normalize('NFKC').toLowerCase().replace(/[\s·+.-]/g,'')}
 const filtered=computed(()=>{
@@ -107,6 +122,7 @@ function restart(e){const v=e.currentTarget; v.style.opacity=0; v.currentTime=0;
 
 <template>
   <main class="factory-title">
+    <p v-if="user" class="title-user"><b>{{user.name}}</b> · {{user.company?.name}} · {{roleName}}</p>
     <div class="assembly-scene" aria-hidden="true">
       <video class="assembly-video" ref="video" muted playsinline preload="none" disablePictureInPicture
           @ended="restart" @error="$event.currentTarget.style.display='none'"/>
@@ -115,9 +131,11 @@ function restart(e){const v=e.currentTarget; v.style.opacity=0; v.currentTime=0;
       <template v-if="page==='main'">
         <h1>슬기로운<br>현장생활</h1>
         <nav aria-label="시작 메뉴">
-          <button aria-label="점검 시작하기" @click="start" :disabled="!session">점검 시작하기</button>
+          <button v-if="!trainee" aria-label="관리자 페이지" @click="emit('manage')">관리자 페이지</button>
+          <button :aria-label="trainee?'교육 시작하기':'점검 시작하기'" @click="start" :disabled="!session">{{trainee?'교육 시작하기':'점검 시작하기'}}</button>
           <button aria-label="내 점검 기록" @click="history" :disabled="!session">내 점검 기록</button>
           <button aria-label="설정" @click="page='settings';panel=''" :disabled="!session">설정</button>
+          <button aria-label="로그아웃" @click="emit('logout')">로그아웃</button>
         </nav>
         <p class="title-fullscreen-hint">Alt + Enter로 전체화면 / 창 모드 전환</p>
       </template>
@@ -127,11 +145,19 @@ function restart(e){const v=e.currentTarget; v.style.opacity=0; v.currentTime=0;
           <button @click="emit('sound')" :aria-pressed="sound">현장 소리 · {{sound?'켜짐':'꺼짐'}}</button>
           <button :class="{on:panel==='quality'}" :aria-expanded="panel==='quality'" @click="toggle('quality')">화질 · {{qualityName}}</button>
           <button :class="{on:panel==='practice'}" :aria-expanded="panel==='practice'" @click="toggle('practice')">사업장별 연습</button>
-          <button :class="{on:panel==='admin'}" :aria-expanded="panel==='admin'" @click="toggle('admin')">관리자 화면</button>
+          <button v-if="!trainee" :class="{on:panel==='admin'}" :aria-expanded="panel==='admin'" @click="toggle('admin')">관리자 화면</button>
         </div>
         <div v-else class="record-box">
+          <div v-if="trainee&&training.history?.length" class="record-list course-records">
+            <div v-for="c in training.history" :key="c.id" class="record-line">
+              <button disabled>
+                <span><b>교육 과정 · {{c.cases.map(x=>x.category).filter((v,i,a)=>a.indexOf(v)===i).join(', ')}}</b><small>{{dateText(c.finished)}}</small></span>
+                <span>{{c.total}} / {{c.maximum}}점 · {{c.passed?'이수':'재교육'}}</span>
+              </button>
+            </div>
+          </div>
           <div class="record-filters">
-            <button v-for="[v,k] in [['recent','전체'],['exam','종합 점검'],['practice','연습']]" :key="v" :aria-pressed="recordFilter===v" @click="recordFilter=v">{{k}}</button>
+            <button v-for="[v,k] in (trainee?[['recent','현장별 기록']]:[['recent','전체'],['exam','종합 점검'],['practice','연습']])" :key="v" :aria-pressed="recordFilter===v" @click="recordFilter=v">{{k}}</button>
           </div>
           <div class="record-list">
             <div v-for="r in records" :key="r.id" class="record-line">
@@ -165,7 +191,7 @@ function restart(e){const v=e.currentTarget; v.style.opacity=0; v.currentTime=0;
       <template v-else-if="panel==='practice'">
         <span class="title-panel-tag">PRACTICE</span>
         <h2>사업장별 연습</h2>
-        <p class="title-panel-lead">본단지 5개 공장과 해진조선에서 한 가지 작업을 연습합니다.</p>
+        <p class="title-panel-lead">{{trainee?'우리 회사 교육 유형의 작업을 하나씩 연습합니다. 연습 점수는 교육 결과에 반영되지 않습니다.':'본단지 5개 공장과 해진조선에서 한 가지 작업을 연습합니다.'}}</p>
         <div class="title-panel-list" ref="list">
           <section v-for="t in groups" :key="t.code" class="practice-type" :class="{open:open===t.code}">
             <button class="practice-head" :aria-expanded="open===t.code" @click="choose(t,$event)">
@@ -181,7 +207,7 @@ function restart(e){const v=e.currentTarget; v.style.opacity=0; v.currentTime=0;
             </div>
           </section>
         </div>
-        <button class="title-panel-exam" @click="start"><span>전체 점검 · 사업장별 1건</span><span>시험 안내 →</span></button>
+        <button class="title-panel-exam" @click="start"><span>{{trainee?'교육 과정 · 현장 5곳':'전체 점검 · 사업장별 1건'}}</span><span>{{trainee?'교육 안내 →':'시험 안내 →'}}</span></button>
       </template>
       <template v-else-if="panel==='admin'">
         <span class="title-panel-tag">ADMIN</span>
@@ -210,6 +236,33 @@ function restart(e){const v=e.currentTarget; v.style.opacity=0; v.currentTime=0;
           <p v-if="!filtered.length" class="title-panel-lead">조건에 맞는 작업이 없습니다.</p>
         </div>
       </template>
+      <div v-else-if="session&&trainee" class="route-panel course-panel">
+        <p class="route-kicker">{{user.company?.name}} 안전교육</p>
+        <h2>{{course?'현장 5곳을 차례로 점검합니다':'선택된 유형에서 현장 5곳을 뽑습니다'}}</h2>
+        <div class="course-types" aria-label="교육 유형"><span v-for="n in typeNames" :key="n">{{n}}</span></div>
+        <template v-if="!training.ready&&!course">
+          <p class="route-rule">관리자가 아직 교육 유형을 정하지 않았습니다. 관리자에게 문의해 주세요.</p>
+        </template>
+        <template v-else>
+          <ol v-if="course" class="route-list">
+            <li v-for="(c,i) in course.cases" :key="i" :class="{done:c.done}" :aria-current="i===course.next?'step':undefined">
+              <span class="route-dot" aria-hidden="true"><Icon v-if="c.done" name="check" size="72%"/></span>
+              <strong>{{i+1}}</strong>
+              <div>{{c.name}}<small v-if="i===course.next">{{c.category}} · {{c.area}}</small></div>
+              <b v-if="c.done">{{c.points}}점</b>
+            </li>
+          </ol>
+          <p class="route-rule" aria-live="polite">
+            50점 중 {{course?.minimum??34}}점 이상이면 이수합니다. 중대 위험 현장에서 0점이면 다시 교육받습니다.
+            <template v-if="!course&&lastCourse"><br>지난 교육: {{lastCourse.total}} / {{lastCourse.maximum}}점 · {{lastCourse.passed?'이수':'재교육 필요'}}</template>
+          </p>
+          <button class="title-panel-exam" @click="emit('course')">
+            <b>{{running?'실행 중인 현장으로':course?(course.completed?'다음 현장 시작':'첫 현장 시작'):'새 교육 시작'}}</b>
+            <span>{{running?'돌아가기':course?course.completed+' / '+course.count+' 완료':'현장 5곳'}}</span>
+            <Icon name="arrow" size="1.5em"/>
+          </button>
+        </template>
+      </div>
       <div v-else-if="session" class="route-panel">
         <p class="route-kicker">현장 안전점검</p>
         <h2>여섯 곳을 차례로 점검합니다</h2>
