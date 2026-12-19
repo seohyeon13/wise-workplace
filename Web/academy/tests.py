@@ -61,18 +61,25 @@ class Training(TestCase):
         self.assertEqual((a.inventory,a.placed,a.mask),([],[5,7],STOP|2))
         self.assertEqual(solve(self.p,s)['total'],10)
 
-    def test_five_mainland_stops(self):
-        from .book import EXAM_SIZE
-        for _ in range(4):
-            paper=owned(self.p,begin(self.p)['id'])
-            self.assertEqual(len(paper.schedule),EXAM_SIZE)
-            self.assertEqual([CASES[j]['facility'] for j in paper.schedule],list(range(5)))
-            self.assertEqual(len({CASES[j]['typeId'] for j in paper.schedule}),EXAM_SIZE)
+    def test_every_admin_selection(self):
+        from itertools import combinations
+        from .book import TYPE_LABELS,draw,valid_draw
+        for n in range(1,7):
+            for kinds in combinations(TYPE_LABELS,n):
+                papers=set()
+                for _ in range(50):
+                    ids=draw(list(kinds))
+                    self.assertTrue(valid_draw(ids,list(kinds)))
+                    self.assertEqual(len(ids),5)
+                    self.assertEqual(len(set(ids)),4 if n==1 else 5)
+                    self.assertEqual(len({CASES[i]['typeId'] for i in ids}),min(5,n))
+                    self.assertTrue(all(CASES[i]['typeId'] in kinds for i in ids))
+                    self.assertTrue(all(x!=y for x,y in zip(ids,ids[1:])))
+                    papers.add(tuple(ids))
+                self.assertGreater(len(papers),1)
 
     def test_repeated_case_has_its_own_grade_and_review(self):
-        from unittest.mock import patch
-        with patch('academy.engine.draw',return_value=[9,12,21,22,9]):
-            s=solve(self.p,begin(self.p,types=['elec']))
+        s=solve(self.p,begin(self.p,types=['elec']))
         self.assertEqual(len(s['cases']),5)
         self.assertTrue(all(c['typeId']=='elec' for c in s['cases']))
         a=owned(self.p,s['id']).attempts.get(ordinal=4)

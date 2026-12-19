@@ -136,7 +136,10 @@
         Number=Test.Active();LastMask=Test.Current.Mask;
         if(bit==STOP)Test.Current.Trace(TEXT("talk"),Partner,STOP);
         if(!Test.Confirm(bit,AltPerform))return;
-        if(bit==512){LastMask|=512;ResetHands();}
+        if(bit==512){
+            LastMask|=512;ResetHands();
+            if(Test.Phase==Stage::Entrance&&!FocusAssignment())return;
+        }
         Reminder();
         Show(Page::Result);
         if(bit==512)Sound(TEXT("Latch"),.42f);
@@ -145,14 +148,15 @@
     {
         Show(Page::Game);
         if(Test.Phase==Stage::Results)Show(Page::Finish);
-        else if(Test.Phase==Stage::Phone)Notify(Notice::Route,TEXT("공장 밖으로 이동하세요"),FifthCase()==5?TEXT("계단을 내려가 외부 통로로 나가세요."):TEXT("작업반장에게 인계를 마쳤습니다."));
+        else if(Test.Phase==Stage::Entrance)
+            Notify(Notice::Route,TEXT("다음 점검   ·   ")+NameOf(Test.Current.Floor),Str(Arrival(),TEXT("text")));
     }
     bool DoorHere() const
     {
-        if(Door<=0||!Area.Doors.Contains(Door))return false;
+        if(Door<=0||!Campus.Doors.Contains(Door))return false;
         // The CO₂ compartment remains under access control throughout the
         // exercise. Crossing its frontage is not a request to open it.
-        return !(Area.Yard&&Test.Active()==24&&Area.Doors.FindRef(Door).StartsWith(TEXT("CO₂")));
+        return !(Area.Yard&&Test.Active()==24&&Campus.Doors.FindRef(Door).StartsWith(TEXT("CO₂")));
     }
     FString DoorAction()const
     {
@@ -181,7 +185,7 @@
     }
     // C05-1. Resolve the same target for the key and for the prompt.
     // Object interaction stays with Hands and Pockets, including both taps.
-    enum class ActionKind : uint8 { None,Board,Talk,Lead,Contact,Phone,Report,Door,Return,Work,Crew };
+    enum class ActionKind : uint8 { None,Talk,Lead,Contact,Report,Door,Crew };
     struct FieldAction {
         ActionKind Kind=ActionKind::None;
         V Anchor=V::ZeroVector;
@@ -193,7 +197,6 @@
     {
         using K=ActionKind;
         if(Performing||State!=Page::Game)return {};
-        if(AtCar())return {K::Board,Coupe.Frame().TransformPosition(V(-19.,-53.,92.)),TEXT("베이론"),TEXT("타기")};
         const int other=OtherTalk();
         if(other==2||(Close&&Test.Active()&&Test.Done()))
             return {K::Lead,Pos(Job(),TEXT("lead"))+V(0.,0.,146.),TEXT("작업반장"),TEXT("대화하기")};
@@ -207,27 +210,22 @@
                 return {K::Contact,head-V(0.,0.,16.),name,TEXT("대화하기")};
             }
             if(Test.Phase==Stage::Task)return {K::Contact,V::ZeroVector,FString(),FString()};
-            if(Test.Phase==Stage::Phone&&Test.OutsideFifth)return {K::Phone,Here+V(0.,0.,38.),TEXT("해진조선"),TEXT("전화 받기")};
             if(Test.Phase==Stage::Results)return {K::Report,Here+V(0.,0.,38.),TEXT("점검 결과"),TEXT("기록 보기")};
             return {};
         }
         if(DoorHere()){
             V at=Here+Facing(Compass)*148.;
             for(const TCHAR* group:{TEXT("doors"),TEXT("entryNames")}){
-                for(const auto& row:List(Area.Graph,group)){
+                for(const auto& row:List(Campus.Graph,group)){
                     const JO door=row->AsObject();
-                    if(Num(door,TEXT("index"))==Door){at=Pos(door)+V(0.,0.,132.);break;}
+                    if(Num(door,TEXT("index"))==Door){at=Pos(door)-Area.Origin+V(0.,0.,132.);break;}
                 }
             }
-            FString name=Area.Doors.FindRef(Door);
+            FString name=Campus.Doors.FindRef(Door);
             int sep=INDEX_NONE;
             if(name.FindChar(' ',sep)&&sep==2&&FChar::IsDigit(name[1]))name=name.Mid(3).TrimStartAndEnd();
             return {K::Door,at,name,DoorAction(),-1,Hint<2};
         }
-        if(Area.Yard&&!Test.Pending()&&Range(Here,Area.Spot(TEXT("Depart")).At,320.,189.))
-            return {K::Return,Area.Spot(TEXT("Depart")).At+V(0.,0.,113.),TEXT("본단지"),TEXT("출발하기")};
-        if(const auto* cell=FactoryWork.Near(Here,232.))
-            return {K::Work,cell->At+V(0.,0.,129.),TEXT("담당 작업"),TEXT("확인하기"),int(cell-FactoryWork.Cells.GetData())};
         double d=232.;
         int picked=INDEX_NONE;
         for(int i=0;i<Area.Crowd.Num();++i){
@@ -247,22 +245,14 @@
         using K=ActionKind;
         const auto target=NearbyAction();
         switch(target.Kind){
-        case K::Board:if(key==EKeys::E)Board();return;
         case K::Talk:Speak(false);return;
         case K::Lead:Speak(true);return;
         case K::Contact:Contact();return;
-        case K::Phone:RingSupport();AnswerSupport();return;
         case K::Report:Show(Page::Finish);return;
         case K::Door:
             if(Hint==4){Notify(Notice::Near,TEXT("문에서 한 걸음 물러나 주세요."),TEXT("통로를 비운 뒤 닫을 수 있습니다."));return;}
             if(Hint<2)WriteNumber(HUD,TEXT("DoorPulse"),ReadNumber(HUD,TEXT("DoorPulse"))+1.);
             return;
-        case K::Return:Show(Page::Travel);return;
-        case K::Work:{
-            const auto& cell=FactoryWork.Cells[target.Index];
-            Notify(Notice::Radio,cell.Code+TEXT("  /  ")+cell.Role,cell.Task());
-            return;
-        }
         case K::Crew:{
             const auto& person=Area.Crowd[target.Index];
             Notify(Notice::Radio,person.Key,Str(Area.Jobs.FindRef(person.Story),TEXT("zone")));
@@ -280,7 +270,7 @@
         case Page::Exit:Show(Page::Notes);break;
         case Page::Finish:if(Home||OnShelf)Show(Page::Notes);else Show(Page::Game);break;
         case Page::Cases:Show(Page::Drills);break;
-        case Page::Sites:case Page::Drills:Show(Page::Notes);break;
+        case Page::Types:case Page::Sites:case Page::Drills:Show(Page::Notes);break;
         case Page::Help:Show(InfoBack==Page::Settings?Page::Settings:Page::Notes);break;
         case Page::Review:Show(Page::Finish);break;
         case Page::Proof:Show(Page::Review);break;
@@ -306,8 +296,6 @@
     {
         if(ShowingCorrectReason())return;
         if(State==Page::Pod){if(k==EKeys::Escape)Show(Page::Game);return;}
-        if(Trip.Inside()){DrivePress(k);return;}
-        if(State==Page::Call){SupportKey(k);return;}
         if(State==Page::Film||State==Page::Briefing){ReelControl(k);return;}
         const int number=Digit(k);
         const int i=number-1;
@@ -338,7 +326,12 @@
             else if(number==9){if(Test.Pending()&&!Test.Practice)Test.Save();Show(Page::Exit);}
             break;
         case Page::Notes:
-            if(number==1||(ok&&Home))Start();
+            if(number==1||(ok&&Home)){
+                if(LinkHome.IsEmpty()){
+                    DraftTypes=ExamTypes.IsEmpty()?Test.Categories():ExamTypes;
+                    Show(Page::Types);
+                }else Start();
+            }
             else if(number==2)Show(Page::Sites);
             else if(number==3)Show(Page::Drills);
             else if(number==4){InfoBack=Page::Notes;Show(Page::Help);}
@@ -352,10 +345,6 @@
             break;
         case Page::Explore:
             if(ExploreKeys.IsValidIndex(i)){Show(Page::Game);Goto(ExploreKeys[i]);}
-            else if(number==9){
-                if(Area.Yard)GoFree(false);
-                else{Show(Page::Game);Goto(TEXT("Depart"));}
-            }
             break;
         case Page::Drills:
             if(i>=0&&i<6){Facility=i;Show(Page::Cases);}
@@ -371,13 +360,21 @@
             break;
         case Page::Reason:Step(i);break;
         case Page::Result:if(ok)Next();break;
-        case Page::Types:case Page::Manual:break;
-        case Page::Call:case Page::Pod:break;
-        case Page::Travel:
-            if(k==EKeys::E){
-                if(Area.Yard&&!Test.Pending())GoFree(false);
-                else{Show(Page::Game);Board();}
-            }break;
+        case Page::Pod:break;
+        case Page::Types:{
+            const auto kinds=Test.Categories();
+            if(kinds.IsValidIndex(i)){
+                if(DraftTypes.Contains(kinds[i]))DraftTypes.Remove(kinds[i]);
+                else DraftTypes.Add(kinds[i]);
+            }else if(number==7){
+                if(DraftTypes.Num()==kinds.Num())DraftTypes.Reset();else DraftTypes=kinds;
+            }else if(ok&&!DraftTypes.IsEmpty()){
+                ExamTypes=DraftTypes;
+                Start();
+            }
+            break;
+        }
+        case Page::Manual:break;
         case Page::Finish:
             if(Paper().Closed.IsValidIndex(i)){SelectedRow=Detail=i;Show(Page::Review);}
             else if(k==EKeys::R&&!Paper().Practice&&Paper().Phase==Stage::Results&&Paper().Closed.IsValidIndex(SelectedRow)){
@@ -403,14 +400,14 @@
         return k==EKeys::Q||k==EKeys::E||k==EKeys::G||k==EKeys::N||k==EKeys::H||k==EKeys::M||k==EKeys::Tab||
             k==EKeys::Enter||k==EKeys::Escape||k==EKeys::BackSpace||Digit(k)>0;
     }
-    // Mouse axes arrive already summed for this frame. Let the driver and UI
+    // Mouse axes arrive already summed for this frame. Let menus
     // keep their existing controls. On foot only, consume each sum once so
     // desktop mouse smoothing cannot replay a delayed Pixel Streaming sample.
     bool FieldLook(const FKey& axis,float raw,float seconds,int32 samples)
     {
         const bool horizontal=axis==EKeys::MouseX;
         if(!horizontal&&axis!=EKeys::MouseY)return false;
-        if(!Live||!IsValid(PC)||!IsValid(P)||Trip.Inside())return false;
+        if(!Live||!IsValid(PC)||!IsValid(P))return false;
         if(State!=Page::Game||WebPaused||PC->bShowMouseCursor||Cursor||Speaking||
            Move.Aligned||Performing||PC->GetViewTarget()!=P||PC->IsLookInputIgnored())return true;
         if(!FMath::IsFinite(raw)||!FMath::IsFinite(seconds)||FMath::IsNearlyZero(raw))return true;
@@ -434,7 +431,6 @@
     }
     bool Intercept(const FKey& k,EInputEvent event)
     {
-        if(DriveInput(k,event))return true;
         if(State==Page::Pod){
             if(k==EKeys::Escape&&event==IE_Pressed)Keys.AddUnique(k);
             return event!=IE_Released;

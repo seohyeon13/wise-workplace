@@ -117,7 +117,7 @@
                 row+=height;
             };
             if(ContinueTest())item(EKeys::Six,TEXT("이어하기"),ContinueLabel(),true);
-            item(EKeys::One,TEXT("새 점검 시작"));
+            item(EKeys::One,TEXT("새 점검 · 출제 유형 선택"));
             item(EKeys::Two,TEXT("자유 탐방"));
             item(EKeys::Three,TEXT("사례별 연습"));
             item(EKeys::Four,TEXT("조작과 채점 기준"));
@@ -344,12 +344,10 @@
     {
         if(State==Page::Map){
             FString tag=Header;
-            if(Test.Phase==Stage::Transfer)tag=TEXT("G1 승차장");
-            else if(Test.Phase==Stage::Phone)tag=TEXT("공장 출구");
-            else if(Test.Phase==Stage::Entrance)tag=Code()+TEXT(" ")+Str(Arrival(),TEXT("text"));
+            if(Test.Phase==Stage::Entrance)tag=Code()+TEXT(" ")+Str(Arrival(),TEXT("text"));
             tag.ReplaceInline(TEXT("   "),TEXT(" "));
             tag.ReplaceInline(TEXT("  "),TEXT(" "));
-            const V2 closeMap=b.Large(Area,Here,Yaw,IsGoal?&Goal:nullptr,tag,Route,Test.Phase==Stage::Off);
+            const V2 closeMap=b.Large(Campus,Area.Origin,Here,Yaw,IsGoal?&Goal:nullptr,tag,Route,Test.Phase==Stage::Off);
             MenuTarget(EKeys::M,closeMap.X,closeMap.Y-22.,137.,44.);
             return;
         }
@@ -377,23 +375,12 @@
             const bool hover=MenuTarget(NumberKey(n),x+24.,top+(n-1)*by,rw,by-6.);
             b.Row(n,title,desc,x+24.,top+(n-1)*by,rw,by-6.,false,hi||hover);
         };
-        if(State==Page::Travel){
-            const bool yard=Area.Yard;
-            const double yy=y+92.;
-            b.Frame(x,yy,w,422.,TEXT("차량 승차장    /    사업장 이동"),yard?TEXT("본단지로 복귀하시겠어요?"):TEXT("해진조선으로 출발하시겠어요?"),TEXT("출장 지원"));
-            b.Text(yard?TEXT("해진조선 정문     →     세이프팩토리 본단지"):TEXT("세이프팩토리 정문     →     해진조선 정문"),x+27,yy+121,19.,b.Gold,rw);
-            b.Wrap(yard?TEXT("조선소를 나와 자동차 부품 공장과 네 개 생산시설이 있는 본단지로 이동합니다."):TEXT("조선소 정문에서 출입 등록 후 자재창고와 선각 공장, 대조립장, 의장 안벽을 방문할 수 있습니다."),x+27,yy+176,w-54.,19.,b.White,4,8.);
-            b.Line(x+25,yy+311,x+w-25,yy+311,b.Stem);
-            b.Keycap(TEXT("E"),x+27,yy+350.,32.,30.,b.Ink,Color::White);
-            b.Text(TEXT("차량 탑승"),x+73,yy+352,17.,b.White);
-            b.End(TEXT("TAB   돌아가기"),x+w-26,yy+354.,15.,b.Fog);
-            return;
-        }
+        if(State==Page::Types){TypesPage(b);return;}
         if(State==Page::Help){
             b.Frame(x,y,w,h,tag,TEXT("현장 진행 안내"));
             const FString lines[][2]={
                 {TEXT("이동"),TEXT("WASD / 방향키   이동     W 또는 ↑ 두 번 눌러 유지   달리기     SPACE   점프     V   시점")},
-                {TEXT("현장"),TEXT("E   대화 · 출입문 · 차량    더블클릭   물건 집기 · 설비 조작    M   지도")},
+                {TEXT("현장"),TEXT("E   대화 · 출입문    더블클릭   물건 집기 · 설비 조작    M   지도")},
                 {TEXT("수첩"),TEXT("숫자 키 · 클릭   선택     Esc   현장 메뉴와 수첩    H   안내 표시    Tab   이전")},
                 {TEXT("포드"),TEXT("Q   안전 도우미    질문을 입력하거나 예시를 고른 뒤 Enter로 전송합니다. 새 사고 힌트 한 건당 1점 감점, Esc로 닫기")},
                 {TEXT("진행"),TEXT("현장 도착 후 사고를 재연합니다. Tab   재연 건너뛰기    E 또는 Enter   점검 시작")},
@@ -412,8 +399,7 @@
             b.Wrap(TEXT("평가 중이었다면 마지막 조치를 저장해 둡니다. 수첩에서 평가를 이어갈 수 있습니다."),x+24,y+310.,rw,17.,b.Fog,3);
         }else if(State==Page::Explore){
             b.Frame(x,y,w,h,tag,TEXT("출발 위치 선택"),TEXT("숫자 키로 위치 선택    M   지도"));
-            for(int i=0;i<ExploreKeys.Num() && i<8;i++)row(i+1,Area.Spot(ExploreKeys[i]).Caption,FString(),50.);
-            row(9,Area.Yard?TEXT("본단지 정문으로"):TEXT("해진조선 출장 차량   ·   직접 운전"),FString(),50.,true);
+            for(int i=0;i<ExploreKeys.Num() && i<8;i++)row(i+1,Campus.Spot(ExploreKeys[i]).Caption,FString(),50.);
         }else if(State==Page::Drills){
             b.Frame(x,y,w,h,tag,TEXT("사례별 연습   /   사업장 선택"),TEXT("01   /   02"));
             for(int i=0;i<6;i++){

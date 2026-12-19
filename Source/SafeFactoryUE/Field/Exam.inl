@@ -2,7 +2,7 @@
 // dependency. In particular the UI's presentation order never affects scoring.
 namespace SF
 {
-enum class Stage : uint8 { Off, Entrance, Task, Phone, Transfer, Results };
+enum class Stage : uint8 { Off, Entrance, Task, Results=5 };
 struct PodLine
 {
     FString Question,Reply,Source;
@@ -110,7 +110,7 @@ struct Assessment
     static constexpr int Size=5;
     TArray<FString> Types;
     TArray<int32> Order;
-    bool Practice=false,Legacy=false,OutsideFifth=false;
+    bool Practice=false,Legacy=false;
     FRandomStream Rand;
     double SavedTime=0.;
     bool Healthy=true;
@@ -243,17 +243,30 @@ struct Assessment
         for(int n:counts)if(n<Size/Types.Num() || n>(Size+Types.Num()-1)/Types.Num())return false;
         return true;
     }
-    bool Draw(const TArray<FString>&)
+    bool Draw(const TArray<FString>& selected)
     {
-        // The existing route visits one case in each mainland facility.
-        // A cycle contains four six-site rows. Keep its original row stride.
-        const auto& cycles=List(Book,TEXT("cycles"));
-        if(cycles.IsEmpty())return false;
-        const auto& row=cycles[Rand.RandRange(0,cycles.Num()-1)]->AsArray();
-        const int first=6*Rand.RandRange(0,3);
-        Types=Categories();
+        Types=selected.IsEmpty()?Categories():selected;
+        TArray<int32> kinds;
+        for(int i=0;i<Types.Num();i++)kinds.Add(i);
+        Shuffle(kinds);
         Order.Reset();
-        for(int i=0;i<Size;++i)Order.Add(int(N(row,first+i)));
+        for(int i=0;i<kinds.Num()&&i<Size;i++){
+            TArray<int32> pool;
+            for(const auto& v:List(Book,TEXT("cases"))){
+                const auto& c=v->AsObject();
+                if(Str(c,TEXT("typeId"))==Types[kinds[i]])pool.Add(Num(c,TEXT("number")));
+            }
+            if(pool.Num()!=4)return false;
+            Shuffle(pool);
+            // Four distinct cases per type. A single-type paper repeats
+            // exactly one earlier case at the end, never back-to-back.
+            int used=0;
+            for(int j=i;j<Size;j+=kinds.Num()){
+                const int id=used<pool.Num()?pool[used++]:pool[Rand.RandRange(0,pool.Num()-2)];
+                Order.Add(id);
+            }
+        }
+        if(Types.Num()>1)Shuffle(Order);
         return ValidOrder();
     }
     void OpenCase(int id)
@@ -304,26 +317,6 @@ struct Assessment
         Phase=Stage::Task;
         UE_LOG(LogTemp,Display,TEXT("SF_INCIDENT floor=%d case=%02d drill=%d"),Current.Floor,Active(),Practice?1:0);
         Save();
-    }
-    void ReachExit()
-    {
-        if(Phase!=Stage::Phone||OutsideFifth)return;
-        OutsideFifth=true;
-        UE_LOG(LogTemp,Display,TEXT("SF_SUPPORT_CALL incoming"));
-        Save();
-    }
-    void Phone()
-    {
-        if(Phase!=Stage::Phone||!OutsideFifth)return;
-        Phase=Stage::Transfer;
-        UE_LOG(LogTemp,Display,TEXT("SF_SUPPORT_CALL answered"));
-        Save();
-    }
-    void Transfer()
-    {
-        if(Phase!=Stage::Transfer)return;
-        OpenCase(Scheduled(5));Save();
-        UE_LOG(LogTemp,Display,TEXT("SF_SUPPORT_DEPART"));
     }
     void ReceiveHint(const PodLine& hint)
     {

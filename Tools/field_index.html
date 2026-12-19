@@ -168,7 +168,7 @@ const outline=[
 'M6 95h159l-19 26H26z M16 89l8-39h40v39 M20 50l-4-11h53l-4 11 M28 64h7m6 0h7m6 0h7 M33 39V22h15v17 M74 89V76h28v13m6 0V76h28v13M84 76V21h58v55M77 21V12h72v9zM89 34h47m-23-13v25m-6 7c-3 12 18 12 10 0l-4-7M5 130c24 11 36-10 57 0s34-9 53 0s36-10 54 0'
 ];
 const art=port=>'<svg viewBox="0 0 180 146" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><path d="'+outline[port?1:0]+'"/></svg>';
-let which=0, type='전체', mask=0, message='', schedule=D.cycles[0], turn=0;
+let which=0, type='전체', mask=0, message='', selectedKinds=kinds.slice();
 const literature=(keys)=>'<div class="links">'+keys.map(k=>link(refs[k].url,refs[k].short)).join('')+'</div>';
 const disclaimer='<p class="disclaimer">'+esc(D.note)+'<br>안전보건규칙은 '+esc(D.rulesEdition)+'을 대조했습니다. 링크는 현행 조문을 열며, 공단 예방대책과 해외 지침은 적용 방법을 설명하는 참고 자료입니다. 자료를 열 때만 인터넷이 필요합니다.</p>';
 function list(reveal=false){
@@ -241,22 +241,43 @@ function show(n,scroll=true){
  history.replaceState(null,'','#s'+z(n))
 }
 function plane(){
- const paper=schedule.slice(6*turn,6*turn+D.examSize);
+ function shuffled(list){
+   const copy=list.slice()
+   for(let i=copy.length-1;i>0;i--){
+     const j=Math.floor(Math.random()*(i+1))
+     ;[copy[i],copy[j]]=[copy[j],copy[i]]
+   }
+   return copy
+ }
+ const chosen=shuffled(selectedKinds).slice(0,5), batch=[]
+ chosen.forEach((kind,i)=>{
+   const pool=shuffled(all.filter(c=>c.category===kind).map(c=>c.number))
+   const count=Math.floor(5/chosen.length)+Number(i<5%chosen.length)
+   batch.push(...pool.slice(0,count))
+ })
+ const paper=chosen.length===1?[...batch,batch[Math.floor(Math.random()*3)]]:shuffled(batch);
  $('read').hidden=true;$('overview').hidden=false;$('library').className='';$('cycle').className='on';
- const hd=el('div','banner',art(true)+el('h1','','종합 점검 배정표')+el('p','','5건을 차례로 점검합니다.'));
+ const hd=el('div','banner',art(true)+el('div','under','<b>본단지 5개 공장</b>　/　협력사 해진조선')+el('h1','','출제 유형별 점검 미리보기')+el('p','','유형을 하나 이상 고르면 5건을 배정합니다. 각 사례는 10점 만점입니다.'+(D.pass<=10?' 모두 '+D.pass+'점 이상이면 이수합니다.':'')));
  const head='<thead><tr><th>현장</th>'+kinds.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead>';
  const cells=sites.map(s=>'<tr><th>'+s.code+'　'+s.title+'</th>'+kinds.map(t=>{
    let c=s.choices.map(get).find(q=>q.category===t);
    return c?'<td>'+act(c.number,'<b>'+z(c.number)+'</b><span>'+esc(c.name)+'</span>',paper.includes(c.number)?'active':'')+'</td>':'<td class="dim">—</td>'
  }).join('')+'</tr>').join('');
- const buttons=el('div','rounds',[0,1,2,3].map(i=>'<button class="btn '+(turn===i?'on':'')+'" data-r="'+i+'">'+(i+1)+'회차</button>').join(''));
+ const buttons=el('div','rounds',kinds.map((t,i)=>'<button class="btn '+(selectedKinds.includes(t)?'on':'')+'" data-r="'+i+'" aria-pressed="'+selectedKinds.includes(t)+'">'+t+'</button>').join(''));
  const deck=paper.map((n,i)=>act(n,el('div','eyebrow',(i+1)+'　'+at(get(n)).title)+(el('strong','',esc(get(n).name)))+el('span','badge',get(n).category)+'<i>'+z(n)+' →</i>','box ticket')).join('');
- $('overview').innerHTML=el('div','box',hd)+el('div','summary',buttons+'<button class="btn dark" id="reroll">배정 다시 뽑기</button>')+el('div','box grid','<table aria-label="회차별 현장 배정표">'+head+'<tbody>'+cells+'</tbody></table>')+
- el('div','summary','<h2>'+(turn+1)+'회차　출동 순서</h2>')+
- el('p','grey','카드를 선택해 각 조치의 근거를 확인하세요.')+
- el('div','deck',deck)+disclaimer;
- $('reroll').onclick=()=>{const rand=n=>Math.floor(Math.random()*n);let q;do{let group=D.cycles[rand(D.cycles.length)];let bag=[0,1,2,3];q=[];while(bag.length){const i=bag.splice(rand(bag.length),1)[0];q.push(...group.slice(i*6,i*6+6))}}while(q.join()===schedule.join());schedule=q;turn=0;plane()};
- $('overview').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{turn=+b.dataset.r;plane()});
+ $('overview').innerHTML=el('div','box',hd)+el('div','summary',buttons+'<button class="btn dark" id="reroll">배정 다시 뽑기</button>')+el('div','box grid','<table aria-label="유형별 현장 배정표">'+head+'<tbody>'+cells+'</tbody></table>')+
+ el('div','summary','<h2>예시 점검 순서</h2>')+
+ el('p','grey','공장과 조선소는 보행로로 연결됩니다. 점검 순서에 맞춰 다음 현장으로 안내합니다. 아래 표나 사례를 누르면 조치 근거가 열립니다.')+
+ el('div','deck',deck)+el('p','grey','이 미리보기는 관리자 설정이나 게임 기록을 바꾸지 않습니다. 유형을 하나만 선택하면 서로 다른 네 사례를 진행한 후 앞선 세 건 중 하나를 다시 풉니다.')+disclaimer;
+ $('reroll').onclick=plane;
+ $('overview').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{
+   const kind=kinds[+b.dataset.r]
+   if(selectedKinds.includes(kind)){
+     if(selectedKinds.length===1)return
+     selectedKinds=selectedKinds.filter(k=>k!==kind)
+   }else selectedKinds.push(kind)
+   plane()
+ });
 }
 document.addEventListener('click',e=>{
  const a=e.target.closest('[data-n]');if(a){show(+a.dataset.n);return}

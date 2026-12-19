@@ -10,7 +10,7 @@ from django.middleware.csrf import get_token
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_safe
 from . import book,engine,report_agent
-from .models import Profile
+from .models import Profile,ExamPolicy
 
 def reject(request,reason=''):
     return JsonResponse({'error':'세션이 만료되었습니다. 화면을 새로고침해 주세요.'},status=403)
@@ -55,13 +55,19 @@ def native_status(owner):
 
 @json_api('GET')
 def session(request,owner,data):
-    return dict(catalogue=book.public_catalogue(),csrf=data['_csrf'],nickname=owner.nickname,
+    return dict(catalogue=book.public_catalogue(),types=book.policy(),csrf=data['_csrf'],nickname=owner.nickname,
                 ai=bool(settings.OPENAI_API_KEY),native=native_status(owner),
                 entries=history(owner))
 
 @json_api('GET')
 def ledger(request,owner,data):
-    return dict(entries=history(owner),native=native_status(owner))
+    return dict(entries=history(owner),types=book.policy(),native=native_status(owner))
+
+@json_api('POST')
+def set_types(request,owner,data):
+    types=book.selection(data.get('types'))
+    ExamPolicy.objects.update_or_create(pk=1,defaults={'types':types})
+    return dict(types=types)
 
 @json_api('GET')
 def show(request,owner,data,pk):

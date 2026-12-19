@@ -6,6 +6,7 @@ urlpatterns=[
     path('api/alive',views.alive),
     path('api/session',views.session),
     path('api/history',views.ledger),
+    path('api/exam-types',views.set_types),
     path('api/exam/<uuid:pk>',views.show),
     path('api/exam/<uuid:pk>/draft',views.draft),
     path('api/report/<uuid:pk>',views.review),

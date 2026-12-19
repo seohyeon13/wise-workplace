@@ -20,10 +20,6 @@
     }
     FString PodRoute() const
     {
-        if(Test.Phase==Stage::Phone)return Test.OutsideFifth?
-            TEXT("해진조선에서 걸려 온 전화를 받으세요. 화면의 통화 안내를 따라가면 됩니다."):
-            TEXT("다섯 번째 공장 출구로 나가세요. 공장 밖에서 해진조선의 전화를 받게 됩니다.");
-        if(Test.Phase==Stage::Transfer)return TEXT("바닥의 노란 화살표를 따라 G1 승차장으로 가서 E로 타세요. 주차장에서 오른쪽으로 크게 돌아 G1을 나가세요. 교차로에서 우회전한 뒤 왼쪽 해진조선 정문으로 들어가요. 주차되면 E로 내리세요.");
         if(Test.Phase==Stage::Entrance)return Header+TEXT(" 쪽으로 바닥의 노란 화살표를 따라가세요. M으로 전체 지도를 확인할 수 있어요. ")+Task;
         if(Test.Phase==Stage::Results)return TEXT("Esc 메뉴의 현장 수첩을 연 다음 5번에서 조치한 내용과 점수를 다시 확인할 수 있어요.");
         return TEXT("M으로 지도를 보세요. 개별 사고 연습은 Esc 메뉴의 현장 수첩에서 3번을 누르면 시작해요.");
@@ -90,10 +86,9 @@
         }
         if(!id){
             if(mentions({TEXT("관찰"),TEXT("어떻게봐"),TEXT("공정"),TEXT("작업자")})){
-                out.Reply=TEXT("작업대에 가까이 가서 흰색 E가 보일 때 E를 누르면 담당 작업을 확인할 수 있어요.");
+                out.Reply=TEXT("통로에서 작업자와 설비가 움직이는 모습을 살펴보세요. V를 누르면 시점을 바꿀 수 있어요.");
             }else if(mentions({TEXT("조선소"),TEXT("해진"),TEXT("본단지"),TEXT("조선으로")})){
-                out.Reply=Test.Pending()?TEXT("평가에서는 본단지 다섯 건을 마치고 마지막 공장 밖에서 지원 전화를 받아요. ")+PodRoute():
-                    TEXT("자유 탐방에서 Esc 메뉴의 현장 수첩을 열고 2, 1, 9를 누르면 차량 옆에서 시작해요. E로 타고 W로 가속해요. G1 밖 교차로에서 우회전하고 왼쪽 해진조선 정문으로 진입하세요. W와 G를 함께 누르면 조향을 도와드려요.");
+                out.Reply=TEXT("본단지 북쪽의 보행로가 해진조선으로 이어져요. M으로 통합 지도를 열어 보세요. ")+PodRoute();
             }else out.Reply=PodRoute();
             return out;
         }

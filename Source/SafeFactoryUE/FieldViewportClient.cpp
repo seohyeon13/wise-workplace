@@ -83,7 +83,6 @@
 #include "Field/Works.inl"
 #include "Field/Acoustics.inl"
 #include "Field/Encounter.inl"
-#include "Field/Motor.inl"
 #include "Field/Play.inl"
 #include "Field/Scenery.inl"
 
@@ -97,14 +96,7 @@ FPrimitiveSceneProxy* UFieldBackdropMesh::CreateSceneProxy()
         const int32 count=GetNumSections();
         TArray<FProcMeshSection> decoded;
         decoded.SetNum(count);
-        if(SlotCount==0){
-            // SFC2 appearance sections have their own per-part headers and no
-            // district palette. Collision meshes keep their stock proxy.
-            if(!SF::TransferCar::Reload(*file,StartByte+ByteCount,decoded)){
-                UE_LOG(LogTemp,Warning,TEXT("SF_BACKDROP_READ %s at %lld"),*ArchivePath,static_cast<long long>(StartByte));
-                return nullptr;
-            }
-        }else{
+        {
             int32 stored=0;
             *file<<stored;
             if(stored!=count)return nullptr;
@@ -147,18 +139,17 @@ void UFieldViewportClient::FinalizeViews(FSceneViewFamily* ViewFamily,const TMap
     if(!Shift || !Shift->Live || !Shift->Area.Root || Shift->World.Get()!=GetWorld())return;
     static const bool fullScene=Arg(TEXT("FieldFullView"));
     for(const auto& pair:PlayerViewMap)if(pair.Value){
-        if(!fullScene)Shift->Area.CullView(*pair.Value);
-        if(Shift->Trip.Inside())Shift->DriverView(*pair.Value);
+        if(!fullScene)Shift->Campus.CullView(*pair.Value);
     }
 }
 
 void UFieldViewportClient::Draw(FViewport* InViewport,FCanvas* SceneCanvas)
 {
     // A full-screen cover is already drawn until the instructor session
-    // starts and during the transfer. Let Slate and Pixel Capture present
+    // starts. Let Slate and Pixel Capture present
     // that cover without rendering the hidden factory underneath it.
     static const bool academy=Arg(TEXT("FieldAcademy"));
-    const bool covered=academy && (!Shift || !Shift->Live || Shift->Trip.PortFrame!=0);
+    const bool covered=academy && (!Shift || !Shift->Live);
     const bool disabled=bDisableWorldRendering;
     if(covered)bDisableWorldRendering=true;
     Super::Draw(InViewport,SceneCanvas);

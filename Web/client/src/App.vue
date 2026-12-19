@@ -50,6 +50,12 @@ function launch(mode,n,assessment){
     play(await api('native',{mode,case:n,assessment,quality:quality.value}))
   })
 }
+function saveTypes(types){
+  secure('출제 유형을 저장합니다',async()=>{
+    const saved=await api('exam-types',{types})
+    session.value.types=saved.types
+  })
+}
 function open(practice=null,field=false){
   if(practice==null)return launch('exam')
   launch(field?'field':'film',practice)
@@ -136,7 +142,7 @@ onBeforeUnmount(()=>{
   <Result v-else-if="exam" :key="exam.id" :exam="exam" :session="session"
        @open="open" @draft="draft" @home="home" @report="getReport"/>
   <TitleScreen v-else :session="session" :sound="sound" :quality="quality" @quality="chooseQuality" :initial="panel" :key="panel"
-       @refresh="refresh" @open="open" @native="launch" @sound="toggle" @resume="resume" @report="getReport"/>
+       @types="saveTypes" @refresh="refresh" @open="open" @native="launch" @sound="toggle" @resume="resume" @report="getReport"/>
   <aside v-if="pending===starting" class="ue-load commuting session-start" role="status">
     <div class="ue-journey">
       <h2>{{starting}}</h2>

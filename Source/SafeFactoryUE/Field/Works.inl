@@ -226,7 +226,7 @@ struct WorkFloor
     double Clock=0.,Scrub=-1.;
     void ReadPress(Site& site,const TMap<FString,int>& indices)
     {
-        if(site.Yard)return;
+        if(site.Zone!=0)return;
         const auto press=Json(Data(TEXT("PressWatch.json")));
         if(!press){UE_LOG(LogTemp,Warning,TEXT("SF_PRESS_NO_VIEWS"));return;}
         TMap<FString,USkeletalMeshComponent*> rigs;
@@ -254,14 +254,14 @@ struct WorkFloor
     {
         Stream.Reset();Cells.Empty();Clock=0.;Scrub=-1.;
         const auto& rows=List(site.Graph,TEXT("cells"));
-        if(!rows.Num())return;
+        if(site.CellIds.IsEmpty()&&site.Zone!=0)return;
         Stream.Reset(IFileManager::Get().CreateFileReader(*Data(site.Label+TEXT(".shift"))));
         ANSICHAR header[4]={};
         if(Stream&&Stream->TotalSize()>=4)Stream->Serialize(header,4);
         if(FMemory::Memcmp(header,"SFW1",4)){UE_LOG(LogTemp,Error,TEXT("SF_WORK_FILE %s"),*site.Label);return;}
         TMap<FString,int> indices;
         for(int i=0;i<site.Model.Num();++i)indices.Add(site.Model[i].Key,i);
-        for(auto& v:rows)Cells.AddDefaulted_GetRef().Read(site,v->AsObject(),indices);
+        for(int i:site.CellIds)if(rows.IsValidIndex(i))Cells.AddDefaulted_GetRef().Read(site,rows[i]->AsObject(),indices);
         ReadPress(site,indices);
         UE_LOG(LogTemp,Display,TEXT("SF_WORK_READY %s cells=%d"),*site.Label,Cells.Num());
     }
@@ -269,15 +269,6 @@ struct WorkFloor
     {
         Clock+=FMath::Min(delta,.12);
         for(auto& c:Cells)c.Drive(site,eye,Stream.Get(),active,flags,Clock,1.,Scrub);
-    }
-    const ProcessCell* Near(const V& where,double radius)const
-    {
-        const ProcessCell* best=nullptr;
-        for(auto& c:Cells)if(c.Live&&c.Requested&&Range(where,c.At,radius,159.)){
-            radius=V::Dist2D(c.At,where);
-            best=&c;
-        }
-        return best;
     }
 };
 }

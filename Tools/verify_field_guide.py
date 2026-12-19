@@ -33,17 +33,28 @@ try {
  type='전체';$('search').value='제628조';$('search').dispatchEvent(new Event('input'));
  assertOk(which===24,'article query');
  $('cycle').click();
- for(let r=0;r<5;r++) {
-   let seen=new Set();
-   for(let i=0;i<4;i++){
-      document.querySelector('[data-r="'+i+'"]').click();
-      const choices=[...document.querySelectorAll('td .active')].map(q=>get(+q.dataset.n));
-      assertOk(new Set(choices.map(c=>c.category)).size===5 && new Set(choices.map(c=>c.facility)).size===5,'balance');
-      choices.forEach(c=>seen.add(c.number));
-      quiz++;
+ const choice=i=>document.querySelector('[data-r="'+i+'"]');
+ for(let bits=1;bits<(1<<kinds.length);bits++){
+   const selected=kinds.filter((_,i)=>bits&(1<<i));
+   const active=i=>choice(i).getAttribute('aria-pressed')==='true';
+   // Add first since the last remaining type cannot be deselected.
+   kinds.forEach((_,i)=>{if((bits&(1<<i))&&!active(i))choice(i).click()});
+   kinds.forEach((_,i)=>{if(!(bits&(1<<i))&&active(i))choice(i).click()});
+   assertOk(kinds.every((_,i)=>active(i)===!!(bits&(1<<i))),'selected types');
+   for(let repeat=0;repeat<2;repeat++){
+     const ids=[...document.querySelectorAll('#overview .ticket')].map(q=>+q.dataset.n);
+     const cases=ids.map(get);
+     assertOk(ids.length===5&&cases.every(c=>selected.includes(c.category)),'five selected cases');
+     const counts=selected.map(t=>cases.filter(c=>c.category===t).length);
+     assertOk(Math.max(...counts)-Math.min(...counts)<=1,'balanced allocation');
+     if(selected.length===1){
+       assertOk(new Set(ids.slice(0,4)).size===4&&ids.slice(0,3).includes(ids[4]),'single type');
+       choice(kinds.indexOf(selected[0])).click();
+       assertOk(active(kinds.indexOf(selected[0])),'one required');
+     }else assertOk(new Set(ids).size===5,'unique cases');
+     quiz++;
+     $('reroll').click();
    }
-   assertOk(seen.size===20,'coverage');
-   $('reroll').click();
  }
  show(1);
  assertOk(document.body.scrollWidth<=innerWidth,'case width '+innerWidth);
@@ -69,7 +80,7 @@ for size in ('1380,940','390,860'):
     result=re.search('data-result="(.*?)"',out)
     assert result,out[:348]
     print(size,result[1],flush=True)
-    assert result[1].startswith('all-43-orders-20-exams')
+    assert result[1].startswith('all-43-orders-126-exams')
     if '--quick' not in sys.argv:
         shot=test/('Field'+size.split(',')[0]+'.png')
         page=target

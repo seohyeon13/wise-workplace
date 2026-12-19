@@ -204,16 +204,18 @@
     void RouteAudit()
     {
         const double begin=FPlatformTime::Seconds();
-        V gate=Area.Spot(TEXT("Gate")).At;
-        V end=Area.Spot(TEXT("Depart")).At;
+        V gate=Campus.Spot(TEXT("Gate")).At;
         int paths=0;
         double high=0.,sum=0.;
         WalkGuide check;
-        if(!check.Load(Area.Yard)){LogState(TEXT("TIMEOUT_GRID"));return;}
-        auto inspect=[&](V from,V dest){
+        if(!check.Load(V::ZeroVector)){LogState(TEXT("TIMEOUT_GRID"));return;}
+        const bool measure=Arg(TEXT("FieldTravelQA"));
+        auto inspect=[&](V from,V dest,int source=-1,int target=-1){
             check.Empty();
+            // Match the eastern approach used by Objective() for A1.
+            if(target==1&&from.X>35.)dest.X=FMath::Abs(dest.X);
             double t=FPlatformTime::Seconds();
-            check.Update(Area.Yard,from+V(0,0,90.),dest,30.);
+            check.Update(V::ZeroVector,from+V(0,0,90.),dest,30.);
             high=FMath::Max(high,FPlatformTime::Seconds()-t);
             if(check.Line.IsEmpty()){LogState(TEXT("TIMEOUT_ROUTE"));return;}
             ++paths;
@@ -224,14 +226,30 @@
                 last=next;
             }
             sum+=check.Length;
+            if(measure&&source>=0){
+                V start=from;
+                double lane=0.;
+                for(const V& end:check.Line){
+                    const double length=V::Dist(start,end);
+                    const int samples=1+int(length/40.);
+                    for(int i=0;i<samples;++i){
+                        const V sample=start+(end-start)*((i+.5)/samples);
+                        if(sample.Z<55.&&OnLane(sample))lane+=length/samples;
+                    }
+                    start=end;
+                }
+                UE_LOG(LogTemp,Display,TEXT("SF_TRIP %02d.%02d meters=%.3f lane=%.3f"),
+                       source,target,check.Length*.01,lane*.01);
+            }
         };
-        for(int id=0;id<FactoryWork.Cells.Num();++id)inspect(gate,Aisle(id));
-        for(auto& pair:Area.Jobs){
-            auto job=pair.Value;
+        const auto& stations=List(Campus.Graph,TEXT("stations"));
+        for(auto& pair:stations){
+            auto job=pair->AsObject();
             V a=Pos(job,TEXT("talk")),b=a,c=Pos(job,TEXT("report"));
             const JO zone=Child(job,TEXT("arrival"));
             const V entry=Pos(zone),approach=Pos(Child(zone,TEXT("approach")));
-            inspect(gate,entry);inspect(approach,entry);inspect(entry,a);
+            const int id=Num(job,TEXT("number"));
+            inspect(gate,entry,0,id);inspect(approach,entry);inspect(entry,a);
             inspect(gate,a);
             for(auto& item:List(job,TEXT("objects"))){
                 V at=Pos(item->AsObject(),TEXT("stand"));
@@ -239,7 +257,10 @@
                 b=at;
             }
             if(V::Dist2D(b,c)>72.)inspect(b,c);
-            if(!Area.Yard)inspect(c,end);
+            if(Arg(TEXT("FieldAllPairs")))for(auto& next:stations){
+                if(next!=pair)inspect(c,Pos(Child(next->AsObject(),TEXT("arrival"))),
+                                     id,Num(next->AsObject(),TEXT("number")));
+            }
         }
         UE_LOG(LogTemp,Display,TEXT("SF_ROUTE_CHECK routes=%d length=%.2fm peak=%.2fms total=%.2fs"),paths,sum*.01,high*1000.,FPlatformTime::Seconds()-begin);
     }
@@ -364,11 +385,6 @@
         switch(Test.Phase){
         case Stage::Off:TravelMenu();break;
         case Stage::Results:Show(Page::Finish);break;
-        case Stage::Phone:
-            if(Test.OutsideFifth)RingSupport();
-            else Go(Point(FifthExit(),90.,TEXT("화학소재 공장 출구")));
-            break;
-        case Stage::Transfer:Goto(TEXT("Depart"));break;
         case Stage::Entrance:Approach(true);break;
         case Stage::Task:{
             const JO job=Job();
@@ -390,7 +406,7 @@
             }
             if(VisitObject())return;
             const FString target=Str(job,TEXT("start"));
-            if(!Area.Spots.Contains(target))return;
+            if(!Campus.Spots.Contains(target))return;
             Goto(target);break;
         }
         }
@@ -398,11 +414,6 @@
     void RunQA()
     {
         if(!Script.IsValidIndex(Seq))return;
-        if(Trip.Inside()&&Arg(TEXT("FieldLineQA"))){
-            UE_LOG(LogTemp,Display,TEXT("SF_DRIVE frame=%d step=%d t=%.3f x=%.3f y=%.3f yaw=%.3f speed=%.3f steering=%.3f door=%.3f arm=%.3f gate=%.3f view=%d blocked=%d"),
-                Frame,int(Trip.Phase),Trip.Elapsed,Coupe.At.X,Coupe.At.Y,Coupe.Heading,Trip.Speed,Coupe.Angle,
-                Coupe.Door,Coupe.Boom,Coupe.Slide,Trip.Perspective,int(Trip.Blocked));
-        }
         if(!SkinCheck.IsEmpty())SampleOperator();
         if(Delay>0){--Delay;return;}
         auto item=Script[Seq]->AsObject();
@@ -477,7 +488,7 @@
         }
         if(op==TEXT("walk")){
             V target=Pos(item);
-            if(Area.Spots.Contains(key))target=Area.Spot(key).At;
+            if(Campus.Spots.Contains(key))target=Campus.Spot(key).At-Area.Origin;
             V diff=target-Here; diff.Z=0.;
             const double d=diff.Size();
             if(d>Real(item,TEXT("tolerance"),23.)){
@@ -571,21 +582,6 @@
             else LogState(TEXT("MISSING_CAMERA"));
         }
         if(op==TEXT("player"))PC->SetViewTarget(P);
-        if(op==TEXT("carcheck")&&Arg(TEXT("FieldLineQA"))){
-            const bool parked=Trip.Phase==FTrip::Parked;
-            const bool seated=Coupe.Driver.Puppet&&Coupe.Driver.Puppet->IsVisible()&&P->IsHidden();
-            const bool bay=!parked||(seated&&Area.Yard&&FMath::Abs(Trip.Speed)<.01&&
-                V::Dist2D(Coupe.At,V(62.,10450.,1.))<.5&&PC->GetViewTarget()==Cam.Get());
-            const bool position=Coupe.At.X>=Real(item,TEXT("minX"),-1.e6)&&Coupe.At.X<=Real(item,TEXT("maxX"),1.e6)&&
-                Coupe.At.Y>=Real(item,TEXT("minY"),-1.e6)&&Coupe.At.Y<=Real(item,TEXT("maxY"),1.e6);
-            if(int(Trip.Phase)!=n||Area.Yard!=Yes(item,TEXT("yard"))||!bay||!position||
-               (Yes(item,TEXT("blocked"))&&!Trip.Blocked))LogState(TEXT("TIMEOUT_RIDE_")+key);
-            else LogState(TEXT("RIDE_")+key);
-        }
-        if(op==TEXT("paintcheck")&&Arg(TEXT("FieldLineQA"))&&Coupe.Ready){
-            Coupe.Paintwork->SetScalarParameterValue(TEXT("Gain"),float(Real(item,TEXT("gain"),6.4)));
-            Coupe.Glass->SetScalarParameterValue(TEXT("Gain"),float(Real(item,TEXT("glass"),4.7)));
-        }
         if(op==TEXT("quiet"))Quiet=n!=0;
         if(op==TEXT("fixtureStep"))PlaceForQA();
         if(op==TEXT("baseline")&&Arg(TEXT("FieldLineQA")))BaselineTake=n!=0;
@@ -796,12 +792,12 @@
             }
         }
         if(op==TEXT("audit")){
-            for(auto& e:Area.Doors){
-                AActor* a=Area.Find(FString::Printf(TEXT("FieldDoor%d"),e.Key));
+            for(auto& e:Campus.Doors){
+                AActor* a=Campus.Find(FString::Printf(TEXT("FieldDoor%d"),e.Key));
                 if(!a)continue;
                 UE_LOG(LogTemp,Display,TEXT("SF_ACCESS id=%d real=%.0f pulse=%.0f requested=%.0f at=%s title=%s"),e.Key,
                    ReadNumber(a,TEXT("DoorNumber")),ReadNumber(a,TEXT("Pulse")),ReadNumber(HUD,TEXT("DoorPulse")),
-                   *(a->GetActorLocation()-Area.Origin).ToString(),*e.Value);
+                   *(a->GetActorLocation()-Campus.Origin).ToString(),*e.Value);
             }
         }
         if(op==TEXT("sheet")){

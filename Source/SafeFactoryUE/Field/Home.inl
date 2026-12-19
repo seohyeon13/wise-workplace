@@ -15,11 +15,11 @@
     bool ContinueTest()const{return Session().Pending()&&!Session().Practice;}
     FString StartText()const
     {
-        return TEXT("새 평가 시작    ·    본단지 정문");
+        return TEXT("새 평가   ·   관리자 출제 유형 선택");
     }
     FString ProgressText()const
     {
-        return TEXT("5건을 새로 배정하고 정문 방문자 통로에서 출발합니다.");
+        return TEXT("사고 유형을 고르면 5건을 배정합니다. 정문에서 출발하세요.");
     }
     FString ContinueLabel()const
     {
@@ -59,7 +59,7 @@
         b.Rect(x,y+34,33,4,b.Mint);
         b.Text(TEXT("산업안전    /    현장 대응 훈련"),x+47,y+26.,15.,b.Mint,rw-52.);
         b.Text(TEXT("SafeFactory"),x-3.,y+56.,53.,b.White,rw);
-        b.Text(TEXT("본단지 5개 공장    +    협력사 해진조선"),x,y+142.,17.,b.Fog,rw);
+        b.Text(TEXT("본단지 5개 공장과 해진조선   ·   통합 보행로"),x,y+142.,17.,b.Fog,rw);
         const Assessment& rec=Session();
         const int completed=ContinueTest()?rec.Closed.Num():0;
         const double unit=(rw-20.)/Assessment::Size;
@@ -85,6 +85,38 @@
         b.Rect(rx,ry,4.,65.,b.Gold);
         b.Text(TEXT("사고 상황 5건   /   각 10점"),rx+18,ry+9.,16.,b.White,248.);
         b.Text(TEXT("총 40점 이상   ·   중대 위험 사례별 1점 이상"),rx+18,ry+37.,13.5,b.Mint,248.);
+    }
+    void TypesPage(const Paint& b)
+    {
+        const double x=(b.W-686.)*.5,y=(b.H-570.)*.5;
+        b.Frame(x,y,686.,570.,TEXT("관리자  /  종합 점검"),TEXT("출제 유형 선택"),TEXT("복수 선택 가능"));
+        const auto kinds=Test.Categories();
+        const int n=DraftTypes.Num();
+        for(int i=0;i<kinds.Num();i++){
+            const double px=x+26.+(i%2)*322.,py=y+125.+(i/2)*78.;
+            const bool set=DraftTypes.Contains(kinds[i]);
+            const bool over=MenuTarget(NumberKey(i+1),px,py,312.,68.);
+            b.Rect(px,py,312.,68.,set?b.Teal:over?b.Band:b.Navy);
+            b.Key(Ito(i+1),px+18.,py+21.);
+            b.Text(Test.CategoryName(kinds[i]),px+68.,py+18.,22.,b.White,180.);
+            if(set)b.End(TEXT("선택"),px+291.,py+21.,16.,b.Mint);
+        }
+        const bool all=MenuTarget(EKeys::Seven,x+24.,y+365.,184.,43.);
+        b.Text(n==kinds.Num()?TEXT("7   전체 해제"):TEXT("7   전체 선택"),x+28.,y+374.,17.,all?b.White:b.Mint);
+        b.End(TEXT("선택 유형   ")+Ito(n)+(Test.PassLine()==6?TEXT("개    ·    5건 각 6점 이상 이수"):TEXT("개    ·    5건 배정")),x+656.,y+374.,16.,b.Fog);
+        b.Text(n==0?TEXT("출제할 사고 유형을 선택하세요."):
+               n==1?TEXT("4건을 모두 푼 뒤 앞서 푼 사례 중 하나가 다시 나옵니다."):
+               n==2?TEXT("두 유형에서 3건과 2건을 무작위로 뽑아 순서를 섞습니다."):
+               n>5?TEXT("선택 유형 중 5개를 무작위로 뽑아 1건씩 배정합니다."):
+               TEXT("선택한 각 유형에서 서로 다른 사례를 뽑아 순서를 섞습니다."),x+28.,y+425.,17.,n?b.White:b.Gold,630.);
+        b.Line(x+25.,y+471.,x+661.,y+471.,b.Stem);
+        MenuTarget(EKeys::Tab,x+23.,y+487.,166.,61.);
+        b.Text(TEXT("Tab   이전"),x+29.,y+503.,17.,b.Fog);
+        if(n){
+            const bool over=MenuTarget(EKeys::Enter,x+403.,y+488.,256.,56.);
+            b.Rect(x+403.,y+488.,256.,56.,over?b.White:b.Gold);
+            b.Center(TEXT("Enter   새 점검 시작"),x+531.,y+503.,18.,b.Ink);
+        }
     }
     void ExitPage(const Paint& b)const
     {

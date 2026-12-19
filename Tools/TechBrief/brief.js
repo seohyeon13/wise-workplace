@@ -36,7 +36,8 @@ controls('apiList',i=>document.querySelectorAll('.apiCard').forEach((a,n)=>a.hid
 controls('which',i=>{el('pod').hidden=i!==0;el('report').hidden=i!==1})
 const routes=[
  ['현장 시작',[
-  ['Vue → Django','GET /api/session','세션과 사례 목록, 이어하기 상태를 받습니다.'],
+  ['Vue → Django','GET /api/session','세션과 사례 목록, 출제 유형과 이어하기 상태를 받습니다.'],
+  ['Vue → Django','POST /api/exam-types','관리자가 선택한 사고 유형을 이후 새 시험에 적용합니다.'],
   ['Vue → Django','POST /api/native','점검 모드와 화질 설정을 보냅니다.'],
   ['Django → Unreal','bridge.launch','현재 세션을 위한 게임과 스트리밍을 준비합니다.'],
   ['Unreal ↔ 브라우저','WebRTC','공장 영상과 소리를 받고 조작 입력을 보냅니다.']]],

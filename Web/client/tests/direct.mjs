@@ -441,20 +441,36 @@ if(mode==='restore'){
 }
 if(mode==='visit'){
  await click('점검 시작하기')
- await click('자유 탐방 →')
+ await click('자유 탐방')
  await frame()
  await atPage(2)
+ await snap('Sites')
  await key('1')
  await atPage(3,540)
  await snap('Destinations')
- await key('9')
+ await key('1')
  await atPage(0,700)
  assert.equal(vu.view.phase,0)
- await walk('w',970)
  await snap('Visit')
+ await walk('w',1750)
+ await snap('Walk')
+ await key('w',110)
+ await p.keyboard.down('w')
+ try{
+   await snap('Run',1620)
+ }finally{
+   await p.keyboard.up('w')
+ }
+ await delay(520)
+ await key('m')
+ await atPage(6)
+ await snap('Map')
+ await key('m')
+ await atPage(0,400)
+ assert.equal(vu.view.phase,0)
  await pod()
  assert.equal(vu.view.mistakes,0)
- await snap('Walk')
+ await snap('Return')
 }
  
  if(defects.length)throw Error('Page errors: '+defects.join(' | '))

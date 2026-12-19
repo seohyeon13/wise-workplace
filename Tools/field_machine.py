@@ -183,11 +183,15 @@ def outbound():
         # and state in action_lane and action_barrier.
         station(3,-131,823,zone='B2   완제품 출하 피킹')
         viewpoint('Outbound',(-742,1312,411),(100,161,79),71.)
-def metalshop():
+def industrial_hall(through=False):
     # Hall length 66 m. A central circulation lane links working and export bays.
     shed('B2','산업기계 · 수출',-12900,-655,6600,5310,1040,'foundry','navy',
         front=[(-2200,165,246,'B2   가공실'),(130,729,486,'B2   중앙 통로'),(1998,165,246,'B2   출하실')],
+        back=[(-198,258,287,'보행자 통로')] if through else None,
+        right=[(-2260,252,287,'보행자 통로')] if through else None,
         left=[(-195,555,425,'자재 반입')],light='cladding',ridge=183,hoist=True)
+def metalshop():
+    industrial_hall()
     address('B2',-12770,2629,0,-90,'B2   산업기계 공장 · 중앙 통로')
     entry('B2',[-12770,1540,0],[-16080,1245,-9710,1813],'산업기계 공장의 남쪽 출입구로 들어가세요.',-90)
     with surface('B2 · marked aisles',7950):

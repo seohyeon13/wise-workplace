@@ -180,7 +180,7 @@
         Show(Page::Game);
         Area.Update(Here,Test.Active(),LiveMask(),Now,Delta,0,true);
         ToastEnd=0.;
-        CallFromField();
+        ShowBrief();
         Reminder();
     }
     void ReelControl(FKey k)

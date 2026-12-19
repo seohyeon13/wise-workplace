@@ -266,6 +266,25 @@ class Controls(SimpleTestCase):
             self.assertEqual(read(p)['title'],'문이 열렸습니다')
 
 class GameApi(TestCase):
+    def test_saved_types_shared_for_new_exams_only(self):
+        manager=Client(enforce_csrf_checks=True)
+        info=manager.get('/api/session').json()
+        self.assertEqual(len(info['types']),6)
+        self.assertEqual(info['catalogue']['limit'],book.BOOK['pass'])
+        self.assertEqual(info['catalogue']['count'],5)
+        def apply(types):
+            return manager.post('/api/exam-types',{'types':types},content_type='application/json',
+                                HTTP_X_CSRFTOKEN=info['csrf'])
+        for invalid in ([],None,'all',[{}],['x'],['fall','fall']):
+            self.assertEqual(apply(invalid).status_code,400)
+        self.assertEqual(apply(['elec','fall']).status_code,200)
+        other=new_user()
+        first=engine.begin(other)
+        self.assertCountEqual(Client().get('/api/session').json()['types'],['elec','fall'])
+        self.assertEqual(apply(['chem']).status_code,200)
+        self.assertCountEqual(engine.owned(other,first['id']).types,['elec','fall'])
+        self.assertEqual(engine.begin(other)['types'],['chem'])
+
     def test_browser_never_sends_a_score(self):
         client=Client(enforce_csrf_checks=True)
         self.assertEqual(client.get('/api/history').status_code,401)

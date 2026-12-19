@@ -62,12 +62,25 @@ def selection(values):
     return [k for k in TYPE_LABELS if k in values]
 
 def policy():
-    return list(TYPE_LABELS)
+    from .models import ExamPolicy
+    types=ExamPolicy.objects.filter(pk=1).values_list('types',flat=True).first()
+    return selection(types) if types else list(TYPE_LABELS)
 
 def draw(types):
-    group=RNG.choice(BOOK['cycles'])
-    first=6*RNG.randrange(4)
-    return group[first:first+EXAM_SIZE]
+    """Balanced random quotas. Every type has four reviewed cases."""
+    kinds=selection(types)
+    RNG.shuffle(kinds)
+    ids=[]
+    for i,kind in enumerate(kinds):
+        count=len(range(i,EXAM_SIZE,len(kinds)))
+        pool=[n for n,c in CASES.items() if c['typeId']==kind]
+        ids.extend(RNG.sample(pool,min(count,len(pool))))
+        if count>len(pool):
+            # The fifth single-type question repeats one of the first three.
+            ids.append(RNG.choice(ids[:-1]))
+            return ids
+    RNG.shuffle(ids)
+    return ids
 
 def valid_draw(ids,types):
     kinds=selection(types)

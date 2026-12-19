@@ -81,6 +81,23 @@ try{
  const search=p.getByLabel('시나리오 검색')
  assert.equal(await rows.count(),24)
  await snap('manage')
+ const policiesUI=p.locator('.exam-types')
+ assert.equal(await policiesUI.locator('button[aria-pressed=true]').count(),6)
+ await click('전체 해제')
+ assert(await p.locator('.policy-actions button').first().isDisabled())
+ for(const name of ['전기','추락'])
+   await policiesUI.getByRole('button',{name,exact:true}).click()
+ assert.match(await p.locator('.type-summary').textContent(),/3건과 2건/)
+ await click('유형 저장')
+ await p.getByText('저장 완료',{exact:true}).waitFor()
+ assert.deepEqual(policies,[[...['전기','추락'].map(name=>data.cases.find(c=>c.category===name).typeId)]])
+ await snap('selected')
+ await click('점검 시작 화면 →')
+ await p.locator('.picked-types').waitFor()
+ assert.match(await p.locator('.picked-types').textContent(),/전기.*추락/)
+ await p.keyboard.press('Escape')
+ await click('관리자 화면')
+ assert.equal(await policiesUI.locator('button[aria-pressed=true]').count(),2)
  for(let i=0;i<6;i++){
    await select.selectOption(String(i))
    assert.equal(await rows.count(),4)
@@ -92,7 +109,7 @@ try{
      await selection(row.locator('.primary'),'field',r.number)
    }
  }
- await click('화학')
+ await p.locator('.admin-chips').getByRole('button',{name:'화학',exact:true}).click()
  await search.fill('CO2 선박')
  assert.equal(await rows.count(),1)
  assert.ok((await rows.first().innerText()).includes('S24'))
@@ -106,7 +123,7 @@ try{
  await click('조건 초기화')
  for(const [w,h] of [[1920,1080],[1024,768],[920,735],[768,1024],[390,844],[360,630]]){
     await p.setViewportSize({width:w,height:h})
-    const overflow=await p.locator('.panel-admin,.admin-controls,.admin-row,.admin-list').evaluateAll(rows=>rows.filter(r=>r.scrollWidth-r.clientWidth>2).map(r=>r.className))
+    const overflow=await p.locator('.panel-admin,.admin-controls,.admin-row,.admin-list,.exam-types,.policy-actions').evaluateAll(rows=>rows.filter(r=>r.scrollWidth-r.clientWidth>2).map(r=>r.className))
     assert.deepEqual(overflow,[],w+' overflow')
     if(w===390)await snap('compact')
  }

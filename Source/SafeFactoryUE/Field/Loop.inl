@@ -134,13 +134,11 @@
     void Overlay(const Paint& b)
     {
         if(State==Page::Pod){PodLight(b);return;}
-        if(Trip.Inside()){DrivePanel(b);return;}
         if(State==Page::Film||State==Page::Briefing){
             // Only isolated offline takes replace the HUD with timed captions.
             if(!Quiet||Script.IsEmpty()||!Arg(TEXT("FieldLineQA")))RenderMovie(b);
             return;
         }
-        if(State==Page::Call){DrawSupport(b);return;}
         if(State!=Page::Game){Pages(b);return;}
         if(Performing==STOP){
             const double time=Now-MotionStart;
@@ -164,9 +162,7 @@
         if(Quiet)return;
         if(Manipulating()){ObjectStrip(b);return;}
         DrawTargets(b);
-        const bool travel=Test.Phase==Stage::Entrance||Test.Phase==Stage::Transfer||
-                          (Test.Phase==Stage::Phone&&!Test.OutsideFifth);
-        if(travel&&!Close)TravelGuide(b);
+        if(Test.Phase==Stage::Entrance&&!Close)TravelGuide(b);
         FieldObjective(b);
         RouteArt.Keys(b,Test.Phase!=Stage::Task);
         const FieldAction action=NearbyAction();
@@ -250,7 +246,6 @@
                 if(!Error&&Arg(TEXT("FieldMenu"))){Home=true;Opening=Now;ToastEnd=0.;Show(Page::Notes);}
             }
         }
-        if(CrossingToPort(canvas))return;
         if(!PollWeb())return;
         if(Error){
             WebStatus();
@@ -258,6 +253,8 @@
             b.Rect(30,25,680,70,b.Ink);b.Text(Err,55,49,19,b.Brick,631);
             return;
         }
+        if(Live&&State==Page::Game&&Test.Phase==Stage::Off&&Script.IsEmpty())
+            FocusZone(WalkZone(P->GetActorLocation()));
         Here=P->GetActorLocation()-Area.Origin;
         Compass=PC->GetControlRotation().Yaw;Yaw=P->GetActorRotation().Yaw;
         Door=int(ReadNumber(HUD,TEXT("DoorKey")));
@@ -265,7 +262,7 @@
         if(Live){
             if(Here.Z< -1400. || V::DistSquared2D(Here,V::ZeroVector)>FMath::Square(52000.)){
                 Goto(TEXT("Gate"));Message(TEXT("정문으로 돌아왔습니다."));}
-            if(!Trip.Inside())OnEnter();
+            OnEnter();
             Objective();
         }
         // Keys from PlayerInput and controller remappers may bypass InputKey.
@@ -279,15 +276,12 @@
             TArray<FKey> pending=MoveTemp(Keys);
             for(auto& k:pending)Press(k);
         }
-        if(!Trip.Inside())Speed();
+        Speed();
         RunQA();
         if(!Live||!Area.Root)return;
-        DriveTick();
-        if(CrossingToPort(canvas))return;
         Act();
-        TickSupport();
         PressState();
-        const bool lockWalk=State!=Page::Game||Move.Aligned||Trip.Inside();
+        const bool lockWalk=State!=Page::Game||Move.Aligned;
         if(lockWalk&& !Hold){PC->SetIgnoreMoveInput(true);PC->SetIgnoreLookInput(true);Hold=true;}
         else if(!lockWalk&&Hold){PC->SetIgnoreMoveInput(false);PC->SetIgnoreLookInput(false);Hold=false;}
         const bool reason=State==Page::Reason;
@@ -301,11 +295,12 @@
         LooseObjects();
         const V workEye=State==Page::Film?Film.LookAt:
             (Cam.IsValid()&&PC->GetViewTarget()==Cam.Get()?CameraCenter:Here);
+        Surroundings(workEye);
         FactoryWork.Tick(Area,workEye,Test.Active(),State==Page::Film?0:Test.Current.Mask,State==Page::Film&&Film.Paused?0.:Delta);
         MovePod();
         if(TraceHands)TraceHandFrame();
         const bool inView=Cam.IsValid()&&PC->GetViewTarget()==Cam.Get();
-        const double hearing=State==Page::Call?(Calling?.085:.23):State==Page::Film?0.:State==Page::Game?(Move.Aligned?.69:1.):.32;
+        const double hearing=State==Page::Film?0.:State==Page::Game?(Move.Aligned?.69:1.):.32;
         Mixer.Tick(Area,FactoryWork,inView?workEye:Here+V(0.,0.,58.),
             inView?Cam->GetActorRotation().Yaw:Compass,Move.Aligned?64*Test.Active()+Chosen:-1,
             Now-MotionStart,Now,Delta,hearing);

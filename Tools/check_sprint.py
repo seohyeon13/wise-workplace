@@ -3,7 +3,7 @@ from pathlib import Path
 from collections import defaultdict
 import numpy as np
 from scipy.spatial.transform import Rotation
-import json,re,sys
+import argparse,re
 root=Path(__file__).resolve().parents[1]
 def read(tag,clip=None):
     lines=(root/'Saved/Logs'/('Field-'+tag+'.log')).read_text('utf8',errors='ignore').splitlines()
@@ -32,15 +32,54 @@ def read(tag,clip=None):
     mat={key:inv@Rotation.from_quat(raw[:,i,3:7]).as_matrix() for key,i in indices.items()}
     return dict(t=row[:,0],center=xy,world=raw,yaw=row[:,4],speed=row[:,5],frame=n,
         index=indices,p=pos,r=mat,tag=np.array([v[0] for v in frames.values()]),phase=phases)
-def result(name,verbose=False):
+
+
+def check_arms(m,frames):
+    """Measure the span across the running direction and flare relative to the chest."""
+    p=m['p']
+    span=p['sleever'][frames,1]-p['sleevel'][frames,1]
+    print('elbow span min/mean/max cm',np.round([span.min(),span.mean(),span.max()],2))
+    # Sample several strides. The elbows move in and out as the torso turns.
+    assert abs(span.mean()-50.)<1.,span.mean()
+    lateral=m['r']['vest'][frames,:,1]
+    for side,sign in [('l',-1.),('r',1.)]:
+        upper=(p['sleeve'+side]-p['arm'+side])[frames]
+        spread=sign*np.sum(lateral*upper,axis=1)
+        # The glove can travel inwards in front of the chest. It needs
+        # space on the same side of the operator when passing the belt.
+        wrist=p['glove'+side][frames]
+        hip=sign*wrist[np.abs(wrist[:,0])<14.,1]
+        assert len(hip) and np.ptp(wrist[:,0])>45.,(side,'incomplete arm swing')
+        print(side,'elbow min/mean/max cm',np.round([spread.min(),spread.mean(),spread.max()],2),
+              'wrist at hip min cm',round(hip.min(),2))
+        assert spread.min()>2.3 and spread.max()<5.0 and 3.0<spread.mean()<4.3,(side,spread)
+        assert hip.min()>22.,(side,hip.min())
+
+
+def check_steady(m,frames):
+    """Measure the helmet and vest relative to the runner's direction of travel."""
+    # On SK_Operator07 the helmet top is 25.66 cm above the neck joint.
+    helmet=m['p']['head'][frames]+25.66*m['r']['head'][frames,:,2]
+    turn=Rotation.from_matrix(m['r']['vest'][frames]).as_euler('xyz',degrees=True)
+    shift=np.ptp(helmet,axis=0)
+    ranges=np.ptp(turn,axis=0)
+    print('helmet fore/aft, lateral, vertical cm',np.round(shift,2),
+          'vest roll, pitch, yaw degrees',np.round(ranges,2))
+    assert np.all(shift<[4.5,6.,7.]),shift
+    assert 2.<shift[2] and 10.<ranges[2]<17. and np.all(ranges[:2]<4.),ranges
+
+
+def result(name,verbose=False,arms=False):
     m=read(name,'Straight')
     s=m['speed']
-    # Reject stale takes and a clip that never reaches the new 462 cm/s cap.
-    assert abs(s.max()-462.)<.2, (name,s.max())
-    fresh=np.flatnonzero(s>=460.)
-    first=fresh[0]
+    # The gate has a long, unobstructed outdoor pedestrian lane.
+    assert abs(s.max()-580.)<.2, (name,s.max())
+    fresh=np.flatnonzero(s>=578.)
     fps=round(1./np.median(np.diff(m['t'])))
     print(name,fps,'fps',len(fresh),'frames at top speed')
+    if arms:
+        check_arms(m,fresh)
+        check_steady(m,fresh)
     slide=[]
     heights=[]
     body=np.load(root/'Saved/FlowData/SK_Operator07.npz')
@@ -72,4 +111,8 @@ def result(name,verbose=False):
     return m
 
 if __name__=='__main__':
-    for t in sys.argv[1:]:result(t,True)
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('logs',nargs='+')
+    parser.add_argument('--arms',action='store_true',help='Also check arm swing, glove clearance and helmet travel')
+    args=parser.parse_args()
+    for t in args.logs:result(t,True,args.arms)

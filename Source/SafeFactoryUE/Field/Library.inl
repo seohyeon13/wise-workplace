@@ -17,7 +17,7 @@ static const TCHAR* YardPath = TEXT("/Game/SafeFactory/Press/Campus/");
 static const TCHAR* CrewPath = TEXT("/Game/SafeFactory/Press/Crew/");
 static const TCHAR* SoundPath = TEXT("/Game/SafeFactory/Press/Audio/");
 static const TCHAR* FieldPath = TEXT("/Game/SafeFactory/Field/");
-static constexpr double Offshore = 420000.;
+
 static bool Arg(const TCHAR* k){return FParse::Param(FCommandLine::Get(),k);}
 static FString Option(const TCHAR* key)
 {

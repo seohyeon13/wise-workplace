@@ -12,7 +12,8 @@ const movie='Film.inl CutBase.inl Content/FieldData/Shots.json'
 const result='Result.vue base.css Web/academy/engine.py'
 const report='Report.vue report.css Web/academy/report_agent.py'
 function files(s){
- return s.split(' ').map(p=>p.includes('/')?p:p.endsWith('.inl')?field+p:web+p)
+ const history=new Set(['Dispatch.inl','Drive.inl','Road.inl','Motor.inl'])
+ return s.split(' ').map(p=>history.has(p)?'SourceArt/Field/RetiredTravel/'+p:p.includes('/')?p:p.endsWith('.inl')?field+p:web+p)
 }
 function item(id,name,short,design,behavior,guide,source,variants,other='',delta=''){
  const kind=id[0]==='B'&&id!=='B04'?'film':!variants.includes('|')?'web':'still'

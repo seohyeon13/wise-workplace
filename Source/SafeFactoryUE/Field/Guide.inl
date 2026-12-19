@@ -105,7 +105,7 @@
             Strip(b,{FMath::RoundToDouble(x)+fw,FMath::RoundToDouble(y)+22.},{fw,0.},{0.,22.},
                 {double(row.X),double(row.Y)},{row.W*1.,44.},ink);
         }
-        void Destination(const Paint& b,V2 pin,const FString& caption,const FString& range,Color gold,bool driving)const
+        void Destination(const Paint& b,V2 pin,const FString& caption,const FString& range,Color gold)const
         {
             const Label* name=Find(caption);
             bool art=name&&Ready();
@@ -125,7 +125,7 @@
             const double half=width*.5;
             pin.X=FMath::Clamp(pin.X,21.+half,b.W-21.-half);
             const double x=pin.X-half;
-            const double top=FMath::Clamp(pin.Y-138.,driving?80.:22.,b.H-211.);
+            const double top=FMath::Clamp(pin.Y-138.,22.,b.H-211.);
             const Color dark=Color::FromSRGBColor(FColor(12,22,25));
             const Color box(dark.R,dark.G,dark.B,.88f);
             const double bottom=top+boxHeight;
@@ -186,15 +186,14 @@
             if(!routed)return start+(at-start)*FMath::Clamp(offset/FMath::Max(length,1.),0.,1.);
             return a;
         };
-        FString title=Test.Phase==Stage::Phone?TEXT("공장 출구"):
-            Test.Phase==Stage::Transfer?TEXT("G1 승차장"):Str(Arrival(),TEXT("text"),NameOf(Test.Current.Floor));
+        FString title=Str(Arrival(),TEXT("text"),NameOf(Test.Current.Floor));
         int end=title.Find(TEXT(" · "));
         if(end!=INDEX_NONE)title.LeftInline(end);
         title.ReplaceInline(TEXT("  "),TEXT(" "));
-        GroundGuide(b,title,length,start,along,false);
+        GroundGuide(b,title,length,along);
     }
     template<class Sampler>
-    void GroundGuide(const Paint& b,const FString& title,double length,V start,const Sampler& along,bool driving)const
+    void GroundGuide(const Paint& b,const FString& title,double length,const Sampler& along)const
     {
         if(!PC||length<48.||title.IsEmpty())return;
         RouteArt.Begin(Now);
@@ -204,7 +203,7 @@
         const double yaw=PC->PlayerCameraManager?PC->PlayerCameraManager->GetCameraRotation().Yaw:Compass;
         // Preserve the reference's screen-space rhythm through FoV changes.
         // Only the heading and bends come from the actual navigation path.
-        if(!driving){
+        {
             constexpr double px[]={640.,640.,639.,637.,635.,633.,632.};
             constexpr double py[]={598.,528.,470.,422.,384.,354.,330.};
             constexpr double s[]={0.,96.,218.,373.,577.,826.,1130.,1520.};
@@ -266,56 +265,7 @@
                     pin=at+V2(0.,-22.);
                 }
             }
-            RouteArt.Destination(b,pin,title,range,gold,false);
+            RouteArt.Destination(b,pin,title,range,gold);
             return;
         }
-        // In a chase view keep the same art, cadence and pin, projected onto
-        // the road beyond the roof. No glyph can cover the stationary E prompt.
-        const auto pixel=[&](V p,V2& q){
-            if(!PC->ProjectWorldLocationToScreen(Area.Origin+p+V(0.,0.,3.),q))return false;
-            q/=b.S;
-            return !q.ContainsNaN();
-        };
-        V2 anchor(w*.5,h*.46);
-        // Clip the guidance against the projected roof. Its height varies with
-        // the chase camera, speed and the public-road camera transition.
-        double roofLine=h*.545;
-        if(driving&&Trip.Perspective!=1){
-            V2 roof;
-            if(pixel(Coupe.Frame().TransformPosition(V(30.,0.,121.)),roof))
-                roofLine=FMath::Min(roofLine,roof.Y-7.);
-        }
-        const auto behindCar=[&](V2 p,double radius){
-            if(!driving)return false;
-            if(Trip.Perspective==1&&FMath::Abs(Trip.Speed)<=12.&&
-               FMath::Abs(p.X-w*.58)<216.+radius&&p.Y+radius>h*.48-66.)return true;
-            return p.Y+radius>roofLine&&FMath::Abs(p.X-w*.5)<168.+radius;
-        };
-        bool drawn=false;
-        constexpr double distances[]={54.,130.,239.,390.,604.,913.,1370.};
-        constexpr double widths[]={34.,27.2,21.76,17.,13.26,10.2,7.82};
-        for(int i=0;i<7;++i){
-            const double sample=320.+distances[i]*1.72;
-            if(sample>length+1.)break;
-            V2 p,q;
-            if(!pixel(along(sample),p)||!pixel(along(sample+32.),q))continue;
-            const double r=widths[i];
-            if(p.X<r+22.||p.X>w-r-22.||p.Y<125.||p.Y>h-72.||behindCar(p,1.25*r))continue;
-            if(drawn&&V2::Distance(p,anchor)<r*1.22)continue;
-            const V2 d=(q-p).GetSafeNormal();
-            RouteArt.Mark(b,i,p,d.IsNearlyZero()?V2(0.,-1.):d,gold);
-            anchor=p;drawn=true;
-        }
-        if(!drawn){
-            V2 p;
-            if(pixel(along(FMath::Min(length,770.)),p)&&p.X>35.&&p.X<w-35.&&p.Y>85.&&p.Y<h-105.){
-                if(behindCar(p,9.))p.Y=FMath::Max(147.,roofLine-32.);
-                anchor=p;
-            }else{
-                const double side=FMath::UnwindDegrees((along(FMath::Min(length,515.))-start).Rotation().Yaw-yaw);
-                anchor=V2(side<0.?45.:w-45.,h*.46);
-                RouteArt.Mark(b,3,anchor,V2(side<0.?-1.:1.,0.),gold);
-            }
-        }
-        RouteArt.Destination(b,anchor-V2(0.,22.),title,range,gold,true);
     }

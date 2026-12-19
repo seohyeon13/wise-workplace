@@ -3,13 +3,12 @@
 using namespace SF;
 struct FFieldShift : TSharedFromThis<FFieldShift>
 {
-    enum class Page:uint8 { Game, Notes, Sites, Explore, Drills, Cases, Map, Stop, Reason=9, Result, Sign, Call, Finish, Review, Proof, Travel, Help, Film, Briefing, Exit, Pod=22, Settings, Types, Manual };
+    enum class Page:uint8 { Game, Notes, Sites, Explore, Drills, Cases, Map, Stop, Reason=9, Result, Sign, Finish=13, Review, Proof, Help=17, Film, Briefing, Exit, Pod=22, Settings, Types, Manual };
     TWeakObjectPtr<UWorld> World;
     TStrongObjectPtr<UCanvas> Slate;
     int PressBits=-999;
     void PressState()
     {
-        if(Area.Yard){PressBits=-999;return;}
         const int bits=Test.Active()==1?(1024|(State==Page::Film?0:LiveMask())):STOP|7;
         if(bits==PressBits)return;
         PressBits=bits;
@@ -36,9 +35,10 @@ struct FFieldShift : TSharedFromThis<FFieldShift>
     APlayerController* PC=nullptr;
     APawn* P=nullptr;
     AHUD* HUD=nullptr;
-    Site Area;
-    TArray<FString> ExamTypes;
-    TransferCar Coupe;
+    struct Neighbour { Site Tile; WorkFloor Work; };
+    Site Campus,Area;
+    TArray<TUniquePtr<Neighbour>> Others;
+    TArray<FString> ExamTypes,DraftTypes;
     WorkFloor FactoryWork;
     FloorMixer Mixer;
     WorkEncounter Before;
@@ -123,7 +123,7 @@ struct FFieldShift : TSharedFromThis<FFieldShift>
     {
         Notify(Notice::Info,text,FString(),red,seconds);
     }
-    void CallFromField()
+    void ShowBrief()
     {
         const auto item=Case();
         if(!item)return;
@@ -141,7 +141,6 @@ struct FFieldShift : TSharedFromThis<FFieldShift>
         Error=true;Err=e;
         UE_LOG(LogTemp,Error,TEXT("SF_FIELD_ERROR %s"),*e);
     }
-    #include "Drive.inl"
     #include "Sprint.inl"
     #include "Home.inl"
     struct PanelTarget
@@ -162,7 +161,7 @@ struct FFieldShift : TSharedFromThis<FFieldShift>
     }
     bool CanReadNotes()const
     {
-        return State==Page::Game&&Live&&!Trip.Inside()&&!Performing&&!Move.Aligned&&ReadNumber(P,TEXT("DoorMode"))<=0;
+        return State==Page::Game&&Live&&!Performing&&!Move.Aligned&&ReadNumber(P,TEXT("DoorMode"))<=0;
     }
     void Show(Page next)
     {
@@ -171,7 +170,6 @@ struct FFieldShift : TSharedFromThis<FFieldShift>
             UGameplayStatics::SetGamePaused(World.Get(),next==Page::Settings);
         }
         if(State==Page::Pod&&next!=Page::Pod)DetachPod();
-        if(State==Page::Call&&next!=Page::Call)CloseSupport();
         if(Speaking&&!IsChat(next)&&next!=Page::Reason)EndConversation();
         if(next!=State)UE_LOG(LogTemp,Verbose,TEXT("SF_PAGE %d"),int(next));
         if(next==Page::Game){CloseHome();OnShelf=false;}
@@ -196,32 +194,100 @@ struct FFieldShift : TSharedFromThis<FFieldShift>
         Compass=Yaw=point.Yaw;
         Door=0;WriteNumber(HUD,TEXT("DoorKey"),0);
         Settle=Now+.35;
-        if(prime)Area.Update(Here,Test.Active(),LiveMask(),Now,Delta,false,true);
+        if(prime){Area.Update(Here,Test.Active(),LiveMask(),Now,Delta,0,true);Surroundings(Here,true);}
+    }
+    void Surroundings(const V& eye,bool prime=false)
+    {
+        const V worldEye=Area.Origin+eye;
+        Campus.Update(worldEye,Test.Active(),LiveMask(),Now,Delta,0,prime);
+        for(auto& part:Others){
+            auto& tile=part->Tile;
+            const V local=worldEye-tile.Origin;
+            tile.Update(local,0,0,Now,Delta,0,prime);
+            if(!prime)part->Work.Tick(tile,local,0,0,Delta);
+        }
+    }
+    // Switch coordinate frames in place. No level load, player jump or
+    // change of camera heading occurs between two consecutive assignments.
+    bool FocusZone(int zone)
+    {
+        if(Area.Zone==zone)return true;
+        for(auto& other:Others)if(other->Tile.Zone==zone){
+            Before.Close(Area,PC,P);
+            const int pod=Num(Area.Graph,TEXT("pod"),-1);
+            if(Area.Model.IsValidIndex(pod)&&Area.Model[pod].Mesh)Area.Model[pod].Mesh->SetVisibility(false);
+            Swim.Valid=false;
+            const V worldLast=Last.At+Area.Origin;
+            Swap(Area,other->Tile);
+            Swap(FactoryWork,other->Work);
+            Last.At=worldLast-Area.Origin;
+            Here=P->GetActorLocation()-Area.Origin;
+            Mixer.Open(Area,FactoryWork);
+            Route.Empty();
+            return true;
+        }
+        ErrorOut(TEXT("연결 구역 데이터를 확인해 주세요."));
+        return false;
+    }
+    TArray<TravelRect> ZoneBounds;
+    int WalkZone(const V& pos)const
+    {
+        for(int i=1;i<ZoneBounds.Num();++i)if(ZoneBounds[i].Contains(pos))return i;
+        return 0;
+    }
+    bool FocusAssignment()
+    {
+        const int id=Assigned();
+        if(Area.Jobs.Contains(id))return true;
+        for(auto& other:Others)if(other->Tile.Jobs.Contains(id))return FocusZone(other->Tile.Zone);
+        ErrorOut(TEXT("배정된 사고 상황의 위치가 없습니다."));
+        return false;
     }
     void Goto(const FString& key)
     {
-        if(!Area.Spots.Contains(key)){Message(TEXT("위치를 찾을 수 없습니다."),true);return;}
-        Go(Area.Spot(key));
-        Notify(Notice::Route,Area.Spot(key).Caption,FString(),false,2.2);
+        if(!Campus.Spots.Contains(key)){Message(TEXT("위치를 찾을 수 없습니다."),true);return;}
+        Point at=Campus.Spot(key);
+        if(Test.Phase==Stage::Off&&!FocusZone(WalkZone(at.At)))return;
+        at.At-=Area.Origin;
+        Go(at);
+        Notify(Notice::Route,at.Caption,FString(),false,2.2);
     }
     bool Open(bool port)
     {
         if(!Test.Read()){ErrorOut(TEXT("사례 자료를 읽을 수 없습니다.  Content/FieldData/Training.json"));return false;}
-        if(!Area.Root||Area.Yard!=port){
-            Coupe.Gate(Area,false);
-            Coupe.Audio.Close();
-            Coupe=TransferCar();
-            Before.Close(Area,PC,P);
-            if(!Area.Load(World.Get(),HUD,port,Test.Active(),Test.Current.Mask)){
-                ErrorOut(port?TEXT("조선소 현장 자료가 없습니다.  Content/FieldData/Port"):TEXT("공장 현장 자료가 없습니다.  Content/FieldData/Main"));
-                return false;
+        if(!Campus.Root){
+            auto layout=Json(Data(TEXT("Campus.json")));
+            auto main=Json(Data(TEXT("Main.json")));
+            auto yard=Json(Data(TEXT("Port.json")));
+            if(!layout||!main||!yard||List(layout,TEXT("zones")).Num()<5||
+               !Campus.Load(World.Get(),HUD,layout,JO(),Test.Active(),Test.Current.Mask)){
+                ErrorOut(TEXT("통합 현장 자료를 확인해 주세요.  Content/FieldData/Campus"));return false;
             }
-            if(!Coupe.Create(Area)){
-                UE_LOG(LogTemp,Error,TEXT("SF_COUPE_ASSET_ERROR"));
-            }else CarAnchor();
-            FactoryWork.Open(Area);
+            ZoneBounds.Reset();
+            TravelLanes.Reset();
+            for(const auto& lane:List(layout,TEXT("travelLanes"))){
+                const JA& box=lane->AsArray();
+                if(box.Num()==4)TravelLanes.Add(TravelRect(box));
+            }
+            for(int i=0;i<List(layout,TEXT("zones")).Num();++i){
+                auto tile=Item(layout,TEXT("zones"),i);
+                Neighbour* neighbour=i?Others.Add_GetRef(MakeUnique<Neighbour>()).Get():nullptr;
+                Site& place=neighbour?neighbour->Tile:Area;
+                WorkFloor& work=neighbour?neighbour->Work:FactoryWork;
+                if(!tile||Num(tile,TEXT("id"),-1)!=i||
+                   !place.Load(World.Get(),HUD,i==4?yard:main,tile,0,0,i>0&&i!=4?&Area:nullptr)){
+                    ErrorOut(TEXT("공장 또는 조선소 자료가 없습니다.  Content/FieldData"));return false;
+                }
+                const JA& box=List(tile,TEXT("walkRect"));
+                if(i&&box.Num()!=4){ErrorOut(TEXT("통합 현장의 보행 구역 자료를 확인해 주세요."));return false;}
+                ZoneBounds.Add(TravelRect(box));
+                work.Open(place);
+            }
             Mixer.Open(Area,FactoryWork);
         }
+        if(Test.Phase==Stage::Task||Test.Phase==Stage::Entrance){
+            if(!FocusAssignment())return false;
+        }else if(!FocusZone(port?4:0))return false;
         if(!Live){
             Live=true;
             if(HUD){
@@ -266,7 +332,7 @@ struct FFieldShift : TSharedFromThis<FFieldShift>
         Test.Closed.Reset();
         Test.Practice=false;
         Show(Page::Game);
-        if(Open(port))Goto(TEXT("Gate"));
+        if(Open(port))Goto(port?TEXT("Harbour"):TEXT("Gate"));
     }
     void Start(int drill=0,bool resume=false,TArray<FString> retry={})
     {
@@ -279,37 +345,28 @@ struct FFieldShift : TSharedFromThis<FFieldShift>
                 ErrorOut(TEXT("점검 기록 또는 출제 유형을 확인해 주세요."));return;
             }
         }
-        bool ship=Test.Current.Floor==5 && Test.Phase!=Stage::Phone && Test.Phase!=Stage::Transfer;
-        if(!Open(ship))return;
+        if(!Open(Test.Current.Floor==5))return;
         Show(Page::Game);
-        if(Test.Phase==Stage::Phone){
-            if(Test.OutsideFifth){
-                Go(Point(FifthExit(),90.,TEXT("화학소재 공장 출구")));
-                RingSupport();
-            }else{
-                const auto previous=Area.Jobs.FindRef(FifthCase());
-                Go(Point(Pos(previous,TEXT("report")),90.,TEXT("작업반장 인계 지점")));
-            }
-        }else if(Test.Phase==Stage::Transfer)Goto(TEXT("Depart"));
-        else if(Test.Phase==Stage::Task){
+        if(Test.Phase==Stage::Results){
+            Goto(TEXT("Gate"));Show(Page::Finish);return;
+        }
+        if(Test.Phase==Stage::Task){
             Goto(Str(Job(),TEXT("start")));
             if(!Test.Current.Watched)RollFilm();
         }
-        else if(drill || Test.Current.Floor>0)Approach(false);
-        else Goto(TEXT("Gate"));
+        else if(drill)Approach(false);
+        else if(resume&&!Test.Closed.IsEmpty()){
+            for(auto& entry:List(Campus.Graph,TEXT("stations"))){
+                if(Num(entry->AsObject(),TEXT("number"))==Test.Closed.Last().Scenario){
+                    Go(Point(Pos(entry->AsObject(),TEXT("report"))-Area.Origin,-90.,TEXT("이전 인계 위치")));
+                    break;
+                }
+            }
+        }else Goto(TEXT("Gate"));
         if(!drill){
             if(!resume)UE_LOG(LogTemp,Display,TEXT("SF_NEW_ASSESSMENT gate=%s"),*Here.ToString());
             if(resume)Message(TEXT("저장한 평가를 이어갑니다."));
             else ToastEnd=0.;
-        }
-    }
-    void Sail()
-    {
-        if(Test.Phase==Stage::Transfer){
-            if(!Open(true))return;
-            Test.Transfer();
-            Show(Page::Game);Goto(TEXT("Gate"));
-            Notify(Notice::Route,TEXT("해진조선 정문"),TEXT("방문 등록 후 현장에 진입하세요."));
         }
     }
     void ApproachWorker(const JO& j)
@@ -325,7 +382,7 @@ struct FFieldShift : TSharedFromThis<FFieldShift>
     void TravelMenu()
     {
         ExploreKeys.Reset();
-        for(const auto& v:List(Area.Graph,TEXT("tour")))ExploreKeys.Add(v->AsString());
+        for(const auto& v:List(Campus.Graph,Area.Yard?TEXT("portTour"):TEXT("tour")))ExploreKeys.Add(v->AsString());
         Show(Page::Explore);
     }
     void OnEnter()
@@ -338,7 +395,7 @@ struct FFieldShift : TSharedFromThis<FFieldShift>
             ||FMath::Abs(Here.Z-Real(bounds,TEXT("level"))-93)>63)return;
         Test.Enter();
         if(!Job()){ErrorOut(TEXT("작업 구역 자료 확인 필요   ")+Id(Test.Active()));return;}
-        CallFromField();
+        ShowBrief();
         UE_LOG(LogTemp,Display,TEXT("SF_ZONE %s : %s %s %.0f %.0f %.0f"),*Code(),*Id(Test.Active()),*Str(bounds,TEXT("text")),Here.X,Here.Y,Here.Z);
         if(!Test.Practice)Reminder();
         RollFilm();
@@ -385,7 +442,7 @@ struct FFieldShift : TSharedFromThis<FFieldShift>
     void Objective(bool route=false)
     {
         IsGoal=Close=HasVia=false;Task.Empty();Header.Empty();Foot.Empty();
-        if(!Live||!Area.Root||Trip.Inside())return;
+        if(!Live||!Area.Root)return;
         V floor=V::ZeroVector;
         switch(Test.Phase){
         case Stage::Entrance:{
@@ -434,22 +491,6 @@ struct FFieldShift : TSharedFromThis<FFieldShift>
             }
             break;
         }
-        case Stage::Phone:
-            if(Test.OutsideFifth){
-                Header=TEXT("해진조선   ·   부재중 전화");Task=TEXT("안전관리팀과 통화하기");Close=true;
-            }else{
-                Header=TEXT("F3   화학소재 공장   ·   인계 완료");
-                Task=FifthCase()==5?TEXT("점검로 계단을 내려가 외부 통로로 이동"):TEXT("출입문을 지나 공장 밖으로 이동");
-                Foot=TEXT("본단지 점검 5건 완료");
-                Goal=floor=FifthExit();IsGoal=true;
-            }
-            break;
-        case Stage::Transfer:{
-            Header=TEXT("해진조선   /   출장 지원");
-            Goal=Area.Spot(TEXT("Depart")).At;floor=Goal;Close=AtCar();IsGoal=true;
-            Task=Close?TEXT("출장 차량에 탑승하기"):TEXT("바닥 화살표를 따라 G1 승차장으로 이동");
-            break;
-        }
         case Stage::Results:Header=Test.Practice?TEXT("연습 기록"):TEXT("평가 종료");Task=TEXT("결과와 근거 다시 보기");Close=true;break;
         default:
             Header=Area.Yard?TEXT("해진조선"):TEXT("세이프팩토리 본단지");
@@ -459,13 +500,12 @@ struct FFieldShift : TSharedFromThis<FFieldShift>
         if(!route)return;
         if(!IsGoal||Close){Route.Empty();return;}
         if(State==Page::Film||State==Page::Briefing)return;
-        Route.Update(Area.Yard,Here,floor,Now);
+        Route.Update(Area.Origin,Here,floor,Now);
         if(!Route.Line.IsEmpty())HasVia=Route.Next(Via);
     }
     #include "Film.inl"
     #include "Hands.inl"
     #include "Dialogue.inl"
-    #include "Dispatch.inl"
     #include "Pod.inl"
     #include "Control.inl"
     #include "Screens.inl"

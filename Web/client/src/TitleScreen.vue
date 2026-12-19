@@ -5,7 +5,7 @@ import Icon from './Icon.vue'
 import './titleScreen.css'
 
 const props=defineProps({session:Object,sound:Boolean,initial:String,quality:{type:String,default:DEFAULT_QUALITY}})
-const emit=defineEmits(['sound','quality','open','resume','native','refresh','report'])
+const emit=defineEmits(['sound','quality','open','resume','native','refresh','report','types'])
 const page=ref(props.initial==='history'?'history':['settings','practice','admin','quality'].includes(props.initial)?'settings':'main')
 const panel=ref(['admin','practice','start','quality'].includes(props.initial)?props.initial:'')
 const presets=[
@@ -16,7 +16,34 @@ const presets=[
 const qualityName=computed(()=>presets.find(p=>p.id===props.quality)?.label)
 const open=ref(''), filter=ref('all'),query=ref(''),recordFilter=ref('recent'),video=ref(null)
 const rows=computed(()=>props.session?.catalogue.cases||[])
-const kinds=computed(()=>[...new Set(rows.value.map(r=>r.category))])
+const kinds=computed(()=>props.session?.catalogue.types||{})
+const allKinds=computed(()=>Object.keys(kinds.value))
+const savedKinds=computed(()=>props.session?.types||allKinds.value)
+const draftKinds=ref([])
+const changed=computed(()=>draftKinds.value.length!==savedKinds.value.length||draftKinds.value.some(k=>!savedKinds.value.includes(k)))
+const marked=ref(false)
+watch(savedKinds,v=>{draftKinds.value=v.slice()},{immediate:true})
+function pickTypes(types){
+  marked.value=false
+  draftKinds.value=types
+}
+function checkKind(k){
+  const selected=draftKinds.value
+  pickTypes(selected.includes(k)?selected.filter(t=>t!==k):[...selected,k])
+}
+function applyTypes(){
+  if(!draftKinds.value.length)return
+  marked.value=true
+  emit('types',draftKinds.value)
+}
+const assignment=computed(()=>{
+  const size=draftKinds.value.length
+  if(!size)return '한 가지 이상 선택하세요.'
+  if(size===1)return '서로 다른 4건 뒤에 앞서 푼 사례 중 1건이 다시 나옵니다.'
+  if(size>5)return '매 시험마다 무작위로 5개 유형을 뽑아 1건씩 배정합니다.'
+  if(size===2)return '두 유형에서 3건과 2건을 뽑고 순서를 섞습니다.'
+  return '모든 선택 유형을 포함해 서로 다른 5건을 배정합니다.'
+})
 const plants=computed(()=>props.session?.catalogue.plants||[])
 const groups=computed(()=>plants.value.map((p,i)=>({...p,rows:rows.value.filter(r=>r.facility===i)})))
 const site=ref('all'),list=ref(null)
@@ -25,7 +52,7 @@ const filtered=computed(()=>{
   const words=query.value.trim().split(/\s+/).map(normal)
   return rows.value.filter(r=>{
     if(site.value!=='all'&&site.value!==r.facility)return false
-    if(filter.value!=='all'&&filter.value!==r.category)return false
+    if(filter.value!=='all'&&filter.value!==r.typeId)return false
     const p=plants.value[r.facility]
     const source=normal([r.id,r.name,r.category,r.area,r.caseTitle,p.code,p.title,p.code==='Y1'?'조선소':'본단지'].join('|'))
     return words.every(s=>source.includes(s))
@@ -54,6 +81,10 @@ const native=computed(()=>props.session?.native||{})
 const size=computed(()=>props.session?.catalogue.count||5)
 const continuing=computed(()=>native.value.resume&&!confirmRestart.value)
 const completed=computed(()=>continuing.value?Math.min(size.value,native.value.completed||0):0)
+const selectionText=computed(()=>{
+  const types=continuing.value&&native.value.resumeTypes?.length?native.value.resumeTypes:savedKinds.value
+  return types.length===allKinds.value.length?'전체 사고 유형':types.map(k=>kinds.value[k]).join(' · ')
+})
 const itinerary=computed(()=>Array.from({length:size.value},(_,i)=>{
   const id=continuing.value?(i===completed.value?native.value.currentCase:native.value.completedCases?.[i]):null
   const c=rows.value.find(r=>r.number===id)
@@ -62,7 +93,10 @@ const itinerary=computed(()=>Array.from({length:size.value},(_,i)=>{
 }))
 const running=computed(()=>native.value.running&&!native.value.stopping)
 const confirmRestart=ref(false)
-watch(panel,()=>{confirmRestart.value=false})
+watch(panel,next=>{
+  confirmRestart.value=false
+  if(next==='admin')pickTypes(savedKinds.value.slice())
+})
 function startRoute(){
   if(running.value)emit('native','exam')
   else if(native.value.resume&&!confirmRestart.value)emit('native','resume')
@@ -73,6 +107,7 @@ watch(groups,v=>{if(v.length&&!open.value)open.value=v[0].code},{immediate:true}
 function toggle(name){panel.value=panel.value===name?'':name}
 function start(){
   if(!props.session)return
+  emit('refresh')
   panel.value='start'
 }
 function back(){
@@ -193,8 +228,22 @@ function restart(e){const v=e.currentTarget; v.style.opacity=0; v.currentTime=0;
       </template>
       <template v-else-if="panel==='admin'">
         <span class="title-panel-tag">ADMIN</span>
-        <h2>사고 현장 선택</h2>
-        <p class="title-panel-lead">재연부터 보거나 사고 직전의 현장으로 바로 들어갑니다.</p>
+        <h2>출제 유형 선택</h2>
+        <div class="policy-copy">
+          <span>복수 선택 · 이 PC의 새 시험에 적용</span>
+          <button @click="pickTypes(draftKinds.length===allKinds.length?[]:allKinds.slice())">{{draftKinds.length===allKinds.length?'전체 해제':'전체 선택'}}</button>
+        </div>
+        <div class="exam-types" role="group" aria-label="시험 출제 유형">
+          <button v-for="(label,k) in kinds" :key="k" :aria-pressed="draftKinds.includes(k)" @click="checkKind(k)">
+            <i><Icon v-if="draftKinds.includes(k)" name="check" :size="13"/></i>{{label}}
+          </button>
+        </div>
+        <p class="type-summary" aria-live="polite">{{assignment}}</p>
+        <div class="policy-actions">
+          <button @click="applyTypes" :disabled="!draftKinds.length||!changed">{{marked&&!changed?'저장 완료':changed?'유형 저장':'현재 출제 설정'}}</button>
+          <button :disabled="changed" @click="start">점검 시작 화면 →</button>
+        </div>
+        <h3 class="preview-heading">개별 사례 미리보기</h3>
         <div class="admin-controls">
           <select v-model="site" aria-label="사업장 선택">
             <option value="all">전체 사업장</option>
@@ -203,7 +252,7 @@ function restart(e){const v=e.currentTarget; v.style.opacity=0; v.currentTime=0;
           <input class="admin-search" type="search" aria-label="시나리오 검색" placeholder="사례 번호, 작업, 구역 검색" v-model="query">
         </div>
         <div class="admin-chips" role="group" aria-label="사고 유형 필터">
-          <button v-for="k in ['all',...kinds]" :key="k" :class="{on:filter===k}" :aria-pressed="filter===k" @click="filter=k">{{k==='all'?'전체':k}}</button>
+          <button v-for="(label,k) in {all:'전체',...kinds}" :key="k" :class="{on:filter===k}" :aria-pressed="filter===k" @click="filter=k">{{label}}</button>
         </div>
         <div class="case-summary"><span aria-live="polite">{{filtered.length}} / {{rows.length}}건</span>
           <button v-if="query||filter!=='all'||site!=='all'" @click="allSites">조건 초기화</button>
@@ -221,6 +270,7 @@ function restart(e){const v=e.currentTarget; v.style.opacity=0; v.currentTime=0;
       <div v-else-if="session" class="route-panel">
         <p class="route-kicker">현장 안전점검</p>
         <h2>사고 상황 {{size}}건을 점검합니다</h2>
+        <p class="picked-types">{{selectionText}}</p>
         <ol class="route-list">
           <li v-for="(item,i) in itinerary" :key="i" :class="{done:i<completed}" :aria-current="i===completed?'step':undefined">
             <span class="route-dot" aria-hidden="true"><Icon v-if="i<completed" name="check" size="72%"/></span>

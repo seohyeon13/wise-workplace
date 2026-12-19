@@ -135,10 +135,13 @@ def verify_game(dst):
     assert exe.stat().st_size>200_000_000
     assert sha256(exe)==sha256(ROOT/'Binaries/Win64/SafeFactoryUE.exe')
     assert sha256(data/'Training.json')==sha256(ROOT/'Content/FieldData/Training.json')
+    for name in ('Arrival.sfgate','Departure.sfgate','DepartureInk.png','Driver.sfride','Veyron.sfcar',
+                 'VisitorCall.pcm','VisitorCall.pose','VisitorRing.pcm'):
+        assert not (data/name).exists(),f'Retired site transfer data in package: {name}'
     # A valid catalogue alone cannot prove that the packaged interaction,
     # meshes and hand tracks are from the same build.
     for name in ('Main.json','Main.sfmesh','Main.hands','Main.shift','Port.json','FloorAudio.json','FloorAudio.pcm',
-                 'Veyron.sfcar','Driver.sfride','Departure.sfgate','DepartureInk.png','Arrival.sfgate','Debrief.sfrecap'):
+                 'Port.sfmesh','Port.hands','Port.shift','Campus.json','Campus.sfmesh','CampusInk.png','Campus.walk','Debrief.sfrecap'):
         assert sha256(data/name)==sha256(ROOT/'Content/FieldData'/name),name
     room=next(s for s in json.loads((data/'Main.json').read_text('utf8'))['stations'] if s['number']==20)
     actions=next(c for c in book['cases'] if c['number']==20)['objects']
