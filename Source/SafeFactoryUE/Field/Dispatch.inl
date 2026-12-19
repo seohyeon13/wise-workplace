@@ -120,7 +120,6 @@
     {
         if(!Calling||State!=Page::Call)return;
         Test.Phone();Show(Page::Game);
-        Notify(Notice::Route,TEXT("G1 승차장으로 이동하세요"),TEXT("해진조선 출장 차량이 대기 중입니다."));
         Reminder();
     }
     void SupportKey(const FKey& key)
@@ -131,7 +130,7 @@
         }
         if(key==EKeys::E||key==EKeys::Enter||key==EKeys::SpaceBar)AnswerSupport();
         if(key==EKeys::Tab||key==EKeys::Escape||key==EKeys::BackSpace){
-            Show(Page::Game);Notify(Notice::Radio,TEXT("해진조선 부재중 전화"),TEXT("E로 다시 전화할 수 있습니다."));
+            Show(Page::Game);
         }
     }
     void TickSupport()
