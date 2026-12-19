@@ -286,7 +286,7 @@ class GameApi(TestCase):
 
     def test_wrong_owner_cannot_see_or_publish(self):
         owner=new_user()
-        e=native.finish(owner,payload(*[sample(n)for n in book.BOOK['cycles'][0][:6]]))
+        e=native.finish(owner,payload(*[sample(n)for n in book.BOOK['cycles'][0][:5]]))
         r=report_agent.draft(owner,e['assessment'])
         c=Client()
         c.get('/api/session')
@@ -334,7 +334,7 @@ class GameApi(TestCase):
         self.assertGreater(count,15)
 
     def test_critical_zero_and_no_double_debit(self):
-        sheet=next(ids[:6] for ids in book.BOOK['cycles'] if any(book.CASES[i]['sif'] for i in ids[:6]))
+        sheet=next(ids[:5] for ids in book.BOOK['cycles'] if any(book.CASES[i]['sif'] for i in ids[:5]))
         rounds=[sample(i)for i in sheet]
         weakest=next(r for r in rounds if book.CASES[r['id']]['sif'])
         weakest.update(mistakes=12,choices=12)
@@ -343,7 +343,7 @@ class GameApi(TestCase):
         data.update(score=60,passed=True)
         owner=new_user()
         result=native.finish(owner,data)
-        self.assertEqual(result['total'],50)
+        self.assertEqual(result['total'],40)
         self.assertFalse(result['passed'])
         self.assertEqual(result,native.finish(owner,data))
         draft=report_agent.draft(owner,result['assessment'])
@@ -353,14 +353,14 @@ class GameApi(TestCase):
 
     def test_tampered_inputs_never_change_grading(self):
         owner=new_user()
-        result=native.finish(owner,payload(*[sample(i)for i in book.BOOK['cycles'][0][:6]]))
+        result=native.finish(owner,payload(*[sample(i)for i in book.BOOK['cycles'][0][:5]]))
         with patch('academy.report_agent.ask',side_effect=coach.Unavailable('connection')):
             report=report_agent.draft(owner,result['assessment'])
             data=report_agent.publish(owner,report['id'],dict(version=0,author='연습',total=0,
                  feeling='기록 확인',passed=False))
         self.assertEqual(data['final']['reviewSource'],'fallback')
         self.assertIn('작업',data['final']['review']+' '+data['final']['overview'])
-        self.assertEqual(data['final']['total'],60)
+        self.assertEqual(data['final']['total'],50)
         self.assertTrue(data['final']['passed'])
         self.assertEqual(data['final']['author'],'연습')
         self.assertNotIn('total',data['final']['answers'])

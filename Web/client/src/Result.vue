@@ -33,7 +33,7 @@ const day=computed(()=>new Date(props.exam.updated).toLocaleDateString('ko-KR',{
         </header>
         <div class="case-tabs" aria-label="복습할 현장">
           <div class="case-label"><span>점검 현장</span><span>사업장</span><span>점수</span></div>
-          <button v-for="(c,i) in exam.cases" :key="c.id" @click="pick=i" :aria-pressed="i===pick" aria-controls="case-preview">
+          <button v-for="(c,i) in exam.cases" :key="i" @click="pick=i" :aria-pressed="i===pick" aria-controls="case-preview">
             <span>{{c.name}}</span>
             <span>{{session.catalogue.plants[c.facility].title}}</span>
             <span class="case-score" :class="{improve:c.points<10}">{{c.points}}</span>
@@ -72,7 +72,7 @@ const day=computed(()=>new Date(props.exam.updated).toLocaleDateString('ko-KR',{
           {{label}}<b :class="{improve:sum(k)}">{{sum(k)}}<small>회</small></b>
         </span>
       </div>
-      <article class="case-review flow" :key="entry.id">
+      <article class="case-review flow" :key="pick">
         <div class="wide-row"><span class="eyebrow">{{entry.category}}　{{entry.sif?'중대 위험':''}}</span>
            <a :href="entry.caseURL" v-if="entry.caseURL" target="_blank" rel="noopener noreferrer" class="small">관련 사례 <Icon name="link" size="14"/></a>
         </div>

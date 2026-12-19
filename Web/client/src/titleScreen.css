@@ -199,3 +199,6 @@
  .admin-chips{gap:4px}
  .admin-chips button{font-size:12px;padding:4px 6px}
 }
+.route-list li:last-child{margin-top:0}
+.route-list .done div{font-size:1.025em}
+.route-list [aria-current]>div{font-size:1.19em}

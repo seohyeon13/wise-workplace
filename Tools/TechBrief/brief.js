@@ -47,7 +47,7 @@ const routes=[
   ['Django → 게임','힌트 전달','게임이 답변을 표시합니다. 수신 기록에 따라 감점을 처리합니다.']]],
  ['보고서 발급',[
   ['Vue → Django','GET /api/exam/{id}','본인 점검의 이수 결과와 상세 조치를 확인합니다.'],
-  ['Vue → Django','POST /api/exam/{id}/draft','여섯 곳의 점검을 마치면 첫 초안을 요청합니다.'],
+  ['Vue → Django','POST /api/exam/{id}/draft','다섯 사례를 모두 마치면 첫 초안을 요청합니다.'],
   ['Django → 에이전트','report_agent.compose','행동 이력과 근거로 요약하고 복습할 사례를 고릅니다.'],
   ['Vue → Django','POST /api/report/{id}/publish','의견을 제출하고 검토를 마친 발급본을 저장합니다.']]]
 ]

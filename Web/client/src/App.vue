@@ -45,9 +45,9 @@ function play(s,replace=false){
   setPage('play',replace)
 }
 const starting='교육 시작합니다.'
-function launch(mode,n){
+function launch(mode,n,assessment){
   secure(starting,async()=>{
-    play(await api('native',{mode,case:n,quality:quality.value}))
+    play(await api('native',{mode,case:n,assessment,quality:quality.value}))
   })
 }
 function open(practice=null,field=false){
@@ -67,7 +67,7 @@ function goReport(r,replace=false){
   setPage('report/'+r.id,replace)
 }
 function draft(){
-  secure('보고서 에이전트가 여섯 현장의 기록을 검토합니다',async()=>{
+  secure('보고서 에이전트가 점검 기록을 검토합니다',async()=>{
     const r=exam.value.reportId?await api('report/'+exam.value.reportId):await api('exam/'+exam.value.id+'/draft',{})
     exam.value.reportId=r.id
     goReport(r)

@@ -12,7 +12,7 @@
         }
         if(instruction.IsEmpty())instruction=Header;
         const FString session=visiting?TEXT("자유 탐방"):Test.Practice?TEXT("현장 연습"):
-            TEXT("점검 ")+Ito(FMath::Min(6,Test.Closed.Num()+1))+TEXT(" / 6");
+            TEXT("점검 ")+Ito(FMath::Min(Assessment::Size,Test.Closed.Num()+1))+TEXT(" / 5");
         const double side=FMath::Min(b.W*.305,450.);
         const double start=26.,jobX=start+b.Size(session,19.)+18.;
         b.Rect(0.,0.,b.W,58.,Color(.003f,.007f,.009f,.84f));

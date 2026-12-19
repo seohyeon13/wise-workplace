@@ -38,11 +38,11 @@ try {
    for(let i=0;i<4;i++){
       document.querySelector('[data-r="'+i+'"]').click();
       const choices=[...document.querySelectorAll('td .active')].map(q=>get(+q.dataset.n));
-      assertOk(new Set(choices.map(c=>c.category)).size===6 && new Set(choices.map(c=>c.facility)).size===6,'balance');
+      assertOk(new Set(choices.map(c=>c.category)).size===5 && new Set(choices.map(c=>c.facility)).size===5,'balance');
       choices.forEach(c=>seen.add(c.number));
       quiz++;
    }
-   assertOk(seen.size===24,'coverage');
+   assertOk(seen.size===20,'coverage');
    $('reroll').click();
  }
  show(1);

@@ -9,6 +9,10 @@ class Profile(models.Model):
     papers=models.JSONField(default=list)  # remaining rows of a 4 x 6 assignment
     created=models.DateTimeField(auto_now_add=True)
 
+class ExamPolicy(models.Model):
+    """One instructor selection for this local installation, across browser profiles."""
+    types=models.JSONField(default=list)
+
 class Assessment(models.Model):
     id=models.UUIDField(primary_key=True,default=uuid.uuid4,editable=False)
     owner=models.ForeignKey(Profile,on_delete=models.CASCADE,related_name='assessments')
@@ -16,8 +20,9 @@ class Assessment(models.Model):
     external=models.CharField(max_length=64,blank=True)
     practice=models.BooleanField(default=False)
     schedule=models.JSONField(default=list)
+    types=models.JSONField(default=list)
     position=models.PositiveSmallIntegerField(default=0)
-    # Movie, task, handover, incoming phone call or finished.
+    # Movie, task, handover or finished.
     phase=models.CharField(max_length=16,default='movie')
     revision=models.PositiveIntegerField(default=0)
     started=models.DateTimeField(auto_now_add=True)

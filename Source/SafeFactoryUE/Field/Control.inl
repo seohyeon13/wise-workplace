@@ -285,7 +285,7 @@
         case Page::Review:Show(Page::Finish);break;
         case Page::Proof:Show(Page::Review);break;
         case Page::Reason:Show(ReturnTo);break;
-        case Page::Result:Show(Page::Game);break;
+        case Page::Result:Next();break;
         default:Show(Page::Game);break;
         }
     }

@@ -129,7 +129,7 @@ onBeforeUnmount(()=>{window.removeEventListener('resize',fit);window.removeEvent
               <section>
                 <h2>Ⅰ. 점검 개요</h2>
                 <p>{{doc.overview}}</p>
-                <p>점검한 사업장 6곳　·　행동 및 판단 오류 {{doc.errors}}건　·　포드 힌트 {{doc.hints}}회</p>
+                <p>점검한 사고 상황 {{doc.cases.length}}건　·　행동 및 판단 오류 {{doc.errors}}건　·　포드 힌트 {{doc.hints}}회</p>
                 <p v-if="doc.minimum">이수 기준　총 {{doc.max}}점 중 {{doc.minimum}}점 이상, 중대 위험 사례별 1점 이상</p>
               </section>
               <section>

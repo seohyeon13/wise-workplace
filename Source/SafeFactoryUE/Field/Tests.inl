@@ -806,7 +806,7 @@
         }
         if(op==TEXT("sheet")){
             FString picks;
-            for(int i=0;i<6;++i)picks+=FString::Printf(TEXT(" %d"),Test.Scheduled(i));
+            for(int i=0;i<Test.Order.Num();++i)picks+=FString::Printf(TEXT(" %d"),Test.Scheduled(i));
             UE_LOG(LogTemp,Display,TEXT("SF_BALLOT %s"),*picks);
         }
         if(Seq==Script.Num()){

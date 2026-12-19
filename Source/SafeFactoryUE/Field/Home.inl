@@ -19,13 +19,12 @@
     }
     FString ProgressText()const
     {
-        return TEXT("6건을 새로 배정하고 정문 방문자 통로에서 출발합니다.");
+        return TEXT("5건을 새로 배정하고 정문 방문자 통로에서 출발합니다.");
     }
     FString ContinueLabel()const
     {
         const Assessment& a=Session();
-        return TEXT("이어하기    ·    ")+Ito(a.Closed.Num())+TEXT(" / 6건    ·    ")+
-            (a.Phase==Stage::Phone?TEXT("협력사 전화"):a.Phase==Stage::Transfer?TEXT("출장 승차장"):NameOf(a.Current.Floor));
+        return TEXT("이어하기    ·    ")+Ito(a.Closed.Num())+TEXT(" / 5건    ·    ")+NameOf(a.Current.Floor);
     }
     void CloseHome()
     {
@@ -63,12 +62,12 @@
         b.Text(TEXT("본단지 5개 공장    +    협력사 해진조선"),x,y+142.,17.,b.Fog,rw);
         const Assessment& rec=Session();
         const int completed=ContinueTest()?rec.Closed.Num():0;
-        const double unit=(rw-25.)/6.;
-        for(int i=0;i<6;++i){
+        const double unit=(rw-20.)/Assessment::Size;
+        for(int i=0;i<Assessment::Size;++i){
             const double px=x+i*(unit+5.);
             const Color c=i<completed?b.Mint:i==completed?b.Gold:b.Stem;
             b.Rect(px,y+212,unit,4,c);
-            b.Center(Str(Test.Floor(i),TEXT("code")),px+unit*.5,y+182.,15.,i>completed?b.Fog:c,unit);
+            b.Center(Ito(i+1)+TEXT("차"),px+unit*.5,y+182.,15.,i>completed?b.Fog:c,unit);
         }
         b.Row(1,StartText(),ProgressText(),x,y+237,rw,73.,false,true);
         b.Row(2,TEXT("자유 탐방"),TEXT("본단지와 조선소에서 방문할 장소 선택"),x,y+318.,rw,60.);
@@ -84,8 +83,8 @@
         const double rx=b.W-314.,ry=b.H-99.;
         b.Rect(rx,ry,280,65,b.Ink);
         b.Rect(rx,ry,4.,65.,b.Gold);
-        b.Text(TEXT("위험 유형별 1건씩    /    총 6건"),rx+18,ry+9.,16.,b.White,248.);
-        b.Text(TEXT("평가 4회 동안 24건을 중복 없이 경험합니다."),rx+18,ry+37.,13.5,b.Mint,248.);
+        b.Text(TEXT("사고 상황 5건   /   각 10점"),rx+18,ry+9.,16.,b.White,248.);
+        b.Text(TEXT("총 40점 이상   ·   중대 위험 사례별 1점 이상"),rx+18,ry+37.,13.5,b.Mint,248.);
     }
     void ExitPage(const Paint& b)const
     {

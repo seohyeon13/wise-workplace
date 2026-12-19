@@ -7,6 +7,9 @@ CASES={c['number']:c for c in BOOK['cases']}
 NAMES={c['id']:c for c in CASES.values()}
 STOP,EXTRA,ALT,CLOSE=128,64,32,512
 RNG=secrets.SystemRandom()
+TYPE_LABELS={c['typeId']:c['category'] for c in CASES.values()}
+EXAM_SIZE=BOOK['examSize']
+MINIMUM=BOOK['pass']
 
 class Rejected(Exception):
     def __init__(self,message,status=400):
@@ -52,22 +55,38 @@ def proof(case,bit,alt=False):
     refs=[BOOK['library'][k] for k in f['refs'] if k in BOOK['library']]
     return dict(label=f['label'],why=f['why'],cite=f['cite'],refs=refs)
 
-def draw(owner):
-    # Same shuffled Latin assignments as the UE assessment. A student
-    # encounters each of the 24 situations exactly once per four new exams.
-    if not owner.papers:
-        owner.group=RNG.randrange(len(BOOK['cycles']))
-        owner.papers=RNG.sample(range(4),4)
-    row=owner.papers.pop()
-    owner.save(update_fields=['papers','group'])
-    return BOOK['cycles'][owner.group][row*6:row*6+6]
+def selection(values):
+    require(isinstance(values,list) and 1<=len(values)<=len(TYPE_LABELS)
+            and all(isinstance(k,str) and k in TYPE_LABELS for k in values)
+            and len(set(values))==len(values),'사고 유형을 하나 이상 선택해 주세요.')
+    return [k for k in TYPE_LABELS if k in values]
+
+def policy():
+    return list(TYPE_LABELS)
+
+def draw(types):
+    group=RNG.choice(BOOK['cycles'])
+    first=6*RNG.randrange(4)
+    return group[first:first+EXAM_SIZE]
+
+def valid_draw(ids,types):
+    kinds=selection(types)
+    if len(ids)!=EXAM_SIZE or any(type(i) is not int or i not in CASES for i in ids):
+        return False
+    counts=[sum(CASES[n]['typeId']==k for n in ids) for k in kinds]
+    if sum(counts)!=EXAM_SIZE or max(counts)-min(counts)>1:
+        return False
+    if len(kinds)==1:
+        return len(set(ids[:-1]))==EXAM_SIZE-1 and ids[-1] in ids[:-2]
+    return len(set(ids))==EXAM_SIZE
 
 def summary(c):
     return {k:c[k] for k in ('id','number','name','category','typeId','facility','area','caseTitle')}
 
 def public_catalogue():
     plants=[{**p,'id':i} for i,p in enumerate(BOOK['floors'])]
-    return dict(plants=plants,cases=[summary(r)for r in CASES.values()],limit=BOOK['pass'],note=BOOK['note'])
+    return dict(plants=plants,cases=[summary(r)for r in CASES.values()],limit=MINIMUM,
+                count=EXAM_SIZE,types=TYPE_LABELS,note=BOOK['note'])
 
 def visible(a,o):
     if a.mask & o['bit']:return False

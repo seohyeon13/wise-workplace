@@ -51,7 +51,15 @@ const records=computed(()=>(props.session?.entries||[]).filter(e=>{
   return true
 }))
 const native=computed(()=>props.session?.native||{})
-const completed=computed(()=>native.value.resume ? Math.min(plants.value.length,native.value.completed||0) : 0)
+const size=computed(()=>props.session?.catalogue.count||5)
+const continuing=computed(()=>native.value.resume&&!confirmRestart.value)
+const completed=computed(()=>continuing.value?Math.min(size.value,native.value.completed||0):0)
+const itinerary=computed(()=>Array.from({length:size.value},(_,i)=>{
+  const id=continuing.value?(i===completed.value?native.value.currentCase:native.value.completedCases?.[i]):null
+  const c=rows.value.find(r=>r.number===id)
+  return {name:c?.name||(i<completed.value?'점검 완료':i===completed.value?'다음 사고 현장':'무작위 배정'),
+          detail:c?plants.value[c.facility].title+' · '+c.category:'바닥 화살표를 따라 이동하세요.'}
+}))
 const running=computed(()=>native.value.running&&!native.value.stopping)
 const confirmRestart=ref(false)
 watch(panel,()=>{confirmRestart.value=false})
@@ -181,7 +189,7 @@ function restart(e){const v=e.currentTarget; v.style.opacity=0; v.currentTime=0;
             </div>
           </section>
         </div>
-        <button class="title-panel-exam" @click="start"><span>전체 점검 · 사업장별 1건</span><span>시험 안내 →</span></button>
+        <button class="title-panel-exam" @click="start"><span>종합 점검 · 무작위 5건</span><span>시험 안내 →</span></button>
       </template>
       <template v-else-if="panel==='admin'">
         <span class="title-panel-tag">ADMIN</span>
@@ -212,22 +220,22 @@ function restart(e){const v=e.currentTarget; v.style.opacity=0; v.currentTime=0;
       </template>
       <div v-else-if="session" class="route-panel">
         <p class="route-kicker">현장 안전점검</p>
-        <h2>여섯 곳을 차례로 점검합니다</h2>
+        <h2>사고 상황 {{size}}건을 점검합니다</h2>
         <ol class="route-list">
-          <li v-for="(p,i) in plants" :key="p.code" :class="{done:i<completed}" :aria-current="i===completed?'step':undefined">
+          <li v-for="(item,i) in itinerary" :key="i" :class="{done:i<completed}" :aria-current="i===completed?'step':undefined">
             <span class="route-dot" aria-hidden="true"><Icon v-if="i<completed" name="check" size="72%"/></span>
-            <strong>{{p.code}}</strong>
-            <div>{{p.title}}<small v-if="i===completed">{{p.route}}</small></div>
+            <strong>{{String(i+1).padStart(2,'0')}}</strong>
+            <div>{{item.name}}<small v-if="i===completed">{{item.detail}}</small></div>
             <b v-if="i<completed">{{native.scores?.[i]!=null?native.scores[i]+'점':'완료'}}</b>
           </li>
         </ol>
         <p class="route-rule" aria-live="polite">
           <template v-if="confirmRestart">진행 중인 점검을 종료하고 처음부터 새로 시작할까요?</template>
-          <template v-else>60점 중 {{session.catalogue.limit}}점 이상이면 이수합니다. 중대 위험 현장에서 0점이면 다시 점검합니다.</template>
+          <template v-else>50점 중 {{session.catalogue.limit}}점 이상이면 이수합니다. 중대 위험 현장에서 0점이면 다시 점검합니다.</template>
         </p>
         <button class="title-panel-exam" :class="{'route-resume':native.resume&&!running&&!confirmRestart}" @click="startRoute">
           <b>{{running?'실행 중인 현장으로':confirmRestart?'처음부터 시작':native.resume?'점검 이어하기':'새 점검 시작'}}</b>
-          <span>{{running?'돌아가기':native.resume&&!confirmRestart?completed+' / '+plants.length+' 완료':(plants[0]?.code||'A1')+'부터'}}</span>
+          <span>{{running?'돌아가기':native.resume&&!confirmRestart?completed+' / '+size+' 완료':'정문 출발'}}</span>
           <Icon name="arrow" size="1.5em"/>
         </button>
         <div v-if="!running" class="route-actions">

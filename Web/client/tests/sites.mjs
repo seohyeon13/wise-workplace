@@ -1,23 +1,41 @@
 import { chromium } from 'playwright-core'
 import fs from 'node:fs'
-import {resolve} from 'node:path'
+import {resolve,extname,sep} from 'node:path'
 import assert from 'node:assert/strict'
-const dir=resolve('../runtime/proofs')
+const dir=resolve('../../Saved/FieldReview/Tests/PolicyWeb')
+const dist=resolve('dist3d')
+const origin='http://127.0.0.1:8788'
+const mime={'.js':'text/javascript','.css':'text/css','.html':'text/html','.jpg':'image/jpeg','.svg':'image/svg+xml','.woff2':'font/woff2'}
 fs.mkdirSync(dir,{recursive:true})
 const data=JSON.parse(fs.readFileSync('../academy/data/book.json','utf8'))
 const catalogue={
  plants:data.floors.map((p,i)=>({...p,id:i})),
  cases:data.cases.map(r=>Object.fromEntries(['id','number','name','category','typeId','facility','area','caseTitle'].map(k=>[k,r[k]]))),
- limit:data.pass
+ types:Object.fromEntries(data.cases.map(c=>[c.typeId,c.category])),count:5,limit:data.pass
 }
 const path=process.env.SF_CHROME||['C:/Program Files/Google/Chrome/Application/chrome.exe','C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe','/usr/bin/google-chrome','/usr/bin/chromium'].find(x=>fs.existsSync(x))
 const b=await chromium.launch({executablePath:path,headless:true,args:['--disable-background-networking']})
 try{
  const p=await b.newPage({viewport:{width:1280,height:720},locale:'ko-KR',reducedMotion:'reduce'})
- const errors=[],actions=[]
+ const errors=[],actions=[],policies=[]
+ let selected=Object.keys(catalogue.types)
+ await p.route('**/*',r=>{
+   const u=new URL(r.request().url())
+   if(u.origin!==origin)return r.abort()
+   if(/^\/media\/stills\/S\d\d-\d\.webp$/.test(u.pathname))
+     return r.fulfill({path:resolve('..',u.pathname.slice(1)),contentType:'image/webp'})
+   const target=resolve(dist,u.pathname==='/'?'index.html':u.pathname.slice(1))
+   if(!target.startsWith(dist+sep)||!fs.existsSync(target))return r.abort()
+   return r.fulfill({path:target,contentType:mime[extname(target)]})
+ })
+ await p.route('**/api/exam-types',r=>{
+    selected=r.request().postDataJSON().types
+    policies.push(selected)
+    return r.fulfill({json:{types:selected}})
+ })
  p.setDefaultTimeout(8000)
  p.on('pageerror',e=>errors.push(e.message.slice(0,160)))
- await p.route('**/api/session',r=>r.fulfill({json:{catalogue,native:{enabled:true,running:false},entries:[],ai:false}}))
+ await p.route('**/api/session',r=>r.fulfill({json:{catalogue,types:selected,native:{enabled:true,running:false,stillTitle:true},entries:[],ai:false}}))
  // Intercept every launch here, including unexpected ones. This test verifies
  // button routing without opening the engine or creating an attempt.
  await p.route('**/api/native',r=>{
@@ -29,10 +47,11 @@ try{
  async function selection(btn,mode,n){
    await btn.click()
    await p.locator('.global-error').waitFor()
-   assert.deepEqual(actions.at(-1),{mode,case:n})
+   assert.equal(actions.at(-1).mode,mode)
+   assert.equal(actions.at(-1).case,n)
    await p.locator('.global-error button').click()
  }
- await p.goto(process.env.SF_QA_URL||'http://127.0.0.1:8788/')
+ await p.goto(origin)
  await click('설정')
  await click('사업장별 연습')
  const groups=p.locator('.practice-type')
@@ -54,7 +73,7 @@ try{
  }
  await snap('yard')
  await p.locator('.panel-practice .title-panel-exam').click()
- assert.equal(await p.locator('.route-list>div').count(),6)
+ assert.equal(await p.locator('.route-list li').count(),5)
  await p.keyboard.press('Escape')
  await click('관리자 화면')
  const rows=p.locator('.admin-row')

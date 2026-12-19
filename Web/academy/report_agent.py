@@ -1,4 +1,4 @@
-"""Evidence-first port of the original reporting agent (6 sites, 4 A4 sheets)."""
+"""Evidence-first port of the original reporting agent (4 A4 sheets)."""
 from __future__ import annotations
 import re
 from django.db import transaction
@@ -66,11 +66,11 @@ def review_summary(facts,focus):
     actions=sum(f['wrong'] for f in facts)
     helped=sum(f['hints']>0 for f in facts)
     if len(flawless)==len(facts):
-        return '여섯 현장 모두 힌트나 재시도 없이 조치를 마쳤습니다. 작업자 대피와 최종 인계까지 확인했습니다.'
+        return '모든 사례에서 힌트나 재시도 없이 조치를 마쳤습니다. 작업자 대피와 최종 인계까지 확인했습니다.'
     if flawless:
-        line=f"여섯 현장 중 {len(flawless)}곳은 힌트나 재시도 없이 마쳤습니다."
+        line=f"{len(facts)}건 중 {len(flawless)}건은 힌트나 재시도 없이 마쳤습니다."
     else:
-        line='여섯 현장에서 작업자에게 대피를 요청하고, 필요한 조치를 마친 후 작업반장에게 인계했습니다.'
+        line='각 현장에서 작업자에게 대피를 요청하고, 필요한 조치를 마친 후 작업반장에게 인계했습니다.'
     review=focus[0]['title']
     if reasons and reasons>=max(premature,actions):
         return line+f" 이유를 다시 선택한 기록이 {reasons}회 있습니다. 각 조치가 어떤 사고를 막았는지 되짚어 보세요."
@@ -78,7 +78,7 @@ def review_summary(facts,focus):
         return line+f" 선행조건을 충족하기 전에 조치를 시도한 기록이 {premature}회 있습니다."
     if actions:
         return line+f" {review}에서 위험과 조치가 어떻게 연결되는지 다시 확인하세요."
-    return line+f" 포드의 도움을 받은 {helped}곳을 다시 연습해 보세요."
+    return line+f" 포드의 도움을 받은 {helped}건을 다시 연습해 보세요."
 
 def review_opinion(draft,answers):
     # Only remark on actions present in this report. A self-assessment is
@@ -90,7 +90,7 @@ def review_opinion(draft,answers):
     if strong['score']==10:
         lines.append(strong['title']+' 현장은 힌트나 재시도 없이 조치를 마쳤습니다.')
     else:
-        lines.append('여섯 현장 모두 작업자 대피와 작업반장 인계 기록이 있습니다.')
+        lines.append('모든 사례에서 작업자 대피와 작업반장 인계 기록이 있습니다.')
     point=focus.get('review')
     if point:
         issue='이유를 다시 선택했습니다.' if point['kind']=='reason' else '선행조건을 놓쳤습니다.'
@@ -167,8 +167,17 @@ def focus_material(attempt):
                                     for x in links.values()])
 
 def compose(e):
-    attempts={CASES[a.number]['id']:a for a in e.attempts.all()}
-    facts=[evidence(a)for a in attempts.values()]
+    # The same scenario can appear twice. Keep distinct event histories,
+    # prompt keys and review material for both attempts.
+    attempts={}
+    facts=[]
+    for a in e.attempts.all():
+        f=evidence(a)
+        if f['scenario'] in attempts:
+            f['scenario']+=f"_round{a.ordinal+1}"
+            f['title']+=' (재출제)'
+        attempts[f['scenario']]=a
+        facts.append(f)
     focus=pick_focus(facts)
     words,source=draft_text(facts,focus)
     overall=assessment_summary(e)
@@ -177,7 +186,7 @@ def compose(e):
     cases=[dict(**{k:f[k] for k in ('scenario','title','type','sif','score','solved','hazard','correct','law',
         'wrong','order','reason','hints')},summary=words['summary_'+f['scenario']]) for f in facts]
     return dict(assessmentId=str(e.pk),source=source,createdAt=timezone.now().isoformat(),
-        total=overall['total'],max=60,minimum=overall['minimum'],passed=overall['passed'],critical=overall['critical'],
+        total=overall['total'],max=10*len(facts),legacy=overall['legacy'],minimum=overall['minimum'],passed=overall['passed'],critical=overall['critical'],
         overview=words['overview'],errors=count,hints=help_count,cases=cases,channel=e.channel,
         focus=[dict(**{k:f[k]for k in ('scenario','title','hazard','correct','law')},
             why=words['focus_'+f['scenario']],**focus_material(attempts[f['scenario']])) for f in focus],guide=GUIDE)
@@ -207,7 +216,7 @@ def fetch(owner,pk):
 
 def draft(owner,pk):
     e=owned(owner,pk)
-    require(e.phase=='finished' and not e.practice and e.attempts.filter(closed=True).count()==6,
+    require(e.phase=='finished' and not e.practice and assessment_summary(e)['passed'] is not None,
             '종합 점검을 모두 마친 뒤에 작성할 수 있습니다.',409)
     with Call(('draft',e.pk)):
         if hasattr(e,'report'):return public(e.report)

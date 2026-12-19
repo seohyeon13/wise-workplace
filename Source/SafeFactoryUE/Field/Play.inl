@@ -37,6 +37,7 @@ struct FFieldShift : TSharedFromThis<FFieldShift>
     APawn* P=nullptr;
     AHUD* HUD=nullptr;
     Site Area;
+    TArray<FString> ExamTypes;
     TransferCar Coupe;
     WorkFloor FactoryWork;
     FloorMixer Mixer;
@@ -234,7 +235,7 @@ struct FFieldShift : TSharedFromThis<FFieldShift>
     }
     int Assigned()const
     {
-        return Test.Practice?Test.Current.Scenario:Test.Scheduled(Test.Current.Floor);
+        return Test.Current.Scenario;
     }
     JO Arrival()const
     {
@@ -267,15 +268,15 @@ struct FFieldShift : TSharedFromThis<FFieldShift>
         Show(Page::Game);
         if(Open(port))Goto(TEXT("Gate"));
     }
-    void Start(int drill=0,bool resume=false)
+    void Start(int drill=0,bool resume=false,TArray<FString> retry={})
     {
         if(!Test.Read()){ErrorOut(TEXT("훈련 자료 로드 실패"));return;}
         ResetHands();CloseHome();OnShelf=false;
         Before.Close(Area,PC,P);
         if(drill)Test.StartDrill(drill);
         else if(!resume||!Test.Pending()||Test.Practice){
-            if(!Test.Begin(resume)){
-                ErrorOut(TEXT("기존 평가 백업을 저장하지 못했습니다."));return;
+            if(!Test.Begin(resume,retry.IsEmpty()?ExamTypes:retry)){
+                ErrorOut(TEXT("점검 기록 또는 출제 유형을 확인해 주세요."));return;
             }
         }
         bool ship=Test.Current.Floor==5 && Test.Phase!=Stage::Phone && Test.Phase!=Stage::Transfer;

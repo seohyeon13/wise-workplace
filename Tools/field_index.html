@@ -241,9 +241,9 @@ function show(n,scroll=true){
  history.replaceState(null,'','#s'+z(n))
 }
 function plane(){
- const paper=schedule.slice(6*turn,6*turn+6);
+ const paper=schedule.slice(6*turn,6*turn+D.examSize);
  $('read').hidden=true;$('overview').hidden=false;$('library').className='';$('cycle').className='on';
- const hd=el('div','banner',art(true)+el('div','under','<b>본단지 5개 공장</b>　/　협력사 해진조선')+el('h1','','여섯 공장, 여섯 가지 위험')+el('p','','유형별 4건을 배정합니다. 한 회차에 공장마다 1건, 각 유형도 1건씩 나옵니다.'));
+ const hd=el('div','banner',art(true)+el('h1','','종합 점검 배정표')+el('p','','5건을 차례로 점검합니다.'));
  const head='<thead><tr><th>현장</th>'+kinds.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead>';
  const cells=sites.map(s=>'<tr><th>'+s.code+'　'+s.title+'</th>'+kinds.map(t=>{
    let c=s.choices.map(get).find(q=>q.category===t);
@@ -253,8 +253,8 @@ function plane(){
  const deck=paper.map((n,i)=>act(n,el('div','eyebrow',(i+1)+'　'+at(get(n)).title)+(el('strong','',esc(get(n).name)))+el('span','badge',get(n).category)+'<i>'+z(n)+' →</i>','box ticket')).join('');
  $('overview').innerHTML=el('div','box',hd)+el('div','summary',buttons+'<button class="btn dark" id="reroll">배정 다시 뽑기</button>')+el('div','box grid','<table aria-label="회차별 현장 배정표">'+head+'<tbody>'+cells+'</tbody></table>')+
  el('div','summary','<h2>'+(turn+1)+'회차　출동 순서</h2>')+
- el('p','grey','본단지 다섯 곳의 인계를 마치면 해진조선의 지원 전화를 받고 정문에서 출동합니다. 표와 아래 사례를 누르면 조치 근거를 볼 수 있습니다.')+
- el('div','deck',deck)+el('p','grey','이 표는 미리보기로 게임 기록에 영향을 주지 않습니다. 한 회 조합 '+D.sheets.length+'개, 중복 없는 네 회 묶음 '+D.cycles.length+'개 중 하나를 뽑습니다. 회차 순서는 무작위입니다.')+disclaimer;
+ el('p','grey','카드를 선택해 각 조치의 근거를 확인하세요.')+
+ el('div','deck',deck)+disclaimer;
  $('reroll').onclick=()=>{const rand=n=>Math.floor(Math.random()*n);let q;do{let group=D.cycles[rand(D.cycles.length)];let bag=[0,1,2,3];q=[];while(bag.length){const i=bag.splice(rand(bag.length),1)[0];q.push(...group.slice(i*6,i*6+6))}}while(q.join()===schedule.join());schedule=q;turn=0;plane()};
  $('overview').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{turn=+b.dataset.r;plane()});
 }

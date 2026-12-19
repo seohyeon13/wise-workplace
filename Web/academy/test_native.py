@@ -60,7 +60,7 @@ class Checkpoints(TestCase):
         with self.assertRaises(Rejected):
             native.finish(self.user,payload(missing))
         self.assertFalse(Assessment.objects.exists())
-        schedule=next(row for row in native.CATALOGUE if 20 in row)
+        schedule=[20,9,1,24,17]
         result=native.finish(self.user,payload(*(sample(n) for n in schedule)))
         paper=engine.describe(engine.owned(self.user,result['assessment']))
         wood=next(c for c in paper['cases'] if c['number']==20)
@@ -68,7 +68,7 @@ class Checkpoints(TestCase):
         self.assertEqual(applied,[CASES[20]['objects'][i]['verb'] for i in (5,7)])
         self.assertIn('안전콘',applied[0])
         self.assertIn('울타리',applied[1])
-        self.assertEqual(report_agent.draft(self.user,result['assessment'])['draft']['total'],60)
+        self.assertEqual(report_agent.draft(self.user,result['assessment'])['draft']['total'],50)
 
     def test_both_orders_every_site(self):
         for n in CASES:
@@ -88,27 +88,34 @@ class Checkpoints(TestCase):
 
     def test_threshold_and_critical_zero(self):
         self.assertEqual(BOOK['pass'],40)
-        schedule=next(s[:6] for s in BOOK['cycles'] if any(CASES[n]['sif'] for n in s[:6]))
-        critical=next(i for i,n in enumerate(schedule) if CASES[n]['sif'])
-        zero=[0]*6
-        zero[critical]=10
-        for losses,expected in [([4,4,4,3,3,3],False),([4,4,3,3,3,3],True),
-                                ([4,3,3,3,3,3],True),(zero,False)]:
+        schedule=next(s[:5] for s in BOOK['cycles'] if any(CASES[n]['sif'] for n in s[:5]))
+        zero=[0]*5
+        zero[next(i for i,n in enumerate(schedule) if CASES[n]['sif'])]=10
+        for losses,expected in [([3,2,2,2,2],False),([2]*5,True),(zero,False)]:
             with self.subTest(deductions=losses):
                 rows=[sample(n) for n in schedule]
                 for r,count in zip(rows,losses):
                     r.update(choices=count,mistakes=count)
                     r['events'][:0]=[dict(kind='fault',id=0,bit=0) for _ in range(count)]
                 result=native.finish(self.user,payload(*rows))
-                self.assertEqual(result['total'],60-sum(losses))
+                self.assertEqual(result['total'],50-sum(losses))
                 self.assertIs(result['passed'],expected)
                 draft=report_agent.draft(self.user,result['assessment'])['draft']
                 self.assertEqual(draft['minimum'],40)
                 self.assertIs(draft['passed'],expected)
                 self.assertIs(draft['critical'],losses==zero)
 
+    def test_unknown_unbalanced_or_replayed_papers_rejected(self):
+        for types,ids in [([], [9]*5),(['elec','elec'],[9,12,22,21,9]),
+                          (['elec'],[9,12,22,21,21]),(['elec','fall'],[9,12,22,21,6]),
+                          (['elec','fall'],[9,12,4,6,9]),(['fall'],[4,5,6,16,1]),
+                          (['fall'],[4,5,6,16]),(['fall'],[4,5,6,16,4,5])]:
+            with self.subTest(ids=ids),self.assertRaises(Rejected):
+                native.finish(self.user,dict(payload(*(sample(i) for i in ids)),types=types))
+        self.assertFalse(Assessment.objects.exists())
+
     def test_exam_errors_hints_and_report(self):
-        cases=[sample(i) for i in BOOK['cycles'][0][:6]]
+        cases=[sample(i) for i in BOOK['cycles'][0][:5]]
         for i,r in enumerate(cases):
             if i==0:
                 r.update(choices=1,reasons=1,early=1,mistakes=4,
@@ -121,7 +128,7 @@ class Checkpoints(TestCase):
                 del r['events']  # old v2 save without a detailed log
         data=payload(*cases)
         e=native.finish(self.user,data)
-        self.assertEqual(e['total'],56)
+        self.assertEqual(e['total'],46)
         self.assertTrue(e['passed'])
         self.assertEqual(Hint.objects.count(),1)
         self.assertEqual(Event.objects.filter(kind='mistake').count(),3)
@@ -133,7 +140,7 @@ class Checkpoints(TestCase):
         self.assertEqual(report['draft']['assessmentId'],e['assessment'])
 
     def test_report_uses_actual_failed_reason_and_trusted_evidence(self):
-        cases=[sample(i) for i in [7,3,12,15,8,6]]
+        cases=[sample(i) for i in [7,3,12,15,8]]
         row=cases[1]
         row.update(reasons=1,mistakes=1)
         row['events'].insert(0,dict(kind='fault',id=2,bit=STOP,choice=(BOOK['stop']['index']+1)%3))
@@ -150,7 +157,7 @@ class Checkpoints(TestCase):
         self.assertEqual(len(set(links)),len(links))
         self.assertIsNone(other['review'])
         answer=report_agent.publish(self.user,report['id'],dict(version=0,author='사례 확인'))
-        self.assertEqual(answer['final']['total'],59)
+        self.assertEqual(answer['final']['total'],49)
         self.assertIn(focus['review']['label'],answer['final']['review'])
 
     def test_impossible_events_and_masks(self):

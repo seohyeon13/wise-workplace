@@ -190,7 +190,7 @@
         b.Rect(x+62.,y+40.,694.,675.,Color(0,0,0,.10f));
         b.Rect(x+60.,y+34.,690.,672.,paperWhite);
         b.Text(TEXT("현장 안전점검 결과"),X,y+82.,37.,ink,338.,0.,true);
-        b.Text(TEXT("제 ")+Ito(paper.Sheet+1)+TEXT(" 회   ·   여섯 현장 점검"),X,y+142.,17.,grey,330.);
+        b.Text(TEXT("제 ")+Ito(paper.Sheet+1)+(paper.Legacy?TEXT(" 회   ·   이전 평가"):TEXT(" 회   ·   사고 상황 5건   /   50점")),X,y+142.,17.,grey,330.);
         b.End(Ito(paper.Score()),x+555.,y+65.,76.,ink,110.);
         b.Text(TEXT("점"),x+558.,y+119.,26.,ink);
         const V2 stamp(x+654.,y+120.);
@@ -208,15 +208,16 @@
         }
         if(!paper.Closed.IsValidIndex(SelectedRow)){
             SelectedRow=0;
-            for(int i=0;i<6;++i)if(paper.Closed[i].Points()<10){SelectedRow=i;break;}
+            for(int i=0;i<paper.Closed.Num();++i)if(paper.Closed[i].Points()<10){SelectedRow=i;break;}
         }
-        for(int i=0;i<6;++i){
-            if(MenuTarget(NumberKey(i+1),X,Y+48.+54.*i,600.,54.))SelectedRow=i;
+        const double rowH=324./paper.Closed.Num();
+        for(int i=0;i<paper.Closed.Num();++i){
+            if(MenuTarget(NumberKey(i+1),X,Y+48.+rowH*i,600.,rowH))SelectedRow=i;
         }
-        for(int i=0;i<6;++i){
+        for(int i=0;i<paper.Closed.Num();++i){
             const Round& row=paper.Closed[i];
-            const double top=Y+48.+54.*i;
-            if(i==SelectedRow)b.Rect(X,top,600.,54.,mark);
+            const double top=Y+48.+rowH*i;
+            if(i==SelectedRow)b.Rect(X,top,600.,rowH,mark);
             b.Text(Ito(i+1),X+12.,top+16.,16.,grey);
             b.Text(Card(paper.Case(row.Scenario)),X+36.,top+14.,18.,ink,218.,0.,i==SelectedRow);
             b.Text(Str(paper.Floor(row.Floor),TEXT("title")),X+277.,top+14.,18.,ink,222.);
@@ -269,7 +270,7 @@
         FString total=Ito(score)+TEXT("  /  ")+Ito(paper.Closed.Num()*10)+TEXT("점");
         b.Frame(x,y,w,h,paper.Practice?TEXT("개별 연습   /   조치 기록"):TEXT("현장 평가   /   제 ")+Ito(paper.Sheet+1)+TEXT(" 회"),
                !full?TEXT("진행 중인 평가"):paper.Practice?TEXT("현장 연습 완료"):paper.Passed()?TEXT("평가 통과"):TEXT("다시 확인이 필요합니다"),total);
-        b.Text(paper.Practice?TEXT("연습 점수는 평가 기록에 포함되지 않습니다."):TEXT("통과 기준   ")+Ito(paper.PassLine())+TEXT(" / 60점 이상  ·  중대위험 사례 중 0점이 없어야 합니다."),x+24,y+106,15.,paper.Critical()?b.Brick:b.Fog,w-48);
+        b.Text(paper.Practice?TEXT("연습 점수는 평가 기록에 포함되지 않습니다."):TEXT("통과 기준   ")+Ito(paper.PassLine())+TEXT(" / 50점 이상  ·  중대위험 사례 중 0점이 없어야 합니다."),x+24,y+106,15.,paper.Critical()?b.Brick:b.Fog,w-48);
         int row=0;
         for(const auto& r:paper.Closed){
             const int id=r.Scenario;
@@ -356,7 +357,7 @@
         if(Home&&State==Page::Notes){TitlePage(b);return;}
         if(IsChat(State)){DialogPage(b);return;}
         if(State==Page::Reason){Decisions(b);return;}
-        if(State==Page::Finish&&Paper().Phase==Stage::Results&&!Paper().Practice&&Paper().Closed.Num()==6){
+        if(State==Page::Finish&&Paper().Phase==Stage::Results&&!Paper().Practice&&!Paper().Closed.IsEmpty()){
             FinalPaper(b,Paper());return;
         }
         if(State==Page::Finish&&Paper().Phase==Stage::Results&&Paper().Practice&&!Paper().Closed.IsEmpty()){
@@ -397,7 +398,7 @@
                 {TEXT("포드"),TEXT("Q   안전 도우미    질문을 입력하거나 예시를 고른 뒤 Enter로 전송합니다. 새 사고 힌트 한 건당 1점 감점, Esc로 닫기")},
                 {TEXT("진행"),TEXT("현장 도착 후 사고를 재연합니다. Tab   재연 건너뛰기    E 또는 Enter   점검 시작")},
                 {TEXT("판정"),TEXT("조치·선행조건·이유 오류는 각각 1점씩 감점합니다. 서로 독립인 조치는 순서와 관계없이 인정합니다.")},
-                {TEXT("평가"),TEXT("각 사례 10점, 총 60점입니다. ")+Ito(Test.PassLine())+TEXT("점 이상이고 중대위험 사례 중 0점이 없으면 통과합니다.")},
+                {TEXT("평가"),TEXT("각 사례 10점, 총 50점입니다. ")+Ito(Test.PassLine())+TEXT("점 이상이고 중대위험 사례 중 0점이 없으면 통과합니다.")},
                 {TEXT("출처"),TEXT("규칙 조문은 산업안전보건기준에 관한 규칙입니다. 조치별 원문 링크는 동봉된 현장 조치 근거집에서 확인할 수 있습니다.")}
             };
             for(int i=0;i<int(UE_ARRAY_COUNT(lines));i++){
