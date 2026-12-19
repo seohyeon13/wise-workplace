@@ -4,7 +4,7 @@
 
 [직접 조작 미니게임 42종](SafeFactoryUE_UIUX_Candidates.html#MINI)　·　[물기 닦기](SafeFactoryUE_UIUX_Candidates.html#MINI-S09-09)　·　[볼트 조이기](SafeFactoryUE_UIUX_Candidates.html#MINI-S08-09)　·　[방호덮개 고정](SafeFactoryUE_UIUX_Candidates.html#MINI-S02-05)　·　[구획선 긋기](SafeFactoryUE_UIUX_Candidates.html#MINI-S03-02)　·　[작업허가서 서명](SafeFactoryUE_UIUX_Candidates.html#MINI-S23-06)
 
-[탐방할 사업장 선택](SafeFactoryUE_UIUX_Candidates.html#F05)　·　[자물쇠 잠그기](SafeFactoryUE_UIUX_Candidates.html#MINI-S01-03)　·　[사일로 스위치 돌리기](SafeFactoryUE_UIUX_Candidates.html#MINI-S19-02)
+[자유 탐방 시작 지점](SafeFactoryUE_UIUX_Candidates.html#F05)　·　[자물쇠 잠그기](SafeFactoryUE_UIUX_Candidates.html#MINI-S01-03)　·　[사일로 스위치 돌리기](SafeFactoryUE_UIUX_Candidates.html#MINI-S19-02)
 
 [기술 소개 · 외부 API 5종과 AI 에이전트, 웹 구조](SafeFactoryUE_Tech.html)　·　[현재 프로젝트 UI/UX 화면 모음](SafeFactoryUE_UIUX_Picker.html)　·　[사고 재연 예시](SafeFactoryUE_UIUX_Picker.html#S01)　·　[화질 비교와 성능 측정](Review/Clarity.md)　·　[성능을 고려한 실사 표현](Review/Realism.md)
 
