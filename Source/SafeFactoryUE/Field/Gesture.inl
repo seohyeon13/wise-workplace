@@ -102,7 +102,7 @@
         }
         Move.Driven.Reset();
     }
-    void FinishMove(bool success)
+    void FinishMove()
     {
         const bool active=Move.Aligned;
         WriteNumber(P,TEXT("DoorMode"),0.);
@@ -117,7 +117,6 @@
         Move=MoveSession();
         Performing=0;Chosen=-1;LastHit=-1;
         Area.LastFlags=-32;
-        if(!success)Message(TEXT("조작 위치에 설 공간이 부족합니다. 표시된 지점의 정면으로 다가가세요."),true,3.8);
     }
     void BeginMotion()
     {
@@ -355,7 +354,7 @@
     void ObjectMotion()
     {
         const JO x=Object(Chosen);
-        if(!x){FinishMove(false);return;}
+        if(!x){FinishMove();return;}
         double t=Now-MotionStart;
         if(!Move.Aligned){
             V stand=Pos(x,TEXT("stand"));
@@ -368,14 +367,14 @@
                     CastChecked<ACharacter>(P)->GetCapsuleComponent()->GetScaledCapsuleRadius());
                 UE_LOG(LogTemp,Warning,TEXT("SF_HAND_BLOCK S%02d token=%d d=%.2f z=%.2f yaw=%.1f target=%.1f"),Test.Active(),Chosen,gap,
                     Here.Z-stand.Z,Yaw,Real(x,TEXT("yaw")));
-                FinishMove(false);return;
+                FinishMove();return;
             }
             if(FMath::Abs(Here.Z-stand.Z-90.)>25.){
                 if(t<1.03)return;
-                FinishMove(false);return;
+                FinishMove();return;
             }
             if(!PoseOperator(x)){
-                FinishMove(false);ErrorOut(TEXT("작업 동작 자료를 확인해 주세요."));return;
+                FinishMove();ErrorOut(TEXT("작업 동작 자료를 확인해 주세요."));return;
             }
             t=0.;
         }
@@ -399,14 +398,6 @@
         }
         if(Now-Move.Committed<(Pick(x)?.04:Child(x,TEXT("outcome"))?1.84:.84))return;
         const bool result=Move.Complete;
-        FinishMove(true);
+        FinishMove();
         if(result)Show(Page::Result);
-        else {
-            if(Pick(x)){
-                const FString name=Str(x,TEXT("name"));
-                const FString label=Str(Object(PinGoal),TEXT("label"));
-                const FString next=label.IsEmpty()?FString():TEXT("사용 위치  ·  ")+label;
-                Notify(Notice::Got,name+TEXT(" 획득"),next,false,4.,Str(x,TEXT("item")));
-            }else Message(Str(x,TEXT("result"),TEXT("완료")),false,2.3);
-        }
     }

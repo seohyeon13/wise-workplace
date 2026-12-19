@@ -375,7 +375,6 @@
             if(!job)return;
             if(Test.Active()==24 && !Test.Practice && Here.Z<640.){
                 Goto(TEXT("Ladder"));
-                Message(TEXT("승선 통로를 따라 올라가 선박 갑판의 작업자를 만나세요."));
                 return;
             }
             if(!Stopped()){

@@ -140,10 +140,7 @@
         const V ground=Coupe.Frame().TransformPosition(V(-39.,-155.,0.));
         Go(Point(ground,Area.Yard?-78.:Coupe.Heading+69.,TEXT("운전석 옆")));
         CarAnchor();
-        if(Area.Yard){
-            const bool free=Test.Phase==Stage::Off;
-            Notify(Notice::Route,TEXT("해진조선  ·  Y1 주차장"),free?TEXT("M으로 전체 지도를 열 수 있습니다."):TEXT("배정된 현장으로 이동하세요."));
-        }else ToastEnd=0.;
+        ToastEnd=0.;
         UE_LOG(LogTemp,Display,TEXT("SF_CAR_LEAVE at=%s yard=%d"),*ground.ToString(),int(Area.Yard));
     }
     void Board()
@@ -151,10 +148,10 @@
         if(!AtCar())return;
         ACharacter* player=Cast<ACharacter>(P);
         if(!player||player->GetCharacterMovement()->IsFalling()){
-            Message(TEXT("지면에 선 다음 탑승하세요."));return;
+            return;
         }
         if(!Coupe.Read(Area,true)||!Coupe.Driver.Spawn(Area,player->GetMesh())){
-            Message(TEXT("차량 탑승 자료를 불러오지 못했습니다."),true);
+            SystemWarning(TEXT("차량 탑승 자료를 불러오지 못했습니다."));
             UE_LOG(LogTemp,Error,TEXT("SF_CAR_DRIVER_FAILED"));return;
         }
         ClearMovement();Route.Empty();ToastEnd=0.;
