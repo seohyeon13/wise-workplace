@@ -2,6 +2,63 @@
     // pack-route.cjs rasterises the actual embedded font and all seven SVG paths.
     struct GuideSheet
     {
+        // Canvas is composited after the 3D scene. Test the animated player's
+        // projected limbs so the route never paints over the worker. The
+        // original path samples, headings and pulse phase stay unchanged.
+        struct PlayerMask
+        {
+            struct Limb{V2 A,B; double Radius;};
+            TArray<Limb,TInlineAllocator<16>> Limbs;
+            void Project(const Paint& b,APlayerController* pc,ACharacter* player)
+            {
+                auto* mesh=player?player->GetMesh():nullptr;
+                if(!mesh||!mesh->IsVisible()||!pc->PlayerCameraManager||pc->GetViewTarget()!=player)return;
+                const APlayerCameraManager* camera=pc->PlayerCameraManager;
+                const V right=FRotationMatrix(camera->GetCameraRotation()).GetUnitAxis(EAxis::Y);
+                const V origin=player->GetActorLocation();
+                V2 base,edge;
+                if(!pc->ProjectWorldLocationToScreen(origin,base)||
+                   !pc->ProjectWorldLocationToScreen(origin+right*10.,edge))return;
+                const double scale=(base-edge).Size()/(10.*b.S);
+                auto point=[&](FName bone,double z=0.){
+                    V2 p;
+                    if(!pc->ProjectWorldLocationToScreen(mesh->GetSocketLocation(bone)+V(0.,0.,z),p))return base/b.S;
+                    return p/b.S;
+                };
+                auto limb=[&](V2 a,V2 end,double radius){Limbs.Add({a,end,radius*scale+2.});};
+                const V2 belt=point(TEXT("belt")),neck=point(TEXT("head"));
+                limb(neck,point(TEXT("head"),13.),15.);
+                limb(belt,neck+(belt-neck)*.21,22.);
+                auto side=[&](FName arm,FName sleeve,FName glove,FName thigh,FName shin,FName boot){
+                    const V2 elbow=point(sleeve),knee=point(shin),foot=point(boot);
+                    limb(point(arm),elbow,10.);
+                    limb(elbow,point(glove,-4.),10.);
+                    limb(point(thigh),knee,10.);
+                    limb(knee,foot,8.5);
+                    limb(foot,point(boot,-4.),9.);
+                };
+                side(TEXT("armL"),TEXT("sleeveL"),TEXT("gloveL"),TEXT("thighL"),TEXT("shinL"),TEXT("bootL"));
+                side(TEXT("armR"),TEXT("sleeveR"),TEXT("gloveR"),TEXT("thighR"),TEXT("shinR"),TEXT("bootR"));
+            }
+            double Clearance(V2 p)const
+            {
+                double gap=1.e6;
+                for(const auto& limb:Limbs){
+                    const V2 nearPoint=FMath::ClosestPointOnSegment2D(p,limb.A,limb.B);
+                    gap=FMath::Min(gap,(p-nearPoint).Size()-limb.Radius);
+                }
+                return gap;
+            }
+            double ClearAbove(double x,double half,double bottom)const
+            {
+                for(const auto& limb:Limbs){
+                    if(x+half<FMath::Min(limb.A.X,limb.B.X)-limb.Radius||
+                       x-half>FMath::Max(limb.A.X,limb.B.X)+limb.Radius)continue;
+                    bottom=FMath::Min(bottom,FMath::Min(limb.A.Y,limb.B.Y)-limb.Radius);
+                }
+                return bottom;
+            }
+        };
         struct Label{uint32 X,Y,W,Advance;};
         static constexpr int Width=384,Height=1536;
         TStrongObjectPtr<UTexture2D> Image;
@@ -80,16 +137,21 @@
             b.Facet(a,centre+right-down,c,tint,tint,tint,Image.Get(),uv,V2(end.X,uv.Y),end);
             b.Facet(a,c,centre-right+down,tint,tint,tint,Image.Get(),uv,end,V2(uv.X,end.Y));
         }
-        void Mark(const Paint& b,int i,V2 at,V2 forward,Color color,double scale=1.)const
+        void Mark(const Paint& b,int i,V2 at,V2 forward,Color color,const PlayerMask& mask)const
         {
+            constexpr double sizes[]={1.,.8,.64,.5,.39,.3,.23};
+            const double clearance=mask.Clearance(at),radius=46.*sizes[i];
+            if(clearance<=-radius)return;
             color.A=float(Opacity(i));
             const V2 side(-forward.Y,forward.X);
             if(Ready()){
-                Strip(b,at,side*48.*scale,-forward*32.*scale,{double(i%4)*96.,1320.+double(i/4)*64.},{96.,64.},color);
+                const V2 from(double(i%4)*96.,1320.+double(i/4)*64.);
+                if(clearance>=radius+4.)Strip(b,at,side*48.,-forward*32.,from,{96.,64.},color);
+                else MaskedArrow(b,mask,at,side,-forward,from,color);
                 return;
             }
-            constexpr double sizes[]={1.,.8,.64,.5,.39,.3,.23};
-            const double z=scale*sizes[i];
+            if(clearance<radius)return;
+            const double z=sizes[i];
             const V2 top=at+forward*17.*z;
             for(double s:{-1.,1.}){
                 const V2 p=at-forward*17.*z+side*(s*34.*z);
@@ -98,6 +160,41 @@
             }
             b.Disc(top,8.5*z,color);
         }
+        // Only subdivide arrows that straddle the silhouette. Keep the same
+        // UVs across the boots and the gaps between limbs, in one canvas batch.
+        void MaskedArrow(const Paint& b,const PlayerMask& mask,V2 at,V2 side,V2 down,V2 from,Color ink)const
+        {
+            struct Vertex{V2 Point,UV;Color Tint;};
+            constexpr int step=4,cols=96/step;
+            Vertex grid[2][cols+1];
+            TArray<FCanvasUVTri> tris;
+            auto emit=[&](const Vertex& a,const Vertex& v,const Vertex& c){
+                if(a.Tint.A+v.Tint.A+c.Tint.A<=0.f)return;
+                auto& tri=tris.AddDefaulted_GetRef();
+                tri.V0_Pos=a.Point;tri.V1_Pos=v.Point;tri.V2_Pos=c.Point;
+                tri.V0_UV=a.UV;tri.V1_UV=v.UV;tri.V2_UV=c.UV;
+                tri.V0_Color=a.Tint;tri.V1_Color=v.Tint;tri.V2_Color=c.Tint;
+            };
+            for(int j=0;j<=64/step;++j){
+                auto& row=grid[j%2];
+                const auto& prev=grid[1-j%2];
+                for(int k=0;k<=cols;++k){
+                    const V2 p=at+side*(k*step-48)+down*(j*step-32);
+                    Color tint=ink;
+                    tint.A*=float(FMath::Clamp((mask.Clearance(p)-1.)/3.,0.,1.));
+                    row[k]={p*b.S,V2((from.X+k*step)/Width,(from.Y+j*step)/Height),tint};
+                    if(k&&j){
+                        emit(prev[k-1],prev[k],row[k]);
+                        emit(prev[k-1],row[k],row[k-1]);
+                    }
+                }
+            }
+            if(!tris.IsEmpty()){
+                FCanvasTriangleItem item(tris,Image->GetResource());
+                item.BlendMode=SE_BLEND_Translucent;
+                b.C->DrawItem(item);
+            }
+        }
         const Label* Find(const FString& caption)const{return Labels.Find(IdOf(caption));}
         void Stamp(const Paint& b,const Label& row,double x,double y,Color ink)const
         {
@@ -105,7 +202,7 @@
             Strip(b,{FMath::RoundToDouble(x)+fw,FMath::RoundToDouble(y)+22.},{fw,0.},{0.,22.},
                 {double(row.X),double(row.Y)},{row.W*1.,44.},ink);
         }
-        void Destination(const Paint& b,V2 pin,const FString& caption,const FString& range,Color gold)const
+        void Destination(const Paint& b,V2 pin,const FString& caption,const FString& range,Color gold,const PlayerMask& mask)const
         {
             const Label* name=Find(caption);
             bool art=name&&Ready();
@@ -125,14 +222,19 @@
             const double half=width*.5;
             pin.X=FMath::Clamp(pin.X,21.+half,b.W-21.-half);
             const double x=pin.X-half;
-            const double top=FMath::Clamp(pin.Y-138.,22.,b.H-211.);
+            const double limit=mask.ClearAbove(pin.X,half,b.H)-boxHeight-6.;
+            const double top=FMath::Max(22.,FMath::Min3(pin.Y-138.,limit,b.H-211.));
+            if(top>limit)return;
             const Color dark=Color::FromSRGBColor(FColor(12,22,25));
             const Color box(dark.R,dark.G,dark.B,.88f);
             const double bottom=top+boxHeight;
             pin.Y=FMath::Max(pin.Y,bottom+17.);
-            b.Rect(pin.X-lineWidth*.5,bottom,lineWidth,pin.Y-bottom,Color::White);
-            if(Ready())Strip(b,pin,{8.,0.},{0.,8.},{328.,1408.},{16.,16.},gold);
-            else b.Disc(pin,6.,gold);
+            const double end=mask.ClearAbove(pin.X,lineWidth,pin.Y);
+            if(end>bottom+10.)b.Rect(pin.X-lineWidth*.5,bottom,lineWidth,end-bottom,Color::White);
+            if(mask.Clearance(pin)>8.&&end==pin.Y){
+                if(Ready())Strip(b,pin,{8.,0.},{0.,8.},{328.,1408.},{16.,16.},gold);
+                else b.Disc(pin,6.,gold);
+            }
             b.Box(x,top,width,boxHeight,box,9.);
             if(art){
                 Stamp(b,*name,x+18.,top+8.,Color::White);
@@ -217,6 +319,8 @@
             };
             const double turn=direction(0.,185.,0.);
             const bool first=Flag(P,TEXT("FirstPerson"));
+            GuideSheet::PlayerMask mask;
+            if(!first)mask.Project(b,PC,Cast<ACharacter>(P));
             const double pitch=FRotator::NormalizeAxis(PC->GetControlRotation().Pitch);
             const double level=pitch< -14.?FMath::Max(-85.,(pitch+14.)*2.):
                 pitch> -4.?FMath::Min(65.,(pitch+4.)*3.):0.;
@@ -224,10 +328,9 @@
             if(FMath::Abs(turn)>108.){
                 const double side=turn<0.?-1.:1.;
                 pin=V2(side<0.?64.:w-64.,h*.485);
-                RouteArt.Mark(b,2,pin+V2(0.,42.),V2(side,0.),gold);
+                RouteArt.Mark(b,2,pin+V2(0.,42.),V2(side,0.),gold,mask);
             }else{
-                // The player's right shoulder is just left of the screen centre.
-                // When turning left we need a free strip beside the other boot.
+                // Preserve the original left-turn lane and straight-ahead axis.
                 const bool leftLane=!first&&turn< -26.;
                 V2 point(w*.5-(leftLane?212.:0.),h-122.+level);
                 double previous=turn;
@@ -257,15 +360,14 @@
                     previous=angle;
                     if(i>=1&&length<=s[i+1]&&length<245.)break;
                 }
-                // Fit the entire strip beside the avatar. Interpolating through
-                // the body or skipping individual arrows breaks the 7-step pulse.
+                // Apply the original single offset to all seven samples.
                 for(int j=0;j<count;++j){
                     const V2 at=centers[j]+V2(offset,0.);
-                    RouteArt.Mark(b,j,at,directions[j],gold);
+                    RouteArt.Mark(b,j,at,directions[j],gold,mask);
                     pin=at+V2(0.,-22.);
                 }
             }
-            RouteArt.Destination(b,pin,title,range,gold);
+            RouteArt.Destination(b,pin,title,range,gold,mask);
             return;
         }
     }

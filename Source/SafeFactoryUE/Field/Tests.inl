@@ -383,7 +383,7 @@
         if(!Live)return;
         Show(Page::Game);
         switch(Test.Phase){
-        case Stage::Off:TravelMenu();break;
+        case Stage::Off:Goto(TEXT("Gate"));break;
         case Stage::Results:Show(Page::Finish);break;
         case Stage::Entrance:Approach(true);break;
         case Stage::Task:{
@@ -573,6 +573,11 @@
         if(op==TEXT("lookState")&&Arg(TEXT("FieldLookQA"))){
             const auto look=PC->GetControlRotation().GetNormalized();
             UE_LOG(LogTemp,Display,TEXT("SF_LOOK_STATE %s yaw=%.3f pitch=%.3f fp=%d"),*key,look.Yaw,look.Pitch,int(Flag(P,TEXT("FirstPerson"))));
+            int32 width=0,height=0;
+            PC->GetViewportSize(width,height);
+            V2 screen;
+            if(width>0&&PC->ProjectWorldLocationToScreen(P->GetActorLocation(),screen))
+                UE_LOG(LogTemp,Display,TEXT("SF_CAMERA_AXIS %s viewport=%dx%d dx=%.3f"),*key,width,height,screen.X-width*.5);
         }
         if(op==TEXT("look"))PC->SetControlRotation(Rot(Real(item,TEXT("pitch")),Real(item,TEXT("yaw")),0));
         if(op==TEXT("cam")){

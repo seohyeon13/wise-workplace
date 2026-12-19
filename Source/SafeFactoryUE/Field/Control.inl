@@ -248,7 +248,7 @@
         case Page::Exit:Show(Page::Notes);break;
         case Page::Finish:if(Home||OnShelf)Show(Page::Notes);else Show(Page::Game);break;
         case Page::Cases:Show(Page::Drills);break;
-        case Page::Types:case Page::Sites:case Page::Drills:Show(Page::Notes);break;
+        case Page::Types:case Page::Drills:Show(Page::Notes);break;
         case Page::Help:Show(InfoBack==Page::Settings?Page::Settings:Page::Notes);break;
         case Page::Review:Show(Page::Finish);break;
         case Page::Proof:Show(Page::Review);break;
@@ -310,19 +310,13 @@
                     Show(Page::Types);
                 }else Start();
             }
-            else if(number==2)Show(Page::Sites);
+            else if(number==2)GoFree();
             else if(number==3)Show(Page::Drills);
             else if(number==4){InfoBack=Page::Notes;Show(Page::Help);}
             else if(number==5 && !Paper().Closed.IsEmpty())Show(Page::Finish);
             else if(number==6 && ContinueTest())Start(0,true);
             else if(number==9){if(Test.Pending()&&!Test.Practice)Test.Save();Show(Page::Exit);}
             else if(ok)Show(Page::Game);
-            break;
-        case Page::Sites:
-            if(number==1||number==2){GoFree(number==2);if(Area.Root)TravelMenu();}
-            break;
-        case Page::Explore:
-            if(ExploreKeys.IsValidIndex(i)){Show(Page::Game);Goto(ExploreKeys[i]);}
             break;
         case Page::Drills:
             if(i>=0&&i<6){Facility=i;Show(Page::Cases);}

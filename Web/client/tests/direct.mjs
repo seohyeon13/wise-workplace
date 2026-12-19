@@ -440,17 +440,20 @@ if(mode==='restore'){
  write('Restored exam')
 }
 if(mode==='visit'){
+ await p.setViewportSize({width:1280,height:800})
  await click('점검 시작하기')
  await click('자유 탐방')
  await frame()
- await atPage(2)
- await snap('Sites')
- await key('1')
- await atPage(3,540)
- await snap('Destinations')
- await key('1')
  await atPage(0,700)
  assert.equal(vu.view.phase,0)
+ for(const height of [800,720,768,800]){
+   await p.setViewportSize({width:1280,height})
+   await p.waitForFunction(h=>{
+     const v=document.querySelector('.ue-canvas video')
+     return v?.videoWidth && v.clientWidth===1280 && v.clientHeight===h &&
+       Math.abs(v.videoWidth*h-v.videoHeight*1280)<=1280
+   },height,{timeout:12000})
+ }
  await snap('Visit')
  await walk('w',1750)
  await snap('Walk')
@@ -470,6 +473,12 @@ if(mode==='visit'){
  assert.equal(vu.view.phase,0)
  await pod()
  assert.equal(vu.view.mistakes,0)
+ await key('F10',750)
+ await click('현장 수첩')
+ await atPage(1,640)
+ await p.locator('.ue-note-list button').filter({hasText:'자유 탐방'}).click()
+ await atPage(0,800)
+ assert.equal(vu.view.phase,0)
  await snap('Return')
 }
  

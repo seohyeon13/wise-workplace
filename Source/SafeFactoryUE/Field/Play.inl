@@ -3,7 +3,8 @@
 using namespace SF;
 struct FFieldShift : TSharedFromThis<FFieldShift>
 {
-    enum class Page:uint8 { Game, Notes, Sites, Explore, Drills, Cases, Map, Stop, Reason=9, Result, Sign, Finish=13, Review, Proof, Help=17, Film, Briefing, Exit, Pod=22, Settings, Types, Manual };
+    // Numeric page ids are shared with the web client. Former travel pickers used 2 and 3.
+    enum class Page:uint8 { Game, Notes, Drills=4, Cases, Map, Stop, Reason=9, Result, Sign, Finish=13, Review, Proof, Help=17, Film, Briefing, Exit, Pod=22, Settings, Types, Manual };
     TWeakObjectPtr<UWorld> World;
     TStrongObjectPtr<UCanvas> Slate;
     int PressBits=-999;
@@ -54,7 +55,6 @@ struct FFieldShift : TSharedFromThis<FFieldShift>
     Page State=Page::Game,ReturnTo=Page::Game,InfoBack=Page::Game;
     TArray<FKey> Keys;
     TArray<int> Answers;
-    TArray<FString> ExploreKeys;
     FString Header,Task,Alert,Toast,Err,Foot;
     V Here=V::ZeroVector,Goal=V::ZeroVector,Via=V::ZeroVector;
     double Now=0.,Delta=0.,ToastEnd=0.,MotionStart=-20.,Settle=0.,Compass=0.,Yaw=0.;
@@ -304,8 +304,9 @@ struct FFieldShift : TSharedFromThis<FFieldShift>
             Go(Point(dest));
         }else Go(step);
     }
-    void GoFree(bool port)
+    void GoFree(bool port=false)
     {
+        if(Test.Pending()&&!Test.Practice)Test.Save();
         ResetHands();OnShelf=false;
         Test.Phase=Stage::Off;
         Test.Current=Round();
@@ -357,12 +358,6 @@ struct FFieldShift : TSharedFromThis<FFieldShift>
         const double yaw=delta.Rotation().Yaw;
         Go(Point(stand,yaw,TEXT("현장 대화 위치")));
         PC->SetControlRotation(Rot(pitch,yaw-10.4,0.));
-    }
-    void TravelMenu()
-    {
-        ExploreKeys.Reset();
-        for(const auto& v:List(Campus.Graph,Area.Yard?TEXT("portTour"):TEXT("tour")))ExploreKeys.Add(v->AsString());
-        Show(Page::Explore);
     }
     void OnEnter()
     {

@@ -23,6 +23,7 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/HUD.h"
 #include "GameFramework/PlayerController.h"
+#include "GameFramework/SpringArmComponent.h"
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
 #include "Camera/PlayerCameraManager.h"
@@ -85,6 +86,26 @@
 #include "Field/Encounter.inl"
 #include "Field/Play.inl"
 #include "Field/Scenery.inl"
+
+UFieldCameraAxis::UFieldCameraAxis()
+{
+    PrimaryComponentTick.bCanEverTick=true;
+    PrimaryComponentTick.TickGroup=TG_PostPhysics;
+}
+
+void UFieldCameraAxis::Bind(USpringArmComponent* ViewArm)
+{
+    Arm=ViewArm;
+    RegisterComponent();
+    AddTickPrerequisiteActor(GetOwner());
+    ViewArm->AddTickPrerequisiteComponent(this);
+}
+
+void UFieldCameraAxis::TickComponent(float DeltaTime,ELevelTick TickType,FActorComponentTickFunction* Tick)
+{
+    Super::TickComponent(DeltaTime,TickType,Tick);
+    if(auto* boom=Arm.Get())boom->SocketOffset.Y=0.;
+}
 
 FPrimitiveSceneProxy* UFieldBackdropMesh::CreateSceneProxy()
 {
@@ -167,6 +188,13 @@ void UFieldViewportClient::Draw(FViewport* InViewport,FCanvas* SceneCanvas)
     if (!W->GetFirstPlayerController() || !W->GetFirstPlayerController()->GetPawn()){
         if(fieldStart){cover();SceneCanvas->Flush_GameThread();}
         return;
+    }
+    APawn* pawn=W->GetFirstPlayerController()->GetPawn();
+    if(CameraPawn.Get()!=pawn){
+        CameraPawn=pawn;
+        auto* arm=pawn->FindComponentByClass<USpringArmComponent>();
+        if(arm&&arm->GetFName()==TEXT("ViewArm")&&!pawn->FindComponentByClass<UFieldCameraAxis>())
+            NewObject<UFieldCameraAxis>(pawn)->Bind(arm);
     }
     if (!Shift || Shift->World.Get()!=W) {
         if(Shift){Shift->DetachPod();Shift->Mixer.Stop();}

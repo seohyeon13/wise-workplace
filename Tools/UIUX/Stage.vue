@@ -125,7 +125,6 @@ function plant(n){
 function press(key){
  if(isFilm.value&&['Space','Enter','R'].includes(key))return true
  if(id.value==='C06'&&idx.value===0&&key==='6'){navigate('C01');return true}
- if(id.value==='F05'&&idx.value===1&&key==='1'){variant(2);return true}
  if(id.value==='C03'&&key==='Esc'){navigate('C01');return true}
  if(id.value==='D01'&&key==='Esc'){navigate('C05');return true}
  if(id.value==='D01'&&idx.value===1&&key==='E'){navigate('C05');return true}
@@ -224,13 +223,6 @@ onBeforeUnmount(()=>{
         <button v-for="(a,n) in item.actions.slice(0,4)" :key="a[0]" class="hot" :style="bounds([333,(idx?227.5:201.5)+67*n,614,64])" :aria-label="a[1]" @click="navigate(a[0])"></button>
         <button v-if="!idx" class="hot" :style="bounds([333,469.5,614,49])" aria-label="점검 이어하기" @click="navigate('C01')"></button>
         <button class="hot" :style="bounds([842,idx?152:126,103,43])" aria-label="현장 메뉴로" @click="navigate('C07',idx)"></button>
-       </template>
-       <template v-if="id==='F05'&&!idx">
-        <button v-for="n in 2" :key="n" class="hot" :style="bounds([314,162+(n-1)*70,651,64])" :aria-label="n===1?'본단지 선택':'해진조선 선택'" @click="n===1?variant(1):navigate('F04')"></button>
-       </template>
-       <template v-if="id==='F05'&&idx===1">
-        <button class="hot" :style="bounds([314,162,651,44])" aria-label="정문에서 출발" @click="variant(2)"></button>
-        <button class="hot" :style="bounds([314,562,651,44])" aria-label="출장 차량에서 출발" @click="navigate('F03')"></button>
        </template>
        <template v-if="id==='I02'">
         <button v-for="n in idx?4:6" :key="n" class="hot" :style="bounds([314,162+(n-1)*(idx?86:73),651,idx?80:67])" :aria-label="n+'번 항목 열기'" @click="plant(n)"></button>

@@ -116,7 +116,7 @@ assert 'OP_READY' in built and 'HideBoneByName' in built
 assert built.count('GetPostProcessInstance')>=3 and 'PassRunner' in built and 'PassTrace' in built
 arm=component('ViewArm',u.SpringArmComponent,'CapsuleComponent')
 cam=component('OperatorCamera',u.CameraComponent,'ViewArm')
-prop(arm,target_arm_length=320.,socket_offset=u.Vector(0,44,-5),target_offset=u.Vector(0,0,32),
+prop(arm,target_arm_length=320.,socket_offset=u.Vector(0,0,-5),target_offset=u.Vector(0,0,32),
      use_pawn_control_rotation=True,do_collision_test=True,probe_size=13.,enable_camera_lag=False)
 prop(cam,relative_location=u.Vector(),relative_rotation=u.Rotator(),field_of_view=84.,use_pawn_control_rotation=False)
 p=u.get_default_object(pawn.generated_class())

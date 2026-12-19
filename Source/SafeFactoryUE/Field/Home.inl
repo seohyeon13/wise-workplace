@@ -70,7 +70,7 @@
             b.Center(Ito(i+1)+TEXT("차"),px+unit*.5,y+182.,15.,i>completed?b.Fog:c,unit);
         }
         b.Row(1,StartText(),ProgressText(),x,y+237,rw,73.,false,true);
-        b.Row(2,TEXT("자유 탐방"),TEXT("본단지와 조선소에서 방문할 장소 선택"),x,y+318.,rw,60.);
+        b.Row(2,TEXT("자유 탐방"),TEXT("세이프팩토리 본단지 입구에서 시작"),x,y+318.,rw,60.);
         b.Row(3,TEXT("사례별 연습"),TEXT("24건 중 한 건 선택    ·    평가 기록과 별도"),x,y+384.,rw,60.);
         b.Row(4,TEXT("조작 방법과 채점 기준"),FString(),x,y+450.,rw,43.);
         if(!Paper().Closed.IsEmpty())

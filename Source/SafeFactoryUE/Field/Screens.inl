@@ -392,14 +392,6 @@
                 b.Chip(lines[i][0],x+24,top+56.*i,58.,b.Band,b.Mint);
                 b.Wrap(lines[i][1],x+101,top+56.*i+1.,w-133,15.5,b.White,3,4.);
             }
-        }else if(State==Page::Sites){
-            b.Frame(x,y,w,h,tag,TEXT("탐방할 사업장 선택"));
-            row(1,TEXT("세이프팩토리 본단지"),TEXT("자동차 부품 · 산업기계 · 자원 재활용 · 곡물 가공 · 화학소재"));
-            row(2,TEXT("해진조선"),TEXT("선각 공장 · 대조립장 · 건조 도크 · 의장 안벽 · 접안선"));
-            b.Wrap(TEXT("평가 중이었다면 마지막 조치를 저장해 둡니다. 수첩에서 평가를 이어갈 수 있습니다."),x+24,y+310.,rw,17.,b.Fog,3);
-        }else if(State==Page::Explore){
-            b.Frame(x,y,w,h,tag,TEXT("출발 위치 선택"),TEXT("숫자 키로 위치 선택    M   지도"));
-            for(int i=0;i<ExploreKeys.Num() && i<8;i++)row(i+1,Campus.Spot(ExploreKeys[i]).Caption,FString(),50.);
         }else if(State==Page::Drills){
             b.Frame(x,y,w,h,tag,TEXT("사례별 연습   /   사업장 선택"),TEXT("01   /   02"));
             for(int i=0;i<6;i++){
@@ -429,6 +421,5 @@
         }
         b.Line(x+23,y+h-52.,x+w-23,y+h-52.,b.Stem);
         const bool previous=MenuTarget(EKeys::Tab,x+19.,y+h-49.,152.,48.);
-        b.Text(State==Page::Explore?TEXT("Tab   정문에서 시작"):TEXT("Tab   이전"),x+24,y+h-36.,14.,previous?b.White:b.Mint);
-        if(State==Page::Explore)b.End(TEXT("번호 키   출발 위치 선택"),x+w-24,y+h-36.,14.,b.Fog);
+        b.Text(TEXT("Tab   이전"),x+24,y+h-36.,14.,previous?b.White:b.Mint);
     }

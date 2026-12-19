@@ -58,10 +58,7 @@
         if(!Test.Read()||(setup->HasField(TEXT("types"))&&!Test.DecodeTypes(setup,ExamTypes))){
             ErrorOut(TEXT("관리자 출제 유형을 확인해 주세요."));return;
         }
-        if(mode==TEXT("visit")||mode==TEXT("yard")){
-            GoFree(mode==TEXT("yard"));
-            if(!Error&&mode==TEXT("visit"))Show(Page::Sites);
-        }
+        if(mode==TEXT("visit")||mode==TEXT("yard"))GoFree();
         else if(drill>=1&&drill<=24){
             Start(drill);
             if(Error)return;

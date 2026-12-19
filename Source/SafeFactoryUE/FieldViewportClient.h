@@ -2,8 +2,25 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "Engine/GameViewportClient.h"
+#include "Components/ActorComponent.h"
 #include "ProceduralMeshComponent.h"
 #include "FieldViewportClient.generated.h"
+
+class USpringArmComponent;
+
+// Older cooked BP_FloorOperator graphs set a shoulder offset every frame.
+// Apply the same centre line as the new graph before the boom collision test.
+UCLASS(Transient)
+class SAFEFACTORYUE_API UFieldCameraAxis : public UActorComponent
+{
+    GENERATED_BODY()
+public:
+    UFieldCameraAxis();
+    void Bind(USpringArmComponent* ViewArm);
+    virtual void TickComponent(float DeltaTime,ELevelTick TickType,FActorComponentTickFunction* Tick) override;
+private:
+    TWeakObjectPtr<USpringArmComponent> Arm;
+};
 
 // Immutable backdrop only. Interaction, collision, work and animated props
 // keep their independent representations.
@@ -37,4 +54,5 @@ public:
 
 private:
     TSharedPtr<FFieldShift> Shift;
+    TWeakObjectPtr<APawn> CameraPawn;
 };
