@@ -133,6 +133,7 @@
     }
     void Overlay(const Paint& b)
     {
+        if(State==Page::Manual){ExercisePanel(b);return;}
         if(State==Page::Pod){PodLight(b);return;}
         if(Trip.Inside()){DrivePanel(b);return;}
         if(State==Page::Film||State==Page::Briefing){

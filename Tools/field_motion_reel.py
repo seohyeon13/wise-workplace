@@ -43,6 +43,7 @@ def take(no,items,fps=24,selection=None,alternate=False):
         final=not grab and x['group']&~done==0
         run+=[event('hand',n=i,delay=11),event('tap',n=i,delay=1)]
         if final:run.append(event('answer',n=0))
+        if not grab:run.append(event('exercise',key,0,n=i,mouse=bool(i%2)))
         if selection is None or i in selection:
             # Motion begins after turn/stance alignment. Leave the
             # confirmation view visible only where there is a cutaway.

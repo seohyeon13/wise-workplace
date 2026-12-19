@@ -117,10 +117,9 @@
         Move=MoveSession();
         Performing=0;Chosen=-1;LastHit=-1;
         Area.LastFlags=-32;
-        LastMove=Now;
         if(!success)Message(TEXT("조작 위치에 설 공간이 부족합니다. 표시된 지점의 정면으로 다가가세요."),true,3.8);
     }
-    void BeginObject()
+    void BeginMotion()
     {
         const auto x=Object(Chosen);
         if(!ReadyFor(x)||!CanReach(x))return;
@@ -129,7 +128,7 @@
             ch->UnCrouch();
             ch->GetCharacterMovement()->StopMovementImmediately();
         }
-        SetPointer(false);Pointer.Reset();ResetTaps();LastHit=-1;Drag=-1;
+        SelectPointer(false);Pointer.Reset();ResetTaps();
         Performing=Num(x,TEXT("bit"));AltPerform=Yes(x,TEXT("alternate"));MotionStart=Now;
         ToastEnd=0.;Selected=Performing;Alternate=AltPerform;
         Move=MoveSession();

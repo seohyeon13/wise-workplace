@@ -2,6 +2,10 @@
 
 [게임 실행](Play-SafeFactory.cmd)　·　[웹 실행과 제출 안내](Web/README.md)　·　[조작 안내](Tools/START-HERE.txt)　·　[50개 공정과 24개 사례](Review/Field-Work.html)　·　[설비 참고 자료](Review/Field-References.md)
 
+[직접 조작 미니게임 42종](SafeFactoryUE_UIUX_Candidates.html#MINI)　·　[물기 닦기](SafeFactoryUE_UIUX_Candidates.html#MINI-S09-09)　·　[볼트 조이기](SafeFactoryUE_UIUX_Candidates.html#MINI-S08-09)　·　[방호덮개 고정](SafeFactoryUE_UIUX_Candidates.html#MINI-S02-05)　·　[구획선 긋기](SafeFactoryUE_UIUX_Candidates.html#MINI-S03-02)　·　[작업허가서 서명](SafeFactoryUE_UIUX_Candidates.html#MINI-S23-06)
+
+[탐방할 사업장 선택](SafeFactoryUE_UIUX_Candidates.html#F05)　·　[자물쇠 잠그기](SafeFactoryUE_UIUX_Candidates.html#MINI-S01-03)　·　[사일로 스위치 돌리기](SafeFactoryUE_UIUX_Candidates.html#MINI-S19-02)
+
 [기술 소개 · 외부 API 5종과 AI 에이전트, 웹 구조](SafeFactoryUE_Tech.html)　·　[현재 프로젝트 UI/UX 화면 모음](SafeFactoryUE_UIUX_Picker.html)　·　[사고 재연 예시](SafeFactoryUE_UIUX_Picker.html#S01)　·　[화질 비교와 성능 측정](Review/Clarity.md)　·　[성능을 고려한 실사 표현](Review/Realism.md)
 
 [베이론 사진과 영상](Review/Drive.html)　·　[주행 방법과 측정 기록](Review/Drive.md)　·　[실제 주행 영상](Review/Drive/Departure.mp4)　·　[승차와 운전 화면 F03](SafeFactoryUE_UIUX_Picker.html#F03)　·　[편집용 차량](SourceArt/Field/Veyron/Veyron.blend)　·　[달리기 전후 비교](Review/Drive/Sprint.mp4)
@@ -44,6 +48,10 @@ npm --prefix Web/client run build
 - **달리기**는 W 또는 ↑를 빠르게 두 번 누르고 두 번째 입력을 유지합니다. 최고 속도는 4.62 m/s입니다. [달리기 속도 비교](Review/Drive/Sprint.mp4)와 [발 접지 측정](Review/Sprint.md)을 확인할 수 있습니다.
 - **개별 연습**은 설정 → 사업장별 연습에서 시작합니다. 설정 → 관리자 화면에서는 S01부터 S24까지 검색해 재연이나 예방 조치 현장으로 직접 들어갈 수 있습니다.
 - **사고 재연**은 각 사고 순간에 맞춰 영상 가장자리가 붉어집니다. Tab으로 넘길 수 있습니다. 사고 직전 안내에서 점검 시작을 클릭하거나 E 또는 Enter를 누르세요.
+- **물기 닦기와 볼트 조이기**는 마우스를 놓았다가 이어서 할 수 있습니다. 물기는 파란 부분 위를 자유롭게 문지르세요. 볼트는 왼쪽의 큰 초록색 원 안에서 한 개당 시계 방향으로 두 바퀴씩 돌리세요. 두 작업 모두 Space를 길게 눌러 진행할 수도 있습니다.
+- **스위치와 자물쇠**는 표시를 따라 조작하세요. 스위치는 빨간 손잡이의 흰 표시를 OFF까지 돌립니다. 자물쇠는 열린 걸쇠를 고리에 건 다음 빨간 본체를 위로 밀어 잠급니다.
+- **흰색 E 키**로 대화하거나 출입문을 엽니다. 물건과 조작부를 더블클릭하거나 E를 두 번 누르세요. 직접 조작 화면에서 밝은 원을 누르거나 점선을 따라 끌어 놓으면 해당 행동 장면이 재생됩니다. 표시된 방향키 또는 Space를 길게 눌러도 됩니다.
+- **[조작 방법과 검사 절차](Tools/Manual/README.md)**에서 미니게임 제작 방법과 [분말 사일로 청소 재연](Review/S19-Powder.mp4)을 확인할 수 있습니다.
 - **설정 → 화질**의 기본값은 화질 우선입니다. 직접 고른 모드는 다음에 현장을 열 때 적용되며, 브라우저에 저장된 선택은 유지됩니다.
 - **길 안내**는 첫 공장, 다음 공장, G1 승차장과 해진조선으로 이동할 때 바닥의 노란 화살표로 표시합니다. 과제가 시작되면 바닥 안내가 사라집니다. M을 누르면 전체 지도를 볼 수 있습니다.
 - **흰색 E 키**가 작업자, 출입문이나 차량 옆에 나타납니다. E를 눌러 대화하거나 문을 여세요. 승하차는 E만 사용합니다. 물건은 노란 원, 설비는 주황 원이나 이름표를 더블클릭하세요.

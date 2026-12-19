@@ -99,6 +99,7 @@
     }
     void Act()
     {
+        if(State==Page::Manual){ExerciseTick();return;}
         if(ShowingCorrectReason()){
             if(Now<ReasonReadyAt)return;
             ReasonReadyAt=0.;
@@ -305,6 +306,10 @@
     void Press(FKey k)
     {
         if(ShowingCorrectReason())return;
+        if(State==Page::Manual){
+            if((k==EKeys::Escape||k==EKeys::BackSpace)&&Manual.ReadyAt<=0.)CancelExercise();
+            return;
+        }
         if(State==Page::Pod){if(k==EKeys::Escape)Show(Page::Game);return;}
         if(Trip.Inside()){DrivePress(k);return;}
         if(State==Page::Call){SupportKey(k);return;}
@@ -318,6 +323,9 @@
             return;
         }
         if(k==EKeys::Q&&State==Page::Game){OpenPod();return;}
+        if(k==EKeys::Tab&&State==Page::Game&&InField()&&!Quiet){
+            SelectPointer(!PointMode);return;
+        }
         if(k==EKeys::Tab&&State==Page::Result){ViewingField=!ViewingField;return;}
         if(k==EKeys::Escape || k==EKeys::BackSpace || k==EKeys::Tab){
             if(State!=Page::Game||k==EKeys::Escape)Back();
@@ -440,6 +448,7 @@
             return event!=IE_Released;
         }
         if(PointInput(k,event))return true;
+        if(State==Page::Manual&&ExerciseKey(k,event))return true;
         if(SpeedInput(k,event))return true;
         if(!Live && k!=EKeys::Escape)return false;
         if((Speaking&&k==EKeys::LeftMouseButton)||(k==EKeys::R&&(Test.Active()||State==Page::Finish))||Control(k) || (Live && State!=Page::Game && k==EKeys::SpaceBar)){

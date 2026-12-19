@@ -9,7 +9,8 @@
     V2 Pointed()const
     {
         float x=0.f,y=0.f;
-        if(!Cursor||!PC->GetMousePosition(x,y))return V2(-240.,-240.);
+        if(!Cursor)return AimPoint;
+        if(!PC->GetMousePosition(x,y))return V2(-240.,-240.);
         return V2(x,y)/UiScale;
     }
     void DrawSlots(const Paint& b)
@@ -21,6 +22,10 @@
         const double left=(b.W-330.)*.5,y=b.H-77.;
         SlotOrigin=V2(left,y);UiScale=b.S;
         V2 pos=Pointed();
+        if(InField()&&State==Page::Game&&!Performing){
+            b.Keycap(TEXT("Tab"),left-151.,y+17.,44.,30.,b.Ink,b.White);
+            b.ShadowText(PointMode?TEXT("시선 이동"):TEXT("커서 선택"),left-96.,y+21.,16.,b.White,86.,0.);
+        }
         for(int i=0;i<4;++i){
             bool filled=Slots.IsValidIndex(i);
             auto item=filled?Object(Slots[i].Token):JO();
@@ -50,6 +55,7 @@
         Tags.Reset();
         if(!InField()||Performing||State!=Page::Game||Quiet)return;
         MarkerBrush brush{b,PC,Area.Origin,{},MarkerTag};
+        AimPoint=V2(b.W*.5,b.H*.5);
         const V2 pointer=Pointed();
         TArray<int,TInlineAllocator<22>> sorted;
         for(int i=0;i<Parts().Num();i++)if(VisibleObject(Object(i)))sorted.Add(i);
@@ -117,6 +123,11 @@
             b.Center(word,at.X,at.Y-font*.67,font,hover?b.White:tone,w-14.);
             Tags.Add({i,loc,at,w*.5,near?35.:19.,near});
         }
+        if(!Cursor&&!Tags.IsEmpty()){
+            const int hit=Hover(AimPoint);
+            brush.Circle(AimPoint,4.2,b.Ink);
+            brush.Circle(AimPoint,2.6,hit>=0?b.Gold:b.White);
+        }
     }
     void ObjectStrip(const Paint& b)
     {
@@ -141,7 +152,8 @@
     void ObjectHint(const Paint& b)
     {
         if(!InField()||Performing||State!=Page::Game||Quiet)return;
-        int h=Hover(Pointed());
+        int h=PointTarget(Pointed());
+        const bool reachable=h>=0;
         if(h<0&&Close)h=Aim;
         FString label;
         bool keyboard=false;
@@ -161,10 +173,10 @@
                 // Keyboard activation targets Aim, while the mouse may be over
                 // a different prop. Never label that prop with a false shortcut.
                 keyboard=Close&&h==Aim;
-                label=keyboard?TEXT("두 번   /   더블클릭    ")+Str(x,TEXT("verb")):
+                label=keyboard?(reachable?TEXT("두 번   /   더블클릭    "):TEXT("두 번    "))+Str(x,TEXT("verb")):
                     TEXT("더블클릭    ")+Str(x,TEXT("verb"));
             }
-        }else if(Cursor)label=TEXT("더블클릭   집기 · 설치     /     우클릭 유지   시점 이동");
+        }else if(Cursor)label=TEXT("더블클릭   집기 · 설치     /     우클릭   시선 이동");
         if(label.IsEmpty())return;
         double w=FMath::Clamp(b.Size(label,16.)+(keyboard?83.:50.),229.,581.),y=b.H-124.;
         if(keyboard){
