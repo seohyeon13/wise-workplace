@@ -195,14 +195,37 @@ async function test(){
   await current.evaluate(el=>el.decode())
   assert.equal(await current.evaluate(el=>el.naturalWidth),2559)
   await page.keyboard.press('Escape')
+  await page.evaluate(()=>location.hash='E01')
+  await page.locator('.s14-orig[data-hist="E01"]').waitFor()
+  await page.locator('.capture-list [data-hpos="1"]').click()
+  await current.evaluate(el=>el.decode())
+  assert.match(await page.locator('#archive-tab button[aria-pressed=true]').innerText(),/즉시 획득/)
+  await page.keyboard.press('ArrowRight')
+  await current.evaluate(el=>el.decode())
+  assert.deepEqual(await current.evaluate(el=>[el.naturalWidth,el.naturalHeight,getComputedStyle(el).objectFit]),[808,190,'contain'])
+  await page.keyboard.press('Escape')
+  await page.evaluate(()=>location.hash='E01-3')
+  await page.locator('#archive-dialog[open]').waitFor()
+  await current.evaluate(el=>el.decode())
+  assert.match(await page.locator('#archive-tab button[aria-pressed=true]').innerText(),/검전기 집기/)
+  await page.keyboard.press('Escape')
   for(const id of ['C05','E06']){
     await page.evaluate(id=>location.hash=id,id)
     await page.locator('.s14-orig[data-hist="'+id+'"]').waitFor()
     const states=page.locator('main button[data-st]')
+    if(id==='E06'){
+      assert.deepEqual(await states.allTextContents(),['감점'])
+      assert.equal(await page.locator('main button[data-ref]').count(),1)
+      assert.equal(await page.locator('main .rg-kind').innerText(),'감점')
+      await page.locator('main button[data-big="E06,1"]').click()
+      assert.deepEqual(await page.locator('dialog[open] button[data-bst]').allTextContents(),['감점'])
+      assert.match(await page.locator('dialog[open] .bw').innerText(),/−1점/)
+      await page.keyboard.press('Escape')
+    }
     await states.last().click()
     assert(!(await page.locator('main').innerText()).includes('담당 작업'))
   }
-  console.log('ok F05, C05, E06')
+  console.log('ok F05, E01, C05, E06')
   assert.deepEqual(errors,[])
  }finally{await browser.close()}
 }

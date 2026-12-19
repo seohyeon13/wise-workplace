@@ -24,6 +24,8 @@ def plan():
         tap(n)
         if quiz:
             commands.append(event('answer', n=0))
+        if n in (2, 3, 5, 7):
+            commands.append(event('exercise', 'Action'+str(n), n=n, mouse=True))
         if n == 7:
             for tag, t in [('Mount', .9), ('Unfold', 4.0), ('Brake', 5.9)]:
                 commands.extend([event('grip', tag, t=t, max=220), event('snap', tag, 0)])

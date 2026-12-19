@@ -99,8 +99,11 @@ def capture():
         if i>=2:
             snap(name+'Why')
             do('answer',n=0,delay=2)
-        do('grip',name,t=(.66 if i<2 else 1.66),delay=1,max=175)
-        snap(name+'Use')
+            do('exercise',name,0,n=i,mouse=True)
+            do('grip',name,t=1.66,delay=1,max=175)
+            snap(name+'Use')
+        else:
+            do('checkhand',name,0,n=i)
         wait(10 if i>=2 else 0,name,7)
         snap(name+'Done')
         if i>=2: key('E')
@@ -131,6 +134,21 @@ def capture():
     do('podask','',15,n=0)
     snap('PodReply')
     key('Escape')
+    # Take the deduction example in a separate practice run so the main
+    # walkthrough keeps its original score. The lock and power hotspots overlap.
+    do('align','worker',15)
+    key('E',delay=26)
+    key('One',delay=6)
+    do('answer',n=0,delay=4)
+    wait(10,'StoppedForPenalty')
+    key('E',delay=8)
+    for i in (0,1):
+        do('hand',n=i,delay=12)
+        do('tap',n=i,delay=2)
+        do('checkhand',n=i)
+    do('hand',n=3,delay=12)
+    do('thing',n=3,delay=8)
+    snap('Penalty')
     do('quit')
     return plan
 

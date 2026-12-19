@@ -1,4 +1,4 @@
-"""Record actual pick, placement and equipment motions for the offline guide.
+"""Record placement and equipment motions for the offline guide.
 
 A deterministic rehearsal is used solely for capture. It uses the same target
 projections, double clicks, question states, hand rigs and material transitions
@@ -44,13 +44,13 @@ def take(no,items,fps=24,selection=None,alternate=False):
         run+=[event('hand',n=i,delay=11),event('tap',n=i,delay=1)]
         if final:run.append(event('answer',n=0))
         if not grab:run.append(event('exercise',key,0,n=i,mouse=bool(i%2)))
-        if selection is None or i in selection:
+        if not grab and (selection is None or i in selection):
             # Motion begins after turn/stance alignment. Leave the
             # confirmation view visible only where there is a cutaway.
             run.append(event('grip',key,t=.0,max=145))
             run.append(event('quiet',n=1))
             length=(x['frames']-1)/30.
-            length+=-.18 if grab else (1.32 if x.get('outcome') else .49)
+            length+=1.32 if x.get('outcome') else .49
             n=round(length*fps)
             run+=[event('record',key,n=n),event('quiet',n=0)]
             specs.append(dict(no=no,token=i,code=key,frames=n,fps=fps,

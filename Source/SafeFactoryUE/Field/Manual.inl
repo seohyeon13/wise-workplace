@@ -104,7 +104,7 @@
     {
         const JO item=Object(Chosen);
         if(!ReadyFor(item)||!CanReach(item))return;
-        if(Pick(item)){BeginMotion();return;}
+        if(Pick(item)){CollectItem(item);return;}
         if(!Exercises)Exercises=Json(Data(TEXT("Manual.json")));
         Manual=HandExercise();
         Manual.Number=Test.Active();

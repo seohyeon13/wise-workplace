@@ -183,13 +183,12 @@
     {
         if(!InField())return;
         if(!CanReach(Object(Aim)))return;
-        // E frames a close target. Possession requires a double click, or a
-        // second keyboard activation for players without a pointing device.
+        // Keep the view steady for keyboard pickups as well as double clicks.
         if(LastHit==Aim&&FPlatformTime::Seconds()-LastTap<.73){
             RequestObject(Aim);LastHit=-1;return;
         }
         LastHit=Aim;LastTap=FPlatformTime::Seconds();
-        LookAtObject(Aim);
+        if(!Pick(Object(Aim)))LookAtObject(Aim);
     }
     bool MouseContext()const
     {

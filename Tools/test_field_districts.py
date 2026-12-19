@@ -87,8 +87,9 @@ def prepare(index,stills=False,fps=13):
             act('target',d=11,n=i);act('motor',tag+'Tap'+str(i))
             act('tap',d=2,n=i,fallback=False)
             if last:answer(1)
+            if not item['take']:act('exercise',ident,n=i)
             if stills or n in (7,12,21):
-                act('grip',ident,t=.95 if item['take']else 1.35,max=210)
+                if not item['take']:act('grip',ident,t=1.35,max=210)
                 snap(tag+'Grip'+suffix)
             after(ident+'Done',10 if last else 0,3)
             act('checkhand',n=i)
@@ -142,7 +143,7 @@ def run(build,profile,num,width,fps,stills,report):
         else:
             prior=TESTS/(profile+str(num-1)+'-assessment.json')
             assert prior.is_file()and prior.read_bytes()==save.read_bytes(),'Missing verified previous paper'
-        flags=f'-FieldMenu -FieldMovies -FieldSeed={SEED} -FieldPersistQA -FieldQAStop -FieldHandTrace'
+        flags=f'-FieldMenu -FieldMovies -FieldSeed={SEED} -FieldPersistQA -FieldQAStop -FieldHandTrace -FieldLineQA'
         test(plan,build,name,flags,f'{width}x{round(width*.3125)*2}',seconds=2300,fps=fps,profile=profile)
     verify(index,name,save,wanted)
 

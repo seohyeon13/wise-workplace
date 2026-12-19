@@ -65,7 +65,10 @@ def actions(mouse=False):
         if i >= 2:
             add('answer', n=0, delay=3)
             add('snap', name + 'Correct')
-        add('grip', name, 1, t=.66 if i < 2 else 1.66, max=175)
+            add('exercise', name, 0, n=i, mouse=mouse)
+            add('grip', name, 1, t=1.66, max=175)
+        else:
+            add('checkhand', name, n=i)
         wait(10 if i >= 2 else 0, name)
         if i >= 2:
             add('press', 'E', 7)
