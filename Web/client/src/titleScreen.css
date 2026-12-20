@@ -41,9 +41,10 @@
   --route-done: #8fe3b8;
   --route-next: #ffd257;
   inset: 0 0 0 auto;
-  width: min(100vw, 36.25em);
-  padding: 2.125em 2.75em 1.5em 5.375em;
-  background: linear-gradient(90deg, #0b121500, #0b1215f2 24%);
+  /* A wider shade so the dark area reaches further left behind the text. */
+  width: min(100vw, 50em);
+  padding: 2.125em 2.75em 1.5em 19.125em;
+  background: linear-gradient(90deg, #0b121500, #0b1215b3 22%, #0b1215eb 40%, #0b1215f2 55%);
   box-shadow: none;
   border: 0;
   border-radius: 0;
