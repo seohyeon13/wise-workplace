@@ -8,7 +8,7 @@ import {pointerMode,movePanelPointer} from './fieldPointer'
 import Icon from './Icon.vue'
 import VolumeControl from './VolumeControl.vue'
 import './live.css'
-const props=defineProps({game:Object,sound:Boolean,volume:Number,aiProvider:String})
+const props=defineProps({game:Object,loadingLabel:String,sound:Boolean,volume:Number,aiProvider:String})
 const emit=defineEmits(['leave','result','sound','volume'])
 const surface=ref(),entry=ref()
 const large=ref(!!document.fullscreenElement)
@@ -430,7 +430,7 @@ onBeforeUnmount(()=>{
     </div>
     <aside v-if="!ready||ending||error" class="ue-load" :class="{commuting:!ending&&!error}" role="status" aria-live="polite">
       <div class="ue-journey">
-        <h2>{{ending?'시작 화면으로 돌아갑니다':error?'연결이 끊겼습니다':'교육 시작합니다.'}}</h2>
+        <h2>{{ending?'시작 화면으로 돌아갑니다':error?'연결이 끊겼습니다':loadingLabel}}</h2>
         <p v-if="error">{{error}}</p>
         <div v-else-if="!ending" class="ue-line" aria-hidden="true"><i :style="{width:(stage*32)+'%'}"/></div>
         <button v-if="!ending&&(rejected||error)" class="ue-retry" @click="error?reload():play()">{{error?'다시 연결':'화면 재생'}}</button>

@@ -39,6 +39,7 @@
 .ue-load .ue-load-home{min-height:46px;padding:5px 15px;font-size:clamp(14px,1.55vw,23px)}
 .ue-load.commuting{--home-gap:clamp(8px,2.4vmin,24px);grid-template-rows:1fr;padding-block:calc(54px + var(--home-gap) + env(safe-area-inset-top,0px))}
 .ue-load.commuting .ue-journey{padding:0}
+.ue-load.commuting h2{font-size:clamp(29px,min(4.65vw,8.25vh),86px)}
 .ue-load.commuting .ue-load-home{position:absolute;top:calc(var(--home-gap) + env(safe-area-inset-top,0px));left:calc(var(--home-gap) + env(safe-area-inset-left,0px))}
 .ue-load-home:hover{color:var(--focus)}
 .ue-load.session-start{position:fixed;z-index:135}

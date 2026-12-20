@@ -53,7 +53,7 @@ function play(s,replace=false){
   game.value=s
   setPage('play',replace)
 }
-const starting='교육 시작합니다.'
+const starting='교육동으로 이동중'
 function launch(mode,n,assessment){
   secure(starting,async()=>{
     play(await api('native',{mode,case:n,assessment,quality:quality.value}))
@@ -187,7 +187,7 @@ onBeforeUnmount(()=>{
   <AuthScreen v-else-if="session&&!session.user" @done="signedIn"/>
   <ManagerPage v-else-if="session&&(manage||firstSetup)&&!game" :session="session" :first="firstSetup"
        @home="home()" @changed="typesChanged" @logout="logout"/>
-  <LiveGame v-else-if="game" :key="game.id" :game="game" :sound="sound" :volume="volume" @volume="chooseVolume" :ai-provider="session.aiProvider"
+  <LiveGame v-else-if="game" :key="game.id" :game="game" :loading-label="starting" :sound="sound" :volume="volume" @volume="chooseVolume" :ai-provider="session.aiProvider"
         @sound="toggle" @result="resume($event,true)" @leave="home()"/>
   <Report v-else-if="report" :key="report.id" :record="report" :ai-provider="session.aiProvider"
        @change="report=$event" @leave="resume(report.draft.assessmentId)" @home="home('history')"/>
