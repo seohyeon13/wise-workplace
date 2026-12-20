@@ -2,6 +2,10 @@
 
 [게임 실행](Play-SafeFactory.cmd)　·　[웹 실행과 제출 안내](Web/README.md)　·　[조작 안내](Tools/START-HERE.txt)　·　[50개 공정과 24개 사례](Review/Field-Work.html)　·　[설비 참고 자료](Review/Field-References.md)
 
+[직접 조작 미니게임 42종](SafeFactoryUE_UIUX_Candidates.html#MINI)　·　[물기 닦기](SafeFactoryUE_UIUX_Candidates.html#MINI-S09-09)　·　[볼트 조이기](SafeFactoryUE_UIUX_Candidates.html#MINI-S08-09)　·　[방호덮개 고정](SafeFactoryUE_UIUX_Candidates.html#MINI-S02-05)　·　[구획선 긋기](SafeFactoryUE_UIUX_Candidates.html#MINI-S03-02)　·　[작업허가서 서명](SafeFactoryUE_UIUX_Candidates.html#MINI-S23-06)
+
+[자유 탐방 시작 지점](SafeFactoryUE_UIUX_Candidates.html#F05)　·　[자물쇠 잠그기](SafeFactoryUE_UIUX_Candidates.html#MINI-S01-03)　·　[사일로 스위치 돌리기](SafeFactoryUE_UIUX_Candidates.html#MINI-S19-02)
+
 [기술 소개 · 외부 API 5종과 AI 에이전트, 웹 구조](SafeFactoryUE_Tech.html)　·　[현재 프로젝트 UI/UX 화면 모음](SafeFactoryUE_UIUX_Picker.html)　·　[사고 재연 예시](SafeFactoryUE_UIUX_Picker.html#S01)　·　[화질 비교와 성능 측정](Review/Clarity.md)　·　[성능을 고려한 실사 표현](Review/Realism.md)
 
 
@@ -53,6 +57,10 @@ npm --prefix Web/client run build
 - **공장 사이 이동**은 M 지도로 경로를 확인하세요. B2 산업기계 공장 중앙 통로의 북쪽 출구는 F1 선별동으로, 동쪽 출구는 A1 프레스동으로 이어집니다.
 - **개별 연습**은 설정 → 사업장별 연습에서 시작합니다. 설정 → 관리자 화면에서는 S01부터 S24까지 검색해 재연이나 예방 조치 현장으로 직접 들어갈 수 있습니다.
 - **사고 재연**은 각 사고 순간에 맞춰 영상 가장자리가 붉어집니다. Tab으로 넘길 수 있습니다. 사고 직전 안내에서 점검 시작을 클릭하거나 E 또는 Enter를 누르세요.
+- **물기 닦기와 볼트 조이기**는 마우스를 놓았다가 이어서 할 수 있습니다. 물기는 파란 부분 위를 자유롭게 문지르세요. 볼트는 왼쪽의 큰 초록색 원 안에서 한 개당 시계 방향으로 두 바퀴씩 돌리세요. 두 작업 모두 Space를 길게 눌러 진행할 수도 있습니다.
+- **스위치와 자물쇠**는 표시를 따라 조작하세요. 스위치는 빨간 손잡이의 흰 표시를 OFF까지 돌립니다. 자물쇠는 열린 걸쇠를 고리에 건 다음 빨간 본체를 위로 밀어 잠급니다.
+- **흰색 E 키**로 대화하거나 출입문을 엽니다. 물건과 조작부를 더블클릭하거나 E를 두 번 누르세요. 직접 조작 화면에서 밝은 원을 누르거나 점선을 따라 끌어 놓으면 해당 행동 장면이 재생됩니다. 표시된 방향키 또는 Space를 길게 눌러도 됩니다.
+- **[조작 방법과 검사 절차](Tools/Manual/README.md)**에서 미니게임 제작 방법과 [분말 사일로 청소 재연](Review/S19-Powder.mp4)을 확인할 수 있습니다.
 - **설정 → 화질**의 기본값은 화질 우선입니다. 직접 고른 모드는 다음에 현장을 열 때 적용되며, 브라우저에 저장된 선택은 유지됩니다.
 - **길 안내**는 바닥의 노란 화살표와 M 통합 지도에 표시됩니다. 본단지와 해진조선은 보행로로 연결됩니다. 다음 점검은 인계한 장소에서 이어집니다.
 - **현장 알림**은 종류별로 자리가 다릅니다. 감점은 화면 위에, 이동 안내는 오른쪽 위에 뜹니다. 물건을 집으면 해당 보관 칸이 강조됩니다.

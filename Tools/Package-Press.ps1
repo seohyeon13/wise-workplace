@@ -18,6 +18,9 @@ foreach ($area in @('Main','Port')) {
         $required += $area + $ext
     }
 }
+$required += 'Manual.json'
+$manual = Get-Content -LiteralPath (Join-Path $field 'Manual.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+foreach ($game in $manual.games.PSObject.Properties.Name) { $required += "Manual\$game.png" }
 foreach ($case in 1..24) {
     $required += 'Cues\S{0:D2}.pose' -f $case
     $required += 'Cues\S{0:D2}.pcm' -f $case

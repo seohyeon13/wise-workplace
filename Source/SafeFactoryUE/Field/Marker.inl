@@ -55,7 +55,7 @@
         // The point is a projection of the physical target. Fit the handle
         // and the title in the available space without ever clamping the point.
         void Down(const V& apex,double t,Color color,const FString& label,
-                  bool chief,bool worker,bool pick,bool nearTarget)
+                  bool chief,bool worker,bool nearTarget)
         {
             V2 tip;
             if(!Project(apex,tip)||tip.X<3.||tip.X>B.W-3.||tip.Y<4.||tip.Y>B.H-5.)return;
@@ -115,8 +115,7 @@
             Tag=center;
             CardAt(center,width,height,color,true);
             if(!nearTarget){
-                B.Center(chief?TEXT("최종 확인 요청"):worker?TEXT("다가가서 대화하세요"):
-                         pick?TEXT("가까이에서 물건 집기"):TEXT("조치 위치"),
+                B.Center(chief?TEXT("최종 확인 요청"):worker?TEXT("다가가서 대화하세요"):TEXT("조치 위치"),
                          center.X,center.Y-20.,12.5,chief?Color(1.f,.777f,.206f):Color(1.f,.49f,.195f),width-20.);
             }
             B.Center(label,center.X,center.Y+(nearTarget?-10.:-4.),font,B.White,width-25.);
@@ -197,11 +196,12 @@
         const bool settled=(Test.Active()==17&&(mask&HELPER))||(Test.Active()==10&&(mask&1));
         const V top=worker||chief?HatTop(j,chief):item?HardwareTop(item):
                     settled?Pos(target,TEXT("settled")):Pos(target);
-        const V apex=top+V(0,0,worker||chief?13.:take?9.:12.);
+        const V apex=top+V(0,0,worker||chief?13.:12.);
         const bool nearby=Close||V::Dist2D(eye,top)<184.;
         const FString label=worker?Str(Interview(NearestWorker),TEXT("host"))+TEXT(" 작업자"):
             chief?TEXT("작업반장"):item?Str(item,TEXT("label")):Str(target,TEXT("label"));
-        if(!Performing)drawer.Down(apex,Now,chief?yellow:orange,label,chief,worker,take,nearby);
+        // Pickups already have a clickable gold label in DrawObjectMarks.
+        if(!Performing&&!take)drawer.Down(apex,Now,chief?yellow:orange,label,chief,worker,nearby);
         if(TraceHands&&Arg(TEXT("FieldPointerTrace"))&&Frame%4==0)
             UE_LOG(LogTemp,Display,TEXT("SF_POINTER_TOP S%02d mode=%d token=%d top=%s pin=%s tag=%s"),
                 Test.Active(),chief?2:worker?1:0,Aim,*top.ToString(),*apex.ToString(),*MarkerTag.ToString());

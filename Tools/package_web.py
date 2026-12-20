@@ -143,6 +143,12 @@ def verify_game(dst):
     for name in ('Main.json','Main.sfmesh','Main.hands','Main.shift','Port.json','FloorAudio.json','FloorAudio.pcm',
                  'Port.sfmesh','Port.hands','Port.shift','Campus.json','Campus.sfmesh','CampusInk.png','Campus.walk','Debrief.sfrecap'):
         assert sha256(data/name)==sha256(ROOT/'Content/FieldData'/name),name
+    assert sha256(data/'Manual.json')==sha256(ROOT/'Content/FieldData/Manual.json')
+    manual=json.loads((data/'Manual.json').read_text('utf8'))
+    assert len(manual['operations'])==84 and len(manual['games'])==42
+    for game in manual['games']:
+        asset=Path('Manual')/(game+'.png')
+        assert sha256(data/asset)==sha256(ROOT/'Content/FieldData'/asset)
     room=next(s for s in json.loads((data/'Main.json').read_text('utf8'))['stations'] if s['number']==20)
     actions=next(c for c in book['cases'] if c['number']==20)['objects']
     for objects in (room['objects'],actions):

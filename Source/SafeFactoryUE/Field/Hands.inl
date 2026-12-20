@@ -1,8 +1,9 @@
     // The live objects and their attachment points share a token in the
     // current room. A camera cut cannot pick up or install an object.
     int Aim=-1,Chosen=-1,PinGoal=-1,ActiveSlot=-1;
-    bool Cursor=false,FreeLook=false;
-    double LastMove=-1.,LastTap=-1.,SelectAt=0.;
+    bool Cursor=false,PointMode=false;
+    V2 AimPoint=V2::ZeroVector;
+    double LastTap=-1.,SelectAt=0.;
     int LastHit=-1;
     TWeakObjectPtr<UTexture2D> ToolIcons;
     struct TargetHot{
@@ -90,9 +91,9 @@
     void ResetHands()
     {
         Aim=Chosen=PinGoal=ActiveSlot=Drag=LastHit=-1;
-        FreeLook=false;
+        PointMode=false;
         Tags.Reset();Slots.Reset();Pointer.Reset();
-        LastTap=-9.;LastMove=Now;
+        LastTap=-9.;
         SetPointer(false);
     }
     void SetPointer(bool show)
@@ -182,19 +183,16 @@
     {
         if(!InField())return;
         if(!CanReach(Object(Aim)))return;
-        // E frames a close target. Possession requires a double click, or a
-        // second keyboard activation for players without a pointing device.
+        // Keep the view steady for keyboard pickups as well as double clicks.
         if(LastHit==Aim&&FPlatformTime::Seconds()-LastTap<.73){
             RequestObject(Aim);LastHit=-1;return;
         }
         LastHit=Aim;LastTap=FPlatformTime::Seconds();
-        LookAtObject(Aim);
-        FreeLook=false;LastMove=Now-.54;
-        SetPointer(true);
+        if(!Pick(Object(Aim)))LookAtObject(Aim);
     }
     bool MouseContext()const
     {
-        return Cursor||Speaking||State==Page::Reason||
+        return Cursor||Speaking||State==Page::Reason||State==Page::Manual||
             (InField()&&State==Page::Game&&!Performing);
     }
     int Hover(V2 p)const
@@ -215,6 +213,20 @@
         if(!InField()||d.X<0.||d.Y<0.||d.X>=336.||d.Y>=66.)return -1;
         int i=int(d.X/84.);
         return Slots.IsValidIndex(i)?Slots[i].Token:-1;
+    }
+    // In look mode the reticle and a direct double click must agree.
+    // A nearby visible target also remains accessible over the shoulder.
+    int PointTarget(V2 pos)const
+    {
+        const int hit=Hover(pos);
+        if(Cursor||hit>=0||!Close||Aim<0)return hit;
+        return Tags.ContainsByPredicate([&](const TargetHot& tag){return tag.Key==Aim&&tag.InReach;})?Aim:-1;
+    }
+    void SelectPointer(bool enabled)
+    {
+        PointMode=enabled;
+        LastHit=Drag=-1;
+        SetPointer(enabled);
     }
     void RequestObject(int token)
     {
@@ -261,6 +273,7 @@
             if(e.Down&&!e.Double)Press(hit.Key);
             return;
         }
+        if(State==Page::Manual){ExerciseClick(e);return;}
         if(State==Page::Reason||Speaking){
             if(!e.Down)return;
             if(State==Page::Reason){
@@ -273,7 +286,7 @@
         }
         if(Performing||State!=Page::Game||!InField())return;
         const int slot=Cursor?SlotFor(e.Pt):-1;
-        const int token=Cursor?Hover(e.Pt):Aim;
+        const int token=PointTarget(e.Pt);
         if(e.Down&&slot>=0){
             SetTool(slot);Drag=slot;DragOrigin=e.Pt;
             if(e.Double&&ReadyFor(Object(PinGoal))&&CanReach(Object(PinGoal)))RequestObject(PinGoal);
@@ -304,20 +317,17 @@
     bool PointInput(FKey key,EInputEvent e)
     {
         if(!PC||!Live||!IsValid(P))return false;
-        if(e==IE_Pressed&&(key==EKeys::W||key==EKeys::A||key==EKeys::S||key==EKeys::D||key==EKeys::Left||key==EKeys::Right||key==EKeys::Up||key==EKeys::Down)){
-            LastMove=Now;
-        }
         if(key==EKeys::RightMouseButton&&InField()&&State==Page::Game){
-            if(e==IE_Pressed||e==IE_DoubleClick){FreeLook=true;SetPointer(false);}
-            else if(e==IE_Released){FreeLook=false;LastMove=Now;}
+            if(e==IE_Pressed||e==IE_DoubleClick)SelectPointer(false);
             return true;
         }
         if(key==EKeys::LeftMouseButton&&MouseContext()){
             bool down=e==IE_Pressed||e==IE_DoubleClick;
             if(down||e==IE_Released){
                 float mx=0.f,my=0.f;
-                PC->GetMousePosition(mx,my);
-                Pointer.Add({V2(mx,my)/UiScale,down,e==IE_DoubleClick,FPlatformTime::Seconds()});
+                const bool ui=Cursor||PC->bShowMouseCursor||Speaking||State!=Page::Game;
+                const V2 pt=ui&&PC->GetMousePosition(mx,my)?V2(mx,my)/UiScale:AimPoint;
+                Pointer.Add({pt,down,e==IE_DoubleClick,FPlatformTime::Seconds()});
             }
             return true;
         }
@@ -326,10 +336,11 @@
     void UpdateCursor()
     {
         if(Speaking)return;
-        if(P->GetVelocity().SizeSquared2D()>13.*13.)LastMove=Now;
-        const bool point=InField()&&!Quiet&&State==Page::Game&&!Performing&&!FreeLook&&
-             (Drag>=0||(Now-LastMove>.21&&(Close||!Slots.IsEmpty()||Tags.Num()>0)));
-        SetPointer(!Targets.IsEmpty()||State==Page::Pod||State==Page::Reason||point);
+        // World markers and inventory are passive. Only an explicit choice
+        // or an actual UI panel may release a captured game mouse.
+        if(State!=Page::Game||!InField()||Quiet||Performing)PointMode=false;
+        SetPointer(!Targets.IsEmpty()||State==Page::Pod||State==Page::Reason||State==Page::Manual||PointMode);
     }
+    #include "Manual.inl"
     #include "Gesture.inl"
     #include "Pockets.inl"

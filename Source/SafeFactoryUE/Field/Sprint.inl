@@ -49,7 +49,9 @@
     void LoseInput()
     {
         // Discard pending input even when no pawn is available.
+        PointMode=false;Drag=LastHit=-1;Pointer.Reset();
         ClearMovement();Keys.Reset();
+        if(State==Page::Manual)Manual.ResetStroke();
     }
     void ClearMovement()
     {

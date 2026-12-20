@@ -69,6 +69,7 @@
     }
     void Overlay(const Paint& b)
     {
+        if(State==Page::Manual){ExercisePanel(b);return;}
         if(State==Page::Pod){PodLight(b);return;}
         if(State==Page::Film||State==Page::Briefing){
             // Only isolated offline takes replace the HUD with timed captions.

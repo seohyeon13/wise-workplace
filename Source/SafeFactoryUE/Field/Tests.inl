@@ -452,6 +452,67 @@
         if(op==TEXT("at")&&Film.On && Film.Clock<Real(item,TEXT("t")) && ++WaitFrames<1024)return;
         if(op==TEXT("hike")&&Hike(item,key))return;
         if(op==TEXT("routes"))RouteAudit();
+        if(op==TEXT("exercise")&&Arg(TEXT("FieldLineQA"))){
+            // Drive the same key, drag and release handlers as the player.
+            // Never change a quest mask, an inventory or the step counter.
+            if(++WaitFrames>Num(item,TEXT("max"),324))LogState(TEXT("TIMEOUT_EXERCISE_")+key);
+            else if(State==Page::Manual){
+                auto& g=Manual;
+                if(g.ReadyAt>0.)return;
+                if(g.Token!=n){LogState(TEXT("TIMEOUT_EXERCISE_TOKEN"));}
+                else if(Yes(item,TEXT("mouse"))&&!g.HoldStep()){
+                    const V2 origin=g.Origin;
+                    if(g.Accumulates()){
+                        const int before=g.Step;
+                        const bool first=g.Progress<.001;
+                        auto click=[&](V2 p,bool down){ExerciseClick({origin+p,down,false,Now});};
+                        if(g.Wiping()){
+                            // Two separate, fast swipes in reverse order. A
+                            // second pass on dry floor must not grant credit.
+                            const double y=first?217.:127.;
+                            click({562.,y},true);click({74.,y},false);
+                            if(first){
+                                const double saved=g.Progress;
+                                click({74.,y},true);click({562.,y},false);
+                                if(saved!=g.Progress)UE_LOG(LogTemp,Error,TEXT("SF_QA repeated wipe"));
+                            }
+                        }else{
+                            // Regrip from the other side after one lap. Vary
+                            // radius, cross the angle seam and leave the dial.
+                            const V2 pivot=g.PointAt(0);
+                            auto point=[&](int i){
+                                const double angle=(first?.4:3.6)+2.*PI*i/16.;
+                                return pivot+V2(FMath::Cos(angle),FMath::Sin(angle))*(i%2?124.:39.);
+                            };
+                            click(point(0),true);
+                            ExerciseSample(point(-1));ExerciseSample(point(0));
+                            ExerciseSample(pivot);ExerciseSample(point(0));
+                            for(int i=1;i<=16&&g.Down;++i)ExerciseSample(point(i));
+                            click(point(16),false);
+                        }
+                        if(first){
+                            if(g.Step!=before||g.Progress<.25||g.Progress>.75||g.Down)
+                                UE_LOG(LogTemp,Error,TEXT("SF_QA invalid partial gesture %s"),*key);
+                            UE_LOG(LogTemp,Display,TEXT("SF_QA partial %s step=%d progress=%.4f"),*key,before,g.Progress);
+                            if(Yes(item,TEXT("snapProgress"))){
+                                const FString dir=FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir()/TEXT("FieldReview/Tests")/RunName);
+                                const FString file=FPaths::GetBaseFilename(key)+TEXT("-partial-")+Ito(before)+TEXT(".png");
+                                FScreenshotRequest::RequestScreenshot(dir/file,false,false);
+                            }
+                        }else if(g.Step!=before+1)UE_LOG(LogTemp,Error,TEXT("SF_QA incomplete gesture %s"),*key);
+                        return;
+                    }
+                    ExerciseClick({origin+g.PointAt(0),true,false,Now});
+                    const int count=g.Points();
+                    for(int i=1;i<count&&g.Down;++i)ExerciseSample(g.PointAt(i));
+                    ExerciseClick({origin+g.PointAt(count-1),false,false,Now});
+                    return;
+                }else{
+                    if(!g.Key.IsValid())ExerciseKey(g.Required(),IE_Pressed);
+                    return;
+                }
+            }else if(!Performing)return;
+        }
         if(op==TEXT("clearance")){
             auto* cap=CastChecked<ACharacter>(P)->GetCapsuleComponent();
             const float r=cap->GetScaledCapsuleRadius(),h=cap->GetScaledCapsuleHalfHeight();

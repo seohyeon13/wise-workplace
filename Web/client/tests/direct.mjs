@@ -184,7 +184,61 @@ async function reason(tag,first=1){
  for(let i=0;i<4&&pageIs(9);i++){
    await key(String((i+first-1)%4+1),830)
  }
+ await waitState(tag+' confirmed',v=>[0,25].includes(v.page))
+ if(pageIs(25))await exercise(tag)
  await atPage(0,350)
+}
+// Use physical pointer events over the streamed game. The test service can
+// position a worker, but only these user inputs can complete a manual step.
+async function exercise(tag){
+ const game=vu.view.exercise
+ const manual=['../../Content/FieldData/Manual.json','../../Game/SafeFactoryUE/Content/FieldData/Manual.json'].find(f=>fs.existsSync(f))
+ const {games}=JSON.parse(fs.readFileSync(manual,'utf8'))
+ assert.ok(games[game]&&vu.view.pointer,'Expected manual pointer mode')
+ const video=p.locator('.ue-canvas video')
+ const {x,y,width:w,height:h}=await video.boundingBox()
+ const scale=Math.min(w/1280,h/720)
+ const at=([a,b])=>[x+w/2+(a-488)*scale,y+h/2+(b-183)*scale]
+ await snap(tag+'Manual',710)
+ const mask=vu.view.mask
+ for(const [i,step] of games[game].steps.entries()){
+   assert.equal(vu.view.mask,mask)
+   assert.equal(vu.view.step,i)
+   let path=step.points
+   if(step.mode==='wipe')path=[[559,218],[75,218],[75,125],[559,125]]
+   if(step.mode==='rotate'){
+     const [x,y]=step.points[0]
+     path=Array.from({length:step.turns*16+2},(_,j)=>{
+       const t=j*Math.PI/8
+       return [x+step.grip*Math.cos(t),y+step.grip*Math.sin(t)]
+     })
+   }
+   await p.mouse.move(...at(path[0]),{steps:5})
+   await delay(140)
+   await p.mouse.down()
+   if(step.mode!=='hold'){
+     for(const [j,q] of path.slice(1).entries()){
+       await p.mouse.move(...at(q),{steps:5})
+       await delay(85)
+       // Let go after the first turn or the first wet strip. A partial
+       // gesture must preserve the current step and leave scoring alone.
+       if((step.mode==='rotate'&&step.turns>1&&j===15)||(step.mode==='wipe'&&j===0)){
+         await p.mouse.up()
+         await snap(tag+'Partial'+i,500)
+         assert.equal(vu.view.step,i)
+         assert.equal(vu.view.mask,mask)
+         await p.mouse.down()
+         await delay(150)
+       }
+     }
+     await delay(140)
+     await p.mouse.up()
+   }
+   await waitState(game+' '+(i+1),v=>v.page===0||v.step>i,6500)
+   if(step.mode==='hold')await p.mouse.up()
+ }
+ write('manual',game,games[game].steps.length)
+ await atPage(0,300)
 }
 async function worker(tag){
  await placeForTest()
@@ -214,6 +268,7 @@ async function object(tag,x,y){
  await snap(tag+'Activate')
  const need=pageIs(9)
  if(need)await reason(tag)
+ else if(pageIs(25))await exercise(tag)
  await snap(tag+'Act',630)
  if(need)await atPage(10,620,20000)
  else await delay(3300)
@@ -396,6 +451,7 @@ if(mode==='mouse'){
    await snap('ClickTwo')
  }
  if(pageIs(9))await reason('Power')
+ else if(pageIs(25))await exercise('Power')
  await delay(4700)
  await snap('Effect')
 }

@@ -51,9 +51,8 @@
     {
         if(!Test.Active())return;
         const bool film=State==Page::Film;
-        // A pickup stays between the fingers on its final frame. The slot
-        // takes over when the camera returns to the moving player.
-        const bool working=Manipulating()&&Move.Aligned&&(Move.Committed<0.||Pick(Object(Chosen)));
+        // Only the placement animation controls a mesh outside its saved state.
+        const bool working=Manipulating()&&Move.Aligned&&Move.Committed<0.;
         for(auto& v:Parts()){
             JO x=v->AsObject();
             if(!Pick(x))continue;
@@ -117,18 +116,17 @@
         Move=MoveSession();
         Performing=0;Chosen=-1;LastHit=-1;
         Area.LastFlags=-32;
-        LastMove=Now;
     }
-    void BeginObject()
+    void BeginMotion()
     {
         const auto x=Object(Chosen);
-        if(!ReadyFor(x)||!CanReach(x))return;
+        if(!ReadyFor(x)||Pick(x)||!CanReach(x))return;
         Show(Page::Game);
         if(ACharacter* ch=Cast<ACharacter>(P)){
             ch->UnCrouch();
             ch->GetCharacterMovement()->StopMovementImmediately();
         }
-        SetPointer(false);Pointer.Reset();ResetTaps();LastHit=-1;Drag=-1;
+        SelectPointer(false);Pointer.Reset();ResetTaps();
         Performing=Num(x,TEXT("bit"));AltPerform=Yes(x,TEXT("alternate"));MotionStart=Now;
         ToastEnd=0.;Selected=Performing;Alternate=AltPerform;
         Move=MoveSession();
@@ -254,7 +252,7 @@
     }
     void PoseParts(const JO& x,double t,double f,double u)
     {
-        if(!Pick(x)&&!Move.Triggered&&u>=Real(x,TEXT("switchAt"),1.2)&&(CompleteWith(x)||Num(x,TEXT("operates"))!=0)){
+        if(!Move.Triggered&&u>=Real(x,TEXT("switchAt"),1.2)&&(CompleteWith(x)||Num(x,TEXT("operates"))!=0)){
             Move.Triggered=true;
             if(!Move.Matched)Sound(TEXT("Latch"),.38f);
             UE_LOG(LogTemp,Display,TEXT("SF_MACHINE S%02d token=%d progress=%.3f mask=%d"),Test.Active(),Chosen,u,LiveMask());
@@ -318,7 +316,7 @@
                 m->SetVisibility(u<hide);
             }
         }
-        if(!Pick(x))for(auto& v:List(Job(),TEXT("machinery"))){
+        for(auto& v:List(Job(),TEXT("machinery"))){
             const auto spec=v->AsObject();
             const int token=Num(spec,TEXT("token"),-1);
             if(Num(spec,TEXT("bit"))!=Performing||(token>=0?token!=Chosen:!CompleteWith(x)))continue;
@@ -329,13 +327,13 @@
     {
         Number=Test.Active();LastMask=Test.Current.Mask;
         auto& c=Test.Current;
-        const int bit=Performing;
+        const int bit=Num(x,TEXT("bit"));
         c.Trace(TEXT("object"),Chosen,bit);
         if(Pick(x)){
             c.Taken|=Tile(Chosen);
             c.Pack.AddUnique(Chosen);
             SetTool(Chosen);
-            if(!Move.Matched)Sound(TEXT("Catch"),.27f);
+            Sound(TEXT("Catch"),.27f);
             Test.Save();
         }else{
             c.Placed|=Tile(Chosen);
@@ -351,6 +349,15 @@
         RefreshSlots();Reminder();
         UE_LOG(LogTemp,Display,TEXT("SF_HAND_END S%02d token=%d pick=%d taken=%x placed=%x pack=%d mask=%d"),Test.Active(),Chosen,Pick(x),
                c.Taken,c.Placed,c.Pack.Num(),c.Mask);
+    }
+    // Commit in the input frame. Keep the player's view, movement and cursor.
+    void CollectItem(const JO& x)
+    {
+        TakeEffect(x);
+        Chosen=-1;
+        Tags.Reset();
+        Area.LastFlags=-32;
+        Objective(true);
     }
     void ObjectMotion()
     {
@@ -385,19 +392,19 @@
             Move.Operator.Play(Move.Data,t,f);
             if(Move.Partner.Body)Move.Partner.Play(Move.Data,t,f);
             PoseParts(x,t,f,u);
-            if(!Move.Sounded&&!Move.Matched&&t>=(Pick(x)?.94:1.52)){
+            if(!Move.Sounded&&!Move.Matched&&t>=1.52){
                 Sound(TEXT("Contact"),.31f);Move.Sounded=true;
             }
             if(t<Move.Length)return;
             Move.Committed=Now;
             TakeEffect(x);
             ReleaseDrives();
-            if(!Pick(x)&&!Yes(x,TEXT("keep")))PutMesh(Move.Part,V::ZeroVector,0.,false);
+            if(!Yes(x,TEXT("keep")))PutMesh(Move.Part,V::ZeroVector,0.,false);
             if(!Move.Cut)if(auto cam=Child(x,TEXT("outcome"))){
                 Camera(Pos(cam,TEXT("fromPt")),Pos(cam,TEXT("to")),Real(cam,TEXT("fov"),57.));
             }
         }
-        if(Now-Move.Committed<(Pick(x)?.04:Child(x,TEXT("outcome"))?1.84:.84))return;
+        if(Now-Move.Committed<(Child(x,TEXT("outcome"))?1.84:.84))return;
         const bool result=Move.Complete;
         FinishMove();
         if(result)Show(Page::Result);

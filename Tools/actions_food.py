@@ -34,11 +34,13 @@ def handle_grain(q):
               result='팔레트 분산 적재 및 적재 상태 확인')
     # Confirm the hand signal and leave the operator behind the demarcation
     # while the qualified driver runs the hoist. Four discrete transfers.
+    # F2's front wall is at local y=1183. Keep the lenses inside the
+    # cladding and frame the whole lift above the action caption.
     q.stage(job,12.94,
-            (1.57,'장비 운전원이 신호를 확인했습니다.   /   하역 과정은 빠르게 재생됩니다.',frame((705,1253,583),(246,76,241),61.)),
-            (4.69,'상단부터 한 포대씩 내려 옆 팔레트에 놓습니다.',frame((-342,1233,535),(264,64,224),58)),
-            (7.42,'각 포대가 옆 포대와 겹치지 않게 놓습니다.',frame((1061,1164,536),(261,19,231),57)),
-            (10.2,'마지막 포대와 받침 위치를 확인합니다.',frame((538,1001,688),(281,101,196),66)))
+            (1.57,'장비 운전원이 신호를 확인했습니다.   /   하역 과정은 빠르게 재생됩니다.',frame((405,1087,522),(261,94,271),72)),
+            (4.69,'상단부터 한 포대씩 내려 옆 팔레트에 놓습니다.',frame((-169,1061,580),(236,88,262),64)),
+            (7.42,'각 포대가 옆 포대와 겹치지 않게 놓습니다.',frame((1105,1090,475),(262,85,183),67)),
+            (10.2,'마지막 포대와 받침 위치를 확인합니다.',frame((490,1076,693),(259,109,204),70)))
     w=Human(specialist(q.n),xyz(366,479,0),-114.,4.+2.*sin(T*2.),
             twist=-8.+13.*ease(.75,1.23),gaze=mix(V(*xyz(197,481,143)),V(*xyz(144,104,389)),ease(.7,1.56)))
     w.hand(1,V(*xyz(325,433,122))+V(0,-2.4*bell(.93,1.24,11.89,12.2),0.),.98,'buttons')

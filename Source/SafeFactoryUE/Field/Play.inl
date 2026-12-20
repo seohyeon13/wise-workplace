@@ -160,7 +160,7 @@ struct FFieldShift : TSharedFromThis<FFieldShift>
         if(next==Page::Notes)ReadShelf();
         if(next!=Page::Finish&&State==Page::Finish){CasePrint.Reset();PrintId=0;}
         if(next==Page::Finish&&State!=Page::Review)SelectedRow=-1;
-        if(State!=next){ResetTaps();ViewingField=false;}
+        if(State!=next){ResetTaps();ViewingField=false;PointMode=false;Drag=LastHit=-1;}
         State=next;
         Alert.Empty();
         if(State!=Page::Game){

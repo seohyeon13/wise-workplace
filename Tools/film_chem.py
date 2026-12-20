@@ -51,12 +51,8 @@ def silo():
     s.cut(10.578,(798,1338,538),(-21,121,445),59,(1026,1429,563),(-132,113,547),65)
     open_=ease(2.18,4.79)
     s.affect('S19 · access cap',(-61,91,418),rz(109*open_),pivot=(-61,91,418))
-    with s.prop('사일로 내부',(-17.,90,418)):
-        for j in range(405):
-            x=s.rng.uniform(-29.,29.)
-            z=-math.sqrt(35**2-x**2)+s.rng.uniform(-1.,1.)+(8.-abs(x)*.093)*s.rng.random()
-            r=s.rng.uniform(.41,2.2)
-            Y('stock2' if j%2 else 'wheat',x,s.rng.uniform(-.48,1.16),z,1.84,r,6,r2=r*.53)
+    from film_powder import sediment, airborne
+    sediment(s)
     a=bell(4.29,5.92,9.17,9.59)
     b=ease(9.17,9.75)
     w=Human('Press',(27,165,282.),-109,7.+6*a-21*b,3.+14*b,tilt=13.-9*b,turn=3.-14.*open_+29.*b,twist=-4.*a)
@@ -67,11 +63,7 @@ def silo():
     s.cast(w)
     s.link('에어건',grip,grip+V(-11.,-26.,8.),2.6,'zinc',5.2)
     s.link('연결 호스',grip,V(114,188,286),2.86,'hose',5.06)
-    s.cloud((-19,94,413),6.15,4,24,(26.,137.,6.),122.,.115,56.,1.84)
-    for j in range(27):
-        x=s.rng.uniform(-98.,69.);z=s.rng.uniform(-67.,77.)
-        t=s.rng.uniform(6.22,8.89)
-        s.streak('분말%d'%j,(-18.,86.,401.),(x,221.,401+z),t,t+.57,.77,'wheat',41.)
+    airborne(s)
     s.manifest['stretch']=(9.133,1.06,.59)
     s.bloom((-13.,109.,418.),9.17,364.,(61.,238.,89.))
     s.firebed((-15.,127.,386.),9.241,7,211.,36.,spread=.237)
