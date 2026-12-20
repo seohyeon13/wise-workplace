@@ -184,10 +184,15 @@ def roofway(q,k):
             ('통로 가장자리의 접이식 난간을 세웁니다.',
              relative(base)((555.,940.,591.),(47.,584.,487.),63.))]
 
+def landing_state(n,need=0,avoid=0):
+    # The receiver and both pin positions belong to the same repair fixture.
+    # The fixture is brought out only after work has stopped.
+    return family(n,128|need,avoid)
+
 def base_plate(q,k,origin,orient):
     # The crosspiece slides onto guides attached to the fixed landing.
     # The same sockets hold the captive pins before and after the task.
-    with q.base('landing receiver',state=family(q.n,128)):
+    with q.base('landing receiver',state=landing_state(q.n)):
         with local(origin,orient):
             if q.n==4:
                 B('slat',0.,0.,-2.,139.,42.,4.,.75)
@@ -285,10 +290,11 @@ def bridge(q,k):
                     Z('ivory',0.,0.,15.35,1.,2.14,13)
                     Y('nickel',0.,3.3,0.,1.,1.33,6)
                 name='landing pin '+str(s)
-                with q.base(name+' upright',axis[0],family(q.n,0,1)):
+                with q.base(name+' upright',axis[0],landing_state(q.n,avoid=op['bit'])):
                     with local(axis[0],op['orientation']):handle()
                 dormant(q,k,q.code+' : '+name+' upright')
-                with rig(q,k,name,axis,rz(op['orientation'])@ry(s*(engage-90.))@rz(-op['orientation'])):
+                turn=rz(op['orientation'])@ry(s*(engage-90.))@rz(-op['orientation'])
+                with rig(q,k,name,axis,turn,state=landing_state(q.n,need=op['bit'])):
                     with local((0.,0.,0.),op['orientation']):
                         with local((0.,0.,0.),s*90.,1):handle()
             grasp(w,arm,palm,reach,'driver',arc=5.7)
