@@ -199,3 +199,15 @@
  .admin-chips{gap:4px}
  .admin-chips button{font-size:12px;padding:4px 6px}
 }
+
+.panel-admin{overflow-y:auto;scrollbar-width:thin}
+.panel-admin .admin-list{min-height:124px}
+.route-panel .picked-types{font-size:1.06em;line-height:1.4;color:var(--route-done);margin-bottom:.85em}
+.route-list li:last-child{margin-top:0}
+.route-list .done.low b{color:#ffa397}
+.route-list .low .route-dot{background:#ffa397}
+.route-list .done div{font-size:1.025em}
+.route-list [aria-current]>div{font-size:1.19em}
+@media(max-width:600px){
+ .route-list .done div{font-size:.96em}
+}

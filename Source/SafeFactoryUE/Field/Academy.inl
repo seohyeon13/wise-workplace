@@ -55,10 +55,10 @@
         JO setup=WebRead(TEXT("session.json"));
         const FString mode=Str(setup,TEXT("mode"));
         const int drill=Num(setup,TEXT("case"));
-        if(mode==TEXT("visit")||mode==TEXT("yard")){
-            GoFree(mode==TEXT("yard"));
-            if(!Error&&mode==TEXT("visit"))Show(Page::Sites);
+        if(!Test.Read()||(setup->HasField(TEXT("types"))&&!Test.DecodeTypes(setup,ExamTypes))){
+            ErrorOut(TEXT("관리자 출제 유형을 확인해 주세요."));return;
         }
+        if(mode==TEXT("visit")||mode==TEXT("yard"))GoFree();
         else if(drill>=1&&drill<=24){
             Start(drill);
             if(Error)return;
@@ -78,6 +78,7 @@
         JO details=MakeShared<FJsonObject>();
         details->SetStringField(TEXT("key"),Test.RunId);
         details->SetBoolField(TEXT("practice"),Test.Practice);
+        if(!Test.Practice&&!Test.Legacy)details->SetArrayField(TEXT("types"),Test.EncodeTypes());
         JA saved;
         for(auto& r:Test.Closed)saved.Add(MakeShared<FJsonValueObject>(r.Encode()));
         details->SetArrayField(TEXT("completed"),saved);
@@ -145,16 +146,21 @@
     {
         if(LinkHome.IsEmpty())return;
         const bool pod=State==Page::Pod&&PodField.IsValid();
-        const bool pointer=PC->bShowMouseCursor||Cursor||Speaking||pod||State==Page::Reason;
+        const bool pointer=PC->bShowMouseCursor||Cursor||Speaking||pod||State==Page::Reason||State==Page::Manual;
         const bool sheet=State==Page::Finish&&Test.Phase==Stage::Results&&!OnShelf;
         const FString prompt=pod?PodField->GetText().ToString().Left(500):FString();
         const FString key=FString::Printf(TEXT("%d:%d:%d:%d:%d:%d:%d:%d:%d:%d:%d:%s:%s:%s"),
             int(State),int(Test.Phase),Test.Active(),SceneReady(),pointer,sheet,Test.Current.Mistakes,
-            Test.Current.Mask,Test.Closed.Num(),Test.Practice,CanReadNotes(),*Test.RunId,*WaitingHint,*prompt);
+            Test.Current.Mask,Test.Closed.Num(),Test.Practice,CanReadNotes(),*Test.RunId,*WaitingHint,*prompt)
+            +(State==Page::Manual?Manual.Id+Ito(Manual.Step):FString());
         if(key==LastNotice&&!Error)return;
         JO m=MakeShared<FJsonObject>();
         m->SetBoolField(TEXT("ready"),WebStarted&&SceneReady()&&!Error);
         m->SetBoolField(TEXT("pointer"),pointer);
+        if(State==Page::Manual){
+            m->SetStringField(TEXT("exercise"),Manual.Id);
+            m->SetNumberField(TEXT("step"),Manual.Step);
+        }
         m->SetBoolField(TEXT("pod"),pod);
         m->SetBoolField(TEXT("notebook"),CanReadNotes());
         if(State==Page::Notes&&!Home){

@@ -1,8 +1,9 @@
     // The live objects and their attachment points share a token in the
     // current room. A camera cut cannot pick up or install an object.
     int Aim=-1,Chosen=-1,PinGoal=-1,ActiveSlot=-1;
-    bool Cursor=false,FreeLook=false;
-    double LastMove=-1.,LastTap=-1.,SelectAt=0.;
+    bool Cursor=false,PointMode=false;
+    V2 AimPoint=V2::ZeroVector;
+    double LastTap=-1.,SelectAt=0.;
     int LastHit=-1;
     TWeakObjectPtr<UTexture2D> ToolIcons;
     struct TargetHot{
@@ -90,9 +91,9 @@
     void ResetHands()
     {
         Aim=Chosen=PinGoal=ActiveSlot=Drag=LastHit=-1;
-        FreeLook=false;
+        PointMode=false;
         Tags.Reset();Slots.Reset();Pointer.Reset();
-        LastTap=-9.;LastMove=Now;
+        LastTap=-9.;
         SetPointer(false);
     }
     void SetPointer(bool show)
@@ -176,27 +177,22 @@
             Go(Point(stand,Real(x,TEXT("yaw")),Str(x,TEXT("label"))));
         }
         LookAtObject(Aim);
-        Message(Str(x,TEXT("label"))+TEXT("    ·    표시를 더블클릭하세요."),false,1.74);
         return true;
     }
     void UseObject()
     {
         if(!InField())return;
         if(!CanReach(Object(Aim)))return;
-        // E frames a close target. Possession requires a double click, or a
-        // second keyboard activation for players without a pointing device.
+        // Keep the view steady for keyboard pickups as well as double clicks.
         if(LastHit==Aim&&FPlatformTime::Seconds()-LastTap<.73){
             RequestObject(Aim);LastHit=-1;return;
         }
         LastHit=Aim;LastTap=FPlatformTime::Seconds();
-        LookAtObject(Aim);
-        FreeLook=false;LastMove=Now-.54;
-        SetPointer(true);
-        Message(TEXT("물체나 이름표를 더블클릭하세요."),false,1.76);
+        if(!Pick(Object(Aim)))LookAtObject(Aim);
     }
     bool MouseContext()const
     {
-        return Cursor||Speaking||State==Page::Reason||
+        return Cursor||Speaking||State==Page::Reason||State==Page::Manual||
             (InField()&&State==Page::Game&&!Performing);
     }
     int Hover(V2 p)const
@@ -218,37 +214,47 @@
         int i=int(d.X/84.);
         return Slots.IsValidIndex(i)?Slots[i].Token:-1;
     }
+    // In look mode the reticle and a direct double click must agree.
+    // A nearby visible target also remains accessible over the shoulder.
+    int PointTarget(V2 pos)const
+    {
+        const int hit=Hover(pos);
+        if(Cursor||hit>=0||!Close||Aim<0)return hit;
+        return Tags.ContainsByPredicate([&](const TargetHot& tag){return tag.Key==Aim&&tag.InReach;})?Aim:-1;
+    }
+    void SelectPointer(bool enabled)
+    {
+        PointMode=enabled;
+        LastHit=Drag=-1;
+        SetPointer(enabled);
+    }
     void RequestObject(int token)
     {
         if(State!=Page::Game||Performing||!InField()||ReadNumber(P,TEXT("DoorMode"))>0)return;
         const JO x=Object(token);
         if(!VisibleObject(x))return;
         PinGoal=token;
-        if(!CanReach(x)){
-            Notify(Notice::Near,Str(x,TEXT("label"))+TEXT(" 가까이로 이동하세요"),TEXT("아직 손이 닿지 않습니다."));return;
-        }
+        if(!CanReach(x))return;
         const int bit=Num(x,TEXT("bit"));
         if(!Pick(x)){
             const int miss=Test.Missing(bit);
             if(miss){
                 const int score=Test.Current.Points();
                 Test.Fault(1,bit);
-                const bool lost=Test.Current.Points()<score;
-                const FString prior=Test.Active()==1&&miss==1?TEXT("전원 차단을 먼저 요청하세요"):TEXT("먼저 할 일  ·  ")+Missing(miss);
-                Notify(lost?Notice::Minus:Notice::Order,prior,
-                    lost?TEXT("순서를 건너뛰어 1점이 줄었습니다."):TEXT("선행 조치를 마친 뒤 다시 시도하세요."),lost);
+                if(Test.Current.Points()<score){
+                    const FString prior=Test.Active()==1&&miss==1?TEXT("전원 차단을 먼저 요청하세요"):TEXT("먼저 할 일  ·  ")+Missing(miss);
+                    ShowPenalty(prior);
+                }
                 PinGoal=-1;return;
             }
             const int need=Num(x,TEXT("depend"))&~Test.Current.Placed;
             if(need){
                 for(int j=0;j<Parts().Num();j++)if(need&Tile(j)){
-                    Notify(Notice::Order,TEXT("먼저 ")+Str(Object(j),TEXT("verb")),TEXT("다음 조치  ·  ")+Str(x,TEXT("verb")));PinGoal=j;break;
+                    PinGoal=j;break;
                 }
                 return;
             }
             if(Source(x)>=0&&!Held(Source(x))){
-                auto src=Object(Source(x));
-                Notify(Notice::Order,Str(src,TEXT("name"))+TEXT(" 먼저 집기"),TEXT("위치  ·  ")+Str(src,TEXT("where")));
                 PinGoal=Source(x);return;
             }
         }
@@ -267,6 +273,7 @@
             if(e.Down&&!e.Double)Press(hit.Key);
             return;
         }
+        if(State==Page::Manual){ExerciseClick(e);return;}
         if(State==Page::Reason||Speaking){
             if(!e.Down)return;
             if(State==Page::Reason){
@@ -279,7 +286,7 @@
         }
         if(Performing||State!=Page::Game||!InField())return;
         const int slot=Cursor?SlotFor(e.Pt):-1;
-        const int token=Cursor?Hover(e.Pt):Aim;
+        const int token=PointTarget(e.Pt);
         if(e.Down&&slot>=0){
             SetTool(slot);Drag=slot;DragOrigin=e.Pt;
             if(e.Double&&ReadyFor(Object(PinGoal))&&CanReach(Object(PinGoal)))RequestObject(PinGoal);
@@ -289,7 +296,6 @@
             if(Drag>=0&&slot<0&&token>=0&&V2::DistSquared(DragOrigin,e.Pt)>64.){
                 const auto op=Object(token);
                 if(Source(op)>=0&&Str(Object(Source(op)),TEXT("item"))==Str(Object(Drag),TEXT("item")))RequestObject(token);
-                else Message(TEXT("이곳에 맞는 물건을 확인하세요."),true,1.85);
             }
             Drag=-1;return;
         }
@@ -311,20 +317,17 @@
     bool PointInput(FKey key,EInputEvent e)
     {
         if(!PC||!Live||!IsValid(P))return false;
-        if(e==IE_Pressed&&(key==EKeys::W||key==EKeys::A||key==EKeys::S||key==EKeys::D||key==EKeys::Left||key==EKeys::Right||key==EKeys::Up||key==EKeys::Down)){
-            LastMove=Now;
-        }
         if(key==EKeys::RightMouseButton&&InField()&&State==Page::Game){
-            if(e==IE_Pressed||e==IE_DoubleClick){FreeLook=true;SetPointer(false);}
-            else if(e==IE_Released){FreeLook=false;LastMove=Now;}
+            if(e==IE_Pressed||e==IE_DoubleClick)SelectPointer(false);
             return true;
         }
         if(key==EKeys::LeftMouseButton&&MouseContext()){
             bool down=e==IE_Pressed||e==IE_DoubleClick;
             if(down||e==IE_Released){
                 float mx=0.f,my=0.f;
-                PC->GetMousePosition(mx,my);
-                Pointer.Add({V2(mx,my)/UiScale,down,e==IE_DoubleClick,FPlatformTime::Seconds()});
+                const bool ui=Cursor||PC->bShowMouseCursor||Speaking||State!=Page::Game;
+                const V2 pt=ui&&PC->GetMousePosition(mx,my)?V2(mx,my)/UiScale:AimPoint;
+                Pointer.Add({pt,down,e==IE_DoubleClick,FPlatformTime::Seconds()});
             }
             return true;
         }
@@ -333,10 +336,11 @@
     void UpdateCursor()
     {
         if(Speaking)return;
-        if(P->GetVelocity().SizeSquared2D()>13.*13.)LastMove=Now;
-        const bool point=InField()&&!Quiet&&State==Page::Game&&!Performing&&!FreeLook&&
-             (Drag>=0||(Now-LastMove>.21&&(Close||!Slots.IsEmpty()||Tags.Num()>0)));
-        SetPointer(!Targets.IsEmpty()||State==Page::Pod||State==Page::Reason||point);
+        // World markers and inventory are passive. Only an explicit choice
+        // or an actual UI panel may release a captured game mouse.
+        if(State!=Page::Game||!InField()||Quiet||Performing)PointMode=false;
+        SetPointer(!Targets.IsEmpty()||State==Page::Pod||State==Page::Reason||State==Page::Manual||PointMode);
     }
+    #include "Manual.inl"
     #include "Gesture.inl"
     #include "Pockets.inl"

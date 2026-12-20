@@ -1,15 +1,15 @@
 """JSON session interface for the Vue title, exercises, Pod and A4 reports."""
 from __future__ import annotations
-import json,uuid
+import json
 from functools import wraps
 from django.conf import settings
 from django.contrib.auth import authenticate,login,logout
-from django.db import transaction
 from django.http import JsonResponse,FileResponse,HttpResponse
 from django.middleware.csrf import get_token
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_safe
 from . import book,engine,report_agent,training
+from .bridge import CASE_MODES, MODES
 from .models import Profile
 
 def reject(request,reason=''):
@@ -53,12 +53,13 @@ def native_status(owner):
 
 @json_api('GET',public=True)
 def session(request,owner,data):
-    base=dict(catalogue=book.public_catalogue(),csrf=get_token(request),types=training.type_catalogue())
+    base=dict(catalogue=book.public_catalogue(),csrf=get_token(request))
     if owner is None:
         return dict(base,user=None)
     base.update(user=training.me(owner),nickname=owner.nickname,ai=bool(settings.OPENAI_API_KEY),
                 native=native_status(owner),entries=history(owner))
     if owner.role=='trainee':base['training']=training.trainee_state(owner)
+    else:base['types']=book.policy(owner)
     return base
 
 @json_api('POST',public=True)
@@ -108,7 +109,9 @@ def course_start(request,owner,data):
 
 @json_api('GET')
 def ledger(request,owner,data):
-    return dict(entries=history(owner),native=native_status(owner))
+    result=dict(native=native_status(owner),entries=history(owner))
+    if owner.role=='manager':result['types']=book.policy(owner)
+    return result
 
 @json_api('GET')
 def show(request,owner,data,pk):
@@ -132,19 +135,17 @@ def edition(request,owner,data,pk,version):
     book.require(0<version<=r.version,'해당 발급본을 찾지 못했습니다.',404)
     return dict(final=r.editions.get(version=version).final)
 
-TRAINEE_MODES={'practice','film','field'}
-GAME_MODES={'exam','resume','visit','yard','practice','film','field'}
-
 @json_api('POST')
 def native(request,owner,data):
     bridge=getattr(settings,'BRIDGE',None)
     book.require(bridge,'게임 연결이 꺼져 있습니다. Play-SafeFactory.cmd로 시작해 주세요.',409)
-    mode=data.get('mode')
-    if owner.role=='trainee' and mode in GAME_MODES:
-        book.require(mode in TRAINEE_MODES,'관리자가 정한 교육 과정으로 진행해 주세요.',403)
-        if mode!='course':
-            book.require(training.allowed_case(owner,book.integer(data,'case',1,24)),
-                         '우리 회사 교육 유형에 없는 사례입니다.',403)
+    mode=book.short(data,'mode',16)
+    if owner.role=='trainee' and mode in MODES:
+        book.require(mode in CASE_MODES,'관리자가 정한 교육 과정으로 진행해 주세요.',403)
+        book.require(training.allowed_case(owner,book.integer(data,'case',1,24)),
+                     '우리 회사 교육 유형에 없는 사례입니다.',403)
+    if mode=='exam':
+        book.require(book.policy(owner),'관리자 페이지에서 먼저 교육 유형을 선택해 주세요.',409)
     if mode=='course':
         book.require(owner.role=='trainee','교육 대상자만 시작할 수 있습니다.',403)
         course,slot,number=training.next_slot(owner,book.short(data,'course',40))

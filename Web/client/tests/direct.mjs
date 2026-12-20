@@ -1,3 +1,4 @@
+import {prepareManager} from './qa-manager.mjs'
 import {chromium} from 'playwright-core'
 import fs from 'node:fs'
 import {resolve} from 'node:path'
@@ -94,7 +95,7 @@ async function go(n=0,film=false){
    await p.locator('.title-panel-exam').click()
  }else{
    await click('설정')
-   await click('관리자 화면')
+   await click('사례별 체험')
    await p.getByLabel('시나리오 검색').fill('S'+String(n).padStart(2,'0'))
    await p.locator('.admin-row').first().getByRole('button',{name:film?/재연/:/현장/}).click()
  }
@@ -138,6 +139,7 @@ try{
   }
  })
  // Rendering the button can finish before an async response event handler.
+ await prepareManager(ctx,root)
  const initialSession=p.waitForResponse(r=>r.url()===root+'/api/session')
  await p.goto(root)
  const response=await initialSession
@@ -184,7 +186,61 @@ async function reason(tag,first=1){
  for(let i=0;i<4&&pageIs(9);i++){
    await key(String((i+first-1)%4+1),830)
  }
+ await waitState(tag+' confirmed',v=>[0,25].includes(v.page))
+ if(pageIs(25))await exercise(tag)
  await atPage(0,350)
+}
+// Use physical pointer events over the streamed game. The test service can
+// position a worker, but only these user inputs can complete a manual step.
+async function exercise(tag){
+ const game=vu.view.exercise
+ const manual=['../../Content/FieldData/Manual.json','../../Game/SafeFactoryUE/Content/FieldData/Manual.json'].find(f=>fs.existsSync(f))
+ const {games}=JSON.parse(fs.readFileSync(manual,'utf8'))
+ assert.ok(games[game]&&vu.view.pointer,'Expected manual pointer mode')
+ const video=p.locator('.ue-canvas video')
+ const {x,y,width:w,height:h}=await video.boundingBox()
+ const scale=Math.min(w/1280,h/720)
+ const at=([a,b])=>[x+w/2+(a-488)*scale,y+h/2+(b-183)*scale]
+ await snap(tag+'Manual',710)
+ const mask=vu.view.mask
+ for(const [i,step] of games[game].steps.entries()){
+   assert.equal(vu.view.mask,mask)
+   assert.equal(vu.view.step,i)
+   let path=step.points
+   if(step.mode==='wipe')path=[[559,218],[75,218],[75,125],[559,125]]
+   if(step.mode==='rotate'){
+     const [x,y]=step.points[0]
+     path=Array.from({length:step.turns*16+2},(_,j)=>{
+       const t=j*Math.PI/8
+       return [x+step.grip*Math.cos(t),y+step.grip*Math.sin(t)]
+     })
+   }
+   await p.mouse.move(...at(path[0]),{steps:5})
+   await delay(140)
+   await p.mouse.down()
+   if(step.mode!=='hold'){
+     for(const [j,q] of path.slice(1).entries()){
+       await p.mouse.move(...at(q),{steps:5})
+       await delay(85)
+       // Let go after the first turn or the first wet strip. A partial
+       // gesture must preserve the current step and leave scoring alone.
+       if((step.mode==='rotate'&&step.turns>1&&j===15)||(step.mode==='wipe'&&j===0)){
+         await p.mouse.up()
+         await snap(tag+'Partial'+i,500)
+         assert.equal(vu.view.step,i)
+         assert.equal(vu.view.mask,mask)
+         await p.mouse.down()
+         await delay(150)
+       }
+     }
+     await delay(140)
+     await p.mouse.up()
+   }
+   await waitState(game+' '+(i+1),v=>v.page===0||v.step>i,6500)
+   if(step.mode==='hold')await p.mouse.up()
+ }
+ write('manual',game,games[game].steps.length)
+ await atPage(0,300)
 }
 async function worker(tag){
  await placeForTest()
@@ -214,6 +270,7 @@ async function object(tag,x,y){
  await snap(tag+'Activate')
  const need=pageIs(9)
  if(need)await reason(tag)
+ else if(pageIs(25))await exercise(tag)
  await snap(tag+'Act',630)
  if(need)await atPage(10,620,20000)
  else await delay(3300)
@@ -396,6 +453,7 @@ if(mode==='mouse'){
    await snap('ClickTwo')
  }
  if(pageIs(9))await reason('Power')
+ else if(pageIs(25))await exercise('Power')
  await delay(4700)
  await snap('Effect')
 }
@@ -440,21 +498,46 @@ if(mode==='restore'){
  write('Restored exam')
 }
 if(mode==='visit'){
+ await p.setViewportSize({width:1280,height:800})
  await click('점검 시작하기')
- await click('자유 탐방 →')
+ await click('자유 탐방')
  await frame()
- await atPage(2)
- await key('1')
- await atPage(3,540)
- await snap('Destinations')
- await key('9')
  await atPage(0,700)
  assert.equal(vu.view.phase,0)
- await walk('w',970)
+ for(const height of [800,720,768,800]){
+   await p.setViewportSize({width:1280,height})
+   await p.waitForFunction(h=>{
+     const v=document.querySelector('.ue-canvas video')
+     return v?.videoWidth && v.clientWidth===1280 && v.clientHeight===h &&
+       Math.abs(v.videoWidth*h-v.videoHeight*1280)<=1280
+   },height,{timeout:12000})
+ }
  await snap('Visit')
+ await walk('w',1750)
+ await snap('Walk')
+ await key('w',110)
+ await p.keyboard.down('w')
+ try{
+   await snap('Run',1620)
+ }finally{
+   await p.keyboard.up('w')
+ }
+ await delay(520)
+ await key('m')
+ await atPage(6)
+ await snap('Map')
+ await key('m')
+ await atPage(0,400)
+ assert.equal(vu.view.phase,0)
  await pod()
  assert.equal(vu.view.mistakes,0)
- await snap('Walk')
+ await key('F10',750)
+ await click('현장 수첩')
+ await atPage(1,640)
+ await p.locator('.ue-note-list button').filter({hasText:'자유 탐방'}).click()
+ await atPage(0,800)
+ assert.equal(vu.view.phase,0)
+ await snap('Return')
 }
  
  if(defects.length)throw Error('Page errors: '+defects.join(' | '))

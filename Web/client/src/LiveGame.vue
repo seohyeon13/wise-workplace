@@ -3,6 +3,7 @@ import {computed,ref,onMounted,onBeforeUnmount,nextTick,watch} from 'vue'
 import {Config, PixelStreaming} from '@epicgames-ps/lib-pixelstreamingfrontend-ue5.8'
 import {api,fullscreen,readPref,setPref} from './api'
 import {measureFrames} from './frames'
+import {fitStream} from './viewport'
 import Icon from './Icon.vue'
 import './live.css'
 const props=defineProps({game:Object,sound:Boolean,ai:Boolean})
@@ -120,9 +121,11 @@ async function control(mode,fields={}){
     if(e.status===409||++dropCount>6)streamProblem.value=e.message
   }
 }
+const fitViewport=fitStream()
 async function poll(){
   if(closed||ending.value)return
   const v=surface.value?.querySelector('video')
+  if(connected.value&&!document.hidden)fitViewport(v,surface.value,ps,performance.now())
   if(!videoReady.value&&connected.value&&v&&v.readyState>=2&&v.currentTime>0){
     videoReady.value=true
     useLocalPlayout()

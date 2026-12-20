@@ -42,7 +42,7 @@ async function save(){
   try{
     info.value=await api('company/types',{types:picked.value})
     saved.value=[...info.value.types]
-    notice.value='저장했습니다. 이제부터 새로 시작하는 교육에 적용됩니다.'
+    notice.value='저장했습니다. 새 종합 점검과 교육생 과정에 적용됩니다.'
     emit('changed')
   }catch(e){error.value=e.message}
   finally{busy.value=false}
@@ -98,14 +98,14 @@ onMounted(load)
         <p v-if="notice" class="role-ok" role="status">{{notice}}</p>
         <button class="role-primary" :disabled="!enough||!dirty||busy" @click="save">{{busy?'저장 중…':'저장'}}</button>
       </footer>
-      <p class="role-note">이미 교육을 시작한 교육생은 진행 중인 5개 현장을 그대로 마치고, 다음 교육부터 바뀐 유형이 적용됩니다.</p>
+      <p class="role-note">관리자의 새 종합 점검과 교육생의 새 과정에 적용됩니다. 진행 중인 점검과 교육은 기존 배정을 유지합니다.</p>
     </section>
 
     <section v-else-if="tab==='trainees'" class="role-section">
       <p v-if="!people" class="role-note">불러오는 중…</p>
       <p v-else-if="!people.length" class="role-callout">아직 가입한 교육생이 없습니다. 초대코드 탭의 코드를 교육생에게 알려 주세요.</p>
       <table v-else class="role-table">
-        <thead><tr><th>이름</th><th>아이디</th><th>진행 중</th><th>최근 결과</th><th>이수 횟수</th></tr></thead>
+        <thead><tr><th>이름</th><th>아이디</th><th>진행 중</th><th>최근 결과</th><th>완료 횟수</th></tr></thead>
         <tbody>
           <tr v-for="p in people" :key="p.username">
             <td>{{p.name}}</td><td>{{p.username}}</td>

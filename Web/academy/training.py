@@ -9,12 +9,11 @@ from collections import Counter
 from django.contrib.auth import get_user_model
 from django.db import transaction
 from django.utils import timezone
-from .book import BOOK,CASES,RNG,require,short,Rejected
-from .models import Company,Profile,Course,Assessment
+from .book import BOOK,CASES,EXAM_SIZE,MINIMUM,RNG,require,short
+from .models import Company,Profile,Course
 
-COURSE_SIZE=5
+COURSE_SIZE=EXAM_SIZE
 MIN_TYPES=2
-COURSE_PASS=34  # same ratio as the six-site exam (40 of 60), rounded up
 
 def _types():
     seen={}
@@ -126,11 +125,11 @@ def course_summary(course):
                           assessment=str(a.pk) if a else None))
     finished=len(done)==len(course.schedule)
     total=sum(s['points'] for s in slots if s['done'])
-    critical=any(s['sif'] and s['points']==0 for s in slots if s['done'])
+    critical=any(s['points']<MINIMUM for s in slots if s['done'])
     return dict(id=str(course.pk),types=course.types,started=course.started,finished=course.finished,
                 completed=len(done),count=len(course.schedule),total=total,maximum=10*len(course.schedule),
-                minimum=COURSE_PASS,critical=critical,
-                passed=(not critical and total>=COURSE_PASS) if finished else None,
+                minimum=MINIMUM,critical=critical,
+                passed=not critical if finished else None,
                 next=next((i for i in range(len(course.schedule)) if i not in done),None),cases=slots)
 
 def open_course(owner):

@@ -20,6 +20,10 @@ class Profile(models.Model):
     papers=models.JSONField(default=list)  # remaining rows of a 4 x 6 assignment
     created=models.DateTimeField(auto_now_add=True)
 
+class ExamPolicy(models.Model):
+    """Legacy local selection for profiles created before company accounts."""
+    types=models.JSONField(default=list)
+
 class Course(models.Model):
     """Five random cases drawn from the company's types when a trainee starts.
     The types are copied so a later change by the manager affects only new courses."""
@@ -40,8 +44,9 @@ class Assessment(models.Model):
     external=models.CharField(max_length=64,blank=True)
     practice=models.BooleanField(default=False)
     schedule=models.JSONField(default=list)
+    types=models.JSONField(default=list)
     position=models.PositiveSmallIntegerField(default=0)
-    # Movie, task, handover, incoming phone call or finished.
+    # Movie, task, handover or finished.
     phase=models.CharField(max_length=16,default='movie')
     revision=models.PositiveIntegerField(default=0)
     started=models.DateTimeField(auto_now_add=True)

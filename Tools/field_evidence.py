@@ -279,8 +279,9 @@ scene(24,'용기 호스를 바꾸려는데 용기실 출입과 안전핀 점검 
 def build():
     verify_release()
     db=copy.deepcopy(DB)
-    # The archived source cases keep their historical threshold.
-    db['pass']=40
+    # Per-case minimum. cycles are retained only to read old checkpoints.
+    db['pass']=6
+    db['examSize']=5
     raw=sorted(json.loads((REV/'reviewed_cases.json').read_text('utf8'))['cases'],key=lambda x:x['scenario'])
     db.update(version=2,reviewed=DATE,rulesEdition='2026. 3. 2. 시행본',library=LIB,
         note='교육용 상황판단 훈련입니다. 조치는 담당자에게 요청하고 이행 결과를 확인합니다. 게임 점수와 인계 절차는 훈련 규칙이며 실제 작업을 허가하지 않습니다.',

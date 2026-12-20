@@ -47,7 +47,7 @@
         Before.Close(Area,PC,P);
         if(!Film.Begin(Area,PC,P,Test.Active(),replay)){
             UE_LOG(LogTemp,Warning,TEXT("SF_REPLAY_UNAVAILABLE %d"),Test.Active());
-            Message(TEXT("재구성 장면을 불러올 수 없습니다. 현장에서 계속할 수 있습니다."),true);
+            SystemWarning(TEXT("재구성 장면을 불러올 수 없습니다. 현장에서 계속할 수 있습니다."));
             return false;
         }
         // A replay has a separate equipment clock. A cut must never spin up
@@ -180,7 +180,6 @@
         Show(Page::Game);
         Area.Update(Here,Test.Active(),LiveMask(),Now,Delta,0,true);
         ToastEnd=0.;
-        CallFromField();
         Reminder();
     }
     void ReelControl(FKey k)

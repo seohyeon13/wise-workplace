@@ -60,8 +60,23 @@ def review(path,wanted):
     finished={(int(n),int(t)) for n,t in re.findall(r'SF_HAND_END S(\d+) token=(\d+)',raw)}
     clasp=re.findall(r'SF_CLASP S(\d+) token=(\d+) t=([\d.]+) loose=(\d) case=(\d) bow=(\d) fixed=(\d) commit=(\d)',raw)
     latch=sorted({int(x[0]) for x in clasp})
-    missing=sorted(wanted-(fixed.keys()&gripped.keys()&finished))
-    print(path.stem,'checked',len(seen),'of',len(wanted),'actions,',sum(seen.values()),'frames,',verified,'checks,',len(clasp),'clasp frames',latch,'missing',missing,'issues',len(issues),flush=True)
+    data=jobs()
+    pickups={key for key in wanted if data[key[0]]['objects'][key[1]]['take']}
+    # UE logs the frame in the second pair of brackets. Compare every event,
+    # including duplicate item types, instead of inferring success from a later slot.
+    def frames(event,flag):
+        pattern=rf'\]\[\s*(\d+)\]LogTemp: Display: SF_HAND_{event} S(\d+) token=(\d+) {flag}=1\b'
+        return [(int(n),int(i),int(f)) for f,n,i in re.findall(pattern,raw)]
+    starts=frames('USE','take')
+    ends=frames('END','pick')
+    if starts!=ends:issues.append('Pickup did not finish in its input frame')
+    immediate={(n,i) for n,i,_ in ends}
+    if pickups&seen.keys():issues.append('Animated pickups: '+str(sorted(pickups&seen.keys())))
+    for n,i,x,y in re.findall(r'SF_POINTER_TOP S(\d+) mode=0 token=(\d+) .*? tag=X=([-\d.]+) Y=([-\d.]+)',raw):
+        if (int(n),int(i)) in pickups and (float(x),float(y))!=(-999.,-999.):
+            issues.append(f'Unexpected pickup arrow S{n} token={i}')
+    missing=sorted((pickups-immediate)|((wanted-pickups)-(fixed.keys()&gripped.keys()&finished)))
+    print(path.stem,'checked',len(seen),'motions and',len(immediate),'instant pickups of',len(wanted),'actions,',sum(seen.values()),'frames,',verified,'checks,',len(clasp),'clasp frames',latch,'missing',missing,'issues',len(issues),flush=True)
     if issues:
         print(*issues[:8],sep='\n')
         print(*collections.Counter(re.sub(r' t=[\d.]+','',s[s.index('SF_'):] if 'SF_' in s else s) for s in issues).most_common(14),sep='\n')

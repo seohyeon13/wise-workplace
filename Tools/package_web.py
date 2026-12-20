@@ -43,15 +43,16 @@ def bundle_client(dst,dist):
     # Sources for the actual interface only. No unused photograph-based exercise.
     names(CLIENT,'index.html package-lock.json package.json vite.config.js NOTICE-PixelStreaming.txt',dst)
     names(CLIENT/'src',
-        'main.js api.js frames.js App.vue TitleScreen.vue LiveGame.vue Result.vue Report.vue Proof.vue Icon.vue '
+        'main.js api.js frames.js viewport.js App.vue TitleScreen.vue LiveGame.vue Result.vue Report.vue Proof.vue Icon.vue '
+        'AuthScreen.vue ManagerPage.vue roles.css '
         'live.css base.css titleScreen.css typography.css report.css',dst/'src')
     names(CLIENT/'public','assembly-hall.mp4 assembly-hall.jpg mark.svg',dst/'public')
-    names(CLIENT/'tests','direct.mjs app.test.mjs sites.mjs escape.mjs bench.mjs inspection.mjs',dst/'tests')
+    names(CLIENT/'tests','direct.mjs app.test.mjs viewport.test.mjs sites.mjs escape.mjs bench.mjs inspection.mjs qa-manager.mjs',dst/'tests')
     if not (dist/'index.html').is_file():raise FileNotFoundError(dist)
     active=(CLIENT/'dist3d'/'index.html')
     if active.is_file() and sha256(active)!=sha256(dist/'index.html'):
         raise ValueError("The playable client differs from the requested build.")
-    for entry in ('index','LiveGame','Result','Report'):
+    for entry in ('index','LiveGame','Result','Report','ManagerPage'):
         if len(list((dist/'assets').glob(entry+'-*.js')))!=1:
             raise ValueError('Use a clean Vue build directory.')
     for item in files(dist):
@@ -78,8 +79,12 @@ def bundle_server(dst,dist):
     names(WEB,'start.py manage.py requirements.txt .gitignore',dst)
     names(WEB/'portal','__init__.py settings.py urls.py wsgi.py',dst/'portal')
     names(WEB/'academy','__init__.py book.py bridge.py cast.py coach.py engine.py models.py native.py '
-          'report_agent.py tests.py test_native.py test_transport.py test_agents.py views.py migrations/__init__.py migrations/0001_initial.py data/book.json',
+          'report_agent.py training.py tests.py test_native.py test_transport.py test_agents.py test_roles.py views.py data/book.json',
           dst/'academy')
+    # Include every schema update so a clean copy can save exam policies.
+    migrations=WEB/'academy/migrations'
+    for script in sorted(migrations.glob('*.py')):
+        add(script,dst/'academy/migrations'/script.name)
     for idx in range(1,25):
         name=f'media/stills/S{idx:02d}-1.webp'
         add(WEB/name,dst/name)
@@ -115,7 +120,8 @@ def verify_game(dst):
     book=json.loads((WEB/'academy/data/book.json').read_text('utf8'))
     training=json.loads((data/'Training.json').read_text('utf8'))
     shots=json.loads((data/'Shots.json').read_text('utf8'))['sequences']
-    assert book['pass']==training['pass']==40 and len(book['cases'])==24
+    assert book['pass']==training['pass']==6 and len(book['cases'])==24
+    assert book['examSize']==training['examSize']==5
     assert training['library']==book['library']
     # UE uses S01 for its take names. The web catalogue uses s01 in URLs.
     assert set(shots)=={f'S{k:02d}' for k in range(1,25)}
@@ -130,11 +136,20 @@ def verify_game(dst):
     assert exe.stat().st_size>200_000_000
     assert sha256(exe)==sha256(ROOT/'Binaries/Win64/SafeFactoryUE.exe')
     assert sha256(data/'Training.json')==sha256(ROOT/'Content/FieldData/Training.json')
+    for name in ('Arrival.sfgate','Departure.sfgate','DepartureInk.png','Driver.sfride','Veyron.sfcar',
+                 'VisitorCall.pcm','VisitorCall.pose','VisitorRing.pcm'):
+        assert not (data/name).exists(),f'Retired site transfer data in package: {name}'
     # A valid catalogue alone cannot prove that the packaged interaction,
     # meshes and hand tracks are from the same build.
     for name in ('Main.json','Main.sfmesh','Main.hands','Main.shift','Port.json','FloorAudio.json','FloorAudio.pcm',
-                 'Veyron.sfcar','Driver.sfride','Departure.sfgate','DepartureInk.png','Arrival.sfgate','Debrief.sfrecap'):
+                 'Port.sfmesh','Port.hands','Port.shift','Campus.json','Campus.sfmesh','CampusInk.png','Campus.walk','Debrief.sfrecap'):
         assert sha256(data/name)==sha256(ROOT/'Content/FieldData'/name),name
+    assert sha256(data/'Manual.json')==sha256(ROOT/'Content/FieldData/Manual.json')
+    manual=json.loads((data/'Manual.json').read_text('utf8'))
+    assert len(manual['operations'])==84 and len(manual['games'])==42
+    for game in manual['games']:
+        asset=Path('Manual')/(game+'.png')
+        assert sha256(data/asset)==sha256(ROOT/'Content/FieldData'/asset)
     room=next(s for s in json.loads((data/'Main.json').read_text('utf8'))['stations'] if s['number']==20)
     actions=next(c for c in book['cases'] if c['number']==20)['objects']
     for objects in (room['objects'],actions):

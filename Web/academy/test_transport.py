@@ -7,7 +7,7 @@ from unittest.mock import patch
 from django.test import TestCase, Client, SimpleTestCase, override_settings
 from . import book, native, engine, report_agent, coach
 from .bridge import InputQueue, Instance, Bridge, read, write, changed, stream_flags, resume_checkpoint, exit_message
-from .models import Assessment
+from .models import Assessment, Profile
 from .test_native import sample, payload
 from .tests import new_user
 
@@ -114,7 +114,7 @@ class Controls(SimpleTestCase):
                         request['quality']=selected
                     game.active=None
                     game.launch(None,request)
-                    start.assert_called_once_with(game,None,'exam',0,selected or 'clear',None)
+                    start.assert_called_once_with(game,None,'exam',0,selected or 'clear',course=None)
                     start.reset_mock()
 
     def test_invalid_quality_cannot_launch_or_modify_a_checkpoint(self):
@@ -266,6 +266,32 @@ class Controls(SimpleTestCase):
             self.assertEqual(read(p)['title'],'문이 열렸습니다')
 
 class GameApi(TestCase):
+    def test_company_types_apply_to_new_exams_only(self):
+        manager=Client(enforce_csrf_checks=True)
+        csrf=manager.get('/api/session').json()['csrf']
+        signup=dict(role='manager',username='policy01',password='password123',name='관리자',company='테스트')
+        self.assertEqual(manager.post('/api/auth/signup',signup,content_type='application/json',
+                                      HTTP_X_CSRFTOKEN=csrf).status_code,200)
+        info=manager.get('/api/session').json()
+        self.assertEqual(info['types'],[])
+        self.assertEqual(info['catalogue']['limit'],book.BOOK['pass'])
+        self.assertEqual(info['catalogue']['count'],5)
+        def apply(types):
+            return manager.post('/api/company/types',{'types':types},content_type='application/json',
+                                HTTP_X_CSRFTOKEN=info['csrf'])
+        for invalid in ([],None,'all',[{}],['x'],['fall','fall'],['chem']):
+            self.assertEqual(apply(invalid).status_code,400)
+        self.assertEqual(apply(['elec','fall']).status_code,200)
+        profile=Profile.objects.get(user__username='policy01')
+        first=engine.begin(profile)
+        second=Client()
+        self.assertTrue(second.login(username='policy01',password='password123'))
+        self.assertCountEqual(second.get('/api/session').json()['types'],['elec','fall'])
+        self.assertEqual(apply(['chem','fire']).status_code,200)
+        self.assertCountEqual(engine.owned(profile,first['id']).types,['elec','fall'])
+        self.assertCountEqual(engine.begin(profile)['types'],['chem','fire'])
+        self.assertCountEqual(second.get('/api/history').json()['types'],['chem','fire'])
+
     def test_browser_never_sends_a_score(self):
         client=Client(enforce_csrf_checks=True)
         self.assertEqual(client.get('/api/history').status_code,401)
@@ -293,7 +319,7 @@ class GameApi(TestCase):
 
     def test_wrong_owner_cannot_see_or_publish(self):
         owner=new_user()
-        e=native.finish(owner,payload(*[sample(n)for n in book.BOOK['cycles'][0][:6]]))
+        e=native.finish(owner,payload(*[sample(n)for n in book.BOOK['cycles'][0][:5]]))
         r=report_agent.draft(owner,e['assessment'])
         c=Client()
         c.post('/api/auth/signup',{'role':'manager','username':'other01','password':'password123','name':'타인','company':'다른 회사'},
@@ -342,7 +368,7 @@ class GameApi(TestCase):
         self.assertGreater(count,15)
 
     def test_critical_zero_and_no_double_debit(self):
-        sheet=next(ids[:6] for ids in book.BOOK['cycles'] if any(book.CASES[i]['sif'] for i in ids[:6]))
+        sheet=next(ids[:5] for ids in book.BOOK['cycles'] if any(book.CASES[i]['sif'] for i in ids[:5]))
         rounds=[sample(i)for i in sheet]
         weakest=next(r for r in rounds if book.CASES[r['id']]['sif'])
         weakest.update(mistakes=12,choices=12)
@@ -351,7 +377,7 @@ class GameApi(TestCase):
         data.update(score=60,passed=True)
         owner=new_user()
         result=native.finish(owner,data)
-        self.assertEqual(result['total'],50)
+        self.assertEqual(result['total'],40)
         self.assertFalse(result['passed'])
         self.assertEqual(result,native.finish(owner,data))
         draft=report_agent.draft(owner,result['assessment'])
@@ -361,14 +387,14 @@ class GameApi(TestCase):
 
     def test_tampered_inputs_never_change_grading(self):
         owner=new_user()
-        result=native.finish(owner,payload(*[sample(i)for i in book.BOOK['cycles'][0][:6]]))
+        result=native.finish(owner,payload(*[sample(i)for i in book.BOOK['cycles'][0][:5]]))
         with patch('academy.report_agent.ask',side_effect=coach.Unavailable('connection')):
             report=report_agent.draft(owner,result['assessment'])
             data=report_agent.publish(owner,report['id'],dict(version=0,author='연습',total=0,
                  feeling='기록 확인',passed=False))
         self.assertEqual(data['final']['reviewSource'],'fallback')
         self.assertIn('작업',data['final']['review']+' '+data['final']['overview'])
-        self.assertEqual(data['final']['total'],60)
+        self.assertEqual(data['final']['total'],50)
         self.assertTrue(data['final']['passed'])
         self.assertEqual(data['final']['author'],'연습')
         self.assertNotIn('total',data['final']['answers'])

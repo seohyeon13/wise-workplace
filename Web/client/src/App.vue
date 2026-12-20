@@ -53,9 +53,9 @@ function play(s,replace=false){
   setPage('play',replace)
 }
 const starting='교육 시작합니다.'
-function launch(mode,n){
+function launch(mode,n,assessment){
   secure(starting,async()=>{
-    play(await api('native',{mode,case:n,quality:quality.value}))
+    play(await api('native',{mode,case:n,assessment,quality:quality.value}))
   })
 }
 // A trainee plays the next case of the course their manager's types define.
@@ -76,6 +76,7 @@ function open(practice=null,field=false){
 async function resume(id,replace=false){
   await secure('점검 기록을 불러옵니다',async()=>{
     const e=await api('exam/'+id)
+    if(role.value==='trainee')session.value.training=await api('course')
     if(e.phase!=='finished')throw new Error('시작 화면에서 진행 중인 점검을 이어 주세요.')
     game.value=report.value=null;exam.value=e
     setPage('exam/'+id,replace)
@@ -86,7 +87,7 @@ function goReport(r,replace=false){
   setPage('report/'+r.id,replace)
 }
 function draft(){
-  secure('보고서 에이전트가 여섯 현장의 기록을 검토합니다',async()=>{
+  secure('보고서 에이전트가 점검 기록을 검토합니다',async()=>{
     const r=exam.value.reportId?await api('report/'+exam.value.reportId):await api('exam/'+exam.value.id+'/draft',{})
     exam.value.reportId=r.id
     goReport(r)
@@ -137,7 +138,7 @@ async function route(){
     if(view==='exam'){await resume(id,true);return}
     if(view==='report'){await getReport(id,true);return}
   }
-  exam.value=null;report.value=null;panel.value=view||''
+  exam.value=null;report.value=null;panel.value=view==='admin'&&role.value!=='manager'?'':view||''
   if(panel.value==='history')await refresh()
 }
 function keys(e){
@@ -180,7 +181,7 @@ onBeforeUnmount(()=>{
   <Report v-else-if="report" :key="report.id" :record="report" :ai="session.ai"
        @change="report=$event" @leave="resume(report.draft.assessmentId)" @home="home('history')"/>
   <Result v-else-if="exam" :key="exam.id" :exam="exam" :session="session"
-       @open="open" @draft="draft" @home="home" @report="getReport"/>
+       @open="open" @retry="launch('retry',undefined,exam.id)" @draft="draft" @home="home" @report="getReport"/>
   <TitleScreen v-else :session="session" :sound="sound" :quality="quality" @quality="chooseQuality" :initial="panel" :key="panel"
        @refresh="refresh" @open="open" @native="launch" @sound="toggle" @resume="resume" @report="getReport"
        @course="course" @manage="goManage" @logout="logout"/>

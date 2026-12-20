@@ -13,7 +13,7 @@ from . import book, native
 from .cast import Signaller
 
 log = logging.getLogger('field')
-MODES = {'exam', 'resume', 'visit', 'yard', 'practice', 'film', 'field'}
+MODES = {'exam', 'retry', 'resume', 'visit', 'yard', 'practice', 'film', 'field'}
 CASE_MODES = {'practice', 'film', 'field'}
 BINARY = 'SafeFactoryUE/Binaries/Win64/SafeFactoryUE.exe'
 SLOT = 'SafeFactoryUE/Saved/Field/Training.json'
@@ -67,7 +67,20 @@ def changed(path, previous):
     return (msg, stamp) if msg else None
 
 def restorable(d):
-    return d.get('version') == 2 and d.get('stage') in (1,2,3,4) and isinstance(d.get('completed'), list)
+    if not isinstance(d.get('completed'),list):
+        return False
+    if d.get('version')==2:
+        return d.get('stage') in (1,2,3,4)
+    if d.get('version')!=3 or d.get('stage') not in (1,2):
+        return False
+    try:
+        order=d.get('order')
+        done=d['completed']
+        return (isinstance(order,list) and book.valid_draw(order,d.get('types')) and len(done)<book.EXAM_SIZE
+                and all(isinstance(r,dict) and r.get('id')==order[i] for i,r in enumerate(done))
+                and isinstance(d.get('current'),dict) and d['current'].get('id')==order[len(done)])
+    except book.Rejected:
+        return False
 
 def route_scores(state):
     """Expose only display scores from the current owner's unfinished round."""
@@ -317,7 +330,7 @@ class InputQueue:
             self._queue.popleft()
 
 class Instance:
-    def __init__(self, bridge, owner, mode, number, quality=DEFAULT_QUALITY, course=None):
+    def __init__(self, bridge, owner, mode, number, quality=DEFAULT_QUALITY, *, retry_types=None, course=None):
         self.bridge, self.owner = bridge, owner
         self.mode, self.number = mode, number
         # (course id, slot) when this game is one slot of a trainee course.
@@ -327,7 +340,10 @@ class Instance:
         self.link = self.home / 'sessions' / self.id
         self.link.mkdir(parents=True, exist_ok=False)
         self.save = self.home / 'Training.json'
+        self.types = retry_types or book.policy(owner)
         setup = {'mode':mode, 'case':number}
+        if self.types:
+            setup['types'] = self.types
         if course:
             setup.update(course=course[0], slot=course[1])
         write(self.link / 'session.json', setup)
@@ -497,14 +513,14 @@ class Bridge:
             target = base / 'Training.json'
             if not target.exists() and self.source.is_file() and not (self.data / 'imported').exists():
                 data = read(self.source)
-                if data.get('version')==2 and data.get('stage') in (1,2,3,4,5):
+                if data.get('version') in (2,3) and data.get('stage') in (1,2,3,4,5):
                     data.setdefault('attempt', str(uuid.uuid4()))
                     write(target, data)
                     (self.data / 'imported').touch()
             finished = read(target)
             if finished.get('stage') == 5 and finished.get('attempt'):
                 try:
-                    native.finish(owner, dict(key=finished['attempt'], completed=finished.get('completed')))
+                    native.finish(owner, dict(finished,key=finished['attempt']),legacy=finished.get('version')==2)
                 except book.Rejected:
                     log.warning('Original checkpoint left intact.')
             # A process may have exited between saving an exam and accepting
@@ -514,7 +530,7 @@ class Bridge:
                     setup = read(item.parent / 'session.json')
                     slot = setup.get('slot')
                     course = (setup['course'], slot) if setup.get('course') and type(slot) is int else None
-                    native.finish(owner, read(item), course=course)
+                    native.finish(owner, read(item), legacy=True, course=course)
                     item.replace(item.with_suffix('.imported'))
                 except book.Rejected:
                     log.warning('Incomplete record retained.')
@@ -532,7 +548,12 @@ class Bridge:
                     current = session.describe()
                 else:
                     current['busy'] = True
-            return dict(current, resume=pending, completed=len(state['completed']) if pending else 0,
+            # Show the completed cases and current destination only.
+            history=[r.get('id') for r in state['completed'] if isinstance(r,dict)] if pending else []
+            active=state.get('current') if pending else None
+            return dict(current, resume=pending, completed=len(history), completedCases=history,
+                        currentCase=active.get('id') if isinstance(active,dict) else None,
+                        resumeTypes=state.get('types',[]) if pending else [],
                         scores=route_scores(state), stillTitle=still_title())
 
     def launch(self, owner, data, course=None):
@@ -559,7 +580,14 @@ class Bridge:
             try:
                 if mode=='resume':
                     resume_checkpoint(self.home(owner)/'Training.json')
-                self.active = Instance(self,owner,mode,number,quality,course)
+                if mode=='retry':
+                    from .engine import owned,assessment_summary
+                    previous_exam=owned(owner,native.field_id(data.get('assessment')))
+                    book.require(assessment_summary(previous_exam)['passed'] is False,
+                                 '재시험 대상인 점검을 선택해 주세요.',409)
+                    self.active=Instance(self,owner,mode,0,quality,retry_types=previous_exam.types or book.policy(owner))
+                else:
+                    self.active = Instance(self,owner,mode,number,quality,course=course)
             except OSError:
                 raise book.Rejected('게임을 시작할 수 없습니다. 저장 경로와 게임 파일을 확인해 주세요.',503)
             return self.status(owner)

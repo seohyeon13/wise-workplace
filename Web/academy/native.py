@@ -9,7 +9,7 @@ import uuid
 from django.db import transaction
 from django.utils import timezone
 from .models import Assessment,Attempt,Event,Hint
-from .book import BOOK,CASES,STOP,CLOSE,ALT,goal,goals,needed,complete,integer,require,short,Rejected
+from .book import EXAM_SIZE,selection,TYPE_LABELS,valid_draw,BOOK,CASES,STOP,CLOSE,ALT,goal,goals,needed,complete,integer,require,short,Rejected
 from .engine import event,assessment_summary
 from .coach import Call,advise,signature
 
@@ -158,17 +158,24 @@ def hint(payload):
         return advise(a,q,native=dict(directions=directions,specific=bool(payload.get('specific'))),env=state)
 
 @transaction.atomic
-def finish(owner,payload,course=None):
+def finish(owner,payload,*,legacy=False,course=None):
     key=field_id(payload.get('key'))
     attempts=array(payload,'completed',6)
     practice=payload.get('practice',False)
-    require(type(practice)is bool and len(attempts)==(1 if practice else 6))
+    require(type(practice)is bool)
+    archived=legacy and len(attempts)==6 and not practice and 'types' not in payload
+    require(len(attempts)==(1 if practice else 6 if archived else EXAM_SIZE))
     exams=[decode_round(r,True) for r in attempts]
     schedule=[a.number for a in exams]
-    require(practice or tuple(schedule) in CATALOGUE,'출제 조합을 확인해 주세요.')
+    types=[]
+    if archived:
+        require(tuple(schedule) in CATALOGUE,'이전 출제 조합을 확인해 주세요.')
+    elif not practice:
+        types=selection(payload.get('types',list(TYPE_LABELS)))
+        require(valid_draw(schedule,types),'출제 유형과 배정 순서를 확인해 주세요.')
     e,new=Assessment.objects.get_or_create(owner=owner,external=key,defaults=dict(channel='ue',
-        practice=practice,schedule=schedule,position=len(exams)-1,phase='finished',finished=timezone.now()))
-    require(e.schedule==schedule and e.channel=='ue' and e.phase=='finished')
+        practice=practice,types=types,schedule=schedule,position=len(exams)-1,phase='finished',finished=timezone.now()))
+    require(e.schedule==schedule and e.types==types and e.practice==practice and e.channel=='ue' and e.phase=='finished')
     if new:
         for i,(a,r) in enumerate(zip(exams,attempts,strict=True)):
             history,lines=translate(a,r)

@@ -262,7 +262,7 @@ struct Paint
         Text(action,x,y-16.,32.,White,limit,0.,true);
     }
     // C03-1. Scale plan geometry and the live route in the same world space.
-    V2 Large(const Site& area,V p,double yaw,const V* goal,const FString& tag,const WalkGuide& route,bool visiting) const
+    V2 Large(const Site& area,const V& offset,V p,double yaw,const V* goal,const FString& tag,const WalkGuide& route,bool visiting) const
     {
         const Color frame=Color::FromSRGBColor(FColor(11,26,32));
         const Color border=Color::FromSRGBColor(FColor(72,106,117));
@@ -275,18 +275,28 @@ struct Paint
         const JA& ext=List(area.Graph,TEXT("extent"));
         if(ext.Num()<4)return V2(-200.,-100.);
         const double sx=FMath::Max(1.,N(ext,2)-N(ext,0)),sy=FMath::Max(1.,N(ext,3)-N(ext,1));
-        const double scale=FMath::Min((W-120.)/sx,(H-198.)/sy);
-        const double w=sx*scale+36.,h=sy*scale+32.,x=(W-w)*.5,y=(H-h)*.5-7.;
+        const double scale=FMath::Min((W-120.)/sy,(H-198.)/sx);
+        const double w=sy*scale+36.,h=sx*scale+32.,x=(W-w)*.5,y=(H-h)*.5-7.;
         const V2 mid(x+w*.5,y+h*.5);
-        auto project=[&](V2 q){return (q-area.Middle)*scale+mid;};
-        const FString title=area.Yard?TEXT("해진조선 배치도"):TEXT("본단지 생산 배치도");
-        Text(visiting?TEXT("자유 탐방 · ")+title:title,x,y-46.,21.,White,w,0.,true);
+        auto project=[&](V2 q){const V2 d=q-area.Middle;return V2(-d.Y,d.X)*scale+mid;};
+        const FString title=TEXT("공장 단지  ·  해진조선 통합 배치도");
+        Text(visiting?TEXT("자유 탐방 · ")+title:title,x,y-46.,21.,White,goal?w*.43:w,0.,true);
         Box(x-6.,y-3.,w+12.,h+12.,Color(0,0,0,.33f),13.);
         Box(x,y,w,h,border,9.);
         Box(x+2.,y+2.,w-4.,h-4.,frame,8.);
-        if(!area.Yard){
-            Box(x+18.,y+16.,w-36.,h*.76,border,2.);
-            Rect(x+19.5,y+17.5,w-39.,h*.76-3.,Color(.006f,.017f,.023f));
+        Rect(x+12.,y+12.,w-24.,h-24.,Color(.006f,.017f,.023f));
+        // The same painted paths and thresholds used by the walking campus.
+        // Clip the ends of the dock lanes to the extent of the plan.
+        const Color lane=Color::FromSRGBColor(FColor(50,89,96));
+        const Color door=Color::FromSRGBColor(FColor(161,206,219));
+        auto pathPoint=[&](const JA& q){
+            return project(V2(FMath::Clamp(N(q,0),N(ext,0),N(ext,2)),FMath::Clamp(N(q,1),N(ext,1),N(ext,3))));
+        };
+        for(const auto& item:List(area.Graph,TEXT("paths"))){
+            const auto& r=item->AsArray();
+            if(r.Num()<3)continue;
+            const V2 a=pathPoint(r[0]->AsArray()),b=pathPoint(r[1]->AsArray());
+            Line(a.X,a.Y,b.X,b.Y,lane,FMath::Max(2.4,N(r,2)*scale));
         }
         const auto& plan=List(area.Graph,TEXT("plan"));
         for(const auto& item:plan){
@@ -300,30 +310,32 @@ struct Paint
                 color==TEXT("maroon")?Color::FromSRGBColor(FColor(108,48,60)):
                 type==TEXT("water")||type==TEXT("dock")?Color(.004f,.039f,.065f):dark;
             const V2 at=project(V2(N(r,1),N(r,2)));
-            const double a=N(r,3)*scale,b=N(r,4)*scale;
+            const double a=N(r,4)*scale,b=N(r,3)*scale;
             if(a<5.||b<5.)continue;
             Box(at.X-a*.5,at.Y-b*.5,a,b,border,4.);
             Box(at.X-a*.5+1.7,at.Y-b*.5+1.7,a-3.4,b-3.4,fill,3.);
         }
-        struct MapLabel { V2 Center; double RadiusX; };
-        TArray<MapLabel,TInlineAllocator<32>> labels;
+        for(const auto& item:List(area.Graph,TEXT("doors"))){
+            const V2 q=project(XY(Pos(item->AsObject(),TEXT("at"))));
+            Box(q.X-4.,q.Y-4.,8.,8.,frame,2.);
+            Box(q.X-3.,q.Y-3.,6.,6.,door,1.);
+        }
         for(const auto& item:plan){
             const auto& r=item->AsArray();
             if(r.Num()<9||r[0]->AsString()!=TEXT("pin"))continue;
             const FString label=r[6]->AsString();
-            if(label.IsEmpty()||(!area.Yard&&label==TEXT("출하")&&!N(r,8)))continue;
+            if(label.IsEmpty())continue;
             const V2 at=project(V2(N(r,1),N(r,2)));
-            const double px=area.Yard?15.:label.Len()>2?16.:18.;
-            const bool plaque=(!N(r,8)||(!area.Yard&&label==TEXT("F3"))||(area.Yard&&label.Len()>3));
+            const double px=label.Len()>2?14.:16.;
+            const bool plaque=(!N(r,8)||label==TEXT("F3")||label.Len()>3);
             const double width=Size(label,px)+13.;
-            labels.Add(MapLabel{at,width*.5});
             if(plaque){
                 Box(at.X-width*.5,at.Y-13.,width,26.,dark,4.);
             }
             Text(label,at.X,at.Y-px*.65,px,White,112.,.5,true);
         }
         auto marker=[&](V v){
-            V2 pt=project(XY(v));
+            V2 pt=project(XY(v+offset));
             pt.X=FMath::Clamp(pt.X,x+12.,x+w-12.);
             pt.Y=FMath::Clamp(pt.Y,y+12.,y+h-12.);
             return pt;
@@ -342,32 +354,16 @@ struct Paint
             }
             const double length=route.Line.IsEmpty()?V::Dist2D(p,*goal):route.Length;
             const FString caption=tag+TEXT("  ")+Distance(length);
-            const double cw=FMath::Min(w*.55,Size(caption,22.)+34.);
-            // Prefer a caption beside the goal. For longer names find the
-            // nearest free spot without covering another site or the player.
-            double ax=x,ay=y,best=1.e12;
-            auto tryCaption=[&](double cx,double cy){
-                const double a=FMath::Clamp(cx,x+10.,x+w-cw-10.);
-                const double b=FMath::Clamp(cy,y+10.,y+h-60.);
-                auto covers=[&](V2 q,double rx,double ry){
-                    return q.X>=a-rx&&q.X<=a+cw+rx&&q.Y>=b-ry&&q.Y<=b+50.+ry;
-                };
-                double cost=FMath::Max(0.,FMath::Abs(end.X-a-.5*cw)-.5*cw)+FMath::Abs(end.Y-b-25.);
-                if(covers(end,18.,18.)||covers(player,20.,21.))cost+=100000.;
-                for(const auto& l:labels)if(covers(l.Center,l.RadiusX+3.,16.))cost+=1000.;
-                if(cost<best){best=cost;ax=a;ay=b;}
-            };
-            for(double dy:{0.,-46.,46.,-66.,66.,-92.,92.}){
-                tryCaption(end.X+25.,end.Y-25.+dy);
-                tryCaption(end.X-25.-cw,end.Y-25.+dy);
-                if(dy!=0.)tryCaption(end.X-.5*cw,end.Y-25.+dy);
-            }
-            Box(ax-1.,ay-1.,cw+2.,52.,frame,10.);
-            Box(ax,ay,cw,50.,yellow,9.);
-            Text(caption,ax+cw*.5,ay+11.,22.,frame,cw-24.,.5,true);
+            // A fixed header keeps the entire path and door thresholds visible,
+            // including the short connection between the factory and pier.
+            const double cw=FMath::Min(w*.55,Size(caption,21.)+57.);
+            const double ax=x+w-cw,ay=y-56.;
+            Box(ax,ay,cw,43.,yellow,8.);
+            Spot({ax+21.,ay+21.5},frame,6.);
+            Text(caption,ax+39.,ay+8.,21.,frame,cw-53.,0.,true);
             Spot(end,yellow,10.);
         }
-        Arrow(player,yaw,14.,White);
+        Arrow(player,yaw+90.,14.,White);
         const double line=y+h+44.;
         if(goal){
             Spot({x+8.,line},yellow,5.);
@@ -378,6 +374,12 @@ struct Paint
         const double me=x+(goal?214.:9.);
         Arrow({me,line},-90.,8.,White);
         Text(TEXT("내 위치"),me+17.,line-11.,17.,White);
+        if(me+322.<x+w-131.){
+            Line(me+100.,line,me+125.,line,lane,5.);
+            Text(TEXT("보행로"),me+134.,line-11.,17.,White);
+            Box(me+214.,line-4.,8.,8.,door,1.);
+            Text(TEXT("출입문"),me+232.,line-11.,17.,White);
+        }
         Keycap(TEXT("M"),x+w-131.,line-16.,33.,32.,frame,Color::White);
         Text(TEXT("지도 닫기"),x+w-87.,line-12.,18.,White,87.,0.,true);
         return V2(x+w-131.,line);

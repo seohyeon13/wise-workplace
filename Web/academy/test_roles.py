@@ -118,6 +118,14 @@ class Courses(TestCase):
         r = post(self.m, '/api/company/types', dict(types=['elec', 'machine']))
         self.assertEqual(r.json()['types'], ['machine', 'elec'])
         self.assertEqual(post(self.t, '/api/company/types', dict(types=['elec', 'fall'])).status_code, 403)
+        self.assertEqual(post(self.m, '/api/exam-types', dict(types=['chem'])).status_code, 404)
+        self.assertEqual(self.m.get('/api/session').json()['types'], ['machine', 'elec'])
+        another = Client()
+        account(another, 'manager', 'other77', company='다른 회사')
+        post(another, '/api/company/types', dict(types=['chem', 'fire']))
+        self.assertEqual(self.m.get('/api/history').json()['types'], ['machine', 'elec'])
+        self.assertEqual(self.t.get('/api/course').json()['types'], ['machine', 'elec'])
+        self.assertNotIn('types', self.t.get('/api/history').json())
         self.assertEqual(self.t.get('/api/company/trainees').status_code, 403)
 
     def test_trainee_course_follows_the_types_and_is_scored(self):
@@ -155,6 +163,25 @@ class Courses(TestCase):
         self.assertEqual(rows[0]['last']['total'], 50)
         self.assertEqual(rows[0]['current']['completed'], 0)
 
+    def test_course_uses_the_same_per_case_threshold_as_the_exam(self):
+        post(self.m, '/api/company/types', dict(types=['chem', 'fire']))
+        for points, passed in [([10, 5, 10, 10, 10], False), ([6] * 5, True)]:
+            course = post(self.t, '/api/course/start', {}).json()['current']
+            self.assertEqual(course['minimum'], 6)
+            self.assertIsNone(course['passed'])
+            for i, score in enumerate(points):
+                row = sample(course['cases'][i]['number'])
+                lost = 10 - score
+                row.update(choices=lost, mistakes=lost)
+                row['events'][:0] = [dict(kind='fault', id=0, bit=0) for _ in range(lost)]
+                result = native.finish(self.trainee, payload(row), course=(course['id'], i))
+                detail = self.t.get('/api/exam/' + result['assessment']).json()
+                self.assertEqual(detail['courseId'], course['id'])
+            latest = self.t.get('/api/course').json()['history'][0]
+            self.assertEqual(latest['total'], sum(points))
+            self.assertIs(latest['passed'], passed)
+            self.assertIs(self.m.get('/api/company/trainees').json()['trainees'][0]['last']['passed'], passed)
+
     def test_trainee_can_only_launch_course_cases(self):
         post(self.m, '/api/company/types', dict(types=['chem', 'fire']))
         course = post(self.t, '/api/course/start', {}).json()['current']
@@ -164,7 +191,9 @@ class Courses(TestCase):
             return dict(enabled=True)
         bridge = SimpleNamespace(launch=launch)
         with override_settings(BRIDGE=bridge):
-            self.assertEqual(post(self.t, '/api/native', dict(mode='exam')).status_code, 403)
+            for mode in ('exam', 'resume', 'retry', 'visit', 'yard'):
+                self.assertEqual(post(self.t, '/api/native', dict(mode=mode)).status_code, 403)
+            self.assertEqual(post(self.t, '/api/native', dict(mode=[])).status_code, 400)
             outside = next(n for n in CASES if CASES[n]['typeId'] == 'elec')
             self.assertEqual(post(self.t, '/api/native', dict(mode='film', case=outside)).status_code, 403)
             inside = next(n for n in CASES if CASES[n]['typeId'] == 'chem')

@@ -1,23 +1,39 @@
 import { chromium } from 'playwright-core'
 import fs from 'node:fs'
-import {resolve} from 'node:path'
+import {resolve,extname,sep} from 'node:path'
 import assert from 'node:assert/strict'
-const dir=resolve('../runtime/proofs')
+const dir=resolve('../../Saved/FieldReview/Tests/PolicyWeb')
+const dist=resolve('dist3d')
+const origin='http://127.0.0.1:8788'
+const mime={'.js':'text/javascript','.css':'text/css','.html':'text/html','.jpg':'image/jpeg','.svg':'image/svg+xml','.woff2':'font/woff2'}
 fs.mkdirSync(dir,{recursive:true})
 const data=JSON.parse(fs.readFileSync('../academy/data/book.json','utf8'))
 const catalogue={
  plants:data.floors.map((p,i)=>({...p,id:i})),
  cases:data.cases.map(r=>Object.fromEntries(['id','number','name','category','typeId','facility','area','caseTitle'].map(k=>[k,r[k]]))),
- limit:data.pass
+ types:Object.fromEntries(data.cases.map(c=>[c.typeId,c.category])),count:5,limit:data.pass
 }
 const path=process.env.SF_CHROME||['C:/Program Files/Google/Chrome/Application/chrome.exe','C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe','/usr/bin/google-chrome','/usr/bin/chromium'].find(x=>fs.existsSync(x))
 const b=await chromium.launch({executablePath:path,headless:true,args:['--disable-background-networking']})
 try{
  const p=await b.newPage({viewport:{width:1280,height:720},locale:'ko-KR',reducedMotion:'reduce'})
  const errors=[],actions=[]
+ const selected=['elec','fall']
+ await p.route('**/*',r=>{
+   const u=new URL(r.request().url())
+   if(u.origin!==origin)return r.abort()
+   if(/^\/media\/stills\/S\d\d-\d\.webp$/.test(u.pathname))
+     return r.fulfill({path:resolve('..',u.pathname.slice(1)),contentType:'image/webp'})
+   const target=resolve(dist,u.pathname==='/'?'index.html':u.pathname.slice(1))
+   if(!target.startsWith(dist+sep)||!fs.existsSync(target))return r.abort()
+   return r.fulfill({path:target,contentType:mime[extname(target)]})
+ })
+ p.on('request',req=>{
+   if(req.url().endsWith('/api/exam-types')||req.url().endsWith('/api/company/types'))errors.push(req.url())
+ })
  p.setDefaultTimeout(8000)
  p.on('pageerror',e=>errors.push(e.message.slice(0,160)))
- await p.route('**/api/session',r=>r.fulfill({json:{catalogue,native:{enabled:true,running:false},entries:[],ai:false}}))
+ await p.route('**/api/session',r=>r.fulfill({json:{user:{role:'manager',name:'관리자',company:{name:'테스트',types:['elec','fall']}},catalogue,types:selected,native:{enabled:true,running:false,stillTitle:true},entries:[],ai:false}}))
  // Intercept every launch here, including unexpected ones. This test verifies
  // button routing without opening the engine or creating an attempt.
  await p.route('**/api/native',r=>{
@@ -29,10 +45,11 @@ try{
  async function selection(btn,mode,n){
    await btn.click()
    await p.locator('.global-error').waitFor()
-   assert.deepEqual(actions.at(-1),{mode,case:n})
+   assert.equal(actions.at(-1).mode,mode)
+   assert.equal(actions.at(-1).case,n)
    await p.locator('.global-error button').click()
  }
- await p.goto(process.env.SF_QA_URL||'http://127.0.0.1:8788/')
+ await p.goto(origin)
  await click('설정')
  await click('사업장별 연습')
  const groups=p.locator('.practice-type')
@@ -54,14 +71,18 @@ try{
  }
  await snap('yard')
  await p.locator('.panel-practice .title-panel-exam').click()
- assert.equal(await p.locator('.route-list>div').count(),6)
+ assert.equal(await p.locator('.route-list li').count(),5)
+ assert.match(await p.locator('.picked-types').textContent(),/전기.*추락/)
  await p.keyboard.press('Escape')
- await click('관리자 화면')
+ await click('사례별 체험')
  const rows=p.locator('.admin-row')
  const select=p.getByLabel('사업장 선택')
  const search=p.getByLabel('시나리오 검색')
  assert.equal(await rows.count(),24)
  await snap('manage')
+ assert.equal(await p.locator('.panel-admin h2').innerText(),'사례별 체험')
+ assert.equal(await p.locator('.panel-admin .title-panel-exam,.exam-types,.policy-actions').count(),0)
+ assert.equal(await p.getByRole('button',{name:'관리자 화면'}).count(),0)
  for(let i=0;i<6;i++){
    await select.selectOption(String(i))
    assert.equal(await rows.count(),4)
@@ -73,7 +94,7 @@ try{
      await selection(row.locator('.primary'),'field',r.number)
    }
  }
- await click('화학')
+ await p.locator('.admin-chips').getByRole('button',{name:'화학',exact:true}).click()
  await search.fill('CO2 선박')
  assert.equal(await rows.count(),1)
  assert.ok((await rows.first().innerText()).includes('S24'))
@@ -92,6 +113,28 @@ try{
     if(w===390)await snap('compact')
  }
  assert.equal(actions.length,72)
+ await p.setViewportSize({width:1280,height:720})
+ for(const [attempt,scores] of [[1,[10,5,10,10,10]],[2,[6,6,6,6,6]]]){
+   const id='d0000000-1111-2222-3333-12345678901'+attempt
+   const cases=scores.map((points,i)=>({
+     ...catalogue.cases[i],points,wrong:0,missed:0,hints:0,reasons:10-points,
+     actions:[],trail:[],advice:[]
+   }))
+   const passed=scores.every(n=>n>=6)
+   const exam={id,phase:'finished',cases,count:cases.length,total:scores.reduce((a,b)=>a+b),passed,
+               updated:'2026-12-19T00:00:00+09:00',practice:false,minimum:6}
+   await p.route('**/api/exam/'+id,r=>r.fulfill({json:exam}))
+   await p.goto(origin+'/#/exam/'+id)
+   await p.locator('.result-stamp').filter({hasText:passed?'이수':'재시험'}).waitFor()
+   assert.equal(await p.locator('.case-tabs button').count(),5)
+   assert.equal(await p.locator('.case-score.improve').count(),passed?0:1)
+   assert.equal(await p.locator('#case-preview h2').innerText(),cases[passed?0:1].name)
+   assert.match(await p.locator('.pass-line').innerText(),/5건.*6점/)
+   await p.locator('#case-preview img').evaluate(img=>img.decode())
+   await snap(passed?'pass':'retake')
+   await selection(p.locator('.result-nav').getByRole('button',{name:passed?'새 시험 시작':'재시험 시작'}),passed?'exam':'retry',undefined)
+   assert.equal(actions.at(-1).assessment,passed?undefined:id)
+ }
  assert.deepEqual(errors,[])
- console.log('6 sites, 24 practice jobs, 48 direct launch routes, combined filter/search, 6 screen sizes OK')
+ console.log('6 sites, 24 practice jobs, 48 direct launch routes, combined filter/search, 6 screen sizes, 45/50 retry and 30/50 pass OK')
 }finally{await b.close()}

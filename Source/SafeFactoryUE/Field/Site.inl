@@ -320,6 +320,9 @@ struct Site
     int LastCase=-2,LastFlags=-2,Index=0,Quads=0;
     int64 UploadedVertices=0;
     bool Yard=false,Playback=false;
+    int Zone=-1;
+    JO Layout;
+    TArray<int32> CellIds;
     V2 Middle=V2::ZeroVector;
     double Span=40000.,LastTick=-1.;
     uint64 Ticks=0;
@@ -446,7 +449,9 @@ struct Site
                 FString(FieldPath)+TEXT("M_FieldLiquid"))):Palette[16];
             Palette.Add(liquid);
         }
-        Chart=Res.Picture(Label+TEXT("Plan.png"));
+        if(Zone==-1){
+            Palette.Add(Res.Material(FString(FieldPath)+TEXT("M_FieldInk"),TEXT("Boards"),Res.Picture(TEXT("PortInk.png"))));
+        }else Chart=Res.Picture(Label+TEXT("Plan.png"));
         for(int k=0;k<Palette.Num();++k)if(!Palette[k])UE_LOG(LogTemp,Warning,TEXT("SF_MISSING_BRUSH %d"),k);
     }
     void CloneModel(UStaticMeshComponent* Dst,const FString& Key)
@@ -797,11 +802,12 @@ struct Site
         S.Mesh=mesh;
         return true;
     }
-    bool Load(UWorld* W,AHUD* HUD,bool port,int selected,int flags)
+    // The campus owns collision, doors and the connecting courtyards. The
+    // station tiles reuse the original local frames for hand IK and film.
+    bool Load(UWorld* W,AHUD* HUD,const JO& next,const JO& tile,int selected,int flags,const Site* share=nullptr)
     {
         const auto start=FPlatformTime::Seconds();
-        const FString prefix=port?TEXT("Port"):TEXT("Main");
-        JO next=Json(Data(prefix+TEXT(".json")));
+        const FString prefix=Str(next,TEXT("name"));
         TUniquePtr<FArchive> file(IFileManager::Get().CreateFileReader(*Data(prefix+TEXT(".sfmesh"))));
         if(!file||file->TotalSize()<12||Num(next,TEXT("version"))!=4)return false;
         ANSICHAR magic[4];
@@ -813,27 +819,46 @@ struct Site
         Label=prefix;
         Graph=next;
         Reader=MoveTemp(file);
-        Yard=port;
-        Origin=V(port?Offshore:0.,0.,0.);
+        Yard=prefix==TEXT("Port");
+        Zone=tile?Num(tile,TEXT("id")):-1;
+        Layout=tile;
+        Origin=tile?Pos(tile):V::ZeroVector;
+        CellIds.Reset();
+        if(tile)for(auto& v:List(tile,TEXT("cells")))CellIds.Add(int32(v->AsNumber()));
         Root=Node(W,Origin);
         CacheActors();
-        Brushes();
+        if(share){Palette=share->Palette;Chart=share->Chart;}
+        else Brushes();
         const JA& area=List(Graph,TEXT("extent"));
         if(area.Num()>=4){
             Middle=V2((N(area,0)+N(area,2))*.5,(N(area,1)+N(area,3))*.5);
             Span=Real(Graph,TEXT("span"),FMath::Max(N(area,2)-N(area,0),N(area,3)-N(area,1))*1.14);
         }
         for(auto& pair:Child(Graph,TEXT("anchors"))->Values)Spots.Add(FString(FStringView(pair.Key)),Point(pair.Value->AsObject()));
-        for(auto& elt:List(Graph,TEXT("stations")))Jobs.Add(Num(elt->AsObject(),TEXT("number")),elt->AsObject());
-        for(auto& elt:List(Graph,TEXT("boxes")))Collision(elt->AsArray(),selected,flags);
-        Plantings();
-        for(auto& elt:List(Graph,TEXT("instances")))Instance(elt->AsArray());
-        for(auto& elt:List(Graph,TEXT("doors")))Access(elt->AsObject(),HUD);
-        for(auto& elt:List(Graph,TEXT("entryNames")))Doors.Add(Num(elt->AsObject(),TEXT("index")),Str(elt->AsObject(),TEXT("caption")));
+        TSet<int32> parts;
+        if(tile){
+            for(auto& v:List(tile,TEXT("meshes")))parts.Add(int32(v->AsNumber()));
+            for(auto& v:List(tile,TEXT("cases"))){
+                const int id=int(v->AsNumber());
+                for(auto& entry:List(Graph,TEXT("stations"))){
+                    if(Num(entry->AsObject(),TEXT("number"))==id)Jobs.Add(id,entry->AsObject());
+                }
+            }
+        }else{
+            for(auto& elt:List(Graph,TEXT("boxes")))Collision(elt->AsArray(),selected,flags);
+            Plantings();
+            for(auto& elt:List(Graph,TEXT("instances")))Instance(elt->AsArray());
+            for(auto& elt:List(Graph,TEXT("doors")))Access(elt->AsObject(),HUD);
+            for(auto& elt:List(Graph,TEXT("entryNames")))Doors.Add(Num(elt->AsObject(),TEXT("index")),Str(elt->AsObject(),TEXT("caption")));
+        }
         const JO wake=Child(Graph,TEXT("wake"));
-        for(auto& elt:List(Graph,TEXT("meshes"))){
-            auto& s=Model.AddDefaulted_GetRef();
-            s.Read(elt->AsObject());
+        // Keep stable mesh indices: motion files address the original surfaces.
+        Model.SetNum(List(Graph,TEXT("meshes")).Num());
+        for(int i=0;i<Model.Num();++i){
+            Surface& s=Model[i];
+            if(tile&&!parts.Contains(i)){s.Controlled=true;continue;}
+            s.Read(Item(Graph,TEXT("meshes"),i));
+            if(i==Num(Graph,TEXT("pod"),-1))s.Controlled=true;
             if(Sea && wake && s.Key==Str(wake,TEXT("key"))){
                 s.Wake=Sea;
                 s.Stern=Pos(wake);
@@ -848,20 +873,22 @@ struct Site
                 if(Yes(item,TEXT("take"))&&Model.IsValidIndex(id))Model[id].Inventory=true;
             }
         }
-        for(auto& elt:List(Graph,TEXT("crew"))){
+        if(tile)for(auto& v:List(tile,TEXT("crew"))){
+            const int id=int(v->AsNumber());
             Person& p=Crowd.AddDefaulted_GetRef();
-            p.Read(elt->AsObject(),Crowd.Num());
+            p.Read(Item(Graph,TEXT("crew"),id),id+1);
             if(Model.IsValidIndex(p.Patch))Model[p.Patch].Controlled=true;
         }
         // A replacement visual shell can reuse collision from the cooked
         // building. Sliding doors remain separate, fully interactive actors.
-        for(const auto& elt:List(Graph,TEXT("replaceSkin"))){
+        if(!tile)for(const auto& elt:List(Graph,TEXT("replaceSkin"))){
             if(AActor* A=Find(elt->AsString()))A->SetActorHiddenInGame(true);
         }
-        for(auto& elt:List(Graph,TEXT("disable"))){
+        if(!tile)for(auto& elt:List(Graph,TEXT("disable"))){
             if(AActor* A=Find(elt->AsString())){
                 A->SetActorHiddenInGame(true);
                 A->SetActorEnableCollision(false);
+                A->SetActorTickEnabled(false);
             }
         }
         for(auto& S:Model){

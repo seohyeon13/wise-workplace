@@ -158,6 +158,13 @@ def audit_area(root,area,stats,voices):
         n=j['number']
         assert [o['token'] for o in items]==list(range(len(items)))
         assert len(items)<=30
+        if n==10:
+            # A lens in or beyond F2's front wall hides the unloading sequence.
+            wall=next(m for m in mesh if m['key']=='F20 · cladding')
+            inside=wall['center'][1]-wall['extent'][1]
+            signal=next(x for x in items if x['style']=='signal')
+            for shot in [signal['view'],*signal['cuts']]:
+                assert shot['fromPt'][1]<inside,('S10 camera behind wall',shot.get('begin',0),shot['fromPt'])
         for x in items:
             i=x['token']
             assert x['depend'] < (1<<len(items))

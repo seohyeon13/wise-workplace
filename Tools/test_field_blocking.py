@@ -33,17 +33,19 @@ def make(name,views,fps):
                 if str(i) in cuts:ops.append(event('snap',tag+'A'+str(i),delay=1))
             if op['do']=='await' and op.get('key','').startswith(f'S{n:02d}-'):
                 i=int(op['key'].split('-')[1])
-                if str(i) in cuts:
+                if str(i) in cuts and acts[i]['take']:
+                    ops.append(event('snap',tag+f'P{i}F00',delay=0))
+                elif str(i) in cuts:
                     row=acts[i];last=(row['frames']-1)/30.
                     shown=cuts[str(i)]
                     if not shown:
-                        shown=[.34,.86,1.38,1.9,2.58] if row['take'] else [.26,.88,1.37,1.91,2.49,last-.21,last+.27]
+                        shown=[.26,.88,1.37,1.91,2.49,last-.21,last+.27]
                         if row.get('cuts'):
                             bounds=sorted(set([0.]+[s['begin']for s in row['cuts']]+[last]))
                             shown=[(a+b)*.5 for a,b in zip(bounds,bounds[1:])]
-                            if not row['take']:shown.append(last+.21)
+                            shown.append(last+.21)
                     for j,t in enumerate(shown):
-                        if t>last-(.2 if row['take'] else -.39):continue
+                        if t>last+.39:continue
                         key=tag+f'P{i}F{j:02d}'
                         ops.extend([event('grip',key,t=t,max=600,delay=0),event('snap',key,delay=0)])
             ops.append(op)

@@ -58,14 +58,14 @@
  <article class="agent" id="report" hidden>
   <figure><button class="photo"><img src="@@REPORT@@" alt="Vue 보고서 작성 화면과 교육용 발급 예시"><span>화면 확대 ＋</span></button><figcaption>Vue 보고서 화면 · 별도 교육용 예시 기록 · A4 4쪽</figcaption></figure>
   <div><h3>어떤 장면부터 복습할까?</h3>
-  <ol><li><strong>여섯 현장의 기록을 모읍니다.</strong>실제 조치 순서, 다시 고른 이유, 잘못한 행동, 받은 힌트와 점수를 정리합니다.</li>
+  <ol><li><strong>배정된 다섯 사례의 기록을 모읍니다.</strong>실제 조치 순서, 다시 고른 이유, 잘못한 행동, 받은 힌트와 점수를 정리합니다.</li>
   <li><strong>복습할 세 사례를 고릅니다.</strong><code>pick_focus</code>가 기록을 비교해 대상을 정합니다. AI 연결 시 모델은 선정된 사례의 요약과 복습 이유를 작성합니다.</li>
   <li><strong>작성자의 의견과 행동을 대조합니다.</strong>작성자가 느낀 점과 향후 조치를 제출하면 검토 의견을 만들고, 발급 이력을 버전별로 저장합니다.</li></ol>
   <div class="files">Web/academy/report_agent.py &nbsp;→&nbsp; Report.vue</div></div>
  </article>
  <aside class="modes"><div><h4><i></i>기본 실행</h4><p>현장 교재와 판정 규칙으로 안내와 검토 문장을 만듭니다. 생성형 모델을 호출하지 않습니다.</p></div>
  <div><h4><i></i>AI 연결 시</h4><p>서버에 설정한 키로 별도의 OpenAI Responses API를 호출합니다. 연결 실패 시 현장 자료로 돌아갑니다.</p></div>
- <div><h4><i></i>채점과 이수</h4><p>점수와 이수 여부는 플레이 기록과 채점 규칙으로 결정합니다. 모델은 점수나 이수 판정을 수정할 수 없습니다.</p></div></aside>
+ <div><h4><i></i>채점과 이수</h4><p>다섯 사례가 각각 10점 만점에 6점 이상이면 이수합니다. 한 건이라도 미달하면 재시험입니다. 모델은 점수를 변경할 수 없습니다.</p></div></aside>
 </div></section>
 <section id="stack" class="paper" aria-labelledby="stack-title"><div class="wrap">
  <div class="sectionTitle"><div><div class="eyebrow"><b>03</b> WEB ARCHITECTURE</div>

@@ -7,7 +7,7 @@ try{
  const p=await b.newPage({viewport:{width:1280,height:720}})
  const errors=[]
  p.on('pageerror',err=>errors.push(String(err).slice(0,130)))
- await p.route('**/api/session',r=>r.fulfill({json:{catalogue:{cases:[],plants:[],limit:40},native:{enabled:true,running:false},entries:[],ai:false}}))
+ await p.route('**/api/session',r=>r.fulfill({json:{user:{role:'manager',name:'관리자',company:{name:'테스트',types:['elec','fall']}},catalogue:{cases:[],plants:[],types:{elec:'전기',fall:'추락'},count:5,limit:6},native:{enabled:true,running:false},entries:[],ai:false}}))
  await p.addInitScript(()=>{
     window.receipts=[]
     if(navigator.keyboard?.lock){
@@ -19,7 +19,7 @@ try{
  await p.goto(process.env.SF_QA_URL||'http://127.0.0.1:8788/')
  const menu=p.getByRole('button',{name:'설정',exact:true})
  await menu.click()
- await p.getByRole('button',{name:'관리자 화면'}).click()
+ await p.getByRole('button',{name:'사례별 체험'}).click()
  await p.locator('.admin-search').waitFor()
  await p.keyboard.press('Alt+Enter')
  await p.waitForFunction(()=>!!document.fullscreenElement,{},{timeout:3400})

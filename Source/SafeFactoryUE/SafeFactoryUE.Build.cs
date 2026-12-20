@@ -5,7 +5,7 @@ public class SafeFactoryUE : ModuleRules
     {
         PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
         PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "InputCore" });
-        PrivateDependencyModuleNames.AddRange(new string[] { "Json", "Slate", "SlateCore", "RenderCore", "RHI", "ImageWrapper", "PhysicsCore", "ProceduralMeshComponent" });
+        PrivateDependencyModuleNames.AddRange(new string[] { "ApplicationCore", "Json", "Slate", "SlateCore", "RenderCore", "RHI", "ImageWrapper", "PhysicsCore", "ProceduralMeshComponent" });
         if (Target.Platform == UnrealTargetPlatform.Win64 && Target.Type == TargetType.Game)
         {
             PrivateDependencyModuleNames.AddRange(new string[] {

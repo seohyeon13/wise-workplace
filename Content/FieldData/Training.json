@@ -1,7 +1,8 @@
 {
  "version": 2,
  "points": 10,
- "pass": 40,
+ "pass": 6,
+ "examSize": 5,
  "stop": {
   "options": [
    "작업자가 자리를 비우면 설비의 동력도 자동으로 차단되기 때문이다.",
