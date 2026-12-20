@@ -307,51 +307,92 @@
         b.Text((Home||OnShelf)?TEXT("수첩으로 돌아가기"):TEXT("현장 복귀"),x+65,y+h-43,15.,b.White);
         if(full&&!paper.Practice)b.End(TEXT("9   다음 평가"),x+w-24,y+h-43,15.,b.Gold);
     }
-    // D03 · D04. One full-width choice area per displayed answer. The answer
-    // order belongs to the assessment and stays fixed after a wrong choice.
+    // D03 · D04. A centred card: action title, three numbered answer rows and
+    // a result line. The answer order belongs to the assessment and stays
+    // fixed after a wrong choice. Rows are hit targets for keys 1-3.
     void Decisions(const Paint& b)
     {
         const auto& opts=List(Reason(),TEXT("options"));
-        const double top=b.H*.39,wide=b.W/FMath::Max(1,Answers.Num());
-        b.Fade(0,0,b.W,top,Color(.002f,.004f,.006f,.85f),Color(.002f,.004f,.006f,.42f));
-        const FString question=Selected==STOP?TEXT("작업을 왜 멈춰야 할까요?"):
-            Selected==512?TEXT("최종 확인이 왜 필요할까요?"):TEXT("이 조치가 왜 필요할까요?");
-        b.Text(question,60.,40.,44.,b.White,b.W-282.,0.,true);
-        b.End(Ito(Test.Current.Points())+TEXT("점"),b.W-60.,62.,24.,b.White,144.);
-        double noteY=111.;
-        if(Selected!=STOP&&Selected!=512){
-            b.Text(Label(Test.Active(),Selected,Alternate),60.,noteY,20.,b.White,b.W-120.);
-            noteY+=39.;
-        }
         const bool accepted=ShowingCorrectReason();
-        if(accepted){
-            const TCHAR* message=Selected==STOP?TEXT("맞습니다. 위험 범위에서 먼저 벗어나게 합니다."):TEXT("맞습니다.");
-            b.Text(message,60.,noteY,22.,b.Mint,b.W-120.,0.,true);
-        }else if(!Alert.IsEmpty())b.Text(Alert,60.,noteY,22.,Color(1.f,.46f,.37f),b.W-120.);
-        const FKey keys[]={EKeys::One,EKeys::Two,EKeys::Three};
-        const Color green(.008f,.15f,.069f);
-        Hot=0;
-        for(int i=0;i<Answers.Num()&&i<3;++i){
-            const double x=i*wide,content=x+43.;
-            const bool right=accepted&&i==MarkedChoice,wrong=!accepted&&i==MarkedChoice;
-            const bool over=!accepted&&MenuTarget(keys[i],x,top,wide,b.H-top);
-            if(over)Hot=i+11;
-            const Color paper=right?green:wrong?Color(.38f,.012f,.009f,.92f):
-                over?Color(1.f,.72f,.13f,.974f):Color(.002f,.005f,.008f,.87f);
-            const Color ink=over&&!wrong?b.Ink:b.White;
-            b.Rect(x,top,wide,b.H-top,paper);
-            if(i)b.Rect(x,top,1.5,b.H-top,Color(1,1,1,.5f));
-            if(right){
-                const V2 center(content+25.,top+84.);
-                b.Disc(center,26.,b.White);
-                b.Disc(center,18.5,green);
-            }else if(wrong){
-                b.Line(content+5.,top+67.,content+38.,top+100.,ink,6.);
-                b.Line(content+5.,top+100.,content+38.,top+67.,ink,6.);
-            }else b.Text(Ito(i+1),content,top+45.,54.,ink,75.);
-            if(opts.IsValidIndex(Answers[i]))
-                b.Wrap(opts[Answers[i]]->AsString(),content,top+139.,wide-84.,25.,ink,6,14.,true);
+        const Color qGold(1.f,.76f,.16f),qRed(.93f,.27f,.21f),qGreen(.42f,.80f,.27f);
+        const Color qPanel(.067f,.074f,.082f,.975f),qRow(.035f,.038f,.043f,.97f);
+        b.Rect(0,0,b.W,b.H,Color(.001f,.002f,.004f,.42f));
+        const int qCount=FMath::Min(Answers.Num(),3);
+        const double qRowH=64.,qGap=12.;
+        const double pw=FMath::Min(b.W-120.,940.),ph=262.+qCount*(qRowH+qGap);
+        const double x0=(b.W-pw)*.5,y0=FMath::Max(24.,(b.H-ph)*.5);
+        b.Box(x0-1.5,y0-1.5,pw+3.,ph+3.,Color(1.f,1.f,1.f,.14f),20.);
+        b.Box(x0,y0,pw,ph,qPanel,18.);
+        b.Box(x0+22.,y0+24.,6.,ph-48.,qGold,3.);
+        // Hazard stripes in the top right corner, fading towards the title.
+        for(int k=0;k<5;++k){
+            const double sx=x0+pw-206.+k*34.,sy=y0+16.,sh=28.;
+            const Color ink(qGold.R,qGold.G,qGold.B,.25f+.16f*k);
+            b.Facet(V2(sx,sy+sh),V2(sx+16.,sy),V2(sx+34.,sy),ink,ink,ink);
+            b.Facet(V2(sx,sy+sh),V2(sx+34.,sy),V2(sx+18.,sy+sh),ink,ink,ink);
         }
+        const double tx=x0+52.,tw=pw-86.;
+        const FString qSite=NameOf(Test.Current.Floor);
+        b.Text((qSite.IsEmpty()?FString():qSite+TEXT(" · "))+TEXT("조치 이유 확인"),tx,y0+26.,14.,b.Fog,tw-240.);
+        const FString qTitle=Selected==STOP?FString(TEXT("작업 중지·안전구역 이탈 요청")):
+            Selected==512?FString(TEXT("최종 확인 요청")):Label(Test.Active(),Selected,Alternate);
+        b.Text(qTitle,tx,y0+50.,32.,b.White,tw-90.,0.,true);
+        b.End(Ito(Test.Current.Points())+TEXT("점"),x0+pw-34.,y0+60.,20.,b.White,90.);
+        b.Text(TEXT("이 조치를 한 이유를 하나 선택하세요."),tx,y0+102.,19.,b.White,tw-150.,0.,true);
+        {
+            const double pillW=124.,pillX=x0+pw-34.-pillW,pillY=y0+98.;
+            b.Box(pillX,pillY,pillW,30.,qGold,15.);
+            b.Box(pillX+1.5,pillY+1.5,pillW-3.,27.,qPanel,13.5);
+            b.Center(TEXT("오답 시 −1점"),pillX+pillW*.5,pillY+6.,14.,qGold,pillW-16.);
+        }
+        const FKey keys[]={EKeys::One,EKeys::Two,EKeys::Three};
+        Hot=0;
+        double ry=y0+144.;
+        for(int i=0;i<qCount;++i,ry+=qRowH+qGap){
+            const double rx=tx,rw=tw;
+            const bool right=accepted&&i==MarkedChoice,wrong=!accepted&&i==MarkedChoice;
+            const bool over=!accepted&&MenuTarget(keys[i],rx,ry,rw,qRowH);
+            if(over)Hot=i+11;
+            const Color qEdge=right?qGreen:wrong?qRed:over?qGold:Color(1.f,1.f,1.f,.13f);
+            const Color qFill=right?Color(.06f,.16f,.05f,.97f):wrong?Color(.22f,.05f,.04f,.97f):
+                over?Color(.13f,.11f,.05f,.97f):qRow;
+            const double bw=right||wrong||over?2.:1.;
+            b.Box(rx-bw,ry-bw,rw+2.*bw,qRowH+2.*bw,qEdge,10.+bw);
+            b.Box(rx,ry,rw,qRowH,qFill,10.);
+            const double nx=rx+16.,ny=ry+(qRowH-32.)*.5;
+            b.Box(nx-1.,ny-1.,44.,34.,Color(1.f,1.f,1.f,.55f),7.);
+            b.Box(nx,ny,42.,32.,qFill,6.);
+            b.Center(FString::Printf(TEXT("%02d"),i+1),nx+21.,ny+7.,15.,b.White,38.);
+            const double textX=nx+60.,room=rw-(textX-rx)-((right||wrong)?60.:24.);
+            if(opts.IsValidIndex(Answers[i])){
+                const FString qText=opts[Answers[i]]->AsString();
+                const double px=17.;
+                const bool two=b.Size(qText,px)>room;
+                b.Wrap(qText,textX,ry+qRowH*.5-(two?px+2.5:px*.62),room,px,b.White,2,5.);
+            }
+            if(right||wrong){
+                const V2 c(rx+rw-30.,ry+qRowH*.5);
+                b.Disc(c,14.,right?qGreen:qRed);
+                if(right)b.Check(c.X,c.Y,b.White,.9);
+                else{
+                    b.Line(c.X-5.,c.Y-5.,c.X+5.,c.Y+5.,b.White,2.4);
+                    b.Line(c.X-5.,c.Y+5.,c.X+5.,c.Y-5.,b.White,2.4);
+                }
+            }
+        }
+        const double fy=ry+6.;
+        const V2 badge(tx+17.,fy+18.);
+        if(accepted){
+            b.Disc(badge,17.,qGreen);
+            b.Check(badge.X,badge.Y,b.White,1.1);
+            b.Text(TEXT("정답입니다"),tx+46.,fy+2.,24.,b.White,300.,0.,true);
+            if(Selected==STOP)b.Text(TEXT("위험 범위에서 먼저 벗어나게 합니다."),tx+46.,fy+36.,15.,b.Fog,tw-60.);
+        }else if(!Alert.IsEmpty()){
+            b.Disc(badge,17.,qRed);
+            b.Line(badge.X-6.,badge.Y-6.,badge.X+6.,badge.Y+6.,b.White,2.8);
+            b.Line(badge.X-6.,badge.Y+6.,badge.X+6.,badge.Y-6.,b.White,2.8);
+            b.Text(Alert,tx+46.,fy+8.,18.,Color(1.f,.55f,.47f),tw-60.);
+        }else b.Text(TEXT("숫자 키 1 · 2 · 3을 누르거나 클릭해서 고르세요."),tx,fy+10.,15.,b.Fog,tw);
     }
     static FKey NumberKey(int n){
         const FKey digits[]={EKeys::One,EKeys::Two,EKeys::Three,EKeys::Four,EKeys::Five,EKeys::Six,EKeys::Seven,EKeys::Eight,EKeys::Nine};
