@@ -38,6 +38,11 @@ def collect(build, cases, name, capture=False, fps=16, sync=False, recover=False
                     event['mouse'] = False
                 run.append(e('await', code, 3, page=25, max=98))
                 run.append(e('snap', code, 3))
+                if keyboard:
+                    # Space must not change any gesture before the first real input.
+                    event['probeSpace'] = True
+                    run.extend([e('down', 'SpaceBar', fps), e('repeat', 'SpaceBar', fps),
+                                e('up', 'SpaceBar', 1), e('await', code, 1, page=25, max=3)])
             run.append(event)
         if capture:
             actions.extend(shots)
@@ -53,6 +58,9 @@ def collect(build, cases, name, capture=False, fps=16, sync=False, recover=False
     expected = [(abs(i),x['token'],manual['operations'][f"{abs(i)}/{x['token']}"]['id'])
                 for i in cases for x in reel.ordered(abs(i), db[abs(i)]['objects'], i<0) if not x['take']]
     assert pairs == expected, (pairs,expected)
+    if keyboard:
+        assert re.findall(r'SF_QA ignored Space (S\d+-\d+)', log) == [
+            f'S{n:02}-{t:02}' for n,t,_ in expected]
     for n,t,k in pairs:
         key = f'S{n:02} token={t} '
         assert log.count('SF_MANUAL_STEP '+key) == len(manual['games'][k]['steps']), key
@@ -99,7 +107,8 @@ if __name__ == '__main__':
     cli.add_argument('cases',type=int,nargs='+')
     inputs=cli.add_mutually_exclusive_group()
     inputs.add_argument('--pointer',action='store_true')
-    inputs.add_argument('--keyboard',action='store_true')
+    inputs.add_argument('--keyboard',action='store_true',
+                        help='Check that holding Space has no effect, then use arrows where offered and the pointer elsewhere.')
     for flag in ('capture','sync','recover'):
         cli.add_argument('--'+flag,action='store_true')
     cli.add_argument('--fps',type=int,default=16)

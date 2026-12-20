@@ -1,6 +1,7 @@
     // Runs only with -unattended -FieldTest=<name>. A replay can only read
     // an alphanumeric file name inside Saved/FieldReview/Tests.
     TArray<JV> Script;
+    TOptional<V2> ExerciseTestPointer;
     V CameraCenter=V::ZeroVector;
     int Seq=0,Delay=0,WaitFrames=0;
     bool TraceHands=false;
@@ -416,6 +417,7 @@
     }
     void RunQA()
     {
+        ExerciseTestPointer.Reset();
         if(!Script.IsValidIndex(Seq))return;
         if(!SkinCheck.IsEmpty())SampleOperator();
         if(Delay>0){--Delay;return;}
@@ -462,9 +464,18 @@
             if(++WaitFrames>Num(item,TEXT("max"),324))LogState(TEXT("TIMEOUT_EXERCISE_")+key);
             else if(State==Page::Manual){
                 auto& g=Manual;
+                if(WaitFrames==1&&Yes(item,TEXT("probeSpace"))){
+                    if(g.Step!=0||g.Progress!=0.||g.Key.IsValid()||g.ReadyAt>0.)LogState(TEXT("TIMEOUT_SPACE_ADVANCED_")+key);
+                    else UE_LOG(LogTemp,Display,TEXT("SF_QA ignored Space %s"),*key);
+                }
                 if(g.ReadyAt>0.)return;
                 if(g.Token!=n){LogState(TEXT("TIMEOUT_EXERCISE_TOKEN"));}
-                else if(Yes(item,TEXT("mouse"))&&!g.HoldStep()){
+                else if(g.HoldStep()){
+                    // Offscreen runs have no OS cursor. Keep sampling the pressed point.
+                    ExerciseTestPointer=g.PointAt(0);
+                    if(!g.Down)ExerciseClick({g.Origin+g.PointAt(0),true,false});
+                    return;
+                }else if(Yes(item,TEXT("mouse"))||!g.Required().IsValid()){
                     const V2 origin=g.Origin;
                     if(g.Accumulates()){
                         const int before=g.Step;

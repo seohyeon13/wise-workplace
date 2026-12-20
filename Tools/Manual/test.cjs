@@ -5,15 +5,17 @@ const out=path.join(root,'Saved/Manual')
 const book=JSON.parse(fs.readFileSync(path.join(root,'Content/FieldData/Manual.json'),'utf8'))
 const all=process.argv.includes('--all')
 async function test(){
- const browser=await chromium.launch({channel:'chrome',headless:true,args:['--disable-background-networking','--disable-gpu','--disable-extensions','--renderer-process-limit=1']})
+ // Use a disposable profile so a file:// reload tests persistent review storage.
+ const browser=await chromium.launchPersistentContext('',{channel:'chrome',headless:true,offline:true,
+   viewport:{width:1440,height:920},args:['--disable-background-networking','--disable-gpu','--disable-extensions','--mute-audio']})
  try{
-  const page=await browser.newPage({viewport:{width:1440,height:920}})
+  const page=await browser.newPage()
   const errors=[]
   page.on('pageerror',e=>{errors.push(String(e).slice(0,180));console.error('Page error:',String(e).slice(0,180))})
   page.on('request',req=>{if(/^https?:/.test(req.url()))errors.push('external '+req.url().slice(0,100))})
   page.setDefaultTimeout(12000)
   // Previous-round notes must stay separate from the new screenshots.
-  await page.addInitScript(()=>localStorage.setItem('safefactoryue.review.v1.web-Trainees',JSON.stringify({need:true,note:'이전 검토'})))
+  await page.addInitScript(()=>localStorage.getItem('safefactoryue.review.v1.web-Trainees')||localStorage.setItem('safefactoryue.review.v1.web-Trainees',JSON.stringify({need:true,note:'이전 검토'})))
   await page.goto(file+'#C06',{waitUntil:'domcontentloaded'})
   await page.locator('#manual-link').click()
   const board=page.locator('#mx-board')
@@ -70,6 +72,8 @@ async function test(){
         await drag([[562,217],[74,217]])
         const partial=await meter()
         assert(partial>.25&&partial<.75)
+        await page.keyboard.press('Space',{delay:380})
+        assert.equal(await meter(),partial,'Space cannot fill in the remaining wet area')
         await drag([[74,217],[562,217]])
         assert.equal(await meter(),partial)
         await shot('wipe-partial')
@@ -126,45 +130,40 @@ async function test(){
     }
     console.log('ok',hash,game.id)
   }
-  for(const id of ['clean','bolt']){
-    const code=id==='clean'?'#MINI-S09-09':'#MINI-S08-09'
-    await page.evaluate(h=>location.hash=h,code)
-    await page.waitForFunction(h=>document.querySelector('.variants [aria-current]')?.hash===h,code)
-    await board.focus()
-    await page.keyboard.down('Space')
-    await page.waitForFunction(()=>document.querySelector('#mx-progress').value>.12)
-    await page.keyboard.up('Space')
-    const saved=await meter()
-    assert(saved>0&&saved<1)
-    await page.waitForTimeout(150)
-    assert.equal(await meter(),saved)
-    for(let j=0;j<book.games[id].steps.length;j++){
-      await page.keyboard.down('Space')
-      await page.waitForFunction(i=>document.querySelectorAll('.steps .past').length>i,j)
-      await page.keyboard.up('Space')
-    }
-    assert.equal(await page.locator('#mx-state').textContent(),'조작 완료')
-    console.log('ok keyboard',id)
-  }
-  // Keyboard-only play, including a short press that cannot finish a hold.
-  for(const [id,key] of [['selector','Space'],['press','Space']]){
+  // Wait beyond the old shortcuts, including key repeat and release.
+  for(const id of ['clean','bolt','selector','press','lock','line']){
     const op=Object.values(book.operations).find(x=>x.id===id)
     const hash='#MINI-S'+String(op.number).padStart(2,'0')+'-'+String(op.token).padStart(2,'0')
     await page.evaluate(h=>location.hash=h,hash)
     await page.waitForFunction(h=>document.querySelector('.variants [aria-current]')?.hash===h,hash)
     await board.focus()
-    await page.keyboard.press('ArrowUp')
-    await page.locator('.mxmiss').waitFor()
-    if(key==='Space'){
-      await page.keyboard.press(key,{delay:90})
+    const directions=['lock','line'].includes(id)
+    await page.waitForFunction(()=>document.getElementById('mx-keys').textContent.length)
+    assert.equal(await page.locator('#mx-keys kbd').count(),directions?1:0)
+    assert.doesNotMatch(await page.locator('#mx-keys').innerText(),/Space|스페이스/i)
+    const initial=await meter()
+    await page.keyboard.down('Space')
+    await page.waitForTimeout(950)
+    await page.keyboard.down('Space')
+    await page.waitForTimeout(id==='bolt'?1650:350)
+    await page.keyboard.up('Space')
+    assert.equal(await meter(),initial,id)
+    assert.equal(await page.locator('.steps .past').count(),0,id)
+    assert.equal(await page.locator('#mx-state').textContent(),'직접 조작')
+    assert.equal(await board.isVisible(),true)
+    if(id==='lock'){
+      for(const [j,step] of book.games.lock.steps.entries()){
+        const [[x,y],[u,v]]=step.points
+        const key=Math.abs(u-x)>=Math.abs(v-y)?(u>x?'ArrowRight':'ArrowLeft'):(v>y?'ArrowDown':'ArrowUp')
+        await page.keyboard.down(key)
+        await page.waitForFunction(i=>document.querySelectorAll('.steps .past').length>i,j)
+        await page.keyboard.up(key)
+      }
+      assert.equal(await page.locator('#mx-state').textContent(),'조작 완료')
+      await page.locator('#mx-restart').click()
       assert.equal(await page.locator('.steps .past').count(),0)
     }
-    await page.keyboard.down(key)
-    await page.waitForFunction(()=>document.querySelector('#mx-state').textContent==='조작 완료')
-    await page.keyboard.up(key)
-    await page.locator('#mx-restart').click()
-    assert.equal(await page.locator('.steps .past').count(),0)
-    assert.equal(await board.isVisible(),true)
+    console.log('ok Space ignored',id)
   }
   for(const width of [1024,800,390]){
    await page.setViewportSize({width,height:900})
@@ -243,7 +242,9 @@ async function test(){
   assert.equal(await selected.textContent(),'2')
   await page.locator('#checked-link').click()
   await page.locator('.manual-mark').waitFor()
-  await page.reload({waitUntil:'load',timeout:60000})
+  const written=await page.evaluate(()=>Object.keys(localStorage).filter(k=>k.startsWith('safefactoryue.review.v2.')).sort())
+  assert.deepEqual(written,['safefactoryue.review.v2.MINI-S09-09','safefactoryue.review.v2.web-Trainees'])
+  await page.reload({waitUntil:'domcontentloaded',timeout:90000})
   assert.equal(new URL(page.url()).hash,'#CHECKED')
   assert.equal(await page.locator('.manual-mark').count(),1)
   assert.equal(await selected.textContent(),'2')
@@ -293,7 +294,7 @@ async function test(){
   await page.locator('#compare .scheme-h').waitFor()
   await page.locator('#op-choice button').click()
   await page.keyboard.press('Escape')
-  await page.reload({waitUntil:'load',timeout:60000})
+  await page.reload({waitUntil:'domcontentloaded',timeout:90000})
   assert.equal(await page.locator('.op-tile.selected').getAttribute('data-style'),'h')
   assert.equal(await selected.textContent(),'1')
   console.log('ok 20 comparisons, 8 target styles, zoom, independent feedback and choice')
