@@ -40,7 +40,7 @@ test('The original 24 cases have matching report thumbnails and five-case exams'
   const book=JSON.parse(await read('../../academy/data/book.json'))
   assert.equal(book.cases.length,24)
   assert.equal(book.floors.length,6)
-  assert.equal(book.pass,40)
+  assert.equal(book.pass,6)
   assert.equal(book.examSize,5)
   for(const current of book.cases){
     assert.equal(code(current.number),current.id.toUpperCase())

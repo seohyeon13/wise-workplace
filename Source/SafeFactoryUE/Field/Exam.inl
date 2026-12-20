@@ -144,14 +144,14 @@ struct Assessment
         for(const Round& r:Closed)if(Failed(r))return true;
         return false;
     }
-    int PassLine() const {return Num(Book,TEXT("pass"),40);}
+    int PassLine() const {return Num(Book,TEXT("pass"),6);}
     bool Failed(const Round& r) const
     {
-        return !Practice && (Yes(Case(r.Scenario),TEXT("sif"))&&r.Points()==0);
+        return !Practice && (Legacy?(Yes(Case(r.Scenario),TEXT("sif"))&&r.Points()==0):r.Points()<PassLine());
     }
     bool Passed() const
     {
-        return !Practice && !Critical() && Score()>=PassLine() && Closed.Num()==(Legacy?6:Size);
+        return !Practice && !Critical() && (Legacy?(Closed.Num()==6&&Score()>=40):Closed.Num()==Size);
     }
     bool Pending() const {return Phase!=Stage::Off && Phase!=Stage::Results;}
     int Count(int n) const {return 1+List(Case(n),TEXT("fixes")).Num()+List(Case(n),TEXT("helper")).Num();}
@@ -189,7 +189,7 @@ struct Assessment
         Rand.Initialize(seed);
         JO data=Json(Data(TEXT("Training.json")));
         if(Num(data,TEXT("version"))!=2 || List(data,TEXT("cases")).Num()!=24 ||
-            List(data,TEXT("floors")).Num()!=6 || Num(data,TEXT("examSize"))!=Size || Num(data,TEXT("pass"))!=40)return false;
+            List(data,TEXT("floors")).Num()!=6 || Num(data,TEXT("examSize"))!=Size || Num(data,TEXT("pass"))!=6)return false;
         Book=data;
         return true;
     }

@@ -130,7 +130,8 @@ onBeforeUnmount(()=>{window.removeEventListener('resize',fit);window.removeEvent
                 <h2>Ⅰ. 점검 개요</h2>
                 <p>{{doc.overview}}</p>
                 <p>점검한 사고 상황 {{doc.cases.length}}건　·　행동 및 판단 오류 {{doc.errors}}건　·　포드 힌트 {{doc.hints}}회</p>
-                <p v-if="doc.minimum">이수 기준　총 {{doc.max}}점 중 {{doc.minimum}}점 이상, 중대 위험 사례별 1점 이상</p>
+                <p v-if="doc.minimum&&doc.cases.length===5">이수 기준　사례마다 {{doc.minimum}}점 이상 · 한 건이라도 미달하면 전체 재시험</p>
+                <p v-else-if="doc.minimum">이전 이수 기준　총 {{doc.max}}점 중 {{doc.minimum}}점 이상, 중대 위험 사례별 1점 이상</p>
               </section>
               <section>
                 <h2>Ⅱ. 현장별 조치 기록</h2>
@@ -139,7 +140,7 @@ onBeforeUnmount(()=>{window.removeEventListener('resize',fit);window.removeEvent
                   <thead><tr><th>번호</th><th>점검 현장</th><th>재해 유형</th><th>점수</th><th>조치 내용</th></tr></thead>
                   <tbody><tr v-for="(c,n) in doc.cases" :key="c.scenario">
                     <td class="c">{{n+1}}</td><td>{{c.title}}<sup v-if="c.sif">※</sup></td>
-                    <td class="c">{{c.type}}</td><td class="c">{{c.score}}</td><td>{{c.summary}}</td>
+                    <td class="c">{{c.type}}</td><td class="c">{{c.score}}<b v-if="doc.cases.length===5&&c.score<doc.minimum" class="report-fail">과락</b></td><td>{{c.summary}}</td>
                   </tr></tbody>
                 </table>
                 <p class="sheet-note">※ 사망사고로 이어질 수 있는 위험 현장</p>

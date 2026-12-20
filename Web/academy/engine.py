@@ -36,9 +36,9 @@ def assessment_summary(e,expand=False):
     count=len(e.schedule)
     # Preserve the grading rule on archived six-site results.
     legacy=count==6 and not e.practice
-    failed=any(CASES[r.number]['sif'] and r.points==0 for r in ended)
+    failed=any(CASES[r.number]['sif'] and r.points==0 if legacy else r.points<MINIMUM for r in ended)
     graded=e.phase=='finished' and not e.practice and len(ended)==count and count in (EXAM_SIZE,6)
-    grade=(not failed and points>=MINIMUM) if graded else None
+    grade=(not failed and (not legacy or points>=40)) if graded else None
     return dict(id=str(e.pk),practice=e.practice,channel=e.channel,phase=e.phase,completed=len(ended),
                 revision=e.revision,position=e.position,count=count,legacy=legacy,types=e.types,
                 title=CASES[e.schedule[0]]['name'] if e.practice else ('이전 종합 점검 · 6건' if legacy else '종합 점검 · 5건'),

@@ -145,3 +145,5 @@
   .sheet-table tr,.sheet-focus li,.sheet-opinion{break-inside:avoid}
   .sheet-head th,.sheet-info th,.sheet-table th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+
+.report-fail{display:block;color:#a92a23;font-size:.86em}

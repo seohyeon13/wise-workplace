@@ -140,7 +140,7 @@ onBeforeUnmount(()=>{
   <Report v-else-if="report" :key="report.id" :record="report" :ai="session.ai"
        @change="report=$event" @leave="resume(report.draft.assessmentId)" @home="home('history')"/>
   <Result v-else-if="exam" :key="exam.id" :exam="exam" :session="session"
-       @open="open" @draft="draft" @home="home" @report="getReport"/>
+       @open="open" @retry="launch('retry',undefined,exam.id)" @draft="draft" @home="home" @report="getReport"/>
   <TitleScreen v-else :session="session" :sound="sound" :quality="quality" @quality="chooseQuality" :initial="panel" :key="panel"
        @types="saveTypes" @refresh="refresh" @open="open" @native="launch" @sound="toggle" @resume="resume" @report="getReport"/>
   <aside v-if="pending===starting" class="ue-load commuting session-start" role="status">

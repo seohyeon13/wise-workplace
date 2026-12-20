@@ -86,24 +86,23 @@ class Checkpoints(TestCase):
                     self.assertIsNone(assessment['passed'])
         self.assertEqual(Assessment.objects.count(),48)
 
-    def test_threshold_and_critical_zero(self):
-        self.assertEqual(BOOK['pass'],40)
-        schedule=next(s[:5] for s in BOOK['cycles'] if any(CASES[n]['sif'] for n in s[:5]))
-        zero=[0]*5
-        zero[next(i for i,n in enumerate(schedule) if CASES[n]['sif'])]=10
-        for losses,expected in [([3,2,2,2,2],False),([2]*5,True),(zero,False)]:
+    def test_threshold_and_any_one_failure(self):
+        self.assertEqual(BOOK['pass'],6)
+        schedule=[9,6,21,16,12]
+        for losses,expected in [([4]*5,True),([0]*5,True)]+[
+                ([5 if i==j else 0 for i in range(5)],False) for j in range(5)]:
             with self.subTest(deductions=losses):
                 rows=[sample(n) for n in schedule]
                 for r,count in zip(rows,losses):
                     r.update(choices=count,mistakes=count)
                     r['events'][:0]=[dict(kind='fault',id=0,bit=0) for _ in range(count)]
-                result=native.finish(self.user,payload(*rows))
+                result=native.finish(self.user,dict(payload(*rows),types=['elec','fall']))
                 self.assertEqual(result['total'],50-sum(losses))
                 self.assertIs(result['passed'],expected)
                 draft=report_agent.draft(self.user,result['assessment'])['draft']
-                self.assertEqual(draft['minimum'],40)
+                self.assertEqual(draft['minimum'],6)
                 self.assertIs(draft['passed'],expected)
-                self.assertIs(draft['critical'],losses==zero)
+                self.assertIs(draft['critical'],not expected)
 
     def test_unknown_unbalanced_or_replayed_papers_rejected(self):
         for types,ids in [([], [9]*5),(['elec','elec'],[9,12,22,21,9]),

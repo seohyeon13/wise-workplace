@@ -179,7 +179,7 @@ function restart(e){const v=e.currentTarget; v.style.opacity=0; v.currentTime=0;
           <div class="record-list">
             <div v-for="r in records" :key="r.id" class="record-line">
               <button @click="emit('resume',r.id)">
-                <span><b>{{r.title}}</b><small>{{dateText(r.updated)}}</small></span>
+                <span><b>{{r.title}}{{r.practice?'':r.passed?' · 이수':' · 재시험'}}</b><small>{{dateText(r.updated)}}</small></span>
                 <span>{{r.phase==='finished'? r.total+' / '+(r.count*10)+'점' : r.completed+' / '+r.count+' · 이어하기'}} ›</span>
               </button>
               <button v-if="r.reportId" class="report-link" @click="emit('report',r.reportId)">보고서</button>
@@ -272,7 +272,7 @@ function restart(e){const v=e.currentTarget; v.style.opacity=0; v.currentTime=0;
         <h2>사고 상황 {{size}}건을 점검합니다</h2>
         <p class="picked-types">{{selectionText}}</p>
         <ol class="route-list">
-          <li v-for="(item,i) in itinerary" :key="i" :class="{done:i<completed}" :aria-current="i===completed?'step':undefined">
+          <li v-for="(item,i) in itinerary" :key="i" :class="{done:i<completed,low:i<completed&&native.scores?.[i]!=null&&native.scores[i]<session.catalogue.limit}" :aria-current="i===completed?'step':undefined">
             <span class="route-dot" aria-hidden="true"><Icon v-if="i<completed" name="check" size="72%"/></span>
             <strong>{{String(i+1).padStart(2,'0')}}</strong>
             <div>{{item.name}}<small v-if="i===completed">{{item.detail}}</small></div>
@@ -281,7 +281,7 @@ function restart(e){const v=e.currentTarget; v.style.opacity=0; v.currentTime=0;
         </ol>
         <p class="route-rule" aria-live="polite">
           <template v-if="confirmRestart">진행 중인 점검을 종료하고 처음부터 새로 시작할까요?</template>
-          <template v-else>50점 중 {{session.catalogue.limit}}점 이상이면 이수합니다. 중대 위험 현장에서 0점이면 다시 점검합니다.</template>
+          <template v-else>사례마다 10점 만점에 {{session.catalogue.limit}}점 이상이면 이수합니다. 한 건이라도 미달하면 5건 모두 재시험입니다.</template>
         </p>
         <button class="title-panel-exam" :class="{'route-resume':native.resume&&!running&&!confirmRestart}" @click="startRoute">
           <b>{{running?'실행 중인 현장으로':confirmRestart?'처음부터 시작':native.resume?'점검 이어하기':'새 점검 시작'}}</b>

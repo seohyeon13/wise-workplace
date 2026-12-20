@@ -279,7 +279,8 @@ scene(24,'용기 호스를 바꾸려는데 용기실 출입과 안전핀 점검 
 def build():
     verify_release()
     db=copy.deepcopy(DB)
-    db['pass']=40
+    # Per-case minimum. cycles are retained only to read old checkpoints.
+    db['pass']=6
     db['examSize']=5
     raw=sorted(json.loads((REV/'reviewed_cases.json').read_text('utf8'))['cases'],key=lambda x:x['scenario'])
     db.update(version=2,reviewed=DATE,rulesEdition='2026. 3. 2. 시행본',library=LIB,

@@ -128,6 +128,28 @@ try{
     if(w===390)await snap('compact')
  }
  assert.equal(actions.length,72)
+ await p.setViewportSize({width:1280,height:720})
+ for(const [attempt,scores] of [[1,[10,5,10,10,10]],[2,[6,6,6,6,6]]]){
+   const id='d0000000-1111-2222-3333-12345678901'+attempt
+   const cases=scores.map((points,i)=>({
+     ...catalogue.cases[i],points,wrong:0,missed:0,hints:0,reasons:10-points,
+     actions:[],trail:[],advice:[]
+   }))
+   const passed=scores.every(n=>n>=6)
+   const exam={id,phase:'finished',cases,count:cases.length,total:scores.reduce((a,b)=>a+b),passed,
+               updated:'2026-12-19T00:00:00+09:00',practice:false,minimum:6}
+   await p.route('**/api/exam/'+id,r=>r.fulfill({json:exam}))
+   await p.goto(origin+'/#/exam/'+id)
+   await p.locator('.result-stamp').filter({hasText:passed?'이수':'재시험'}).waitFor()
+   assert.equal(await p.locator('.case-tabs button').count(),5)
+   assert.equal(await p.locator('.case-score.improve').count(),passed?0:1)
+   assert.equal(await p.locator('#case-preview h2').innerText(),cases[passed?0:1].name)
+   assert.match(await p.locator('.pass-line').innerText(),/5건.*6점/)
+   await p.locator('#case-preview img').evaluate(img=>img.decode())
+   await snap(passed?'pass':'retake')
+   await selection(p.locator('.result-nav').getByRole('button',{name:passed?'새 시험 시작':'재시험 시작'}),passed?'exam':'retry',undefined)
+   assert.equal(actions.at(-1).assessment,passed?undefined:id)
+ }
  assert.deepEqual(errors,[])
- console.log('6 sites, 24 practice jobs, 48 direct launch routes, combined filter/search, 6 screen sizes OK')
+ console.log('6 sites, 24 practice jobs, 48 direct launch routes, combined filter/search, 6 screen sizes, 45/50 retry and 30/50 pass OK')
 }finally{await b.close()}

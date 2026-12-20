@@ -1,7 +1,7 @@
 {
  "version": 2,
  "points": 10,
- "pass": 40,
+ "pass": 6,
  "examSize": 5,
  "stop": {
   "options": [
