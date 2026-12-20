@@ -55,6 +55,10 @@ export async function fullscreen(){
 export function readPref(key,alt){
   try {return JSON.parse(localStorage.getItem('sf.edu.'+key))??alt} catch{return alt}
 }
+export function readVolume(){
+  const value=readPref('volume',100)
+  return Number.isInteger(value)&&value>=1&&value<=100?value:100
+}
 export const DEFAULT_QUALITY='clear'
 export function readQuality(){
   const stored=readPref('quality',DEFAULT_QUALITY)

@@ -4,13 +4,14 @@ import TitleScreen from './TitleScreen.vue'
 import AuthScreen from './AuthScreen.vue'
 import Icon from './Icon.vue'
 import './live.css'
-import {api,readPref,readQuality,setPref,fullscreen,syncEscape} from './api'
+import {api,readPref,readQuality,readVolume,setPref,fullscreen,syncEscape} from './api'
 const LiveGame=defineAsyncComponent(()=>import('./LiveGame.vue'))
 const Result=defineAsyncComponent(()=>import('./Result.vue'))
 const Report=defineAsyncComponent(()=>import('./Report.vue'))
 const ManagerPage=defineAsyncComponent(()=>import('./ManagerPage.vue'))
 const session=ref(null),game=ref(null),exam=ref(null),report=ref(null),panel=ref(''),pending=ref(''),error=ref('')
 const sound=ref(readPref('sound',true))
+const volume=ref(readVolume())
 const quality=ref(readQuality())
 const manage=ref(false)
 const role=computed(()=>session.value?.user?.role||'')
@@ -99,6 +100,14 @@ function getReport(id,replace=false){
   secure('보고서를 불러옵니다',async()=>{goReport(await api('report/'+id),replace)})
 }
 function toggle(){sound.value=!sound.value;setPref('sound',sound.value)}
+function chooseVolume(value){
+  // Keep the last audible level so that unmuting can restore it.
+  if(value>0){
+    volume.value=value
+    setPref('volume',value)
+  }
+  if((value>0)!==sound.value)toggle()
+}
 function goManage(){manage.value=true;setPage('manage')}
 async function signedIn(){
   session.value=await api('session')
@@ -178,13 +187,13 @@ onBeforeUnmount(()=>{
   <AuthScreen v-else-if="session&&!session.user" @done="signedIn"/>
   <ManagerPage v-else-if="session&&(manage||firstSetup)&&!game" :session="session" :first="firstSetup"
        @home="home()" @changed="typesChanged" @logout="logout"/>
-  <LiveGame v-else-if="game" :key="game.id" :game="game" :sound="sound" :ai-provider="session.aiProvider"
+  <LiveGame v-else-if="game" :key="game.id" :game="game" :sound="sound" :volume="volume" @volume="chooseVolume" :ai-provider="session.aiProvider"
         @sound="toggle" @result="resume($event,true)" @leave="home()"/>
   <Report v-else-if="report" :key="report.id" :record="report" :ai-provider="session.aiProvider"
        @change="report=$event" @leave="resume(report.draft.assessmentId)" @home="home('history')"/>
   <Result v-else-if="exam" :key="exam.id" :exam="exam" :session="session"
        @open="open" @retry="launch('retry',undefined,exam.id)" @draft="draft" @home="home" @report="getReport"/>
-  <TitleScreen v-else :session="session" :sound="sound" :quality="quality" @quality="chooseQuality" :initial="panel" :key="panel"
+  <TitleScreen v-else :session="session" :sound="sound" :volume="volume" @volume="chooseVolume" :quality="quality" @quality="chooseQuality" :initial="panel" :key="panel"
        @refresh="refresh" @open="open" @native="launch" @sound="toggle" @resume="resume" @report="getReport"
        @course="course" @manage="goManage" @logout="logout"/>
   <aside v-if="pending===starting" class="ue-load commuting session-start" role="status">

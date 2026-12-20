@@ -102,7 +102,8 @@ def extend(src,tracks):
     ''')
     swap('(* _third (- 320.0 (* 194.0 _focus)))',
          '(* _third (`KismetMathLibrary.Lerp` (- 320.0 (* 194.0 _focus)) 157.0 _dLens))')
-    swap('(+ 44.0 (* 3.0 _focus))','(+ (+ 44.0 (* 3.0 _focus)) (* 4.0 _dLens))')
+    # The base camera is centered. Preserve the campus shoulder offset.
+    swap('0.0 0.0 (* _third (+ -5.0', '0.0 (* _third (+ (+ 44.0 (* 3.0 _focus)) (* 4.0 _dLens))) (* _third (+ -5.0')
     swap('(* _third (* 27.0 _focus))','(* _third (+ (* 27.0 _focus) (* 47.0 _dLens)))')
     swap('(- (+ 84.0 (* 6.0 _view)) (* 19.0 _focus))',
          '(`KismetMathLibrary.Lerp` (- (+ 84.0 (* 6.0 _view)) (* 19.0 _focus)) 72.0 _dLens)')
@@ -117,4 +118,5 @@ def apply(env):
     g=runpy.run_path(str(root/'Tools/player_graph.py'))
     aisle=runpy.run_path(str(root/'Tools/aisle_graph.py'))
     base=g['source'](data['tracks'],ANIM,'/Game/SafeFactory/Press/Training/ABP_Operator',data['strides'],aisle)
-    env['write'](pawn,extend(base,data['tracks']),'campus-player',['OP_READY','DoorAge','DoorStand','DoorLens','WristTarget','PassRunner','GestureLength'])
+    tokens=['OP_READY','DoorAge','DoorStand','DoorLens','WristTarget','PassRunner','GestureLength']
+    env['write'](pawn,extend(base,data['tracks']),'campus-player',tokens+[f'SW_OperatorBoot{i}' for i in range(9)])

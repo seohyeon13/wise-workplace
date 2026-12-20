@@ -67,8 +67,10 @@
 .ue-group svg{width:1.13em;height:1.13em}
 .ue-group strong{opacity:.88;font-size:.8em;font-weight:600}
 .ue-group [aria-pressed=true] strong,.ue-group input:checked+strong{color:var(--focus)}
-.ue-group label:focus-within{outline:2px solid var(--focus);outline-offset:4px}
-.ue-group input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:1;margin:0}
+.ue-group label:not(.volume-control):focus-within{outline:2px solid var(--focus);outline-offset:4px}
+.ue-group input[type=checkbox]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:1;margin:0}
+.ue-group .volume-control input{width:clamp(100px,12cqw,235px)}
+.ue-group .volume-control strong{color:var(--focus);opacity:1}
 @media(max-aspect-ratio:11/10){
  .ue-pause,.ue-pause.expanded{background:linear-gradient(105deg,#061318f5,#061319bf);place-items:start stretch}
  .ue-pause section{width:100%;aspect-ratio:auto;min-height:100%;padding:6vh 7vw;display:flex;flex-direction:column;gap:22px}

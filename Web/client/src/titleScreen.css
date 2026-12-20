@@ -11,6 +11,8 @@
 .title-content h1 { margin: 0 0 min(6vh, 48px); font-size: clamp(52px, 6.4vw, 104px); line-height: 1.18; letter-spacing: -.045em; }
 .title-content h2 { font-size: clamp(32px, 4vw, 60px); margin: 0 0 24px; }
 .title-content nav, .title-options { display: grid; justify-items: start; gap: 8px; }
+.title-options .volume-control { --volume-color: #d0e6d4; font: 600 clamp(15px, 1.3vw, 22px) var(--ui); }
+.title-options .volume-control input { width: clamp(125px, 13vw, 220px); }
 .title-fullscreen-hint { margin: clamp(18px, 3vh, 32px) 0 0; font-size: clamp(14px, 1.2vw, 18px); }
 @media (prefers-reduced-motion: no-preference) {
   .title-fullscreen-hint { animation: fullscreen-hint-pulse 2.8s ease-in-out infinite; }

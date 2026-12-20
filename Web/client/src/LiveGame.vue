@@ -6,9 +6,10 @@ import {measureFrames} from './frames'
 import {fitStream} from './viewport'
 import {pointerMode,movePanelPointer} from './fieldPointer'
 import Icon from './Icon.vue'
+import VolumeControl from './VolumeControl.vue'
 import './live.css'
-const props=defineProps({game:Object,sound:Boolean,aiProvider:String})
-const emit=defineEmits(['leave','result','sound'])
+const props=defineProps({game:Object,sound:Boolean,volume:Number,aiProvider:String})
+const emit=defineEmits(['leave','result','sound','volume'])
 const surface=ref(),entry=ref()
 const large=ref(!!document.fullscreenElement)
 function resizeMode(){large.value=!!document.fullscreenElement}
@@ -133,14 +134,15 @@ async function poll(){
     useLocalPlayout()
     rejected.value=false
     await control((bar.value||document.hidden)?'pause':'playing')
-    sound()
+    applySound()
   }else await control('tick')
   if(!closed&&!ending.value)tick=setTimeout(poll,ready.value?155:280)
 }
-function sound(){
+function applySound(){
   if(!ps)return
   const audio=ps._webRtcController?.streamController?.audioElement
   if(!audio)return
+  audio.volume=props.volume/100
   audio.muted=!props.sound||!ready.value||bar.value||document.hidden
   if(!audio.muted&&audio.paused) audio.play().catch(()=>{})
 }
@@ -148,7 +150,7 @@ function play(){
   if(!ps)return
   rejected.value=false
   ps.play()
-  sound()
+  applySound()
 }
 function saveEvent(name,fn){
   const listener=e=>{if(!closed)fn(e)}
@@ -236,7 +238,7 @@ async function toggleMenu(){
   clearTimeout(lockTimer)
   bar.value=!bar.value
   inputs()
-  sound()
+  applySound()
   if(bar.value)nextTick(()=>menu.value?.querySelector('.ue-primary')?.focus())
   await control(bar.value||document.hidden?'pause':'playing')
   if(!bar.value){
@@ -246,7 +248,7 @@ async function toggleMenu(){
 }
 function activate(){
   if(closed)return
-  sound()
+  applySound()
   if(view.value.pod)window.requestAnimationFrame(()=>entry.value?.focus({preventScroll:true}))
 }
 function panelMove(e){
@@ -300,7 +302,7 @@ function key(e){
   if(e.code==='KeyB'&&view.value.finish&&state.value.assessment){
     e.preventDefault();e.stopImmediatePropagation();result();return
   }
-  if(!e.repeat)sound()
+  if(!e.repeat)applySound()
   if(view.value.pod&&e.key==='Escape'&&!e.isComposing){
     e.stopImmediatePropagation();e.preventDefault()
     clearTimeout(promptTimer)
@@ -338,7 +340,7 @@ function onVisibility(){
   if(closed||ending.value)return
   if(document.hidden)blur()
   if(connected.value&&videoReady.value)control((bar.value||document.hidden)?'pause':'playing')
-  sound()
+  applySound()
 }
 function blur(){resumeCapture=false;clearTimeout(lockTimer);if(ready.value&&!closed)control('blur')}
 function reload(){window.location.reload()}
@@ -352,11 +354,11 @@ async function leave(id=''){
   if(id)emit('result',id)
   else emit('leave')
 }
-watch(()=>props.sound,sound)
+watch([()=>props.sound,()=>props.volume],applySound)
 watch(pointer,()=>{panelPoint.value=null;inputs()})
 watch(()=>view.value.page,()=>{panelPoint.value=null})
 watch(ready,shown=>{
-  inputs();sound()
+  inputs();applySound()
   if(shown&&view.value.pod)nextTick(()=>entry.value?.focus({preventScroll:true}))
 })
 watch(()=>view.value.pod,async pod=>{
@@ -460,6 +462,7 @@ onBeforeUnmount(()=>{
           <button type="button" :aria-pressed="sound" aria-label="현장 소리" @click="emit('sound')">
             <Icon :name="sound?'sound':'mute'" size="23"/>현장 소리 <strong>{{sound?'켜짐':'꺼짐'}}</strong>
           </button>
+          <VolumeControl :value="sound?volume:0" @change="emit('volume',$event)"/>
           <label><Icon name="gauge" size="23"/>FPS 표시<input type="checkbox" aria-label="FPS 표시" v-model="meter"><strong>{{meter?'켜짐':'꺼짐'}}</strong></label>
           <button @click="fullscreen" :aria-label="large?'전체화면 끄기':'전체화면 켜기'" :aria-pressed="large">
             <Icon name="screen" size="23"/>전체화면 <strong>{{large?'켜짐':'꺼짐'}}</strong>

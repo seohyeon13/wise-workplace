@@ -2,11 +2,12 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { dateText, code, DEFAULT_QUALITY } from './api'
 import Icon from './Icon.vue'
+import VolumeControl from './VolumeControl.vue'
 import './titleScreen.css'
 import './roles.css'
 
-const props=defineProps({session:Object,sound:Boolean,initial:String,quality:{type:String,default:DEFAULT_QUALITY}})
-const emit=defineEmits(['sound','quality','open','resume','native','refresh','report','course','manage','logout'])
+const props=defineProps({session:Object,sound:Boolean,volume:Number,initial:String,quality:{type:String,default:DEFAULT_QUALITY}})
+const emit=defineEmits(['sound','volume','quality','open','resume','native','refresh','report','course','manage','logout'])
 const user=computed(()=>props.session?.user||null)
 const trainee=computed(()=>user.value?.role==='trainee')
 const roleName=computed(()=>trainee.value?'교육생':'안전 관리자')
@@ -169,6 +170,7 @@ function restart(e){const v=e.currentTarget; v.style.opacity=0; v.currentTime=0;
         <h2>{{page==='settings'?'설정':'내 점검 기록'}}</h2>
         <div v-if="page==='settings'" class="title-options">
           <button @click="emit('sound')" :aria-pressed="sound">현장 소리 · {{sound?'켜짐':'꺼짐'}}</button>
+          <VolumeControl :value="sound?volume:0" @change="emit('volume',$event)"/>
           <button :class="{on:panel==='quality'}" :aria-expanded="panel==='quality'" @click="toggle('quality')">화질 · {{qualityName}}</button>
           <button :class="{on:panel==='practice'}" :aria-expanded="panel==='practice'" @click="toggle('practice')">사업장별 연습</button>
           <button v-if="!trainee" :class="{on:panel==='admin'}" :aria-expanded="panel==='admin'" @click="toggle('admin')">사례별 체험</button>

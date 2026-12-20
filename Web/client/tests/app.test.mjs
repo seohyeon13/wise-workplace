@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
-import { api, code, still, lessonNote, readPref, readQuality, setPref, syncEscape } from '../src/api.js'
+import { api, code, still, lessonNote, readPref, readQuality, readVolume, setPref, syncEscape } from '../src/api.js'
 import { measureFrames } from '../src/frames.js'
 
 const read=path=>readFile(new URL(path,import.meta.url),'utf8')
@@ -87,11 +87,12 @@ test('The browser sends session CSRF only on JSON POST and reports failures',asy
 })
 test('Cookie-only browsers without local storage still open the title',()=>{
   assert.equal(readPref('sound',true),true)
+  assert.equal(readVolume(),100)
   assert.equal(readQuality(),'clear')
   assert.doesNotThrow(()=>setPref('sound',false))
 })
 
-test('Quality starts at clear and respects a saved choice',t=>{
+test('Quality and the last audible volume respect saved choices and ignore invalid values',t=>{
   const original=Object.getOwnPropertyDescriptor(globalThis,'localStorage')
   t.after(()=>{
     if(original)Object.defineProperty(globalThis,'localStorage',original)
@@ -103,6 +104,16 @@ test('Quality starts at clear and respects a saved choice',t=>{
   }})
   assert.equal(readQuality(),'clear')
   assert.equal(entries.size,0)
+  for(const value of [1,37,100]){
+    setPref('volume',value)
+    setPref('sound',false)
+    assert.equal(readVolume(),value)
+    assert.equal(readPref('sound',true),false)
+  }
+  for(const value of [true,'50',-1,0,1.5,101,null]){
+    setPref('volume',value)
+    assert.equal(readVolume(),100)
+  }
   for(const value of ['balanced','performance','clear']){
     setPref('quality',value)
     assert.equal(readQuality(),value)

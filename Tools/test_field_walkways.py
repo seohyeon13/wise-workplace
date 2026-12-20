@@ -49,6 +49,26 @@ class PaintedJunctions(unittest.TestCase):
 
 
 class CampusWalkways(unittest.TestCase):
+    def test_garden_surface_and_walk_grid_agree(self):
+        campus = json.loads((DATA/'Campus.json').read_bytes())
+        grid = (DATA/'Campus.walk').read_bytes()
+        _, width, height, x0, y0, step = struct.unpack_from('<4s5i', grid)
+        levels = memoryview(grid)[24+width*height:]
+        beds = [(x, 5080, 4310, 1410) for x in (-9900, -4040, 4500, 9800)]
+        beds += [(x, -770, 1310, 4430) for x in (-11640, 11640)]
+        for x, y, w, d in beds:
+            with self.subTest(bed=(x, y)):
+                slabs = [b for b in campus['boxes'] if b[:2] == [x, y] and b[12] & 8]
+                self.assertEqual(len(slabs), 1)
+                slab = slabs[0]
+                self.assertEqual(slab[3:5], [w, d])
+                # The turf rises 1.17 cm above the 11 cm concrete base.
+                top = slab[2]+slab[5]*.5
+                self.assertAlmostEqual(top, 12.17, places=2)
+                for dx, dy in [(0, 0), (.45, 0), (-.45, 0), (0, .45), (0, -.45)]:
+                    col, row = round((x+w*dx-x0)/step), round((y+d*dy-y0)/step)
+                    self.assertAlmostEqual(3*levels[row*width+col], top, delta=1.5)
+
     def test_connected_static_aisles(self):
         campus = json.loads((DATA/'Campus.json').read_bytes())
         offset = {z['id']: z['at'] for z in campus['zones']}

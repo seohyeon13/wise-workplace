@@ -484,9 +484,23 @@ if(mode==='capture'){
  assert.equal(await captured(),false)
  await p.getByRole('dialog',{name:'현장 메뉴'}).waitFor()
  await snap('MenuReleased')
+ const slider=p.getByRole('slider',{name:'현장 음량'})
+ const streamLevel=()=>p.evaluate(()=>{
+   const el=window.audio.at(-1)
+   return [el.volume,el.muted]
+ })
+ await slider.fill('63')
+ assert.deepEqual(await streamLevel(),[.63,true])
+ await slider.press('Home')
+ assert.equal(await slider.inputValue(),'0')
+ assert.deepEqual(await streamLevel(),[.63,true])
+ await p.getByRole('button',{name:'현장 소리',pressed:false}).click()
+ assert.equal(await slider.inputValue(),'63')
+ await snap('MenuVolume')
  await click('계속하기')
  await p.waitForFunction(()=>!!document.pointerLockElement,null,{timeout:3000})
  assert.ok(await captured(),'resuming from the menu did not restore capture')
+ assert.deepEqual(await streamLevel(),[.63,false])
  assert.equal(await p.evaluate(()=>window.unlocks),2,'unexpected unlock outside text entry and menu')
  await snap('MenuReturn')
 }

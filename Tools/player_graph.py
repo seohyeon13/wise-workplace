@@ -149,20 +149,26 @@ def camera():
         (set `self.QuietBody` _inside)
         (`SceneComponent.SetHiddenInGame` (`self.Mesh`) _inside false))"""
 def shoes():
+    # Read both half-cycle crossings before advancing the animation. Sprint.inl
+    # can replace the phase between ticks when a running stride exceeds the walk filter.
     def sound(i,volume):
-        asset=f'/Game/SafeFactory/Press/Audio/SW_Floor_Boot{i}.SW_Floor_Boot{i}'
-        return f'(`GameplayStatics.PlaySound2D` "{asset}" {volume} (`KismetMathLibrary.RandomFloatInRange` 0.95 1.05))'
+        asset=f'/Game/SafeFactory/Press/Audio/SW_OperatorBoot{i}.SW_OperatorBoot{i}'
+        return f'(`GameplayStatics.PlaySound2D` "{asset}" {volume} (`KismetMathLibrary.RandomFloatInRange` 0.975 1.025))'
+    def step(foot):
+        def pick(a,b):
+            return f'(if (< (`KismetMathLibrary.RandomFloatInRange` 0.0 1.0) 0.5) {a} (else {b}))'
+        a,b,c,d=(sound(i,'_gain') for i in range(foot,8,2))
+        return pick(pick(a,b),pick(c,d))
     return f"""
     (if (not _fall)
         (if (`self.OnGround`)
             (if (> (`self.Pace`) 35.0)
-                (bind _gain (+ 0.058 (* 0.00045 (`self.Pace`))))
-                (if (< (`self.StepPhase`) (`self.LastPhase`))
-                    {sound(0,'_gain')}
+                (bind _gain (`KismetMathLibrary.FClamp` (+ 0.20 (* 0.00074 (`self.Pace`))) 0.20 0.60))
+                (if (and (>= (`self.LastPhase`) 0.5) (< (`self.StepPhase`) 0.5))
+                    {step(0)}
                     (elif (and (< (`self.LastPhase`) 0.5) (>= (`self.StepPhase`) 0.5))
-                        {sound(3,'_gain')})))
-            (else {sound(2,0.25)})))
-    (set `self.OnGround` (not _fall))"""
+                        {step(1)})))
+            (else {sound(8,0.52)})))"""
 def attention():
     # The gesture overlay tracks a camera ray or a particular control. Restrict
     # the offsets so free orbit never makes the head or shoulder spin around.
@@ -310,6 +316,7 @@ def animation(variables,ab,strides):
     {glide('RunAlpha','(* _sprint (- 1.0 (`self.LowAlpha`)))',4.95)}
     (bind _moveSpeed (`KismetMathLibrary.Lerp` (* _walkSpeed 0.79) 73.0 (`self.LowAlpha`)))
     {glide('MoveAlpha',clamp('(/ (`self.Pace`) _moveSpeed)'),5.5)}
+    {shoes()}
     (set `self.LastPhase` (`self.StepPhase`))
     (if (and (not _fall) (< _travel (+ 5.0 (* 360.0 DeltaSeconds))))
         (bind _advance (* _travel (/ _freq (`KismetMathLibrary.FMax` 1.0 (`self.Pace`)))))
@@ -351,7 +358,7 @@ def animation(variables,ab,strides):
     (set `self.BodyAlpha` (* (`self.ActionAlpha`) (- 1.0 (* 0.69 (`self.MoveAlpha`)))))
     {stance_correction(strides['Walk'])}
     {attention()}
-    {shoes()}
+    (set `self.OnGround` (not _fall))
     (bind _anim (cast `{ab}` (`SkeletalMeshComponent.GetAnimInstance` (`self.Mesh`))))
     {outputs}"""
 def source(tracks,variables,ab,strides,passing):
