@@ -1,9 +1,11 @@
 """Manager and trainee accounts, company accident types and five-case courses."""
 import itertools
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from collections import Counter
 from types import SimpleNamespace
 from django.test import TestCase, Client, override_settings
-from . import native, training
+from . import book, bridge, native, training
 from .book import CASES
 from .models import Profile, Course
 from .test_native import sample, payload
@@ -35,8 +37,18 @@ class Draw(TestCase):
                     if k <= 5:
                         self.assertEqual(len(counts), k)
                     self.assertLessEqual(max(counts.values()) - min(counts.values()), 1)
-                    # A type never appears twice in a row.
-                    self.assertTrue(all(type_of(a) != type_of(b) for a, b in zip(s, s[1:])))
+                    self.assertEqual(book.distance_mm(s),min(map(book.distance_mm,itertools.permutations(s))))
+
+    def test_routes_use_directed_walks_and_do_not_redraw(self):
+        self.assertEqual(len(book.BOOK['tripMm']),25*25)
+        self.assertEqual(book.distance_mm([1,2]),69022+159947)
+        for ids in ([1,2,3,4,5],[24,7,3,13,21],[1,2,14,15,2]):
+            order=book.shortest_order(ids)
+            self.assertCountEqual(order,ids)
+            valid=[p for p in itertools.permutations(ids)
+                   if len(set(ids))==5 or (len(set(p[:4]))==4 and p[-1] in p[:3])]
+            self.assertIn(tuple(order),valid)
+            self.assertEqual(book.distance_mm(order),min(map(book.distance_mm,valid)))
 
     def test_extra_case_and_missing_type_rotate(self):
         types = ['machine', 'elec']
@@ -202,4 +214,83 @@ class Courses(TestCase):
             self.assertEqual(post(self.t, '/api/native', dict(mode='course', course='bad')).status_code, 404)
             self.assertEqual(post(self.m, '/api/native', dict(mode='course', course=course['id'])).status_code, 403)
             self.assertEqual(post(self.m, '/api/native', dict(mode='exam')).status_code, 200)
-        self.assertEqual(calls[1], ('film', course['cases'][0]['number'], (course['id'], 0)))
+        self.assertEqual(calls[1], ('resume', None, (course['id'], None)))
+
+    def assigned(self):
+        post(self.m, '/api/company/types', dict(types=['chem','fire']))
+        return training.start_course(self.trainee)
+
+    def test_gate_progress_resume_and_one_final_paper(self):
+        course=self.assigned()
+        key=str(course.pk)
+        with TemporaryDirectory() as d:
+            path=bridge.prepare_course(Path(d),course)
+            state=bridge.read(path)
+            self.assertTrue(bridge.restorable(state))
+            self.assertEqual((state['stage'],state['order'],state['completed']),(1,course.schedule,[]))
+            self.assertEqual(state['current']['id'],course.schedule[0])
+            post(self.m,'/api/company/types',dict(types=['elec','fall']))
+            for i,n in enumerate(course.schedule):
+                r=sample(n)
+                if not i:r.update(choices=5,mistakes=5)
+                state['completed'].append(r)
+                if i<4:
+                    nxt=course.schedule[i+1]
+                    state['current']=dict(id=nxt,site=CASES[nxt]['facility'])
+                else:state.update(stage=5,current=r)
+                bridge.write(path,state)
+                paper=bridge.sync_course(self.trainee,key,state)
+                bridge.sync_course(self.trainee,key,state)
+                self.assertFalse(paper.practice)
+                self.assertEqual(paper.attempts.count(),i+1)
+                self.assertEqual(paper.types,course.types)
+                if i<4:
+                    self.assertEqual(bridge.read(bridge.prepare_course(Path(d),course)),state)
+                    current=self.m.get('/api/company/trainees').json()['trainees'][0]['current']
+                    self.assertEqual((current['completed'],current['next'],current['total']),(i+1,i+1,10*i+5))
+                    self.assertIsNone(current['passed'])
+            final=dict(key=key,practice=False,types=course.types,completed=state['completed'])
+            result=native.finish(self.trainee,final,course=(key,None))
+            self.assertEqual(result['assessment'],str(paper.pk))
+            self.assertEqual((result['total'],result['passed']),(45,False))
+            self.assertEqual(course.rounds.count(),1)
+            history=self.t.get('/api/course').json()
+            self.assertIsNone(history['current'])
+            self.assertEqual(history['history'][0]['total'],45)
+            self.assertFalse(history['history'][0]['passed'])
+            detail=self.t.get('/api/exam/'+result['assessment']).json()
+            self.assertEqual((detail['courseId'],detail['count'],detail['practice']),(key,5,False))
+
+    def test_old_single_result_resumes_after_the_same_handover(self):
+        course=self.assigned()
+        first=sample(course.schedule[0])
+        first.update(mistakes=2,early=2)
+        native.finish(self.trainee,payload(first),course=(str(course.pk),0))
+        state=native.course_seed(course)
+        self.assertTrue(bridge.restorable(state))
+        self.assertEqual(state['current']['id'],course.schedule[1])
+        self.assertEqual(native.decode_round(state['completed'][0],True).points,8)
+        state.update(stage=5)
+        state['completed'].extend(sample(n) for n in course.schedule[1:])
+        paper=bridge.sync_course(self.trainee,str(course.pk),state)
+        self.assertEqual(paper.attempts.count(),5)
+        self.assertEqual(training.course_summary(course)['total'],48)
+        self.assertEqual(len(training.rounds(course)),5)
+
+    def test_assignment_and_owner_checked_before_accepting_progress(self):
+        course=self.assigned()
+        state=native.course_seed(course)
+        state['completed']=[sample(course.schedule[1])]
+        state['current']['id']=course.schedule[1]
+        with self.assertRaises(book.Rejected):
+            bridge.sync_course(self.trainee,str(course.pk),state)
+        state['completed']=[sample(course.schedule[0])]
+        with self.assertRaises(book.Rejected):
+            bridge.sync_course(Profile.objects.get(user__username='boss01'),str(course.pk),state)
+        with TemporaryDirectory() as d:
+            p=bridge.prepare_course(Path(d),course)
+            state['order'][2:]=reversed(state['order'][2:])
+            bridge.write(p,state)
+            with self.assertRaises(book.Rejected):bridge.prepare_course(Path(d),course)
+            self.assertEqual(bridge.read(p),state)
+        self.assertFalse(course.rounds.exists())

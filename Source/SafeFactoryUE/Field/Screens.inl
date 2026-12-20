@@ -43,7 +43,8 @@
         const Color night=Color::FromSRGBColor(FColor(11,18,21)),mint=Color::FromSRGBColor(FColor(143,227,184));
         const Color yellow=Color::FromSRGBColor(FColor(255,210,87));
         const double x=center-354.,top=(b.H-720.)*.5;
-        const bool peek=!review&&ViewingField;
+        const bool caseResult=CourseRun&&!review&&bit==512;
+        const bool peek=!review&&ViewingField&&!caseResult;
         const double by=peek?b.H-86.:top+572.;
         if(!peek){
             b.Rect(0.,0.,b.W,b.H,Color(.003f,.008f,.01f,.60f));
@@ -74,11 +75,11 @@
         const bool over=MenuTarget(EKeys::E,left,by,width,60.);
         b.Box(left,by,width,60.,over?b.White:yellow,11.);
         b.Keycap(TEXT("E"),left+14.,by+13.,34.,33.,night,Color::White);
-        b.Text(review?TEXT("조치 기록으로 돌아가기"):TEXT("계속 진행"),left+60.,by+16.,21.,night,width-73.,0.,true);
+        b.Text(review?TEXT("조치 기록으로 돌아가기"):caseResult?(Test.Phase==Stage::Results?TEXT("최종 결과"):TEXT("다음 사례")):TEXT("계속 진행"),left+60.,by+16.,21.,night,width-73.,0.,true);
         const double right=left+width+29.;
         const bool tab=MenuTarget(EKeys::Tab,right,by,peek?224.:145.,60.);
         b.Keycap(TEXT("TAB"),right,by+13.,53.,33.,night,Color::White);
-        b.Text(review?TEXT("이전"):peek?TEXT("확인 내용 다시 보기"):TEXT("현장 보기"),right+64.,by+18.,18.,tab?yellow:b.White,peek?163.:87.,0.,true);
+        b.Text(review?TEXT("이전"):caseResult?TEXT("결과표"):peek?TEXT("확인 내용 다시 보기"):TEXT("현장 보기"),right+64.,by+18.,18.,tab?yellow:b.White,peek?163.:87.,0.,true);
     }
     // C06 / C07. The browser uses the same two columns with its own
     // fullscreen, audio and frame meter controls. Standalone keeps its keys.
@@ -117,9 +118,11 @@
                 row+=height;
             };
             if(ContinueTest())item(EKeys::Six,TEXT("이어하기"),ContinueLabel(),true);
-            item(EKeys::One,TEXT("새 점검 · 출제 유형 선택"));
-            item(EKeys::Two,TEXT("자유 탐방"));
-            item(EKeys::Three,TEXT("사례별 연습"));
+            if(!CourseRun){
+                item(EKeys::One,TEXT("새 점검 · 출제 유형 선택"));
+                item(EKeys::Two,TEXT("자유 탐방"));
+                item(EKeys::Three,TEXT("사례별 연습"));
+            }
             item(EKeys::Four,TEXT("조작과 채점 기준"));
             if(!Paper().Closed.IsEmpty())item(EKeys::Five,OnShelf?TEXT("저장된 기록"):TEXT("이번 점검 기록"));
             b.Rect(left-58.,y+106.,1.6,row-y-117.,Color(1,1,1,.29f));
@@ -129,10 +132,10 @@
         b.Text(Quiet?TEXT("H    화면 안내   꺼짐"):TEXT("H    화면 안내   켜짐"),x,y+624.,19.,info?yellow:b.White);
         b.Text(TEXT("4    조작과 채점 기준"),x+245.,y+624.,19.,help?yellow:b.White);
     }
-    // G01. The practice result is not a certificate. Present the score once.
+    // A course shows the last handover here, then the combined final paper.
     void SessionSummary(const Paint& b,const Assessment& paper)
     {
-        const auto& r=paper.Closed[0];
+        const auto& r=paper.Closed.Last();
         const double w=550.,x=(b.W-w)*.5,y=(b.H-720.)*.5+46.,cx=b.W*.5;
         const Color red(.38f,.015f,.012f),ink(.013f,.016f,.020f),rule(.41f,.43f,.45f);
         b.Rect(0.,0.,b.W,b.H,Color(0.f,0.f,0.f,.34f));
@@ -141,17 +144,18 @@
         b.Box(cx-86.,y-20.,172.,49.,rule,6.);
         b.Fade(cx-85.,y-17.,170.,43.,Color(.82f,.84f,.86f),Color(.32f,.34f,.36f));
         b.Box(cx-9.,y-14.,18.,18.,ink,9.);
-        b.Center(TEXT("연습 결과표"),cx,y+50.,35.,ink,w-82.);
+        const FString title=CourseRun?FString::Printf(TEXT("사례 결과표   %d / %d"),paper.Closed.Num(),Assessment::Size):TEXT("연습 결과표");
+        b.Center(title,cx,y+50.,35.,ink,w-82.);
         b.Center(Card(paper.Case(r.Scenario)),cx,y+106.,21.,ink,w-100.);
         b.Rect(x+50.,y+148.,w-100.,1.6,ink);b.Rect(x+50.,y+152.,w-100.,.9,ink);
-        b.End(Ito(paper.Score()),x+207.,y+170.,103.,red,143.);
+        b.End(Ito(r.Points()),x+207.,y+170.,103.,red,143.);
         b.Text(TEXT("점"),x+216.,y+245.,34.,red);
         const V2 stamp(x+411.,y+243.);
         for(int i=0;i<60;++i){
             const double a=2.*PI*i/60.,c=2.*PI*(i+1)/60.;
             b.Line(stamp.X+62.*FMath::Cos(a),stamp.Y+62.*FMath::Sin(a),stamp.X+62.*FMath::Cos(c),stamp.Y+62.*FMath::Sin(c),red,3.8);
         }
-        b.Center(TEXT("연습"),stamp.X,stamp.Y-41.,28.,red);
+        b.Center(CourseRun?TEXT("점검"):TEXT("연습"),stamp.X,stamp.Y-41.,28.,red);
         b.Center(TEXT("완료"),stamp.X,stamp.Y,28.,red);
         const FString labels[]={TEXT("조치 오류"),TEXT("순서 오류"),TEXT("이유 오류"),TEXT("힌트 사용")};
         const int values[]={r.Actions,r.Premature,r.Reasons,r.Hints.Num()};
@@ -161,6 +165,18 @@
             const double left=x+50.+225.*(i%2),row=y+345.+49.*(i/2);
             b.Center(labels[i],left+65.,row,18.,ink,120.);
             b.Center(Ito(values[i])+TEXT("회"),left+177.,row,19.,values[i]?red:ink,80.);
+        }
+        if(CourseRun){
+            const bool last=paper.Phase==Stage::Results;
+            const FString next=last?TEXT("5건의 점수와 이수 여부를 확인하세요."):
+                TEXT("다음 현장   ·   ")+NameOf(paper.Current.Floor)+TEXT("   ")+Card(paper.Case(paper.Current.Scenario));
+            b.Center(next,cx,y+455.,19.,ink,450.);
+            const bool over=MenuTarget(EKeys::E,x+50.,y+500.,450.,64.);
+            b.Rect(x+50.,y+500.,450.,64.,over?b.Gold:ink);
+            b.Center(last?TEXT("E   최종 결과 보기"):TEXT("E   다음 사례"),cx,y+517.,22.,over?ink:Color::White,416.);
+            const bool more=MenuTarget(EKeys::Tab,x+50.,y+578.,450.,43.);
+            b.Center(TEXT("Tab   최종 확인 근거 보기"),cx,y+588.,16.,more?ink:b.Grey,450.);
+            return;
         }
         const FKey keys[]={EKeys::E,EKeys::One,EKeys::N};
         const FString captions[]={TEXT("현장 복귀"),TEXT("조치 기록"),TEXT("정식 평가")};
@@ -230,9 +246,9 @@
         b.Text(paper.Legacy?TEXT("이전 평가   ·   총 40점 이상, 중대 위험 현장별 1점 이상"):TEXT("이수 기준   ·   5건 모두 각각 6점 이상"),X,y+600.,16.,grey,585.);
         if(!paper.Passed())b.Text(TEXT("재시험 시 5건을 새로 배정합니다."),X,y+627.,15.,red,582.);
         bool back=MenuTarget(EKeys::E,X,y+648.,190.,49.);
-        bool again=MenuTarget(EKeys::Nine,X+398.,y+648.,202.,49.);
+        bool again=!CourseRun&&MenuTarget(EKeys::Nine,X+398.,y+648.,202.,49.);
         b.Text((Home||OnShelf)?TEXT("E   수첩으로"):TEXT("E   현장 복귀"),X,y+661.,17.,back?red:ink);
-        b.End(paper.Passed()?TEXT("9   새 점검 시작"):TEXT("9   재시험 시작"),X+600.,y+661.,17.,again?red:ink);
+        if(!CourseRun)b.End(paper.Passed()?TEXT("9   새 점검 시작"):TEXT("9   재시험 시작"),X+600.,y+661.,17.,again?red:ink);
         const Round& r=paper.Closed[SelectedRow];
         if(PrintId!=r.Scenario){
             PrintId=r.Scenario;
@@ -254,7 +270,7 @@
         }
         b.Wrap(actions,side,y+370.,430.,17.,grey,7,8.);
         b.Text(TEXT("표의 행을 누르거나 번호 키로 조치 근거를 확인하세요."),side,y+553.,15.,grey,432.);
-        for(int i=0;i<2;++i){
+        for(int i=CourseRun?1:0;i<2;++i){
             const double sx=side+(i?192.:0.),width=i?240.:180.;
             const bool over=MenuTarget(i?NumberKey(SelectedRow+1):EKeys::R,sx,y+592.,width,57.);
             b.Rect(sx,y+592.,width,57.,ink);
@@ -368,7 +384,11 @@
         }
         b.Shade();
         if(State==Page::Exit){ExitPage(b);return;}
-        if(State==Page::Result){Explain(b,Number,Selected,Alternate,b.W*.5,false);return;}
+        if(State==Page::Result){
+            if(CourseRun&&Selected==512&&!Test.Closed.IsEmpty()&&!ViewingField)SessionSummary(b,Test);
+            else Explain(b,Number,Selected,Alternate,b.W*.5,false);
+            return;
+        }
         if(State==Page::Finish){DrawPaper(b);return;}
         const double w=699.,h=624.,x=(b.W-w)*.5,y=(b.H-h)*.5,top=y+114.,rw=w-48.;
         FString tag=Area.Yard?TEXT("HAEJIN    /    해진조선"):TEXT("SAFE FACTORY    /    본단지");

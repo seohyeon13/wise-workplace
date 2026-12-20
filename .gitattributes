@@ -9,6 +9,7 @@
 SafeFactoryUE_UIUX_Picker.html filter=lfs diff=lfs merge=lfs -text
 SafeFactory_UIUX_Picker.html filter=lfs diff=lfs merge=lfs -text
 SafeFactoryUE_UIUX_Candidates.html filter=lfs diff=lfs merge=lfs -text
+SafeFactoryUE_Arrow_Candidates.html filter=lfs diff=lfs merge=lfs -text
 Review/AppliedUI.html filter=lfs diff=lfs merge=lfs -text
 Review/*.mp4 filter=lfs diff=lfs merge=lfs -text
 Review/Drive/*.mp4 filter=lfs diff=lfs merge=lfs -text

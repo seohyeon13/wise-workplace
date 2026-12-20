@@ -58,9 +58,11 @@ function launch(mode,n,assessment){
     play(await api('native',{mode,case:n,assessment,quality:quality.value}))
   })
 }
-// A trainee plays the next case of the course their manager's types define.
+// A single native paper covers the entire assigned course.
 function course(){
   secure(starting,async()=>{
+    const active=session.value.native
+    if(active?.running&&!active.stopping)return play(active)
     let current=session.value.training?.current
     if(!current){
       session.value.training=await api('course/start',{})

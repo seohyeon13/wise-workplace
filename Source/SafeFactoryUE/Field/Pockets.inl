@@ -116,12 +116,13 @@
                 at.X=FMath::Clamp(at.X,w*.5+8.,b.W-w*.5-8.);
                 at.Y=FMath::Clamp(at.Y,179.,b.H-109.);
             }
-            bool hover=V2::Distance(pointer,loc)<31.||(FMath::Abs(pointer.X-at.X)<w*.5&&FMath::Abs(pointer.Y-at.Y)<17.);
+            const double hitRadius=near?(pick?46.:35.):19.;
+            bool hover=V2::Distance(pointer,loc)<hitRadius||(FMath::Abs(pointer.X-at.X)<w*.5&&FMath::Abs(pointer.Y-at.Y)<17.);
             V2 dir=(at-loc).GetSafeNormal();
             b.Line(loc.X+dir.X*rad,loc.Y+dir.Y*rad,at.X,at.Y,tone,1.45);
             brush.CardAt(at,w,30.,hover?b.White:tone,false);
             b.Center(word,at.X,at.Y-font*.67,font,hover?b.White:tone,w-14.);
-            Tags.Add({i,loc,at,w*.5,near?35.:19.,near});
+            Tags.Add({i,loc,at,w*.5,hitRadius,near});
         }
         if(!Cursor&&!Tags.IsEmpty()){
             const int hit=Hover(AimPoint);

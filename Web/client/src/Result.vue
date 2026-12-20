@@ -8,23 +8,24 @@ const emit=defineEmits(['home','open','draft','retry'])
 const trainee=props.session.user?.role==='trainee'
 const inCourse=!!props.exam.courseId
 const currentCourse=props.session.training?.current
-const courseDone=inCourse&&!currentCourse
+const coursePaper=inCourse&&!props.exam.practice
 function low(c){
   return (!props.exam.practice||inCourse)&&(props.exam.legacy?c.sif&&c.points===0:c.points<props.exam.minimum)
 }
 const failed=props.exam.cases.filter(low)
 const first=props.exam.cases.findIndex(failed.length?low:c=>c.points<10)
 const retry=!props.exam.practice&&!props.exam.passed
-const nextLabel=trainee?(courseDone?'교육 결과 보기':currentCourse?'교육 이어하기':'교육 안내 보기')
+const nextLabel=trainee?(currentCourse?'교육 이어하기':coursePaper?(retry?'재교육 안내':'새 교육 안내'):'교육 안내 보기')
   :retry?'재시험 시작':props.exam.practice?'다른 사례 체험':'새 시험 시작'
 function nextExam(){
   if(!trainee&&props.exam.practice)emit('home','admin')
-  else if(trainee&&!currentCourse)emit('home','start')
+  else if(trainee){if(currentCourse)emit('open',null);else emit('home','start')}
   else if(retry)emit('retry')
   else emit('open',null)
 }
 const pick=ref(Math.max(0,first))
 const entry=computed(()=>props.exam.cases[pick.value])
+const canPractise=computed(()=>!trainee||props.session.training?.types?.includes(entry.value.typeId))
 const mistakes=computed(()=>entry.value.actions.filter(x=>x.kind==='mistake'))
 const sum=k=>props.exam.cases.reduce((n,c)=>n+c[k],0)
 const feedback=computed(()=>{
@@ -42,11 +43,11 @@ const day=computed(()=>new Date(props.exam.updated).toLocaleDateString('ko-KR',{
       <section class="result-paper" :class="{single:exam.practice}" aria-label="점검 결과표">
         <header class="results-title">
           <div>
-            <h1>{{inCourse?'교육 현장 결과':exam.practice?'연습 결과':'현장 안전점검 결과'}}</h1>
+            <h1>{{coursePaper?'교육 평가 결과':inCourse?'교육 현장 결과':exam.practice?'연습 결과':'현장 안전점검 결과'}}</h1>
             <time :title="dateText(exam.updated)">{{day}}</time>
           </div>
           <b class="score-line" :aria-label="exam.count*10+'점 만점에 '+exam.total+'점'">{{exam.total}}<small>점</small></b>
-          <strong class="result-stamp" :class="{retry:!exam.practice&&!exam.passed}">{{inCourse?'교육':exam.practice?'연습':exam.passed?'이수':'재시험'}}</strong>
+          <strong class="result-stamp" :class="{retry}">{{coursePaper?(retry?'재교육':'이수'):inCourse?'교육':exam.practice?'연습':exam.passed?'이수':'재시험'}}</strong>
         </header>
         <div class="case-tabs" aria-label="복습할 현장">
           <div class="case-label"><span>점검 현장</span><span>사업장</span><span>점수</span></div>
@@ -60,7 +61,7 @@ const day=computed(()=>new Date(props.exam.updated).toLocaleDateString('ko-KR',{
         <p class="pass-line" v-else-if="exam.practice">연습 점수는 {{trainee?'교육 결과':'종합 점검'}}에 반영되지 않습니다.</p>
         <p class="pass-line" v-else-if="exam.legacy">이전 평가 기준 · 60점 중 40점 이상, 중대 위험 현장별 1점 이상</p>
         <p class="pass-line" v-else>5건 모두 각각 {{exam.minimum}}점 이상이어야 이수합니다.</p>
-        <p class="risk-zero" v-if="retry">{{failed.length?failed.length+'건 과락 · ':''}}5건을 새로 배정받아 재시험을 진행하세요.</p>
+        <p class="risk-zero" v-if="retry">{{failed.length?failed.length+'건 과락 · ':''}}5건을 새로 배정받아 {{coursePaper?'재교육':'재시험'}}을 진행하세요.</p>
         <nav class="result-nav">
           <button @click="emit('home','')"><Icon name="home" size="16"/> 시작 화면</button>
           <button @click="emit('home','history')"><Icon name="tag" size="15"/> 내 점검 기록</button>
@@ -79,7 +80,7 @@ const day=computed(()=>new Date(props.exam.updated).toLocaleDateString('ko-KR',{
           <p v-if="!exam.practice&&exam.reportId">발급본을 보거나 PDF로 저장할 수 있습니다.</p>
           <p v-else-if="!exam.practice&&session.ai">보고서를 작성하면 검토를 위해 점검 기록을 OpenAI로 전송합니다.</p>
           <div>
-            <button @click="emit('open',entry.number)">다시 연습</button>
+            <button v-if="canPractise" @click="emit('open',entry.number)">{{coursePaper?'이 사례만 연습':'다시 연습'}}</button>
             <button v-if="!exam.practice" class="primary" @click="emit('draft')">{{exam.reportId?'보고서 열기':'보고서 작성'}}</button>
             <button v-else class="primary" @click="nextExam">{{nextLabel}}</button>
           </div>

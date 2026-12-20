@@ -52,7 +52,7 @@ class Assessment(models.Model):
     started=models.DateTimeField(auto_now_add=True)
     updated=models.DateTimeField(auto_now=True)
     finished=models.DateTimeField(null=True,blank=True)
-    # A single-case game played as one slot of a trainee course.
+    # A full course paper uses a null slot. Older single-case results keep theirs.
     course=models.ForeignKey(Course,null=True,blank=True,on_delete=models.SET_NULL,related_name='rounds')
     slot=models.PositiveSmallIntegerField(null=True,blank=True)
     class Meta:

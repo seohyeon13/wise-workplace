@@ -9,7 +9,7 @@ from collections import deque
 from pathlib import Path
 from django.conf import settings
 from django.db import close_old_connections
-from . import book, native
+from . import book, native, training
 from .cast import Signaller
 
 log = logging.getLogger('field')
@@ -91,6 +91,31 @@ def route_scores(state):
         mistakes = row.get('mistakes') if isinstance(row, dict) else None
         scores.append(max(0, 10 - mistakes) if type(mistakes) is int and mistakes >= 0 else None)
     return scores
+
+def course_file(home,course):
+    # The identifier is from the owner's DB row, never a path from the browser.
+    return home / 'courses' / str(course.pk) / 'Training.json'
+
+def prepare_course(home,course):
+    """The UE resume path also starts a fresh paper at the gate with zero handovers."""
+    path=course_file(home,course)
+    if not path.exists():
+        path.parent.mkdir(parents=True,exist_ok=True)
+        write(path,native.course_seed(course))
+    state=read(path)
+    book.require(restorable(state) and state.get('version')==3 and state.get('attempt')==str(course.pk)
+                 and state.get('types')==course.types and state.get('order')==course.schedule
+                 and len(state['completed'])>=len(training.rounds(course)),
+                 '교육 배정과 저장된 진행 기록을 확인해 주세요.',409)
+    resume_checkpoint(path)
+    return path
+
+def sync_course(owner,course_id,state):
+    if not state.get('completed'):return
+    book.require(state.get('version')==3 and (restorable(state) or state.get('stage')==5))
+    if state.get('stage')==5:
+        book.require(len(state['completed'])==book.EXAM_SIZE)
+    return native.record_course(owner,course_id,dict(state,key=state.get('attempt')))
 
 def resume_checkpoint(path):
     """Upgrade only a running S20 from the former cone-only interaction."""
@@ -333,14 +358,21 @@ class Instance:
     def __init__(self, bridge, owner, mode, number, quality=DEFAULT_QUALITY, *, retry_types=None, course=None):
         self.bridge, self.owner = bridge, owner
         self.mode, self.number = mode, number
-        # (course id, slot) when this game is one slot of a trainee course.
+        # Null slot means a continuous five-case paper. Old sessions used an integer slot.
         self.course = course
+        self.course_stamp = None
+        self.completed = 0
         self.id = uuid.uuid4().hex
         self.home = bridge.home(owner)
         self.link = self.home / 'sessions' / self.id
         self.link.mkdir(parents=True, exist_ok=False)
-        self.save = self.home / 'Training.json'
-        self.types = retry_types or book.policy(owner)
+        if course:
+            assigned=training.assigned_course(owner,course[0])
+            self.save=prepare_course(self.home,assigned)
+            self.types=assigned.types
+        else:
+            self.save = self.home / 'Training.json'
+            self.types = retry_types or book.policy(owner)
         setup = {'mode':mode, 'case':number}
         if self.types:
             setup['types'] = self.types
@@ -365,7 +397,7 @@ class Instance:
     def describe(self):
         ok = not self.done.is_set()
         result = self.results.get(self.view.get('key','').lower())
-        return dict(enabled=True, running=ok, id=self.id, mode=self.mode,
+        return dict(enabled=True, running=ok, id=self.id, mode='course' if self.course else self.mode,
                     url=self.sig.browser_url if ok else '', stopping=self.stopping.is_set(),
                     connected=self.sig.linked, view=self.view, assessment=result,
                     error=self.error or self.view.get('error',''))
@@ -401,6 +433,21 @@ class Instance:
         close_old_connections()
 
     def jobs(self):
+        if self.course:
+            update=changed(self.save,self.course_stamp)
+            if update:
+                state,self.course_stamp=update
+                try:
+                    rows=native.array(state,'completed',book.EXAM_SIZE)
+                    if len(rows)>self.completed:
+                        paper=sync_course(self.owner,self.course[0],state)
+                        self.completed=len(rows)
+                        if paper.phase=='finished':
+                            self.results[self.course[0]]=str(paper.pk)
+                except book.Rejected as exc:
+                    self.error='교육 기록을 확인하지 못했습니다. '+exc.message
+                finally:
+                    close_old_connections()
         for file in self.link.glob('result-*.json'):
             try:
                 payload = read(file)
@@ -529,11 +576,18 @@ class Bridge:
                 try:
                     setup = read(item.parent / 'session.json')
                     slot = setup.get('slot')
-                    course = (setup['course'], slot) if setup.get('course') and type(slot) is int else None
+                    course = (setup['course'], slot) if setup.get('course') and (type(slot) is int or slot is None) else None
                     native.finish(owner, read(item), legacy=True, course=course)
                     item.replace(item.with_suffix('.imported'))
                 except book.Rejected:
                     log.warning('Incomplete record retained.')
+            if owner.role=='trainee':
+                active=training.open_course(owner)
+                if active:
+                    try:
+                        sync_course(owner,str(active.pk),read(course_file(base,active)))
+                    except book.Rejected:
+                        log.warning('Course checkpoint retained for review.')
             self.checked.add(owner.pk)
 
     def status(self, owner):
@@ -574,11 +628,13 @@ class Bridge:
                 if previous.stopping.is_set():
                     previous.done.wait(17)
                 elif previous.owner.pk==owner.pk:
+                    book.require(previous.course==course,
+                                 '다른 현장이 실행 중입니다. 먼저 진행 중인 현장을 종료해 주세요.',409)
                     return self.status(owner)
             book.require(not previous or previous.done.is_set(),
                          '이 PC에서 다른 현장이 실행 중입니다.',409)
             try:
-                if mode=='resume':
+                if mode=='resume' and not course:
                     resume_checkpoint(self.home(owner)/'Training.json')
                 if mode=='retry':
                     from .engine import owned,assessment_summary

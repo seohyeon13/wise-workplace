@@ -4,8 +4,24 @@ bits 0..3 correspond to source actions, bit 6 to the specialist intervention.
 """
 from pathlib import Path
 import json,html,itertools,copy,hashlib,sys,io,csv,re
+from decimal import Decimal
 ROOT=Path(__file__).resolve().parents[1]
 DEST=ROOT/'Content/FieldData'
+def trip_lengths():
+    """Directed distances measured by UE RouteAudit. Row zero is the gate."""
+    mm=[0]*(25*25)
+    with (ROOT/'Review/Travel/Routes.csv').open(encoding='utf-8-sig',newline='') as f:
+        for row in csv.DictReader(f):
+            a=0 if row['출발']=='정문' else int(row['출발'].removeprefix('S'))
+            b=int(row['도착'].removeprefix('S'))
+            length=Decimal(row['새 거리(m)'])*1000
+            if not (0<=a<=24 and 1<=b<=24 and a!=b and 0<length==int(length) and not mm[25*a+b]):
+                raise ValueError(f'Invalid or duplicate route {a} -> {b}')
+            mm[25*a+b]=int(length)
+    if sum(bool(d) for d in mm)!=24*24:
+        raise ValueError('Expected all 576 campus journeys')
+    return mm
+
 DB=json.loads((DEST/'Cases.json').read_text('utf8'))
 REV=ROOT/'Reference/shared'
 DATE='2026-12-15'
@@ -371,6 +387,7 @@ def build():
     assert len(db['cases'][0]['routes'])==2 and db['cases'][20]['routes']==[[1,2,4]]
     assert len(db['cases'][23]['routes'])==2
     db['validation']=dict(actions=checked,handovers=len(BOOK),orders=perms,accepted=seq,alternatives=1)
+    db['tripMm']=trip_lengths()
     (DEST/'Training.json').write_text(json.dumps(db,ensure_ascii=False,indent=1)+'\n','utf8')
     print(db['validation'])
     return db

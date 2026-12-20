@@ -1,7 +1,7 @@
 """Company accident types and trainee courses.
 
 A manager chooses at least two of the six accident types. A trainee course is
-five single-case games drawn from those types, spread as evenly as possible.
+one continuous assessment of five cases drawn as evenly as possible.
 """
 from __future__ import annotations
 import re,secrets,string,uuid
@@ -9,7 +9,7 @@ from collections import Counter
 from django.contrib.auth import get_user_model
 from django.db import transaction
 from django.utils import timezone
-from .book import BOOK,CASES,EXAM_SIZE,MINIMUM,RNG,require,short
+from .book import BOOK,CASES,EXAM_SIZE,MINIMUM,RNG,require,short,shortest_order
 from .models import Company,Profile,Course
 
 COURSE_SIZE=EXAM_SIZE
@@ -48,29 +48,15 @@ def split(types,history):
     order=sorted(types,key=lambda t:(history[t],RNG.random()))
     return {t:base+(1 if i<extra else 0) for i,t in enumerate(order)}
 
-def interleave(picks):
-    """Order the cases so the same type does not appear twice in a row
-    whenever that is possible."""
-    left={t:list(v) for t,v in picks.items() if v}
-    out,last=[],None
-    while left:
-        options=[t for t in left if t!=last] or list(left)
-        most=max(len(left[t]) for t in options)
-        t=RNG.choice([t for t in options if len(left[t])==most])
-        out.append(left[t].pop())
-        if not left[t]:del left[t]
-        last=t
-    return out
-
 def draw_course(types,past=()):
     """past: schedules of this trainee's earlier courses, newest first."""
     seen_case=Counter(n for s in past for n in s)
     seen_type=Counter(CASES[n]['typeId'] for s in past for n in s)
-    picks={}
+    picks=[]
     for t,count in split(types,seen_type).items():
         pool=sorted(CASES_BY_TYPE[t],key=lambda n:(seen_case[n],RNG.random()))
-        picks[t]=pool[:count]
-    return interleave(picks)
+        picks.extend(pool[:count])
+    return shortest_order(picks)
 
 # --- accounts ----------------------------------------------------------------
 
@@ -111,18 +97,24 @@ def me(owner):
 # --- courses -----------------------------------------------------------------
 
 def rounds(course):
-    return {a.slot:a for a in course.rounds.prefetch_related('attempts')}
+    """Keep pre-upgrade single-case results until their paper takes over."""
+    done={}
+    for paper in course.rounds.prefetch_related('attempts'):
+        for attempt in paper.attempts.all():
+            if not attempt.closed:continue
+            if paper.slot is None:done[attempt.ordinal]=attempt
+            else:done.setdefault(paper.slot,attempt)
+    return done
 
 def course_summary(course):
     done=rounds(course)
     slots=[]
     for i,n in enumerate(course.schedule):
-        a=done.get(i)
-        attempt=a.attempts.all()[0] if a else None
+        attempt=done.get(i)
         c=CASES[n]
         slots.append(dict(number=n,name=c['name'],category=c['category'],typeId=c['typeId'],area=c['area'],
-                          sif=c['sif'],done=a is not None,points=attempt.points if attempt else None,
-                          assessment=str(a.pk) if a else None))
+                          sif=c['sif'],done=attempt is not None,points=attempt.points if attempt else None,
+                          assessment=str(attempt.assessment_id) if attempt else None))
     finished=len(done)==len(course.schedule)
     total=sum(s['points'] for s in slots if s['done'])
     critical=any(s['points']<MINIMUM for s in slots if s['done'])
@@ -159,13 +151,11 @@ def course_id(raw):
     try:return uuid.UUID(str(raw))
     except ValueError:return None
 
-def next_slot(owner,pk):
+def assigned_course(owner,pk):
     pk=course_id(pk)
     course=pk and owner.courses.filter(pk=pk,finished__isnull=True).first()
     require(course is not None,'진행 중인 교육을 찾지 못했습니다.',404)
-    s=course_summary(course)
-    require(s['next'] is not None,'이미 모든 현장을 마쳤습니다.',409)
-    return course,s['next'],course.schedule[s['next']]
+    return course
 
 def attach(owner,assessment,course_ref,slot):
     """Record a finished single-case game as one slot of a course. Repeated
@@ -175,10 +165,10 @@ def attach(owner,assessment,course_ref,slot):
     course=owner.courses.filter(pk=pk,finished__isnull=True).first()
     if not course or not 0<=slot<len(course.schedule):return
     if assessment.schedule!=[course.schedule[slot]] or assessment.course_id:return
-    if course.rounds.filter(slot=slot).exists():return
+    if slot in rounds(course):return
     assessment.course=course;assessment.slot=slot
     assessment.save(update_fields=['course','slot'])
-    if course.rounds.count()==len(course.schedule):
+    if len(rounds(course))==len(course.schedule):
         course.finished=timezone.now()
         course.save(update_fields=['finished'])
 

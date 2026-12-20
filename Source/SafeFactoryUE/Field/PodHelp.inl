@@ -20,7 +20,7 @@
     }
     FString PodRoute() const
     {
-        if(Test.Phase==Stage::Entrance)return Header+TEXT(" 쪽으로 바닥의 노란 화살표를 따라가세요. M으로 전체 지도를 확인할 수 있어요. ")+Task;
+        if(Test.Phase==Stage::Entrance)return Header+TEXT(" 쪽으로 화면 하단 방향계의 노란 화살표를 따라가세요. M으로 전체 지도를 확인할 수 있어요. ")+Task;
         if(Test.Phase==Stage::Results)return TEXT("Esc 메뉴의 현장 수첩을 연 다음 5번에서 조치한 내용과 점수를 다시 확인할 수 있어요.");
         return TEXT("M으로 지도를 보세요. 개별 사고 연습은 Esc 메뉴의 현장 수첩에서 3번을 누르면 시작해요.");
     }

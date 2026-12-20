@@ -69,8 +69,20 @@
     {
         if(!x||!InField())return false;
         const V p=Pos(x,TEXT("stand"));
+        if(FMath::Abs(Here.Z-p.Z-90.)>48.)return false;
+        if(Pick(x)){
+            // Portable items go straight into inventory, without aligning
+            // the character with the installation pose. Reach over a cart,
+            // but never through a wall or a closed door.
+            const V item=Pos(x);
+            if(V::DistSquared2D(Here,item)>FMath::Square(260.)||!World.IsValid())return false;
+            const double height=FMath::Max(Here.Z+42.,item.Z+12.);
+            const V a=Area.Origin+V(Here.X,Here.Y,height);
+            const V b=Area.Origin+V(item.X,item.Y,height);
+            return !World->LineTraceTestByChannel(a,b,ECC_Visibility,FCollisionQueryParams(SCENE_QUERY_STAT(SFPickup),false,P));
+        }
         const double reach=FMath::Min(Real(x,TEXT("reach"),135),Yes(x,TEXT("bulk"))?78.:96.);
-        if(FMath::Abs(Here.Z-p.Z-90.)>48.||V::DistSquared2D(Here,p)>reach*reach)return false;
+        if(V::DistSquared2D(Here,p)>reach*reach)return false;
         const V dir=Facing(Real(x,TEXT("yaw")));
         if(V::DotProduct(Here-Pos(x),dir)>=-9. || V::DistSquared2D(Here,Pos(x))>=200.*200.)return false;
         return V::DistSquared2D(Here,p)<FMath::Square(11.) || ClearApproach(p);
@@ -129,7 +141,7 @@
             const JO x=items[i]->AsObject();
             if(!VisibleObject(x))continue;
             V stand=Pos(x,TEXT("stand"));
-            double d=V::Dist(Here,stand+V(0,0,90.));
+            double d=Pick(x)?V::Dist2D(Here,Pos(x)):V::Dist(Here,stand+V(0,0,90.));
             bool held=Held(Source(x));
             const bool valid=ReadyFor(x);
             // A preference guides navigation. It never blocks an independent
@@ -143,7 +155,8 @@
             }
         }
         Aim=best;
-        if(nearest>=0 && (ReadyFor(Object(nearest))||best<0) && (best!=PinGoal||best<0))Aim=nearest;
+        if(nearest>=0 && (ReadyFor(Object(nearest))||best<0) &&
+           (best!=PinGoal||best<0||(!CanReach(Object(best))&&Pick(Object(nearest)))))Aim=nearest;
         if(Aim<0){floor=Pos(Job(),TEXT("report"));Goal=floor;Task=TEXT("설비와 작업자 확인");Close=false;return;}
         JO x=Object(Aim);
         floor=Pos(x,TEXT("stand"));Goal=Pos(x);Close=CanReach(x);

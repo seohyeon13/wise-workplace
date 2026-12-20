@@ -243,6 +243,31 @@ struct Assessment
         for(int n:counts)if(n<Size/Types.Num() || n>(Size+Types.Num()-1)/Types.Num())return false;
         return true;
     }
+    bool ShortestOrder()
+    {
+        // Directed distances from the game's walking guide, in millimetres.
+        // Row zero starts at the gate. We stop at the fifth site.
+        const auto& trips=List(Book,TEXT("tripMm"));
+        if(trips.Num()!=25*25||!ValidOrder())return false;
+        TArray<int32> candidate=Order;
+        candidate.Sort();
+        int64 best=MAX_int64;
+        do{
+            if(Types.Num()==1&&candidate.Find(candidate.Last())>=Size-2)continue;
+            int64 cost=0;
+            int from=0;
+            for(int to:candidate){
+                const int leg=int(N(trips,25*from+to));
+                if(leg<=0)return false;
+                cost+=leg;
+                from=to;
+            }
+            if(cost<best){best=cost;Order=candidate;}
+        }while(std::next_permutation(candidate.GetData(),candidate.GetData()+Size));
+        UE_LOG(LogTemp,Display,TEXT("SF_EXAM_ROUTE %d %d %d %d %d distance=%.3fm"),
+            Order[0],Order[1],Order[2],Order[3],Order[4],double(best)/1000.);
+        return best!=MAX_int64&&ValidOrder();
+    }
     bool Draw(const TArray<FString>& selected)
     {
         Types=selected.IsEmpty()?Categories():selected;
@@ -266,8 +291,7 @@ struct Assessment
                 Order.Add(id);
             }
         }
-        if(Types.Num()>1)Shuffle(Order);
-        return ValidOrder();
+        return ShortestOrder();
     }
     void OpenCase(int id)
     {

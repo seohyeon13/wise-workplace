@@ -1,5 +1,6 @@
 """Shared catalogue. Never serialize full assessment data to a client."""
 import json, secrets
+from itertools import permutations, pairwise
 from pathlib import Path
 
 BOOK=json.loads((Path(__file__).parent/'data'/'book.json').read_text('utf8'))
@@ -70,6 +71,19 @@ def policy(owner):
     types=ExamPolicy.objects.filter(pk=1).values_list('types',flat=True).first()
     return selection(types) if types else list(TYPE_LABELS)
 
+def distance_mm(order):
+    """Gate to first entrance, then each handover to the next entrance."""
+    return sum(BOOK['tripMm'][25*a+b] for a,b in pairwise((0,*order)))
+
+def shortest_order(ids):
+    # Only reorder the draw. A legacy single-type paper repeats one of
+    # the first three cases at the end, never the immediately preceding case.
+    repeat=len(set(ids))!=len(ids)
+    choices=permutations(ids)
+    if repeat:
+        choices=(p for p in choices if len(set(p[:-1]))==EXAM_SIZE-1 and p[-1] in p[:-2])
+    return list(min(choices,key=distance_mm))
+
 def draw(types):
     """Balanced random quotas. Every type has four reviewed cases."""
     kinds=selection(types)
@@ -82,9 +96,9 @@ def draw(types):
         if count>len(pool):
             # The fifth single-type question repeats one of the first three.
             ids.append(RNG.choice(ids[:-1]))
-            return ids
+            return shortest_order(ids)
     RNG.shuffle(ids)
-    return ids
+    return shortest_order(ids)
 
 def valid_draw(ids,types):
     kinds=selection(types)

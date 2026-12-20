@@ -139,6 +139,8 @@
         if(bit==512){
             LastMask|=512;ResetHands();
             if(Test.Phase==Stage::Entrance&&!FocusAssignment())return;
+            if(CourseRun)UE_LOG(LogTemp,Display,TEXT("SF_COURSE_RESULT slot=%d case=%d points=%d position=%s"),
+                Test.Closed.Num(),Number,Test.Closed.Last().Points(),*(Area.Origin+Here).ToString());
         }
         Reminder();
         Show(Page::Result);
@@ -146,6 +148,8 @@
     }
     void Next()
     {
+        if(CourseRun&&Selected==512&&Test.Phase==Stage::Entrance)
+            UE_LOG(LogTemp,Display,TEXT("SF_COURSE_NEXT case=%d position=%s"),Assigned(),*(Area.Origin+Here).ToString());
         Show(Page::Game);
         if(Test.Phase==Stage::Results)Show(Page::Finish);
     }
@@ -293,6 +297,10 @@
             SelectPointer(!PointMode);return;
         }
         if(k==EKeys::Tab&&State==Page::Result){ViewingField=!ViewingField;return;}
+        if(CourseRun&&State==Page::Result&&Selected==512){
+            if(ok)Next();
+            return;
+        }
         if(k==EKeys::Escape || k==EKeys::BackSpace || k==EKeys::Tab){
             if(State!=Page::Game||k==EKeys::Escape)Back();
             return;
@@ -312,6 +320,7 @@
             else if(number==9){if(Test.Pending()&&!Test.Practice)Test.Save();Show(Page::Exit);}
             break;
         case Page::Notes:
+            if(CourseRun&&number>=1&&number<=3)break;
             if(number==1||(ok&&Home)){
                 if(LinkHome.IsEmpty()){
                     DraftTypes=ExamTypes.IsEmpty()?Test.Categories():ExamTypes;
@@ -356,6 +365,7 @@
         }
         case Page::Manual:break;
         case Page::Finish:
+            if(CourseRun&&(number==9||k==EKeys::R||k==EKeys::N))break;
             if(Paper().Closed.IsValidIndex(i)){SelectedRow=Detail=i;Show(Page::Review);}
             else if(k==EKeys::R&&!Paper().Practice&&Paper().Phase==Stage::Results&&Paper().Closed.IsValidIndex(SelectedRow)){
                 const int practice=Paper().Closed[SelectedRow].Scenario;

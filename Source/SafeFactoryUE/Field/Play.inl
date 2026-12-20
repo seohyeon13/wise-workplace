@@ -40,6 +40,7 @@ struct FFieldShift : TSharedFromThis<FFieldShift>
     Site Campus,Area;
     TArray<TUniquePtr<Neighbour>> Others;
     TArray<FString> ExamTypes,DraftTypes;
+    bool CourseRun=false;
     WorkFloor FactoryWork;
     FloorMixer Mixer;
     WorkEncounter Before;
@@ -345,7 +346,8 @@ struct FFieldShift : TSharedFromThis<FFieldShift>
             }
         }else Goto(TEXT("Gate"));
         if(!drill){
-            if(!resume)UE_LOG(LogTemp,Display,TEXT("SF_NEW_ASSESSMENT gate=%s"),*Here.ToString());
+            if(!resume||(CourseRun&&Test.Closed.IsEmpty()&&Test.Phase==Stage::Entrance))
+                UE_LOG(LogTemp,Display,TEXT("SF_NEW_ASSESSMENT gate=%s"),*Here.ToString());
             ToastEnd=0.;
         }
     }

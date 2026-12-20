@@ -9,7 +9,7 @@ from django.middleware.csrf import get_token
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_safe
 from . import book,engine,report_agent,training
-from .bridge import CASE_MODES, MODES
+from .bridge import CASE_MODES, DEFAULT_QUALITY, MODES
 from .models import Profile
 
 def reject(request,reason=''):
@@ -148,9 +148,10 @@ def native(request,owner,data):
         book.require(book.policy(owner),'관리자 페이지에서 먼저 교육 유형을 선택해 주세요.',409)
     if mode=='course':
         book.require(owner.role=='trainee','교육 대상자만 시작할 수 있습니다.',403)
-        course,slot,number=training.next_slot(owner,book.short(data,'course',40))
-        data=dict(data,mode='film',case=number)
-        return bridge.launch(owner,data,course=(str(course.pk),slot))
+        course=training.assigned_course(owner,book.short(data,'course',40))
+        # Only this server-side branch can resume the trainee's assigned paper.
+        return bridge.launch(owner,dict(mode='resume',quality=data.get('quality',DEFAULT_QUALITY)),
+                             course=(str(course.pk),None))
     return bridge.launch(owner,data)
 
 @require_safe

@@ -58,7 +58,15 @@
         if(!Test.Read()||(setup->HasField(TEXT("types"))&&!Test.DecodeTypes(setup,ExamTypes))){
             ErrorOut(TEXT("관리자 출제 유형을 확인해 주세요."));return;
         }
-        if(mode==TEXT("visit")||mode==TEXT("yard"))GoFree();
+        // Course checkpoints are seeded by Django with the assigned order.
+        // Reopening one must never draw another paper or start a drill.
+        CourseRun=mode==TEXT("resume")&&!Str(setup,TEXT("course")).IsEmpty();
+        if(CourseRun){
+            Start(0,true);
+            if(!Error&&(!Test.RunId.Equals(Str(setup,TEXT("course")),ESearchCase::IgnoreCase)||
+                Test.Types!=ExamTypes||Test.Practice))
+                ErrorOut(TEXT("교육 과정과 점검 기록이 일치하지 않습니다."));
+        }else if(mode==TEXT("visit")||mode==TEXT("yard"))GoFree();
         else if(drill>=1&&drill<=24){
             Start(drill);
             if(Error)return;
@@ -173,6 +181,7 @@
         m->SetBoolField(TEXT("menuKey"),State==Page::Game||State==Page::Film||State==Page::Briefing||State==Page::Finish);
         m->SetBoolField(TEXT("finish"),sheet);
         m->SetBoolField(TEXT("practice"),Test.Practice);
+        m->SetBoolField(TEXT("course"),CourseRun);
         m->SetBoolField(TEXT("waiting"),!WaitingHint.IsEmpty());
         m->SetStringField(TEXT("prompt"),prompt);
         m->SetStringField(TEXT("key"),Test.RunId);

@@ -61,12 +61,23 @@ function choose(p,event){
   })
 }
 watch([site,filter,query],()=>{if(list.value)list.value.scrollTop=0})
+// Older courses have only individual scores. Each new course has its own
+// clickable five-case assessment, so it needs no separate summary row.
+const legacyCourses=computed(()=>{
+  const papers=new Set((props.session?.entries||[]).filter(e=>e.courseId&&!e.practice&&e.phase==='finished').map(e=>e.courseId))
+  return (training.value.history||[]).filter(c=>!papers.has(c.id))
+})
 const records=computed(()=>(props.session?.entries||[]).filter(e=>{
   if(e.phase!=='finished')return false
-  if(recordFilter.value==='practice')return e.practice
-  if(recordFilter.value==='exam')return !e.practice
+  if(recordFilter.value==='practice')return e.practice&&!e.courseId
+  if(recordFilter.value==='exam')return !e.practice||!!e.courseId
   return true
 }))
+function recordTitle(r){
+  if(r.courseId)return r.practice?'이전 교육 · '+r.title:`정식 평가 · ${r.count}건 · ${r.passed?'이수':'재교육'}`
+  if(r.practice)return '연습 · '+r.title
+  return r.title+(r.passed?' · 이수':' · 재시험')
+}
 const native=computed(()=>props.session?.native||{})
 const size=computed(()=>props.session?.catalogue.count||5)
 const continuing=computed(()=>native.value.resume&&!confirmRestart.value)
@@ -79,7 +90,7 @@ const itinerary=computed(()=>Array.from({length:size.value},(_,i)=>{
   const id=continuing.value?(i===completed.value?native.value.currentCase:native.value.completedCases?.[i]):null
   const c=rows.value.find(r=>r.number===id)
   return {name:c?.name||(i<completed.value?'점검 완료':i===completed.value?'다음 사고 현장':'무작위 배정'),
-          detail:c?plants.value[c.facility].title+' · '+c.category:'바닥 화살표를 따라 이동하세요.'}
+          detail:c?plants.value[c.facility].title+' · '+c.category:'화면 하단 방향계를 따라 이동하세요.'}
 }))
 const running=computed(()=>native.value.running&&!native.value.stopping)
 const confirmRestart=ref(false)
@@ -163,8 +174,8 @@ function restart(e){const v=e.currentTarget; v.style.opacity=0; v.currentTime=0;
           <button v-if="!trainee" :class="{on:panel==='admin'}" :aria-expanded="panel==='admin'" @click="toggle('admin')">사례별 체험</button>
         </div>
         <div v-else class="record-box">
-          <div v-if="trainee&&training.history?.length" class="record-list course-records">
-            <div v-for="c in training.history" :key="c.id" class="record-line">
+          <div v-if="trainee&&legacyCourses.length&&recordFilter!=='practice'" class="record-list course-records">
+            <div v-for="c in legacyCourses" :key="c.id" class="record-line">
               <button disabled>
                 <span><b>교육 과정 · {{c.cases.map(x=>x.category).filter((v,i,a)=>a.indexOf(v)===i).join(', ')}}</b><small>{{dateText(c.finished)}}</small></span>
                 <span>{{c.total}} / {{c.maximum}}점 · {{c.passed?'이수':'재교육'}}</span>
@@ -172,17 +183,17 @@ function restart(e){const v=e.currentTarget; v.style.opacity=0; v.currentTime=0;
             </div>
           </div>
           <div class="record-filters">
-            <button v-for="[v,k] in (trainee?[['recent','현장별 기록']]:[['recent','전체'],['exam','종합 점검'],['practice','연습']])" :key="v" :aria-pressed="recordFilter===v" @click="recordFilter=v">{{k}}</button>
+            <button v-for="[v,k] in [['recent','전체'],['exam',trainee?'정식 평가':'종합 점검'],['practice','연습']]" :key="v" :aria-pressed="recordFilter===v" @click="recordFilter=v">{{k}}</button>
           </div>
           <div class="record-list">
             <div v-for="r in records" :key="r.id" class="record-line">
               <button @click="emit('resume',r.id)">
-                <span><b>{{r.title}}{{r.practice?'':r.passed?' · 이수':' · 재시험'}}</b><small>{{dateText(r.updated)}}</small></span>
-                <span>{{r.phase==='finished'? r.total+' / '+(r.count*10)+'점' : r.completed+' / '+r.count+' · 이어하기'}} ›</span>
+                <span><b>{{recordTitle(r)}}</b><small>{{dateText(r.updated)}}</small></span>
+                <span>{{r.total}} / {{r.count*10}}점 ›</span>
               </button>
               <button v-if="r.reportId" class="report-link" @click="emit('report',r.reportId)">보고서</button>
             </div>
-            <p v-if="!records.length">점검을 시작하면 이곳에 기록됩니다.</p>
+            <p v-if="!records.length">완료된 기록이 없습니다.</p>
           </div>
         </div>
         <button class="title-back" @click="panel='';page='main'">← 시작 화면</button>
@@ -251,9 +262,17 @@ function restart(e){const v=e.currentTarget; v.style.opacity=0; v.currentTime=0;
           <p v-if="!filtered.length" class="title-panel-lead">조건에 맞는 작업이 없습니다.</p>
         </div>
       </template>
+      <div v-else-if="trainee&&running&&native.mode!=='course'" class="route-panel course-panel">
+        <p class="route-kicker">{{user.company?.name}} 안전교육</p>
+        <h2>개별 연습이 진행 중입니다</h2>
+        <p class="route-rule">정식 평가를 시작하려면 연습 현장에서 메뉴를 열고 시작 화면으로 돌아오세요.</p>
+        <button class="title-panel-exam" @click="emit('course')">
+          <b>연습 현장으로 돌아가기</b><Icon name="arrow" size="1.5em"/>
+        </button>
+      </div>
       <div v-else-if="session&&trainee" class="route-panel course-panel">
         <p class="route-kicker">{{user.company?.name}} 안전교육</p>
-        <h2>{{course?'현장 5곳을 차례로 점검합니다':'선택된 유형에서 현장 5곳을 뽑습니다'}}</h2>
+        <h2>{{course?'정식 평가를 이어갑니다':'정문에서 출발하는 정식 평가입니다'}}</h2>
         <div class="course-types" aria-label="교육 유형"><span v-for="n in typeNames" :key="n">{{n}}</span></div>
         <template v-if="!training.ready&&!course">
           <p class="route-rule">관리자가 아직 교육 유형을 정하지 않았습니다. 관리자에게 문의해 주세요.</p>
@@ -268,12 +287,13 @@ function restart(e){const v=e.currentTarget; v.style.opacity=0; v.currentTime=0;
             </li>
           </ol>
           <p class="route-rule" aria-live="polite">
-            5건 모두 각각 {{course?.minimum??session.catalogue.limit}}점 이상이면 이수합니다. 한 건이라도 미달하면 5건 모두 재교육을 받습니다.
-            <template v-if="!course&&lastCourse"><br>지난 교육: {{lastCourse.total}} / {{lastCourse.maximum}}점 · {{lastCourse.passed?'이수':'재교육 필요'}}</template>
+            <template v-if="!course">무작위로 뽑은 5건을 가장 짧은 동선으로 안내합니다. 현장에 도착하면 사고 영상이 시작됩니다.<br></template>
+            각 사례에서 {{course?.minimum??session.catalogue.limit}}점 이상을 받아야 이수합니다. 한 건이라도 미달하면 5건 모두 재교육을 받습니다.
+            <template v-if="!course&&lastCourse"><br>지난 교육 {{lastCourse.total}} / {{lastCourse.maximum}}점 · {{lastCourse.passed?'이수':'재교육 필요'}}</template>
           </p>
           <button class="title-panel-exam" @click="emit('course')">
-            <b>{{running?'실행 중인 현장으로':course?(course.completed?'다음 현장 시작':'첫 현장 시작'):lastCourse?.passed===false?'재교육 시작':'새 교육 시작'}}</b>
-            <span>{{running?'돌아가기':course?course.completed+' / '+course.count+' 완료':'현장 5곳'}}</span>
+            <b>{{running?'실행 중인 현장으로':course?'교육 이어하기':lastCourse?.passed===false?'재교육 시작':'새 교육 시작'}}</b>
+            <span>{{running?'돌아가기':course?course.completed+' / '+course.count+' 완료':'정문 출발'}}</span>
             <Icon name="arrow" size="1.5em"/>
           </button>
         </template>

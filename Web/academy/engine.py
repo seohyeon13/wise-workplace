@@ -63,7 +63,7 @@ def instructions(a):
 
 def describe(e):
     data=assessment_summary(e,e.phase=='finished')
-    if e.phase=='finished':return data
+    if e.phase=='finished' or e.channel=='ue':return data
     a=current(e)
     c=CASES[a.number]
     data['active']=dict(**row(a),mask=a.mask,heard=a.heard,

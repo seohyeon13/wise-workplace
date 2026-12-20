@@ -75,6 +75,8 @@
 #include "Widgets/Input/SButton.h"
 #include "Widgets/Text/STextBlock.h"
 
+#include <algorithm>
+
 #include "Field/Library.inl"
 #include "Field/Site.inl"
 #include "Field/Exam.inl"

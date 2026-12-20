@@ -8,7 +8,7 @@ from __future__ import annotations
 import uuid
 from django.db import transaction
 from django.utils import timezone
-from .models import Assessment,Attempt,Event,Hint
+from .models import Assessment,Attempt,Event,Hint,Course
 from .book import EXAM_SIZE,selection,TYPE_LABELS,valid_draw,BOOK,CASES,STOP,CLOSE,ALT,goal,goals,needed,complete,integer,require,short,Rejected
 from .engine import event,assessment_summary
 from .coach import Call,advise,signature
@@ -157,6 +157,75 @@ def hint(payload):
     with Call(('game-hint',field_id(payload.get('key')))):
         return advise(a,q,native=dict(directions=directions,specific=bool(payload.get('specific'))),env=state)
 
+def saved_round(a):
+    """Rebuild the native handover for a course started in the old player."""
+    c=CASES[a.number]
+    taken=set(a.inventory)
+    taken.update(c['objects'][i]['source'] for i in a.placed if c['objects'][i]['source']>=0)
+    pod=[dict(question=h.question,answer=h.answer,basis=h.basis,ai=h.source=='ai')
+         for h in a.hints.filter(delivered=True,charged=True)]
+    require(len(pod)==a.received,'이전 힌트 내역을 확인해 주세요.')
+    return dict(id=a.number,site=c['facility'],viewed=True,mask=a.mask,trail=a.trail,
+                heard=a.heard,taken=sum(1<<i for i in taken),placed=sum(1<<i for i in a.placed),
+                pack=a.inventory,pod=pod,choices=a.actions,reasons=a.reason_errors,early=a.order_errors,
+                mistakes=a.actions+a.reason_errors+a.order_errors+a.received)
+
+def course_seed(course):
+    """A new paper starts at the gate. A legacy one resumes at its last handover."""
+    from .training import rounds
+    done=rounds(course)
+    require(valid_draw(course.schedule,course.types) and len(done)<EXAM_SIZE
+            and set(done)==set(range(len(done))),'교육 배정 기록을 확인해 주세요.')
+    completed=[saved_round(done[i]) for i in range(len(done))]
+    require([r['id'] for r in completed]==course.schedule[:len(done)])
+    n=course.schedule[len(done)]
+    return dict(version=3,stage=1,attempt=str(course.pk),types=list(course.types),order=list(course.schedule),
+                sheet=course.owner.courses.filter(started__lt=course.started).count(),
+                completed=completed,current=dict(id=n,site=CASES[n]['facility'],viewed=False,
+                mask=0,trail=[],heard=0,taken=0,placed=0,pack=[],choices=0,reasons=0,early=0,mistakes=0))
+
+def store_attempt(e,i,a,raw):
+    history,lines=translate(a,raw)
+    a.assessment=e
+    a.ordinal=i
+    a.save()
+    Event.objects.bulk_create([Event(attempt=a,kind=k,bit=bit,label=label[:220],result=result,detail=detail[:550])
+                               for k,bit,label,result,detail in history])
+    Hint.objects.bulk_create([Hint(attempt=a,delivered=True,charged=True,context=signature(a,h['question']),**h) for h in lines])
+
+@transaction.atomic
+def record_course(owner,course_id,payload):
+    """Commit completed cases once, using the same paper for all five and any resumes."""
+    key=field_id(payload.get('key'))
+    require(owner.role=='trainee' and key==field_id(course_id) and payload.get('practice',False) is False)
+    course=Course.objects.select_for_update().filter(owner=owner,pk=key).first()
+    require(course is not None and course.types==payload.get('types')
+            and payload.get('order',course.schedule)==course.schedule and valid_draw(course.schedule,course.types),
+            '교육 유형과 배정 내역을 확인해 주세요.')
+    rows=array(payload,'completed',EXAM_SIZE)
+    attempts=[decode_round(r,True) for r in rows]
+    count=len(rows)
+    require(count and [a.number for a in attempts]==course.schedule[:count],'배정된 사례 순서와 다릅니다.')
+    paper,_=Assessment.objects.get_or_create(owner=owner,external=key,defaults=dict(
+        channel='ue',course=course,types=course.types,schedule=course.schedule,phase='task'))
+    require(paper.course_id==course.pk and paper.slot is None and not paper.practice and
+            paper.channel=='ue' and paper.schedule==course.schedule and paper.types==course.types)
+    previous=list(paper.attempts.all())
+    require(len(previous)<=count and all(
+        a.ordinal==i and a.number==attempts[i].number and a.points==attempts[i].points
+        for i,a in enumerate(previous)),'이미 반영된 점검 기록과 다릅니다.')
+    if len(previous)<count:
+        require(course.finished is None and paper.phase!='finished')
+        for i in range(len(previous),count):
+            store_attempt(paper,i,attempts[i],rows[i])
+        paper.position=min(count,EXAM_SIZE-1)
+        if count==EXAM_SIZE:
+            paper.phase='finished'
+            paper.finished=course.finished=timezone.now()
+            course.save(update_fields=['finished'])
+        paper.save(update_fields=['position','phase','finished','updated'])
+    return paper
+
 @transaction.atomic
 def finish(owner,payload,*,legacy=False,course=None):
     key=field_id(payload.get('key'))
@@ -165,26 +234,24 @@ def finish(owner,payload,*,legacy=False,course=None):
     require(type(practice)is bool)
     archived=legacy and len(attempts)==6 and not practice and 'types' not in payload
     require(len(attempts)==(1 if practice else 6 if archived else EXAM_SIZE))
-    exams=[decode_round(r,True) for r in attempts]
-    schedule=[a.number for a in exams]
-    types=[]
-    if archived:
-        require(tuple(schedule) in CATALOGUE,'이전 출제 조합을 확인해 주세요.')
-    elif not practice:
-        types=selection(payload.get('types',list(TYPE_LABELS)))
-        require(valid_draw(schedule,types),'출제 유형과 배정 순서를 확인해 주세요.')
-    e,new=Assessment.objects.get_or_create(owner=owner,external=key,defaults=dict(channel='ue',
-        practice=practice,types=types,schedule=schedule,position=len(exams)-1,phase='finished',finished=timezone.now()))
-    require(e.schedule==schedule and e.types==types and e.practice==practice and e.channel=='ue' and e.phase=='finished')
-    if new:
-        for i,(a,r) in enumerate(zip(exams,attempts,strict=True)):
-            history,lines=translate(a,r)
-            a.assessment=e
-            a.ordinal=i
-            a.save()
-            Event.objects.bulk_create([Event(attempt=a,kind=k,bit=bit,label=label[:220],result=result,detail=detail[:550])
-                                       for k,bit,label,result,detail in history])
-            Hint.objects.bulk_create([Hint(attempt=a,delivered=True,charged=True,context=signature(a,h['question']),**h) for h in lines])
+    if course and course[1] is None:
+        require(not practice and not archived)
+        e=record_course(owner,course[0],payload)
+    else:
+        exams=[decode_round(r,True) for r in attempts]
+        schedule=[a.number for a in exams]
+        types=[]
+        if archived:
+            require(tuple(schedule) in CATALOGUE,'이전 출제 조합을 확인해 주세요.')
+        elif not practice:
+            types=selection(payload.get('types',list(TYPE_LABELS)))
+            require(valid_draw(schedule,types),'출제 유형과 배정 순서를 확인해 주세요.')
+        e,new=Assessment.objects.get_or_create(owner=owner,external=key,defaults=dict(channel='ue',
+            practice=practice,types=types,schedule=schedule,position=len(exams)-1,phase='finished',finished=timezone.now()))
+        require(e.schedule==schedule and e.types==types and e.practice==practice and e.channel=='ue' and e.phase=='finished')
+        if new:
+            for i,(a,r) in enumerate(zip(exams,attempts,strict=True)):
+                store_attempt(e,i,a,r)
     if course and e.practice:
         from .training import attach
         attach(owner,e,*course)

@@ -59,7 +59,7 @@ const sheet=computed(()=>ready.value&&view.value.page===1&&view.value.notes||nul
 const noteItems=computed(()=>{
   const note=sheet.value
   if(!note)return []
-  const choices=[
+  const choices=view.value.course?[['4','조작과 채점 기준']]:[
     ['1','새 점검 시작'], ['2','자유 탐방'], ['3','사례별 연습'], ['4','조작과 채점 기준'],
   ]
   if(note.records)choices.push(['5',note.saved?'저장된 기록':'이번 점검 기록'])
@@ -388,7 +388,7 @@ onBeforeUnmount(()=>{
         @keydown.enter="submit"
         :placeholder="view.waiting?'포드가 확인 중이에요…':view.case?'현장에 대해 질문하세요':'길 찾기나 탐방 방법을 물어보세요'">
       <button v-if="ready&&view.finish&&state.assessment&&!bar" class="ue-finish" :class="{exam:!view.practice}" @click="result">
-        <kbd>B</kbd> {{view.practice?'연습 결과':'점검 결과와 보고서'}} <Icon name="arrow" size="18"/>
+        <kbd>B</kbd> {{view.course?'교육 결과와 보고서':view.practice?'연습 결과':'점검 결과와 보고서'}} <Icon name="arrow" size="18"/>
       </button>
     </div>
     <aside v-if="!ready||ending||error" class="ue-load" :class="{commuting:!ending&&!error}" role="status" aria-live="polite">

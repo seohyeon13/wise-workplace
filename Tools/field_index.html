@@ -240,6 +240,24 @@ function show(n,scroll=true){
  if(scroll)window.scrollTo(0,0);
  history.replaceState(null,'','#s'+z(n))
 }
+function walkingOrder(ids){
+ let best, distance=Infinity;
+ const repeat=new Set(ids).size<ids.length;
+ function visit(order,left,total){
+   if(total>=distance)return;
+   if(!left.length){
+     if(repeat&&!order.slice(0,3).includes(order[4]))return;
+     best=order;distance=total;return;
+   }
+   const from=order.at(-1)||0;
+   left.forEach((to,i)=>{
+     if(order.length<4&&order.includes(to))return;
+     visit([...order,to],left.filter((_,j)=>i!==j),total+D.tripMm[25*from+to]);
+   });
+ }
+ visit([],ids,0);
+ return best;
+}
 function plane(){
  function shuffled(list){
    const copy=list.slice()
@@ -255,7 +273,7 @@ function plane(){
    const count=Math.floor(5/chosen.length)+Number(i<5%chosen.length)
    batch.push(...pool.slice(0,count))
  })
- const paper=chosen.length===1?[...batch,batch[Math.floor(Math.random()*3)]]:shuffled(batch);
+ const paper=walkingOrder(chosen.length===1?[...batch,batch[Math.floor(Math.random()*3)]]:batch);
  $('read').hidden=true;$('overview').hidden=false;$('library').className='';$('cycle').className='on';
  const hd=el('div','banner',art(true)+el('div','under','<b>본단지 5개 공장</b>　/　협력사 해진조선')+el('h1','','출제 유형별 점검 미리보기')+el('p','','유형을 하나 이상 고르면 5건을 배정합니다. 각 사례는 10점 만점입니다.'+(D.pass<=10?' 모두 '+D.pass+'점 이상이면 이수합니다.':'')));
  const head='<thead><tr><th>현장</th>'+kinds.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead>';
@@ -267,7 +285,7 @@ function plane(){
  const deck=paper.map((n,i)=>act(n,el('div','eyebrow',(i+1)+'　'+at(get(n)).title)+(el('strong','',esc(get(n).name)))+el('span','badge',get(n).category)+'<i>'+z(n)+' →</i>','box ticket')).join('');
  $('overview').innerHTML=el('div','box',hd)+el('div','summary',buttons+'<button class="btn dark" id="reroll">배정 다시 뽑기</button>')+el('div','box grid','<table aria-label="유형별 현장 배정표">'+head+'<tbody>'+cells+'</tbody></table>')+
  el('div','summary','<h2>예시 점검 순서</h2>')+
- el('p','grey','공장과 조선소는 보행로로 연결됩니다. 점검 순서에 맞춰 다음 현장으로 안내합니다. 아래 표나 사례를 누르면 조치 근거가 열립니다.')+
+ el('p','grey','무작위로 뽑은 5건을 정문부터 마지막 현장까지 걷는 거리가 가장 짧은 순서로 배치합니다. 아래 표나 사례를 누르면 조치 근거가 열립니다.')+
  el('div','deck',deck)+el('p','grey','이 미리보기는 관리자 설정이나 게임 기록을 바꾸지 않습니다. 유형을 하나만 선택하면 서로 다른 네 사례를 진행한 후 앞선 세 건 중 하나를 다시 풉니다.')+disclaimer;
  $('reroll').onclick=plane;
  $('overview').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{
