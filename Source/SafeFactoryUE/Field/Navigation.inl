@@ -10,7 +10,7 @@ struct WalkGuide
     TArray<int8> Parent;
     TArray<V> Line;
     int W=0,H=0,L=0,T=0,Unit=0;
-    int Profile=0;
+    V FrameOrigin=V::ZeroVector;
     V Dest=V::ZeroVector,Previous=V::ZeroVector;
     V LastBase=V::ZeroVector;
     double Length=0.,Checked=-100.,Rebuilt=-100.;
@@ -24,19 +24,25 @@ struct WalkGuide
     {
         Line.Reset();Length=0.;Rebuilt=Checked=-100.;
     }
-    bool Load(bool port)
+    bool Load(const V& offset)
     {
-        if(Profile==(port?2:1))return W!=0;
-        Empty();
-        Profile=port?2:1;W=0;
-        Best.Reset();Parent.Reset();Cells.Reset();
-        const FString file=Data(port?TEXT("Port.walk"):TEXT("Main.walk"));
+        if(W){
+            if(offset!=FrameOrigin){
+                L+=FMath::RoundToInt(FrameOrigin.X-offset.X);
+                T+=FMath::RoundToInt(FrameOrigin.Y-offset.Y);
+                FrameOrigin=offset;
+                Empty();
+            }
+            return true;
+        }
+        FrameOrigin=offset;
+        const FString file=Data(TEXT("Campus.walk"));
         if(!FFileHelper::LoadFileToArray(Cells,*file) || Cells.Num()<24
             || FMemory::Memcmp(Cells.GetData(),"WALK",4)!=0)return false;
         int32 a[5];FMemory::Memcpy(a,Cells.GetData()+4,20);
         if(a[0]<12||a[1]<12||a[0]>3600||a[1]>3600||a[4]<8||a[4]>64
             ||Cells.Num()!=24+2*a[0]*a[1])return false;
-        W=a[0];H=a[1];L=a[2];T=a[3];Unit=a[4];
+        W=a[0];H=a[1];L=a[2]-FMath::RoundToInt(offset.X);T=a[3]-FMath::RoundToInt(offset.Y);Unit=a[4];
         Best.SetNumUninitialized(W*H);Parent.SetNumUninitialized(W*H);
         return true;
     }
@@ -86,9 +92,13 @@ struct WalkGuide
         const int goalX=end%W,goalY=end/W;
         auto h=[&](int i){
             const int a=FMath::Abs(i%W-goalX),b=FMath::Abs(i/W-goalY);
-            return 14*FMath::Max(a,b)+6*FMath::Min(a,b);
+            // A continuous estimate avoids the cost jump at 43 m. A very
+            // greedy long-range search favoured cuts through two closed
+            // doors over a slightly longer run along the open promenade.
+            return 16*FMath::Max(a,b)+6*FMath::Min(a,b);
         };
-        // Cost 10 for a marked lane, 13 elsewhere, increased near walls.
+        // Outdoor paths start at 10. Indoor paths start at 13. Wall
+        // clearance and the time to open a door are baked into the grid.
         // Slightly weighted octile A* keeps the first frame responsive.
         const int delta[8]={1,-1,W,-W,W+1,W-1,1-W,-1-W};
         FMemory::Memset(Best.GetData(),0x7f,SIZE_T(W)*H*sizeof(int32));
@@ -141,9 +151,9 @@ struct WalkGuide
         if(Arg(TEXT("FieldRouteLog")))UE_LOG(LogTemp,Display,TEXT("SF_PATH %s -> %s  %d cells  %d points  %d nodes"),*Center(start).ToString(),*Center(end).ToString(),chain.Num(),Line.Num(),expanded);
         return true;
     }
-    void Update(bool port,V origin,V end,double now)
+    void Update(const V& offset,V origin,V end,double now)
     {
-        if(!Load(port))return;
+        if(!Load(offset))return;
         origin.Z-=90.;
         const bool fresh=Rebuilt<0.||!end.Equals(Dest,2.);
         if(!fresh && (now-Checked<.082 || V::DistSquared(Previous,origin)<FMath::Square(6.)))return;

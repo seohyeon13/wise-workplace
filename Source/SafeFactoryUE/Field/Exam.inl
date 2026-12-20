@@ -2,7 +2,7 @@
 // dependency. In particular the UI's presentation order never affects scoring.
 namespace SF
 {
-enum class Stage : uint8 { Off, Entrance, Task, Phone, Transfer, Results };
+enum class Stage : uint8 { Off, Entrance, Task, Results=5 };
 struct PodLine
 {
     FString Question,Reply,Source;
@@ -105,9 +105,12 @@ struct Assessment
     Round Current;
     Stage Phase=Stage::Off;
     int Sheet=0;
-    int Group=0;
+    // Order is indexed by attempt number. Multiple attempts can share a
+    // facility or even a case. A location is never a progress counter.
+    static constexpr int Size=5;
+    TArray<FString> Types;
     TArray<int32> Order;
-    bool Practice=false,OutsideFifth=false;
+    bool Practice=false,Legacy=false;
     FRandomStream Rand;
     double SavedTime=0.;
     bool Healthy=true;
@@ -138,11 +141,18 @@ struct Assessment
     }
     bool Critical() const
     {
-        for(auto& r:Closed)if(Yes(Case(r.Scenario),TEXT("sif")) && r.Points()==0)return true;
+        for(const Round& r:Closed)if(Failed(r))return true;
         return false;
     }
     int PassLine() const {return Num(Book,TEXT("pass"),40);}
-    bool Passed() const {return !Critical() && Score()>=PassLine() && Closed.Num()==6;}
+    bool Failed(const Round& r) const
+    {
+        return !Practice && (Yes(Case(r.Scenario),TEXT("sif"))&&r.Points()==0);
+    }
+    bool Passed() const
+    {
+        return !Practice && !Critical() && Score()>=PassLine() && Closed.Num()==(Legacy?6:Size);
+    }
     bool Pending() const {return Phase!=Stage::Off && Phase!=Stage::Results;}
     int Count(int n) const {return 1+List(Case(n),TEXT("fixes")).Num()+List(Case(n),TEXT("helper")).Num();}
     bool Done() const {return Active() && (Current.Mask&All(Active()))==All(Active());}
@@ -179,85 +189,134 @@ struct Assessment
         Rand.Initialize(seed);
         JO data=Json(Data(TEXT("Training.json")));
         if(Num(data,TEXT("version"))!=2 || List(data,TEXT("cases")).Num()!=24 ||
-            List(data,TEXT("floors")).Num()!=6 || List(data,TEXT("cycles")).IsEmpty())return false;
+            List(data,TEXT("floors")).Num()!=6 || Num(data,TEXT("examSize"))!=Size || Num(data,TEXT("pass"))!=40)return false;
         Book=data;
         return true;
     }
-    // Draw one complete Latin assignment at a time. The four rows are shuffled
-    // independently so even the first location can have any of its four tasks.
-    void NewGroup()
+    TArray<FString> Categories()const
     {
-        Group=Rand.RandRange(0,List(Book,TEXT("cycles")).Num()-1);
-        Sheet=0;Order={0,1,2,3};Shuffle(Order);
+        TArray<FString> kinds;
+        for(const auto& c:List(Book,TEXT("cases")))kinds.AddUnique(Str(c->AsObject(),TEXT("typeId")));
+        return kinds;
     }
-    int Scheduled(int floor) const
+    FString CategoryName(const FString& type)const
     {
-        if(!Order.IsValidIndex(Sheet))return 0;
-        const auto& cycles=List(Book,TEXT("cycles"));
-        if(!cycles.IsValidIndex(Group))return 0;
-        return int(N(cycles[Group]->AsArray(),Order[Sheet]*6+floor));
+        for(const auto& c:List(Book,TEXT("cases")))
+            if(Str(c->AsObject(),TEXT("typeId"))==type)return Str(c->AsObject(),TEXT("category"));
+        return FString();
     }
-    void OpenSite(int floor)
+    JA EncodeTypes()const
     {
-        Current=Round();Current.Floor=floor;OutsideFifth=false;
+        JA result;
+        for(const auto& t:Types)result.Add(MakeShared<FJsonValueString>(t));
+        return result;
+    }
+    bool DecodeTypes(const JO& source,TArray<FString>& result)const
+    {
+        TArray<FString> kinds;
+        for(const auto& v:List(source,TEXT("types"))){
+            if(!v||v->Type!=EJson::String)return false;
+            const FString k=v->AsString();
+            if(CategoryName(k).IsEmpty()||kinds.Contains(k))return false;
+            kinds.Add(k);
+        }
+        if(kinds.IsEmpty())return false;
+        result=MoveTemp(kinds);
+        return true;
+    }
+    int Scheduled(int index) const {return Order.IsValidIndex(index)?Order[index]:0;}
+    bool ValidOrder()const
+    {
+        if(Order.Num()!=Size || Types.IsEmpty())return false;
+        TArray<int32> counts;
+        counts.Init(0,Types.Num());
+        for(int i=0;i<Size;i++){
+            const int id=Order[i];
+            if(id<1||id>24)return false;
+            int k=Types.IndexOfByKey(Str(Case(id),TEXT("typeId")));
+            if(k==INDEX_NONE)return false;
+            ++counts[k];
+            if(Types.Num()==1&&i==Size-1){
+                if(Order.Find(id)>=i-1)return false;
+            }else if(Order.Find(id)!=i)return false;
+        }
+        for(int n:counts)if(n<Size/Types.Num() || n>(Size+Types.Num()-1)/Types.Num())return false;
+        return true;
+    }
+    bool Draw(const TArray<FString>& selected)
+    {
+        Types=selected.IsEmpty()?Categories():selected;
+        TArray<int32> kinds;
+        for(int i=0;i<Types.Num();i++)kinds.Add(i);
+        Shuffle(kinds);
+        Order.Reset();
+        for(int i=0;i<kinds.Num()&&i<Size;i++){
+            TArray<int32> pool;
+            for(const auto& v:List(Book,TEXT("cases"))){
+                const auto& c=v->AsObject();
+                if(Str(c,TEXT("typeId"))==Types[kinds[i]])pool.Add(Num(c,TEXT("number")));
+            }
+            if(pool.Num()!=4)return false;
+            Shuffle(pool);
+            // Four distinct cases per type. A single-type paper repeats
+            // exactly one earlier case at the end, never back-to-back.
+            int used=0;
+            for(int j=i;j<Size;j+=kinds.Num()){
+                const int id=used<pool.Num()?pool[used++]:pool[Rand.RandRange(0,pool.Num()-2)];
+                Order.Add(id);
+            }
+        }
+        if(Types.Num()>1)Shuffle(Order);
+        return ValidOrder();
+    }
+    void OpenCase(int id)
+    {
+        Current=Round();
+        Current.Scenario=id;
+        Current.Floor=Num(Case(id),TEXT("facility"));
         Phase=Stage::Entrance;
     }
     void StartDrill(int id)
     {
         if(!Case(id))return;
         RunId=FGuid::NewGuid().ToString(EGuidFormats::DigitsWithHyphens);
-        Practice=true;
-        Closed.Reset();OpenSite(Num(Case(id),TEXT("facility")));Current.Scenario=id;
+        Practice=true;Legacy=false;
+        Closed.Reset();Order.Reset();Types.Reset();OpenCase(id);
     }
-    bool Begin(bool resume)
+    bool Archive()
     {
-        const bool carry=Restore();
-        if(resume&&carry&&Pending())return true;
-        if(carry&&Pending()){
-            // A new assessment never jumps to the middle of the last case.
-            // Preserve the previous paper before replacing the live slot.
-            if(HaveSave()){
-                const FString backup=FPaths::GetPath(File())/TEXT("History")/
-                    (FPaths::GetBaseFilename(File())+TEXT("-")+FDateTime::UtcNow().ToString(TEXT("%Y%m%d-%H%M%S-%s"))+TEXT(".json"));
-                IFileManager::Get().MakeDirectory(*FPaths::GetPath(backup),true);
-                if(IFileManager::Get().Copy(*backup,*File(),false)!=COPY_OK){
-                    Healthy=false;return false;
-                }
+        if(!HaveSave())return true;
+        const FString backup=FPaths::GetPath(File())/TEXT("History")/
+            (FPaths::GetBaseFilename(File())+TEXT("-")+FGuid::NewGuid().ToString(EGuidFormats::Digits)+TEXT(".json"));
+        IFileManager::Get().MakeDirectory(*FPaths::GetPath(backup),true);
+        Healthy=IFileManager::Get().Copy(*backup,*File(),false)==COPY_OK;
+        return Healthy;
+    }
+    bool Begin(bool resume,const TArray<FString>& selected)
+    {
+        if(resume){
+            if(!Restore())return false;
+            if(Num(Json(File()),TEXT("version"))==2&&!Legacy){
+                if(!Archive())return false;
+                Save();
             }
-            NewGroup();
-        }else if(!carry||Sheet>=3)NewGroup();
-        else Sheet++;
+            return true;
+        }
+        // Retain the exact previous paper even when it predates version 3.
+        const JO prior=HaveSave()?Json(File()):JO();
+        Sheet=FMath::Clamp(Num(prior,TEXT("sheet"),-1),-1,999998)+1;
+        if(!Archive()||!Draw(selected))return false;
         RunId=FGuid::NewGuid().ToString(EGuidFormats::DigitsWithHyphens);
-        Practice=false;Closed.Reset();OpenSite(0);Save();return true;
+        Practice=Legacy=false;
+        Closed.Reset();OpenCase(Order[0]);Save();return true;
     }
     void Enter()
     {
         if(Phase!=Stage::Entrance)return;
-        if(!Practice)Current.Scenario=Scheduled(Current.Floor);
         if(!Case(Current.Scenario))return;
         Phase=Stage::Task;
         UE_LOG(LogTemp,Display,TEXT("SF_INCIDENT floor=%d case=%02d drill=%d"),Current.Floor,Active(),Practice?1:0);
         Save();
-    }
-    void ReachExit()
-    {
-        if(Phase!=Stage::Phone||OutsideFifth)return;
-        OutsideFifth=true;
-        UE_LOG(LogTemp,Display,TEXT("SF_SUPPORT_CALL incoming"));
-        Save();
-    }
-    void Phone()
-    {
-        if(Phase!=Stage::Phone||!OutsideFifth)return;
-        Phase=Stage::Transfer;
-        UE_LOG(LogTemp,Display,TEXT("SF_SUPPORT_CALL answered"));
-        Save();
-    }
-    void Transfer()
-    {
-        if(Phase!=Stage::Transfer)return;
-        OpenSite(5);Save();
-        UE_LOG(LogTemp,Display,TEXT("SF_SUPPORT_DEPART"));
     }
     void ReceiveHint(const PodLine& hint)
     {
@@ -288,14 +347,10 @@ struct Assessment
         if(bit==512){
             Closed.Add(Current);
             UE_LOG(LogTemp,Display,TEXT("SF_HANDOVER case=%02d total=%d points=%d"),Active(),Closed.Num(),Current.Points());
-            if(Practice||Closed.Num()==6){
+            if(Practice||Closed.Num()==Size){
                 Phase=Stage::Results;
                 UE_LOG(LogTemp,Display,TEXT("SF_ASSESSMENT_DONE score=%d pass=%d"),Score(),Passed()?1:0);
-            }else if(Closed.Num()==5){
-                OpenSite(5);
-                Phase=Stage::Phone;
-                UE_LOG(LogTemp,Display,TEXT("SF_SUPPORT_EXIT pending"));
-            }else OpenSite(Closed.Num());
+            }else OpenCase(Scheduled(Closed.Num()));
         }else{
             Current.Mask|=bit|(alt?ALT:0);
             Current.Trail.Add(bit);
@@ -305,13 +360,12 @@ struct Assessment
     }
     void Save()
     {
-        if(Practice||Testing()||Phase==Stage::Off)return;
+        if(Practice||Legacy||Testing()||Phase==Stage::Off)return;
         JO doc=MakeShared<FJsonObject>();
-        doc->SetNumberField(TEXT("version"),2);
+        doc->SetNumberField(TEXT("version"),3);
         doc->SetNumberField(TEXT("stage"),int(Phase));
         doc->SetStringField(TEXT("attempt"),RunId);
-        if(Phase==Stage::Phone)doc->SetBoolField(TEXT("outsideFifth"),OutsideFifth);
-        doc->SetNumberField(TEXT("group"),Group);
+        doc->SetArrayField(TEXT("types"),EncodeTypes());
         doc->SetNumberField(TEXT("sheet"),Sheet);
         doc->SetObjectField(TEXT("current"),Current.Encode());
         JA r;for(int i:Order)r.Add(MakeShared<FJsonValueNumber>(i));doc->SetArrayField(TEXT("order"),r);
@@ -327,8 +381,8 @@ struct Assessment
     }
     bool ValidRound(const Round& r,int idx,bool completed) const
     {
-        if(!r.Scenario)return !completed && r.Floor==idx&&r.Mask==0&&r.Trail.IsEmpty();
-        if(r.Scenario!=Scheduled(idx)||r.Floor!=idx || r.Mistakes<0 || r.Mistakes>100000 ||
+        if(!Case(r.Scenario)||r.Scenario!=Scheduled(idx)||r.Floor!=Num(Case(r.Scenario),TEXT("facility"))||
+            r.Mistakes<0||r.Mistakes>100000||r.Actions<0||r.Reasons<0||r.Premature<0||
             r.Mistakes!=r.Actions+r.Reasons+r.Premature+r.Hints.Num())return false;
         int actual=0;
         for(auto bit:r.Trail){
@@ -343,35 +397,58 @@ struct Assessment
     {
         if(!HaveSave())return false;
         auto doc=Json(File());
-        if(Num(doc,TEXT("version"))!=2)return false;
-        const int phase=Num(doc,TEXT("stage"));
-        Group=Num(doc,TEXT("group"),-1);
+        const int version=Num(doc,TEXT("version"));
+        const int stage=Num(doc,TEXT("stage"));
+        if(version!=2&&version!=3)return false;
         Sheet=Num(doc,TEXT("sheet"),-1);
-        Order.Reset();
-        for(auto& t:List(doc,TEXT("order")))Order.AddUnique(int(t->AsNumber()));
-        if(phase<=0||phase>int(Stage::Results)||Group<0||Group>=List(Book,TEXT("cycles")).Num()
-           || !Order.IsValidIndex(Sheet)||Order.Num()!=4)return false;
-        for(int n:Order)if(n<0||n>3)return false;
+        if(Sheet<0||Sheet>999999)return false;
+        Order.Reset();Legacy=false;
+        const auto& done=List(doc,TEXT("completed"));
+        if(version==2){
+            // Import the original case IDs in their original order. An old
+            // completed result keeps its score. A pending trip ends at five.
+            const int group=Num(doc,TEXT("group"),-1);
+            const auto& cycles=List(Book,TEXT("cycles"));
+            const auto& rows=List(doc,TEXT("order"));
+            if(!cycles.IsValidIndex(group)||rows.Num()!=4||!rows.IsValidIndex(Sheet))return false;
+            const int row=int(N(rows,Sheet));
+            if(row<0||row>3||stage<1||stage>5)return false;
+            Types=Categories();
+            Legacy=stage==5&&done.Num()==6;
+            for(int i=0;i<(Legacy?6:Size);i++)Order.Add(int(N(cycles[group]->AsArray(),row*6+i)));
+        }else{
+            if(!DecodeTypes(doc,Types))return false;
+            for(const auto& v:List(doc,TEXT("order"))){
+                if(!v||v->Type!=EJson::Number)return false;
+                Order.Add(int(v->AsNumber()));
+            }
+        }
+        if(!Legacy&&!ValidOrder())return false;
         TArray<Round> loaded;
-        for(auto& t:List(doc,TEXT("completed"))){
+        for(auto& t:done){
+            if(!t||t->Type!=EJson::Object)return false;
             Round r;r.Decode(t->AsObject());
-            if(loaded.Num()>=6||!ValidRound(r,loaded.Num(),true))return false;
+            if(!Order.IsValidIndex(loaded.Num())||!ValidRound(r,loaded.Num(),true))return false;
             loaded.Add(r);
         }
-        Round current;current.Decode(Child(doc,TEXT("current")));
-        const Stage proposed=static_cast<Stage>(phase);
         const int count=loaded.Num();
-        if((proposed==Stage::Results)!=(count==6))return false;
-        if((proposed==Stage::Transfer||proposed==Stage::Phone)&&count!=5)return false;
-        if(count<6&&(!ValidRound(current,count,false)||((proposed==Stage::Task)!=(current.Scenario!=0))))return false;
+        const bool finished=count==Order.Num();
+        const Stage proposed=version==2&&finished?Stage::Results:static_cast<Stage>(stage);
+        if((proposed==Stage::Results)!=finished||(!finished&&stage!=1&&stage!=2))return false;
+        Round current;
+        if(!finished){
+            if(!Child(doc,TEXT("current")))return false;
+            current.Decode(Child(doc,TEXT("current")));
+            if(version==2&&stage==1)current.Scenario=Scheduled(count);
+            if(!ValidRound(current,count,false))return false;
+            if(stage==1&&(current.Mask||current.Heard||current.Watched||current.Mistakes))return false;
+        }
         RunId=Str(doc,TEXT("attempt"));
         FGuid id;
         if(!FGuid::Parse(RunId,id))RunId=FGuid::NewGuid().ToString(EGuidFormats::DigitsWithHyphens);
         Practice=false;
-        Current=count==6?loaded.Last():current;
+        Current=finished?loaded.Last():current;
         Closed=MoveTemp(loaded);Phase=proposed;
-        // Legacy phase-3 saves were made with the incoming call already open.
-        OutsideFifth=Phase==Stage::Phone&&Yes(doc,TEXT("outsideFifth"),true);
         UE_LOG(LogTemp,Display,TEXT("SF_CHECKPOINT_OK sheet=%d completed=%d active=%d mask=%d"),Sheet+1,Closed.Num(),Active(),Current.Mask);
         return true;
     }

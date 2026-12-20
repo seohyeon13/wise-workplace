@@ -1,0 +1,369 @@
+"""Compose a single walkable site, keeping each authored motion in its own cm frame.
+
+Run after generating Main and Port.  No authored mesh, pose or worker is scaled.
+The front and rear rows use independent origins. Aisles can move without
+changing the dimensions of machinery, animation or interaction targets.
+"""
+from field_arch import *
+from field_routes import bake
+
+EXTENT = [-13800, -38500, 16100, 7240]
+ORIGINS = [(0, 0), (5830, -260), (-5480, -430), (0, 3900), (0, -24800),
+           (3420, 255), (-3730, 375)]
+SEAM = -12300
+CUT = SEAM - ORIGINS[4][1]
+# Focus changes local coordinates only. Rectangles meet on outdoor walkways.
+# Index 0 is the press, gate and central footpaths.
+RECTS = [[], [-13800, -3950, -3230, 7240], [3450, -3950, 16100, 7240],
+         [-5690, SEAM, 5550, -4300], [-13800, -38500, 16100, SEAM],
+         [-13800, SEAM, -5690, -3950], [5550, SEAM, 16100, -3950]]
+VERTEX = np.dtype([('p', '<f4', 3), ('other', 'V24')])
+
+
+def zone(p):
+    x, y = p[:2]
+    if x < -8200:
+        return 5 if y < -4100 else 1
+    if x > 8200:
+        return 6 if y < -3760 else 2
+    return 3 if y < -7900 else 0
+
+
+def move(p, i):
+    return [p[0]+ORIGINS[i][0], p[1]+ORIGINS[i][1], *p[2:]]
+
+
+def quay(source, m, *, backdrop=False):
+    """Retain the port-side scenery and remove the former approach to the yard."""
+    source.seek(m['offset'])
+    sections = []
+    for _ in range(struct.unpack('<i', source.read(4))[0]):
+        slot, count = struct.unpack('<ii', source.read(8))
+        v = np.fromfile(source, VERTEX, count).reshape(-1, 4)
+        if backdrop:
+            # industrial_neighbours() gives the standalone port a row of
+            # non-colliding sheds at y=18945. On the shared map that is
+            # *inside* F1 and F2. Keep both flanking rows beyond the fence.
+            y = 16800 - m['at'][1]  # clear gap between the two groups
+            assert not ((v['p'][:,:,1].min(1)<y) & (v['p'][:,:,1].max(1)>y)).any()
+            v = v[v['p'][:,:,1].max(1)<y]
+            assert not len(v) or np.abs(v['p'][:,:,0]+m['at'][0]).min()>max(abs(EXTENT[0]),EXTENT[2])
+        else:
+            y = CUT - m['at'][1]
+            v = v[v['p'][:, :, 1].min(1) < y]
+            v['p'][:, :, 1] = np.minimum(v['p'][:, :, 1], y)
+        if len(v):
+            sections.append((14 if slot == 11 else slot, v))
+    assert source.tell() == m['offset'] + m['bytes']
+    start = world.file.tell()
+    world.file.write(struct.pack('<i', len(sections)))
+    for slot, v in sections:
+        world.file.write(struct.pack('<ii', slot, v.size))
+        world.file.write(v.tobytes())
+    world.d['meshes'].append(dict(m, at=move(m['at'], 4), center=move(m['center'], 4),
+                                  offset=start, bytes=world.file.tell()-start,
+                                  quads=sum(len(v) for _, v in sections)))
+
+
+def through_hall():
+    """Build the B2 envelope with a north and an east pedestrian opening.
+
+    Keep the original animated doors, shop equipment and their indices.
+    Only the two solid walls below need new jambs and collision boxes.
+    """
+    from field_machine import industrial_hall
+    d = world.d
+    saved = {name:d[name] for name in ('doors', 'plan', 'boxes', 'blocks')}
+    d.update({k:[] for k in saved})
+    dx, dy = ORIGINS[1]
+    with local((dx,dy,0)):
+        industrial_hall(through=True)
+    fresh = d['boxes']
+    d.update(saved)
+    def portal(b):
+        x,y=b[0]-dx,b[1]-dy
+        return ((abs(y+3310)<65 and abs(x+12702)<3150 and b[6]==180)
+             or (abs(x+9600)<65 and -3270<y<1940 and b[6]==-90))
+    walls = [b for b in d['boxes'] if portal(b) and b[3] in (6600,5310) and b[4]==22]
+    assert len(walls)==2, walls
+    for b in walls:
+        d['boxes'].remove(b)
+    edges = [b for b in fresh if portal(b) and b[4] in (14,22,23)]
+    assert len(edges)==14, edges
+    d['boxes'].extend(edges)
+    with surface('Campus · B2 connections', far=6400):
+        # The two brackets on each dock extend 58 cm into the hall.
+        # The rear face of a 3.4 cm plate rests on their tips.
+        mount = 58. + 3.4 / 2
+        x, y = dx-12702, dy-3310
+        strip((x,y+245),(x,y-180),177,1.27)
+        poster('F1   자원 재활용', x,y+mount,333,225,39,90,'teal')
+        x, y = dx-9600, dy+1605
+        strip((x-241,y),(x+199,y),172,1.26)
+        poster('A1   프레스동',x-mount,y,333,218,39,180,'cobalt')
+
+
+def layout(main, port):
+    d = world.d
+    d['zones'] = [dict(id=i, at=[*a, 0], walkRect=RECTS[i], meshes=[], crew=[], cells=[], cases=[])
+                  for i, a in enumerate(ORIGINS)]
+    keep = ('A1', 'D1', 'ProductionRoof', 'GateFence', 'FrontGates', 'G1Entrance',
+            'Plaza', 'Atmosphere', 'SliderEast', 'SliderWest', 'SliderShipping', 'SliderGatehouse')
+    d['disable'] = sorted(set(main['disable']) |
+                          {'Campus_'+k for k in S['objects'] if not k.startswith(keep)} |
+                          {'Access_'+k for k, r in S['access'].items() if 4 <= r['index'] <= 8})
+    d['replaceSkin'] = main['replaceSkin']
+    d['entryNames'] = [a for a in main['entryNames'] if a['index'] in (1, 2, 3, 9)]
+    d['entries'] = {}
+    d['finish'] = 0
+    d['tour'] = ['Gate', 'A1', 'A1A', 'B2', 'F1', 'F2', 'F3', 'Harbour']
+    d['portTour'] = ['Harbour', 'Warehouse', 'Steel', 'Block', 'DryDock', 'Ladder', 'Vessel', 'Gate']
+    for site in (main, port):
+        yard = site is port
+
+        def local_zone(p):
+            return 4 if yard else zone(p)
+
+        assigned = {s['number']: local_zone(s['talk']) for s in site['stations']}
+        for j, m in enumerate(site['meshes']):
+            if j == site['pod']:
+                for z in d['zones']:
+                    if yard == (z['id'] == 4):
+                        z['meshes'].append(j)
+                continue
+            # Remove the old gatehouse, dispatch handset, parking and transport set.
+            if yard:
+                if m['key'].startswith(('Y1 ·', 'HJ · vest 1 ', 'HJ · vest 2 ')):
+                    continue
+                if j in (65, 67, 69, 70, 71, 72, 78, 79, 80, 303):
+                    continue
+            elif (3 <= j <= 23 and j not in (10, 11, 13, 15, 17)) or m['key'] in (
+                    'F3 · dispatch handset', 'SF · vest 0 배차'):
+                continue
+            elif m['key'].startswith(('B20 · ', 'B21 · ', 'B22 · ', 'B23 · ', 'B2 · post ')) or \
+                    m['key'] in ('B2 · shell','B2 · roof','B2 · rafters'):
+                continue  # the connected layout builds this shell in through_hall()
+            i = assigned.get(m['state'][0], local_zone(m['center']))
+            if ' · vest ' in m['key']:
+                i = local_zone(m['center'])
+            if not yard and j < 24:
+                i = 0
+            d['zones'][i]['meshes'].append(j)
+        for j, person in enumerate(site['crew']):
+            if (yard and person['at'][1] > CUT) or person.get('label') == '배차':
+                continue
+            i = local_zone(person['at'])
+            assert person['patch'] in d['zones'][i]['meshes'], person
+            d['zones'][i]['crew'].append(j)
+        for j, cell in enumerate(site['cells']):
+            i = local_zone(cell['at'])
+            d['zones'][i]['cells'].append(j)
+        for s in site['stations']:
+            number = s['number']
+            i = assigned[number]
+            d['zones'][i]['cases'].append(number)
+            for obj in s['objects']:
+                if obj.get('mesh', -1) >= 0:
+                    assert obj['mesh'] in d['zones'][i]['meshes'], (number, obj['label'])
+            a = s['arrival']
+            d['stations'].append(dict(number=number, talk=move(s['talk'], i), report=move(s['report'], i),
+                also=[dict(talk=move(r['talk'], i)) for r in s.get('also', [])],
+                arrival=dict(at=move(a['at'], i), approach=dict(at=move(a['approach']['at'], i))),
+                objects=[dict(label=r['label'], stand=move(r['stand'], i)) for r in s['objects']]))
+        for j, b in enumerate(site['boxes']):
+            if yard:
+                if j == 2:
+                    top = b[1]-b[4]*.5
+                    b = list(b)
+                    b[1], b[4] = (CUT+top)*.5, CUT-top
+                if b[1] > CUT:
+                    continue
+            elif j < 350 or b[:2] == [-935, 4350]:
+                continue
+            placed = move(b, local_zone(b))
+            if not yard and tuple(b[:2]) in ((15110.,-4739.),(11009.,-1519.)):
+                placed[-1] |= 8  # raised S16 / S05 decks remain floors after translation
+            d['boxes'].append(placed)
+        for a in site['doors']:
+            if yard and a['index'] == 14:
+                continue
+            d['doors'].append(dict(a, index=a['index']+(11 if yard else 0),
+                                   at=move(a['at'], local_zone(a['at']))))
+        for key, a in site['anchors'].items():
+            if key in ('Office', 'Robots', 'Depot', 'Depart') or yard and key in ('Gate', 'Y1'):
+                continue
+            d['anchors'][key] = dict(a, at=move(a['at'], local_zone(a['at'])))
+        for key, a in site['entries'].items():
+            if not yard:
+                d['entries'][key] = dict(at=move(a['at'], local_zone(a['at'])))
+        for j, r in enumerate(site['plan']):
+            if yard:
+                if j in (41, 42, 43, 44, 74, 75) or r[0] == 'pin' and j not in (16, 33, 46, 55, 64, 75, 83):
+                    continue
+            elif j not in (0, 1, 2, 14, 15, 35, 36, 44, 45, 51, 52, 58, 59, 68, 71, 73, 75, 77, 85):
+                continue
+            if r[0] in ('hall', 'water', 'dock', 'ship', 'pin'):
+                p = [r[0], *move(r[1:], local_zone(r[1:]))]
+                if yard:
+                    for axis in (1, 2):
+                        a, b = p[axis], p[axis+2]/2
+                        lo, hi = max(a-b, EXTENT[axis-1]), min(a+b, EXTENT[axis+1])
+                        p[axis], p[axis+2] = (lo+hi)*.5, hi-lo
+                d['plan'].append(p)
+    for k, p in port['anchors'].items():
+        if k == 'Ladder':
+            d['entries']['Y1'] = dict(at=move(p['at'], 4))
+    # Paths painted on the retained shop floors stay with those floors.
+    # Discard the approach roads and gardens from the original Main site.
+    for a,b,w in main['paths']:
+        i = zone(a)
+        if not i or zone(b)!=i:
+            continue
+        if i==3 or (abs(a[0])>9480 and abs(b[0])>9480 and
+                    max(a[1],b[1])<=2670 and min(a[1],b[1])>=-12000):
+            d['paths'].append([move(a,i),move(b,i),w])
+    for a, b, w in port['paths']:
+        if max(a[1], b[1]) <= CUT:
+            d['paths'].append([move(a, 4), move(b, 4), w])
+    for inst in port['instances']:
+        if inst[2] <= CUT and not inst[0].startswith(('Car', 'Truck', 'Supply')):
+            d['instances'].append([inst[0], *move(inst[1:], 4)])
+    for row in port.get('grove', []):
+        pts = [move(p, 4) for p in row['plants'] if p[1] < CUT]
+        if pts:
+            d.setdefault('grove', []).append(dict(row, plants=pts))
+    address('Harbour', 990, -12820, 0, -90, '해진조선   보행 연결로')
+    address('A1A', -1486, -4800, 0, -90, 'A1A   조립 · 보수동')
+    assert sorted(s['number'] for s in d['stations']) == list(range(1, 25))
+    with (OUTPUT/'Port.sfmesh').open('rb') as source:
+        for j in (78, 79, 80, 303):
+            quay(source, port['meshes'][j])
+        assert port['meshes'][70]['key']=='City · engineering district'
+        quay(source, port['meshes'][70], backdrop=True)
+
+
+def walkways():
+    mill, chem = ORIGINS[1], ORIGINS[2]
+    bx, by = mill[0]-12770, mill[1]
+    fx, fy = ORIGINS[5][0]-12660, ORIGINS[5][1]
+    cx = chem[0]+12925
+    # World-space corridors. Near presses, raised work platforms, open
+    # water and the gangway the operator keeps the normal precision pace.
+    world.d['travelLanes'] = [
+        # Gate court, front promenade, west and east sides of A1.
+        [-1870,3870,-300,6980], [-13200,2090,13200,4070],
+        [-3580,-4140,-1320,2620], [1320,-4140,3900,2620],
+        # Rear crossing, F3 roofed connecting aisle, F2 hygiene approach.
+        [-13100,-4650,13100,-3700], [-6090,-5090,5640,-3590],
+        [7160,-4040,7690,2410], [8680,-6220,9160,-4000],
+        # Both sides of the maintenance annex and the path to the yard.
+        [-6090,-11800,-5690,-4080], [5330,-11800,5710,-4080],
+        [1100,-8600,1460,-4860], [-5660,-12130,5460,-8440],
+        [380,-12740,1460,-11940],
+        # The pier has two long, unobstructed approaches between sheds.
+        # Stop short of the quay, dry dock and boarding ramp.
+        [-12810,-13180,12920,-12640], [-1390,-31450,3220,-12560],
+        [-8360,-19470,12280,-18220], [-8650,-31130,-7000,-13000],
+        [11000,-31200,12340,-13000], [-6600,-32200,12160,-30750],
+    ]
+    # Pedestrians can reach the shared spine from either side of the press.
+    # Slightly lower rendering plane avoids z-fighting with retained shop floors.
+    with surface('Campus · pedestrian court', casts=False, ao=False):
+        surface_xy('concreteDeck', 0, (SEAM+17900)/2, -.32, 45500, 17900-SEAM)
+        hit(0, (SEAM+7270)/2, -12, 29900, 7270-SEAM, 24)
+        world.d["boxes"].insert(0, world.d["boxes"].pop())
+        tarmac((-13532, 3360), (13532, 3360), 680)
+        for x in (-2230, 2230):
+            tarmac((x, 3000), (x, -4250), 498)
+            zebra(x, 2505, 0, 498)
+            zebra(x, -4015, 0, 498)
+        zebra(-2230, 1605+by, 0, 498)
+        for x in (-740, bx, cx):
+            zebra(x, 3360, 90, 680)
+        for x in (-1690, 1690):
+            strip((x, 2490), (x, -4750))
+            strip((x, 1100), (math.copysign(1220, x), 1100))
+        strip((1690, -2160), (1215, -2160))
+        strip((mill[0]-9401,1605+by),(-1690,1605+by),172,.63)
+        strip((-740, 6690), (-740, 2490), 194, .91)
+        strip((-11810, 2490), (11505, 2490), 198, 1.04)
+        strip((-11810, -4015), (11505, -4015), 178, .99)
+        # Keep the north-south runs outside the relocated walls. The B2
+        # spine crosses both thresholds and joins the F1 approach.
+        for x in (-2670, 2670):
+            strip((x,2490),(x,-4015),168,1.12)
+        strip((bx,2475),(bx,by+2070),183,1.19)
+        strip((bx+68,by-3490),(bx+68,-4015),177,1.27)
+        strip((fx,-4015),(fx,fy-4942),192,1.29)
+        strip((cx,2490),(cx,chem[1]+2667),173,1.21)
+        strip((cx,chem[1]-2794),(cx,-4015),173,1.21)
+        strip((-5910,-4015),(-5910,-10120),172,1.12)
+        strip((5610,-4015),(5610,-11890),184,1.12)
+        strip((-5910,-10120),(5610,-10120),182,1.23)
+        strip((986, -10120), (986, -13700), 238, 1.4)
+        strip((-5430, -11890), (5610, -11890), 192, 1.52)
+        strip((-2188, -11890), (-2188, -13312), 179, 1.69)
+        strip((-5910, -4540), (5610, -4540), 176)
+        for r in world.d['doors']:
+            x, y, _ = r['at']
+            if r['index'] >= 21 or abs(r['yaw']) != 90:
+                continue
+            row = min((2490, -4015, -4540, -10120, -11890), key=lambda p: abs(p-y))
+            if row > y and row-y < 2500:
+                strip((x, y+18), (x, row), 160, .86)
+    with surface('Campus · boundary', far=23000):
+        # The two quays, gangway and dock keep their authored safety rails.
+        fence((-13660, 7140), (-13660, -13027))
+        fence((-13660, -13027), (-9975, -13027))
+        # The old auxiliary pipe shop is outside the training perimeter.
+        fence((13524, 7140), (13524, -12525))
+        fence((13524, -12525), (13215, -12525))
+        fence((13215, -12525), (13215, -33496))
+        fence((-13660, 7190), (13524, 7190), 208)
+    with surface('Campus · promenade'):
+        for i, x in enumerate((-9900, -4040, 4500, 9800)):
+            green(x, 5080, 4310, 1410, 8, seed=309+i)
+        for i, x in enumerate((-11640, 11640)):
+            green(x, -770, 1310, 4430, 7, seed=217+i)
+        for x in (-5380, -1920, 1920, 4130):
+            streetlight(x, 2210, 90)
+            streetlight(x, -3730 if x == -5380 else -3580, -90)
+        for x in (-4508, -2100, 1840, 4670):
+            streetlight(x, -9820, -90)
+        for x in (-8600, -4520, 4080, 8200):
+            streetlight(x, 3890, -90)
+        for text, x, y, width, tone in (
+                ('← B2 · F1     ↑ A1     F2 · F3 →', -1265, 4055, 537, 'navy'),
+                ('← 산업기계 · 선별     프레스 ↑', -3970, 2210, 506, 'cobalt'),
+                ('↑ 조립 · 보수     재생 · 식품 →', 4870, 2210, 516, 'kelp'),
+                ('A1A  조립 · 보수동', -760, -4950, 349, 'navy'),
+                ('← F1  선별동     조립 · 보수 →', -6560, -4405, 459, 'teal'),
+                ('↑ 해진조선    A1A →', -5350, -4920, 359, 'teal'),
+                ('↑ 해진조선    F2 →', 5080, -6210, 368, 'teal'),
+                ('← P1 자재동    ↑ 선박    S2 →', 1610, -11935, 518, 'cobalt')):
+            post_sign(text, x, y, width, 82, 90, tone)
+        post_sign('↑ 공장 단지    B2 · A1 · F2', 380, -12140, 481, 82, -90, 'navy')
+        for x in (694, 1278):
+            solid('foundry', x, -12360, 209, 28, 28, 418)
+            for h in (51, 85, 119):
+                B('saffron', x, -12360, h, 29, 29, 17)
+        poster('해진조선    |    보행자 전용 통로', 986, -12360, 391, 621, 92, 90, 'kelp', t=15)
+        poster('세이프팩토리    |    공장 단지', 986, -12377, 391, 621, 92, -90, 'navy', t=15)
+
+
+def make():
+    main, port = (read(OUTPUT/(key+'.json')) for key in ('Main', 'Port'))
+    world.begin('Campus', EXTENT, main['gate'])
+    layout(main, port)
+    through_hall()
+    walkways()
+    world.end()
+    area = lambda e: (e[2]-e[0])*(e[3]-e[1])
+    print('Campus boundary / former combined area: %.1f%%' %
+          (100*area(EXTENT)/(area(main['extent']) + area(port['extent']))))
+    if not bake('Campus'):
+        raise SystemExit('Campus has unreachable points')
+
+
+if __name__ == '__main__':
+    make()

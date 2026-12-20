@@ -1,4 +1,4 @@
-"""Bake walkable cells for the two districts from the very same collision
+"""Bake walkable cells for the connected campus and source districts from the very same collision
 boxes, plant geometry and tagged equipment as the Windows game.
 
 Only a single floor is selected per XY. On overlapping conveyors and upper
@@ -37,8 +37,8 @@ def on_floor(r):
     if z<0 and -2<=roof<=2:return 1
     if r[-1]&2:return 0
     if r[-1]&8:return 1
-    if abs(roof-642)<1 and z>495 and abs(y+10850)<50:return 1
-    if (x,y) in [(15110.,-4739.),(11009.,-1519.)]:return 1
+    if abs(roof-642)<1 and z>495 and min(abs(y+10850),abs(y+35650))<50:return 1
+    if (x,y) in [(15110.,-4739.),(11009.,-1519.),(11710.,-4739.),(7609.,-1519.)]:return 1
     return 0
 def campus(grid):
     # Apply the site rotations and nonuniform scaling before taking a horizontal
@@ -77,6 +77,7 @@ def campus(grid):
     # The safety gatehouse and entrance doors are swung/translated by E.
     # Keep jambs and door tracks. Remove only the clear aperture.
     for d in site['access'].values():
+        if d['left'] in {k.removeprefix('Campus_') for k in district['disable']}:continue
         x,y,_=d['at']
         cv2.fillConvexPoly(grid,box(x,y,125.,d['clearance']*2-3,d['yaw']),0)
 def surface_levels(grid,levels):
@@ -136,8 +137,8 @@ def bake(name):
     origin=np.asarray([l,t])
     width=math.ceil((r-l)/CELL)+1;height=math.ceil((b-t)/CELL)+1
     walls=np.zeros((height,width),'uint8')
-    levels=np.full_like(walls,-1000 if name=='Port' else 0,dtype='int16')
-    if name=='Main':campus(walls)
+    levels=np.full_like(walls,-1000 if name!='Main' else 0,dtype='int16')
+    if name!='Port':campus(walls)
     surface_levels(walls,levels)
     lane=np.full_like(walls,1)
     for a,b,w in district['paths']:
@@ -148,6 +149,33 @@ def bake(name):
     clearance=cv2.distanceTransform(1-walls,cv2.DIST_L2,5)*CELL
     preference=cv2.distanceTransform(lane,cv2.DIST_L2,5)*CELL
     cost=np.rint(10.+np.clip(preference/36.,0.,3.3)+np.clip((119.-clearance)/14.,0.,6.)).astype('uint8')
+    # On the connected site the long outdoor corridors have a faster pace.
+    # Moving through a workshop is slower, even if it cuts a corner on the map.
+    if district.get('travelLanes'):
+        outdoor=np.zeros_like(walls)
+        for x0,y0,x1,y1 in district['travelLanes']:
+            # Same half-open edges as TravelRect::Contains in Sprint.inl.
+            lo=np.ceil((np.array([x0,y0])-origin)/CELL).astype(int)
+            hi=np.ceil((np.array([x1,y1])-origin)/CELL).astype(int)
+            outdoor[lo[1]:hi[1],lo[0]:hi[0]]=1
+        cost[outdoor==0]+=3
+        # A sliding door takes about 1.4 s to open. Spread that delay over
+        # its threshold so a through route prefers the outdoor walkway.
+        # Doorways still provide access to their own rooms. Open bays and
+        # the two new pedestrian passages have no door actor or surcharge.
+        for door in district['doors']+district.get('entryNames',[]):
+            x,y,_=door['at']
+            u,v=uv((x,y))
+            x1,x2=max(0,u-8),min(width,u+9)
+            y1,y2=max(0,v-8),min(height,v+9)
+            yy,xx=np.mgrid[y1:y2,x1:x2]
+            dx=xx*CELL+origin[0]-x
+            dy=yy*CELL+origin[1]-y
+            a=math.radians(door['yaw'])
+            forward=dx*math.cos(a)+dy*math.sin(a)
+            sideways=dx*math.sin(a)-dy*math.cos(a)
+            threshold=(np.abs(forward)<46)&(np.abs(sideways)<132)
+            cost[y1:y2,x1:x2][threshold]+=38
     cost[clearance<PAD]=0
     # Discard surfaces isolated from the district spawn. Four-connectivity
     # forbids grazing a column through touching diagonal corners.
@@ -161,7 +189,8 @@ def bake(name):
     picture=np.zeros((*walls.shape,3),'uint8')
     picture[~attached]=(39,64,100)
     picture[walls>0]=(19,26,32)
-    for i in range(10,23):picture[cost==i]=(203-(i-10)*10,200-(i-10)*8,192-(i-10)*7)
+    shades=np.minimum(cost,22)
+    for i in range(10,23):picture[shades==i]=(203-(i-10)*10,200-(i-10)*8,192-(i-10)*7)
     picture[(cost>0)&(levels>10)]=(207,167,74)
     picture[(cost>0)&(lane==0)]=(121,201,154)
     # Validate the three physical interaction positions, the two public gates,
@@ -195,7 +224,7 @@ def bake(name):
             checks.append(point('use '+str(s['number'])+' '+slot['label'],slot['stand'],34))
     for d in district['doors']+district.get('entryNames',[]):
         name2='door'+str(d['index'])
-        if d['index']==10 and name=='Port':
+        if d['caption'].startswith('CO₂'):
             # S24: do not guide a trainee into the restricted CO2 space.
             u,v=uv(d['at'])
             x,y,z=d['at']
@@ -210,8 +239,9 @@ def bake(name):
         f.write(cost.tobytes())
         f.write(levels8.tobytes())
     # The inset map needs the new collision mask, not the previous bake.
-    from field_plan import draw_chart
-    draw_chart(district)
+    if name != 'Campus':
+        from field_plan import draw_chart
+        draw_chart(district)
     return True
 if __name__=='__main__':
     import sys

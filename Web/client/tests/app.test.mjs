@@ -36,11 +36,12 @@ test('FPS display counts frames through callback gaps, detects stalls, and stops
   fallback()
   assert.equal(values.at(-1),33)
 })
-test('The original 24 cases have matching report thumbnails and 6-site exams',async()=>{
+test('The original 24 cases have matching report thumbnails and five-case exams',async()=>{
   const book=JSON.parse(await read('../../academy/data/book.json'))
   assert.equal(book.cases.length,24)
   assert.equal(book.floors.length,6)
   assert.equal(book.pass,40)
+  assert.equal(book.examSize,5)
   for(const current of book.cases){
     assert.equal(code(current.number),current.id.toUpperCase())
     const image=await readFile(new URL('../..'+still(current.number),import.meta.url))

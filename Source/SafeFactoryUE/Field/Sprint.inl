@@ -24,13 +24,31 @@
     int PaceClock=0;
     double Stride=0.;
     static constexpr double TopRunSpeed=462.,RunCycleCm=308.;
+    // Outdoor through routes only. The speed at machines, landings and
+    // doorways is independent of the longer stride between buildings.
+    struct TravelRect {
+        double Left=0.,Top=0.,Right=0.,Bottom=0.;
+        explicit TravelRect(const JA& rect) {
+            if(rect.Num()==4){Left=N(rect,0);Top=N(rect,1);Right=N(rect,2);Bottom=N(rect,3);}
+        }
+        bool Contains(const V& p)const{
+            return p.X>=Left&&p.X<Right&&p.Y>=Top&&p.Y<Bottom;
+        }
+    };
+    TArray<TravelRect> TravelLanes;
+    double ForwardSeconds=0.,OutdoorPace=0.;
+    bool OnLane(const V& p)const{
+        for(const auto& r:TravelLanes)if(r.Contains(p))return true;
+        return false;
+    }
     void ResetTaps()
     {
         GoW=FForwardTap();GoUp=FForwardTap();Running=false;
+        ForwardSeconds=OutdoorPace=0.;
     }
     void LoseInput()
     {
-        if(Trip.Inside())Trip.Halt();
+        // Discard pending input even when no pawn is available.
         ClearMovement();Keys.Reset();
     }
     void ClearMovement()
@@ -124,13 +142,23 @@
             GoUp.Input(Flag(P,TEXT("HeldUp")),Now);
             Running=GoW.Fast||GoUp.Fast;
         }
-        if(Running){
+        const V feet=c->GetActorLocation();
+        const V direction=c->GetVelocity().GetSafeNormal2D();
+        const bool forward=(GoW.Held||GoUp.Held)&&speed>118.&&move->IsMovingOnGround()
+            &&V::DotProduct(direction,c->GetActorForwardVector())>.93;
+        ForwardSeconds=forward?ForwardSeconds+Delta:0.;
+        const bool clear=forward&&ForwardSeconds>.38&&feet.Z<145.&&!DoorHere()&&!Close
+            &&OnLane(feet)&&OnLane(feet+direction*(Running?196.:102.));
+        OutdoorPace=FMath::Clamp(OutdoorPace+Delta*(clear?1.7:-3.8),0.,1.);
+        if(Running||(forward&&OutdoorPace>0.)){
             // The pawn computes its steering and turn limits each tick, after
             // movement. Retain those limits during a sharp change of heading.
             const double turn=FMath::Clamp(double(move->MaxWalkSpeed)/164.,.18,1.);
-            move->MaxWalkSpeed=float(TopRunSpeed*turn);
-            move->MaxAcceleration=1485.f;
-            move->BrakingDecelerationWalking=2675.f;
+            const double cap=Running?FMath::Lerp(TopRunSpeed,580.,OutdoorPace)
+                                    :FMath::Lerp(164.,202.,OutdoorPace);
+            move->MaxWalkSpeed=float(cap*turn);
+            move->MaxAcceleration=Running?1485.f:Accel;
+            move->BrakingDecelerationWalking=Running?2675.f:Braking;
             Boosted=true;
         }else if(Boosted){
             if(move->MaxWalkSpeed>164.f)move->MaxWalkSpeed=164.f;

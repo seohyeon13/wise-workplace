@@ -75,7 +75,7 @@ class TwoAgents(TestCase):
         self.assertIn('정답 번호',a['answer'])
 
     def test_report_excludes_identity_and_preserves_score(self):
-        entries=[sample(n)for n in book.BOOK['cycles'][0][:6]]
+        entries=[sample(n)for n in book.BOOK['cycles'][0][:5]]
         ref=native.finish(self.owner,payload(*entries))['assessment']
         ids=[book.CASES[r['id']]['id']for r in entries]
         focus=report_agent.pick_focus([report_agent.evidence(a) for a in
@@ -92,7 +92,7 @@ class TwoAgents(TestCase):
         self.assertEqual(r['final']['author'],'이름전송검사')
         self.assertNotIn('이름전송검사',str(self.requests))
         self.assertNotIn(ref,str(self.requests))
-        self.assertEqual(r['final']['total'],60)
+        self.assertEqual(r['final']['total'],50)
         self.assertTrue(r['final']['passed'])
         self.assertIn('점검 의견',str(self.requests[-1]['input']))
 

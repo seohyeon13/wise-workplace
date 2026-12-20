@@ -3,7 +3,7 @@ from django.db import transaction
 from django.conf import settings
 from django.utils import timezone
 from .book import (BOOK,CASES,STOP,ALT,CLOSE,RNG,goal,proof,needed,visible,placed,complete,
-                   goals,blocked,draw,require,short,integer,summary,Rejected)
+                   goals,blocked,draw,require,short,integer,summary,Rejected,policy,selection,EXAM_SIZE,MINIMUM)
 from .models import Profile,Assessment,Attempt,Event
 
 def event(a,kind,bit,label,result='ok',detail=''):
@@ -33,13 +33,17 @@ def assessment_summary(e,expand=False):
     all_rounds=list(e.attempts.all())
     ended=[r for r in all_rounds if r.closed]
     points=sum(r.points for r in ended)
+    count=len(e.schedule)
+    # Preserve the grading rule on archived six-site results.
+    legacy=count==6 and not e.practice
     failed=any(CASES[r.number]['sif'] and r.points==0 for r in ended)
-    done=e.phase=='finished'
-    grade=not failed and points>=BOOK['pass'] if done and len(ended)==6 and not e.practice else None
+    graded=e.phase=='finished' and not e.practice and len(ended)==count and count in (EXAM_SIZE,6)
+    grade=(not failed and points>=MINIMUM) if graded else None
     return dict(id=str(e.pk),practice=e.practice,channel=e.channel,phase=e.phase,completed=len(ended),
-                revision=e.revision,position=e.position,count=1 if e.practice else 6,
-                title=CASES[e.schedule[0]]['name'] if e.practice else '6개 사업장 종합 점검',
-                total=points,minimum=BOOK['pass'],critical=failed,passed=grade,started=e.started,updated=e.updated,
+                revision=e.revision,position=e.position,count=count,legacy=legacy,types=e.types,
+                title=CASES[e.schedule[0]]['name'] if e.practice else ('이전 종합 점검 · 6건' if legacy else '종합 점검 · 5건'),
+                total=points,minimum=40 if legacy else MINIMUM,critical=failed and not e.practice,
+                passed=grade,started=e.started,updated=e.updated,
                 cases=[row(a,expand) for a in ended] if expand else [],
                 reportId=str(e.report.pk) if hasattr(e,'report') else None)
 
@@ -82,10 +86,11 @@ def new_round(e):
     Attempt.objects.create(assessment=e,number=e.schedule[e.position],ordinal=e.position)
 
 @transaction.atomic
-def begin(owner,practice=None):
+def begin(owner,practice=None,types=None):
     owner=Profile.objects.select_for_update().get(pk=owner.pk)
     if practice is not None:require(type(practice) is int and practice in CASES)
-    e=Assessment.objects.create(owner=owner,schedule=[practice] if practice else draw(owner),
+    kinds=[] if practice else (policy() if types is None else selection(types))
+    e=Assessment.objects.create(owner=owner,types=kinds,schedule=[practice] if practice else draw(kinds),
                                 practice=bool(practice))
     new_round(e)
     return describe(e)
@@ -176,11 +181,8 @@ def advance(owner,pk,data):
             e.phase='finished';e.finished=timezone.now()
         else:
             e.position+=1
-            e.phase='phone' if e.position==5 else 'movie'
+            e.phase='movie'
             new_round(e)
-    elif e.phase=='phone' and op=='answer':
-        e.phase='movie'
-        event(a,'phone',0,'해진조선의 점검 요청 수락')
     elif e.phase!='task':
         raise Rejected('현재 단계에서는 선택할 수 없습니다.',409)
     elif a.quiz:

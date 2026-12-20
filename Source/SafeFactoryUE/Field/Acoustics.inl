@@ -79,7 +79,7 @@ struct FloorMixer
             const auto d=v->AsObject();if(Str(d,TEXT("site"))!=site.Label)continue;
             Voice sound;sound.Read(d);
             const int ix=site.Model.IndexOfByPredicate([&](const Surface& s){return s.Key==sound.Tag;});
-            if(!site.Model.IsValidIndex(ix)){UE_LOG(LogTemp,Warning,TEXT("SF_MIX_SOURCE %s"),*sound.Tag);continue;}
+            if(!site.Model.IsValidIndex(ix))continue; // Neighbouring tiles have their own sources.
             sound.SurfaceIndex=ix;
             sound.Source=site.Model[ix].Center;
             Lines.Add(MoveTemp(sound));
@@ -88,7 +88,7 @@ struct FloorMixer
             const auto d=v->AsObject();if(Str(d,TEXT("site"))!=site.Label)continue;
             Voice sound;sound.Read(d);
             const int ix=floor.Cells.IndexOfByPredicate([&](const ProcessCell& c){return c.Code==sound.Tag;});
-            if(!floor.Cells.IsValidIndex(ix)){UE_LOG(LogTemp,Warning,TEXT("SF_MIX_SOURCE %s"),*sound.Tag);continue;}
+            if(!floor.Cells.IsValidIndex(ix))continue; // Neighbouring tiles have their own sources.
             sound.Lane=ix;
             sound.Source=floor.Cells[ix].At+V(0.,0.,130.);
             Lines.Add(MoveTemp(sound));

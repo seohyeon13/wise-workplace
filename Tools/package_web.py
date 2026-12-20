@@ -78,8 +78,12 @@ def bundle_server(dst,dist):
     names(WEB,'start.py manage.py requirements.txt .gitignore',dst)
     names(WEB/'portal','__init__.py settings.py urls.py wsgi.py',dst/'portal')
     names(WEB/'academy','__init__.py book.py bridge.py cast.py coach.py engine.py models.py native.py '
-          'report_agent.py tests.py test_native.py test_transport.py test_agents.py views.py migrations/__init__.py migrations/0001_initial.py data/book.json',
+          'report_agent.py tests.py test_native.py test_transport.py test_agents.py views.py data/book.json',
           dst/'academy')
+    # Include every schema update so a clean copy can save exam policies.
+    migrations=WEB/'academy/migrations'
+    for script in sorted(migrations.glob('*.py')):
+        add(script,dst/'academy/migrations'/script.name)
     for idx in range(1,25):
         name=f'media/stills/S{idx:02d}-1.webp'
         add(WEB/name,dst/name)
@@ -116,6 +120,7 @@ def verify_game(dst):
     training=json.loads((data/'Training.json').read_text('utf8'))
     shots=json.loads((data/'Shots.json').read_text('utf8'))['sequences']
     assert book['pass']==training['pass']==40 and len(book['cases'])==24
+    assert book['examSize']==training['examSize']==5
     assert training['library']==book['library']
     # UE uses S01 for its take names. The web catalogue uses s01 in URLs.
     assert set(shots)=={f'S{k:02d}' for k in range(1,25)}
@@ -130,10 +135,13 @@ def verify_game(dst):
     assert exe.stat().st_size>200_000_000
     assert sha256(exe)==sha256(ROOT/'Binaries/Win64/SafeFactoryUE.exe')
     assert sha256(data/'Training.json')==sha256(ROOT/'Content/FieldData/Training.json')
+    for name in ('Arrival.sfgate','Departure.sfgate','DepartureInk.png','Driver.sfride','Veyron.sfcar',
+                 'VisitorCall.pcm','VisitorCall.pose','VisitorRing.pcm'):
+        assert not (data/name).exists(),f'Retired site transfer data in package: {name}'
     # A valid catalogue alone cannot prove that the packaged interaction,
     # meshes and hand tracks are from the same build.
     for name in ('Main.json','Main.sfmesh','Main.hands','Main.shift','Port.json','FloorAudio.json','FloorAudio.pcm',
-                 'Veyron.sfcar','Driver.sfride','Departure.sfgate','DepartureInk.png','Arrival.sfgate','Debrief.sfrecap'):
+                 'Port.sfmesh','Port.hands','Port.shift','Campus.json','Campus.sfmesh','CampusInk.png','Campus.walk','Debrief.sfrecap'):
         assert sha256(data/name)==sha256(ROOT/'Content/FieldData'/name),name
     room=next(s for s in json.loads((data/'Main.json').read_text('utf8'))['stations'] if s['number']==20)
     actions=next(c for c in book['cases'] if c['number']==20)['objects']

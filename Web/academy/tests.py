@@ -18,8 +18,8 @@ def solve(owner,paper,reverse=False,until=None):
     for i in range(320):
         phase=paper['phase']
         if phase=='finished' or phase==until:return paper
-        if phase in ('movie','phone','handover'):
-            paper=act(owner,paper,dict(movie='watch',phone='answer',handover='next')[phase])
+        if phase in ('movie','handover'):
+            paper=act(owner,paper,dict(movie='watch',handover='next')[phase])
             continue
         a=current(owned(owner,paper['id']))
         if a.quiz:
@@ -61,18 +61,36 @@ class Training(TestCase):
         self.assertEqual((a.inventory,a.placed,a.mask),([],[5,7],STOP|2))
         self.assertEqual(solve(self.p,s)['total'],10)
 
-    def test_balanced_cycle(self):
-        for ids in BOOK['cycles']:
-            self.assertEqual(sorted(ids),list(range(1,25)))
-            for i in range(0,24,6):
-                paper=[CASES[j] for j in ids[i:i+6]]
-                self.assertEqual(len(set(f['category']for f in paper)),6)
-                self.assertEqual([f['facility']for f in paper],list(range(6)))
-        ids=[]
-        for i in range(4):
-            s=begin(self.p)
-            ids.extend(owned(self.p,s['id']).schedule)
-        self.assertEqual(sorted(ids),list(range(1,25)))
+    def test_every_admin_selection(self):
+        from itertools import combinations
+        from .book import TYPE_LABELS,draw,valid_draw
+        for n in range(1,7):
+            for kinds in combinations(TYPE_LABELS,n):
+                papers=set()
+                for _ in range(50):
+                    ids=draw(list(kinds))
+                    self.assertTrue(valid_draw(ids,list(kinds)))
+                    self.assertEqual(len(ids),5)
+                    self.assertEqual(len(set(ids)),4 if n==1 else 5)
+                    self.assertEqual(len({CASES[i]['typeId'] for i in ids}),min(5,n))
+                    self.assertTrue(all(CASES[i]['typeId'] in kinds for i in ids))
+                    self.assertTrue(all(x!=y for x,y in zip(ids,ids[1:])))
+                    papers.add(tuple(ids))
+                self.assertGreater(len(papers),1)
+
+    def test_repeated_case_has_its_own_grade_and_review(self):
+        s=solve(self.p,begin(self.p,types=['elec']))
+        self.assertEqual(len(s['cases']),5)
+        self.assertTrue(all(c['typeId']=='elec' for c in s['cases']))
+        a=owned(self.p,s['id']).attempts.get(ordinal=4)
+        a.actions=5
+        a.save()
+        r=draft(self.p,s['id'])['draft']
+        self.assertEqual([c['score'] for c in r['cases']],[10,10,10,10,5])
+        self.assertEqual(r['total'],45)
+        self.assertEqual(r['max'],50)
+        self.assertTrue(r['passed'])
+        self.assertEqual(len({c['scenario'] for c in r['cases']}),5)
 
     def test_every_site_either_order(self):
         for i in CASES:
@@ -111,19 +129,19 @@ class Training(TestCase):
         self.assertEqual(s['active']['points'],7)
         self.assertEqual(solve(self.p,s)['total'],7)
     def test_paper_edition(self):
-        s=solve(self.p,begin(self.p),until='phone')
-        self.assertEqual(s['position'],5)
+        s=solve(self.p,begin(self.p),until='handover')
+        self.assertEqual(s['position'],0)
         with self.assertRaises(Rejected):draft(self.p,s['id'])
         s=solve(self.p,s)
-        self.assertEqual(s['total'],60)
+        self.assertEqual(s['total'],50)
         self.assertTrue(s['passed'])
         r=draft(self.p,s['id'])
-        self.assertEqual(len(r['draft']['cases']),6)
+        self.assertEqual(len(r['draft']['cases']),5)
         self.assertEqual(len(r['draft']['focus']),2)
         self.assertEqual(r['id'],draft(self.p,s['id'])['id'])
         with self.assertRaises(Rejected):fetch(new_user(),r['id'])
         doc=publish(self.p,r['id'],dict(version=0,feeling='첫째 현장 기록'))
-        self.assertEqual(doc['final']['total'],60)
+        self.assertEqual(doc['final']['total'],50)
         copy=publish(self.p,r['id'],dict(version=0,feeling='첫째 현장 기록'))
         self.assertEqual(copy['version'],1)
         with self.assertRaises(Rejected):publish(self.p,r['id'],dict(version=0,feeling='다른 창'))

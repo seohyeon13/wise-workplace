@@ -36,7 +36,8 @@ controls('apiList',i=>document.querySelectorAll('.apiCard').forEach((a,n)=>a.hid
 controls('which',i=>{el('pod').hidden=i!==0;el('report').hidden=i!==1})
 const routes=[
  ['현장 시작',[
-  ['Vue → Django','GET /api/session','세션과 사례 목록, 이어하기 상태를 받습니다.'],
+  ['Vue → Django','GET /api/session','세션과 사례 목록, 출제 유형과 이어하기 상태를 받습니다.'],
+  ['Vue → Django','POST /api/exam-types','관리자가 선택한 사고 유형을 이후 새 시험에 적용합니다.'],
   ['Vue → Django','POST /api/native','점검 모드와 화질 설정을 보냅니다.'],
   ['Django → Unreal','bridge.launch','현재 세션을 위한 게임과 스트리밍을 준비합니다.'],
   ['Unreal ↔ 브라우저','WebRTC','공장 영상과 소리를 받고 조작 입력을 보냅니다.']]],
@@ -47,7 +48,7 @@ const routes=[
   ['Django → 게임','힌트 전달','게임이 답변을 표시합니다. 수신 기록에 따라 감점을 처리합니다.']]],
  ['보고서 발급',[
   ['Vue → Django','GET /api/exam/{id}','본인 점검의 이수 결과와 상세 조치를 확인합니다.'],
-  ['Vue → Django','POST /api/exam/{id}/draft','여섯 곳의 점검을 마치면 첫 초안을 요청합니다.'],
+  ['Vue → Django','POST /api/exam/{id}/draft','다섯 사례를 모두 마치면 첫 초안을 요청합니다.'],
   ['Django → 에이전트','report_agent.compose','행동 이력과 근거로 요약하고 복습할 사례를 고릅니다.'],
   ['Vue → Django','POST /api/report/{id}/publish','의견을 제출하고 검토를 마친 발급본을 저장합니다.']]]
 ]

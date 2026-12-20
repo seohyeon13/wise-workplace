@@ -130,7 +130,7 @@ def camera():
     (bind _camera (`self.OperatorCamera`))
     (set `SpringArmComponent.TargetArmLength` _arm (* _third (- 320.0 (* 194.0 _focus))))
     (set `SpringArmComponent.SocketOffset` _arm
-        (`KismetMathLibrary.MakeVector` 0.0 (* _third (+ 44.0 (* 3.0 _focus))) (* _third (+ -5.0 (* 14.0 _focus)))))
+        (`KismetMathLibrary.MakeVector` 0.0 0.0 (* _third (+ -5.0 (* 14.0 _focus)))))
     (set `SpringArmComponent.TargetOffset` _arm
         (+ (* (`KismetMathLibrary.GetForwardVector` _flat) (* _view (+ (+ 13.5 _lean) (* 13.0 _duck))))
         (`KismetMathLibrary.MakeVector` 0.0 0.0

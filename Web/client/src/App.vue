@@ -45,9 +45,15 @@ function play(s,replace=false){
   setPage('play',replace)
 }
 const starting='교육 시작합니다.'
-function launch(mode,n){
+function launch(mode,n,assessment){
   secure(starting,async()=>{
-    play(await api('native',{mode,case:n,quality:quality.value}))
+    play(await api('native',{mode,case:n,assessment,quality:quality.value}))
+  })
+}
+function saveTypes(types){
+  secure('출제 유형을 저장합니다',async()=>{
+    const saved=await api('exam-types',{types})
+    session.value.types=saved.types
   })
 }
 function open(practice=null,field=false){
@@ -67,7 +73,7 @@ function goReport(r,replace=false){
   setPage('report/'+r.id,replace)
 }
 function draft(){
-  secure('보고서 에이전트가 여섯 현장의 기록을 검토합니다',async()=>{
+  secure('보고서 에이전트가 점검 기록을 검토합니다',async()=>{
     const r=exam.value.reportId?await api('report/'+exam.value.reportId):await api('exam/'+exam.value.id+'/draft',{})
     exam.value.reportId=r.id
     goReport(r)
@@ -136,7 +142,7 @@ onBeforeUnmount(()=>{
   <Result v-else-if="exam" :key="exam.id" :exam="exam" :session="session"
        @open="open" @draft="draft" @home="home" @report="getReport"/>
   <TitleScreen v-else :session="session" :sound="sound" :quality="quality" @quality="chooseQuality" :initial="panel" :key="panel"
-       @refresh="refresh" @open="open" @native="launch" @sound="toggle" @resume="resume" @report="getReport"/>
+       @types="saveTypes" @refresh="refresh" @open="open" @native="launch" @sound="toggle" @resume="resume" @report="getReport"/>
   <aside v-if="pending===starting" class="ue-load commuting session-start" role="status">
     <div class="ue-journey">
       <h2>{{starting}}</h2>

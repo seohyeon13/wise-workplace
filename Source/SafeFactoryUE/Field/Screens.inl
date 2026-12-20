@@ -117,7 +117,7 @@
                 row+=height;
             };
             if(ContinueTest())item(EKeys::Six,TEXT("이어하기"),ContinueLabel(),true);
-            item(EKeys::One,TEXT("새 점검 시작"));
+            item(EKeys::One,TEXT("새 점검 · 출제 유형 선택"));
             item(EKeys::Two,TEXT("자유 탐방"));
             item(EKeys::Three,TEXT("사례별 연습"));
             item(EKeys::Four,TEXT("조작과 채점 기준"));
@@ -190,7 +190,7 @@
         b.Rect(x+62.,y+40.,694.,675.,Color(0,0,0,.10f));
         b.Rect(x+60.,y+34.,690.,672.,paperWhite);
         b.Text(TEXT("현장 안전점검 결과"),X,y+82.,37.,ink,338.,0.,true);
-        b.Text(TEXT("제 ")+Ito(paper.Sheet+1)+TEXT(" 회   ·   여섯 현장 점검"),X,y+142.,17.,grey,330.);
+        b.Text(TEXT("제 ")+Ito(paper.Sheet+1)+(paper.Legacy?TEXT(" 회   ·   이전 평가"):TEXT(" 회   ·   사고 상황 5건   /   50점")),X,y+142.,17.,grey,330.);
         b.End(Ito(paper.Score()),x+555.,y+65.,76.,ink,110.);
         b.Text(TEXT("점"),x+558.,y+119.,26.,ink);
         const V2 stamp(x+654.,y+120.);
@@ -208,15 +208,16 @@
         }
         if(!paper.Closed.IsValidIndex(SelectedRow)){
             SelectedRow=0;
-            for(int i=0;i<6;++i)if(paper.Closed[i].Points()<10){SelectedRow=i;break;}
+            for(int i=0;i<paper.Closed.Num();++i)if(paper.Closed[i].Points()<10){SelectedRow=i;break;}
         }
-        for(int i=0;i<6;++i){
-            if(MenuTarget(NumberKey(i+1),X,Y+48.+54.*i,600.,54.))SelectedRow=i;
+        const double rowH=324./paper.Closed.Num();
+        for(int i=0;i<paper.Closed.Num();++i){
+            if(MenuTarget(NumberKey(i+1),X,Y+48.+rowH*i,600.,rowH))SelectedRow=i;
         }
-        for(int i=0;i<6;++i){
+        for(int i=0;i<paper.Closed.Num();++i){
             const Round& row=paper.Closed[i];
-            const double top=Y+48.+54.*i;
-            if(i==SelectedRow)b.Rect(X,top,600.,54.,mark);
+            const double top=Y+48.+rowH*i;
+            if(i==SelectedRow)b.Rect(X,top,600.,rowH,mark);
             b.Text(Ito(i+1),X+12.,top+16.,16.,grey);
             b.Text(Card(paper.Case(row.Scenario)),X+36.,top+14.,18.,ink,218.,0.,i==SelectedRow);
             b.Text(Str(paper.Floor(row.Floor),TEXT("title")),X+277.,top+14.,18.,ink,222.);
@@ -269,7 +270,7 @@
         FString total=Ito(score)+TEXT("  /  ")+Ito(paper.Closed.Num()*10)+TEXT("점");
         b.Frame(x,y,w,h,paper.Practice?TEXT("개별 연습   /   조치 기록"):TEXT("현장 평가   /   제 ")+Ito(paper.Sheet+1)+TEXT(" 회"),
                !full?TEXT("진행 중인 평가"):paper.Practice?TEXT("현장 연습 완료"):paper.Passed()?TEXT("평가 통과"):TEXT("다시 확인이 필요합니다"),total);
-        b.Text(paper.Practice?TEXT("연습 점수는 평가 기록에 포함되지 않습니다."):TEXT("통과 기준   ")+Ito(paper.PassLine())+TEXT(" / 60점 이상  ·  중대위험 사례 중 0점이 없어야 합니다."),x+24,y+106,15.,paper.Critical()?b.Brick:b.Fog,w-48);
+        b.Text(paper.Practice?TEXT("연습 점수는 평가 기록에 포함되지 않습니다."):TEXT("통과 기준   ")+Ito(paper.PassLine())+TEXT(" / 50점 이상  ·  중대위험 사례 중 0점이 없어야 합니다."),x+24,y+106,15.,paper.Critical()?b.Brick:b.Fog,w-48);
         int row=0;
         for(const auto& r:paper.Closed){
             const int id=r.Scenario;
@@ -343,12 +344,10 @@
     {
         if(State==Page::Map){
             FString tag=Header;
-            if(Test.Phase==Stage::Transfer)tag=TEXT("G1 승차장");
-            else if(Test.Phase==Stage::Phone)tag=TEXT("공장 출구");
-            else if(Test.Phase==Stage::Entrance)tag=Code()+TEXT(" ")+Str(Arrival(),TEXT("text"));
+            if(Test.Phase==Stage::Entrance)tag=Code()+TEXT(" ")+Str(Arrival(),TEXT("text"));
             tag.ReplaceInline(TEXT("   "),TEXT(" "));
             tag.ReplaceInline(TEXT("  "),TEXT(" "));
-            const V2 closeMap=b.Large(Area,Here,Yaw,IsGoal?&Goal:nullptr,tag,Route,Test.Phase==Stage::Off);
+            const V2 closeMap=b.Large(Campus,Area.Origin,Here,Yaw,IsGoal?&Goal:nullptr,tag,Route,Test.Phase==Stage::Off);
             MenuTarget(EKeys::M,closeMap.X,closeMap.Y-22.,137.,44.);
             return;
         }
@@ -356,7 +355,7 @@
         if(Home&&State==Page::Notes){TitlePage(b);return;}
         if(IsChat(State)){DialogPage(b);return;}
         if(State==Page::Reason){Decisions(b);return;}
-        if(State==Page::Finish&&Paper().Phase==Stage::Results&&!Paper().Practice&&Paper().Closed.Num()==6){
+        if(State==Page::Finish&&Paper().Phase==Stage::Results&&!Paper().Practice&&!Paper().Closed.IsEmpty()){
             FinalPaper(b,Paper());return;
         }
         if(State==Page::Finish&&Paper().Phase==Stage::Results&&Paper().Practice&&!Paper().Closed.IsEmpty()){
@@ -376,43 +375,23 @@
             const bool hover=MenuTarget(NumberKey(n),x+24.,top+(n-1)*by,rw,by-6.);
             b.Row(n,title,desc,x+24.,top+(n-1)*by,rw,by-6.,false,hi||hover);
         };
-        if(State==Page::Travel){
-            const bool yard=Area.Yard;
-            const double yy=y+92.;
-            b.Frame(x,yy,w,422.,TEXT("차량 승차장    /    사업장 이동"),yard?TEXT("본단지로 복귀하시겠어요?"):TEXT("해진조선으로 출발하시겠어요?"),TEXT("출장 지원"));
-            b.Text(yard?TEXT("해진조선 정문     →     세이프팩토리 본단지"):TEXT("세이프팩토리 정문     →     해진조선 정문"),x+27,yy+121,19.,b.Gold,rw);
-            b.Wrap(yard?TEXT("조선소를 나와 자동차 부품 공장과 네 개 생산시설이 있는 본단지로 이동합니다."):TEXT("조선소 정문에서 출입 등록 후 자재창고와 선각 공장, 대조립장, 의장 안벽을 방문할 수 있습니다."),x+27,yy+176,w-54.,19.,b.White,4,8.);
-            b.Line(x+25,yy+311,x+w-25,yy+311,b.Stem);
-            b.Keycap(TEXT("E"),x+27,yy+350.,32.,30.,b.Ink,Color::White);
-            b.Text(TEXT("차량 탑승"),x+73,yy+352,17.,b.White);
-            b.End(TEXT("TAB   돌아가기"),x+w-26,yy+354.,15.,b.Fog);
-            return;
-        }
+        if(State==Page::Types){TypesPage(b);return;}
         if(State==Page::Help){
             b.Frame(x,y,w,h,tag,TEXT("현장 진행 안내"));
             const FString lines[][2]={
                 {TEXT("이동"),TEXT("WASD / 방향키   이동     W 또는 ↑ 두 번 눌러 유지   달리기     SPACE   점프     V   시점")},
-                {TEXT("현장"),TEXT("E   대화 · 출입문 · 차량    더블클릭   물건 집기 · 설비 조작    M   지도")},
+                {TEXT("현장"),TEXT("E   대화 · 출입문    더블클릭   물건 집기 · 설비 조작    M   지도")},
                 {TEXT("수첩"),TEXT("숫자 키 · 클릭   선택     Esc   현장 메뉴와 수첩    H   안내 표시    Tab   이전")},
                 {TEXT("포드"),TEXT("Q   안전 도우미    질문을 입력하거나 예시를 고른 뒤 Enter로 전송합니다. 새 사고 힌트 한 건당 1점 감점, Esc로 닫기")},
                 {TEXT("진행"),TEXT("현장 도착 후 사고를 재연합니다. Tab   재연 건너뛰기    E 또는 Enter   점검 시작")},
                 {TEXT("판정"),TEXT("조치·선행조건·이유 오류는 각각 1점씩 감점합니다. 서로 독립인 조치는 순서와 관계없이 인정합니다.")},
-                {TEXT("평가"),TEXT("각 사례 10점, 총 60점입니다. ")+Ito(Test.PassLine())+TEXT("점 이상이고 중대위험 사례 중 0점이 없으면 통과합니다.")},
+                {TEXT("평가"),TEXT("각 사례 10점, 총 50점입니다. ")+Ito(Test.PassLine())+TEXT("점 이상이고 중대위험 사례 중 0점이 없으면 통과합니다.")},
                 {TEXT("출처"),TEXT("규칙 조문은 산업안전보건기준에 관한 규칙입니다. 조치별 원문 링크는 동봉된 현장 조치 근거집에서 확인할 수 있습니다.")}
             };
             for(int i=0;i<int(UE_ARRAY_COUNT(lines));i++){
                 b.Chip(lines[i][0],x+24,top+56.*i,58.,b.Band,b.Mint);
                 b.Wrap(lines[i][1],x+101,top+56.*i+1.,w-133,15.5,b.White,3,4.);
             }
-        }else if(State==Page::Sites){
-            b.Frame(x,y,w,h,tag,TEXT("탐방할 사업장 선택"));
-            row(1,TEXT("세이프팩토리 본단지"),TEXT("자동차 부품 · 산업기계 · 자원 재활용 · 곡물 가공 · 화학소재"));
-            row(2,TEXT("해진조선"),TEXT("선각 공장 · 대조립장 · 건조 도크 · 의장 안벽 · 접안선"));
-            b.Wrap(TEXT("평가 중이었다면 마지막 조치를 저장해 둡니다. 수첩에서 평가를 이어갈 수 있습니다."),x+24,y+310.,rw,17.,b.Fog,3);
-        }else if(State==Page::Explore){
-            b.Frame(x,y,w,h,tag,TEXT("출발 위치 선택"),TEXT("숫자 키로 위치 선택    M   지도"));
-            for(int i=0;i<ExploreKeys.Num() && i<8;i++)row(i+1,Area.Spot(ExploreKeys[i]).Caption,FString(),50.);
-            row(9,Area.Yard?TEXT("본단지 정문으로"):TEXT("해진조선 출장 차량   ·   직접 운전"),FString(),50.,true);
         }else if(State==Page::Drills){
             b.Frame(x,y,w,h,tag,TEXT("사례별 연습   /   사업장 선택"),TEXT("01   /   02"));
             for(int i=0;i<6;i++){
@@ -442,6 +421,5 @@
         }
         b.Line(x+23,y+h-52.,x+w-23,y+h-52.,b.Stem);
         const bool previous=MenuTarget(EKeys::Tab,x+19.,y+h-49.,152.,48.);
-        b.Text(State==Page::Explore?TEXT("Tab   정문에서 시작"):TEXT("Tab   이전"),x+24,y+h-36.,14.,previous?b.White:b.Mint);
-        if(State==Page::Explore)b.End(TEXT("번호 키   출발 위치 선택"),x+w-24,y+h-36.,14.,b.Fog);
+        b.Text(TEXT("Tab   이전"),x+24,y+h-36.,14.,previous?b.White:b.Mint);
     }

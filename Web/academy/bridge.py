@@ -67,7 +67,20 @@ def changed(path, previous):
     return (msg, stamp) if msg else None
 
 def restorable(d):
-    return d.get('version') == 2 and d.get('stage') in (1,2,3,4) and isinstance(d.get('completed'), list)
+    if not isinstance(d.get('completed'),list):
+        return False
+    if d.get('version')==2:
+        return d.get('stage') in (1,2,3,4)
+    if d.get('version')!=3 or d.get('stage') not in (1,2):
+        return False
+    try:
+        order=d.get('order')
+        done=d['completed']
+        return (isinstance(order,list) and book.valid_draw(order,d.get('types')) and len(done)<book.EXAM_SIZE
+                and all(isinstance(r,dict) and r.get('id')==order[i] for i,r in enumerate(done))
+                and isinstance(d.get('current'),dict) and d['current'].get('id')==order[len(done)])
+    except book.Rejected:
+        return False
 
 def route_scores(state):
     """Expose only display scores from the current owner's unfinished round."""
@@ -325,7 +338,8 @@ class Instance:
         self.link = self.home / 'sessions' / self.id
         self.link.mkdir(parents=True, exist_ok=False)
         self.save = self.home / 'Training.json'
-        write(self.link / 'session.json', {'mode':mode, 'case':number})
+        self.types=book.policy()
+        write(self.link / 'session.json', {'mode':mode, 'case':number, 'types':self.types})
         self.sig = Signaller(bridge.origin)
         self.touched = time.monotonic()
         self.view, self.results = {}, {}
@@ -492,21 +506,21 @@ class Bridge:
             target = base / 'Training.json'
             if not target.exists() and self.source.is_file() and not (self.data / 'imported').exists():
                 data = read(self.source)
-                if data.get('version')==2 and data.get('stage') in (1,2,3,4,5):
+                if data.get('version') in (2,3) and data.get('stage') in (1,2,3,4,5):
                     data.setdefault('attempt', str(uuid.uuid4()))
                     write(target, data)
                     (self.data / 'imported').touch()
             finished = read(target)
             if finished.get('stage') == 5 and finished.get('attempt'):
                 try:
-                    native.finish(owner, dict(key=finished['attempt'], completed=finished.get('completed')))
+                    native.finish(owner, dict(finished,key=finished['attempt']),legacy=finished.get('version')==2)
                 except book.Rejected:
                     log.warning('Original checkpoint left intact.')
             # A process may have exited between saving an exam and accepting
             # its last message. Import by run UUID so a retry is idempotent.
             for item in (base/'sessions').glob('*/result-*.json'):
                 try:
-                    native.finish(owner, read(item))
+                    native.finish(owner, read(item),legacy=True)
                     item.replace(item.with_suffix('.imported'))
                 except book.Rejected:
                     log.warning('Incomplete record retained.')
@@ -524,7 +538,12 @@ class Bridge:
                     current = session.describe()
                 else:
                     current['busy'] = True
-            return dict(current, resume=pending, completed=len(state['completed']) if pending else 0,
+            # Show the completed cases and current destination only.
+            history=[r.get('id') for r in state['completed'] if isinstance(r,dict)] if pending else []
+            active=state.get('current') if pending else None
+            return dict(current, resume=pending, completed=len(history), completedCases=history,
+                        currentCase=active.get('id') if isinstance(active,dict) else None,
+                        resumeTypes=state.get('types',[]) if pending else [],
                         scores=route_scores(state), stillTitle=still_title())
 
     def launch(self, owner, data):

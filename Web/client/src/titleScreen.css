@@ -199,3 +199,31 @@
  .admin-chips{gap:4px}
  .admin-chips button{font-size:12px;padding:4px 6px}
 }
+
+/* The policy is separate from the catalogue search beneath it. */
+.panel-admin{overflow-y:auto;scrollbar-width:thin}
+.panel-admin .admin-list{min-height:124px}
+.panel-admin .policy-copy,.policy-actions{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.policy-copy{font-size:14px;color:#c0d0c7}
+.panel-admin .policy-copy button{font-size:13px;color:#d9e87a;background:transparent;border:0;padding:4px 0;white-space:nowrap;cursor:pointer}
+.panel-admin .policy-copy button:hover{text-decoration:underline}
+.panel-admin .exam-types{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 8px}
+.panel-admin .exam-types button{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 2px;border:1px solid #ffffff45;border-radius:8px;background:#101f19a3;font-size:15px}
+.exam-types i{display:grid;place-items:center;width:16px;height:16px;border:1px solid #82908c;border-radius:4px}
+.panel-admin .exam-types button[aria-pressed=true]{background:#d9e87a1c;border-color:#d9e87a9e;color:#edfaa8}
+.exam-types [aria-pressed=true] i{background:#d9e87a;border-color:#d9e87a;color:#1d341f}
+.type-summary{font-size:13px;color:#d1ddd7;margin:0 0 10px;word-break:keep-all}
+.panel-admin .policy-actions button{flex:1;padding:10px 4px;font-weight:700;font-size:14px;border-radius:8px;border:1px solid #ffffff45}
+.panel-admin .policy-actions button:first-child:enabled,.panel-admin .policy-actions button:last-child:enabled{color:#152412;background:#d9e87a;border-color:transparent}
+.panel-admin .policy-actions button:disabled{color:#a3b2aa;cursor:default}
+.panel-admin .preview-heading{font-size:16px;border-top:1px solid #ffffff38;padding-top:14px;margin:16px 0 0}
+.panel-admin .admin-controls{margin-top:9px}
+.route-panel .picked-types{font-size:1.06em;line-height:1.4;color:var(--route-done);margin-bottom:.85em}
+.route-list li:last-child{margin-top:0}
+.route-list .done div{font-size:1.025em}
+.route-list [aria-current]>div{font-size:1.19em}
+@media(max-width:600px){
+ .panel-admin .exam-types button{font-size:13px;gap:5px}
+ .panel-admin .policy-copy,.panel-admin .policy-actions button,.type-summary{font-size:12px}
+ .route-list .done div{font-size:.96em}
+}

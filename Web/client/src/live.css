@@ -1,19 +1,20 @@
 .ue-stage{position:fixed;inset:0;background:#050b0d;color:#f5f9f6;font-family:var(--ui);overflow:hidden;isolation:isolate;display:grid;place-items:center;user-select:none}
-.ue-frame{position:relative;width:min(100vw,177.77778vh);aspect-ratio:16/9;container-type:inline-size;background:#030908}
+.ue-frame{position:absolute;inset:0;container-type:size;background:#030908;--unit:min(.078125vw,.138888889vh)}
 .ue-frame.loading{opacity:0;pointer-events:none}
 .ue-canvas{position:absolute;inset:0;overflow:hidden;outline:none;touch-action:none}
 .ue-canvas video{width:100%!important;height:100%!important;object-fit:contain;display:block}
 .ue-canvas audio{display:none}
-.ue-compose{position:absolute;z-index:2;left:43.36%;top:79.72%;width:44.69%;height:7.22%;padding:0 1.15cqw;background:#fff;color:#13203c;border:2px solid #14213a;border-radius:2px;font:600 1.54cqw var(--ui);outline:none;box-shadow:none;user-select:text}
+/* PodChat.inl places the text field in a centred 1280 x 720 ScaleToFit panel. */
+.ue-compose{position:absolute;z-index:2;left:calc(50% - 85 * var(--unit));top:calc(50% + 214 * var(--unit));width:calc(572 * var(--unit));height:calc(52 * var(--unit));padding:0 calc(15 * var(--unit));background:#fff;color:#13203c;border:2px solid #14213a;border-radius:2px;font:600 calc(20 * var(--unit)) var(--ui);outline:none;box-shadow:none;user-select:text}
 .ue-compose::placeholder{color:#526075;font-weight:400}
 .ue-compose:focus-visible{outline:none;border-bottom:3px solid #e4aa30}
 .ue-menu-trigger,.ue-finish{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 15px;background:#102020de;border-radius:7px;border:1px solid #c6e3da48;color:white;font:600 14px var(--ui)}
 .ue-menu-trigger{position:absolute;top:10px;right:12px;opacity:.36;font-size:12px;padding:7px 10px}
 .ue-menu-trigger:hover,.ue-menu-trigger:focus-visible{opacity:1}
 .ue-stage.field-active .ue-menu-trigger,.ue-stage.field-active .ue-fps{
-  top:calc(50% - min(41.9444vh,23.59375vw) + 8px);
+  top:calc(min(8.05556vh,4.53125vw) + 8px);
   right:auto;
-  left:max(12px,calc(50vw - 88.8889vh + 12px));
+  left:12px;
 }
 .ue-stage.field-active .ue-fps{margin:3px 0 0 98px}
 .ue-menu-trigger span,.ue-finish kbd{font:500 12px var(--ui);padding:2px 4px;border:1px solid #b5cac986;border-radius:3px}

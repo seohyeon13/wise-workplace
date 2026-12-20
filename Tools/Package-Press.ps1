@@ -12,7 +12,7 @@ $env:uebp_FinalLogFolder = $env:uebp_LogFolder
 New-Item -ItemType Directory -Path $env:uebp_LogFolder -Force | Out-Null
 if (!(Test-Path -LiteralPath (Join-Path $root 'Content\SafeFactory\Press\L_Press.umap'))) {throw 'L_Press missing'}
 $field = Join-Path $root 'Content\FieldData'
-$required = @('Training.json','Cases.json','PressWatch.json','HandTools.png','Shots.json','Shots.sfmesh','ShotsInk.png','FloorAudio.json','FloorAudio.pcm','Veyron.sfcar','Driver.sfride','Departure.sfgate','DepartureInk.png','Arrival.sfgate','Debrief.sfrecap')
+$required = @('Campus.json','Campus.sfmesh','CampusInk.png','Campus.walk','Training.json','Cases.json','PressWatch.json','HandTools.png','Shots.json','Shots.sfmesh','ShotsInk.png','FloorAudio.json','FloorAudio.pcm','Debrief.sfrecap')
 foreach ($area in @('Main','Port')) {
     foreach ($ext in @('.json','.sfmesh','.walk','.ground','.hands','.shift','Ink.png','Panels.png','Prints.png','Plan.png','Radar.png')) {
         $required += $area + $ext
@@ -57,6 +57,9 @@ if (Test-Path -LiteralPath $work) { Copy-Item -LiteralPath $work -Destination $t
 foreach ($name in $required) {
     $p = Join-Path $target ('SafeFactoryUE\Content\FieldData\'+$name)
     if (!(Test-Path -LiteralPath $p) -or (Get-Item -LiteralPath $p).Length -ne (Get-Item -LiteralPath (Join-Path $field $name)).Length) {throw "Missing or incomplete staged data: $name"}
+}
+foreach ($name in @('Arrival.sfgate','Departure.sfgate','DepartureInk.png','Driver.sfride','Veyron.sfcar','VisitorCall.pcm','VisitorCall.pose','VisitorRing.pcm')) {
+    if (Test-Path -LiteralPath (Join-Path $target ('SafeFactoryUE\Content\FieldData\'+$name))) {throw "Retired site transfer data in package: $name"}
 }
 Write-Output "FIELD_ARCHIVE=$archive"
 Get-ChildItem -LiteralPath $archive -Filter 'SafeFactoryUE.exe' -Recurse | Select-Object FullName
