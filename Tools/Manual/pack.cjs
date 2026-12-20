@@ -63,7 +63,7 @@ if(/^MINI(?:-S\\d\\d-\\d\\d)?$/.test(h)){view='MINI';clear();rail();window.Manua
  const content=[mark,'<style>',read(path.join(__dirname,'catalogue.css')),'</style>',opening,
  JSON.stringify({games,items,sheets,thumbs,clips}).replaceAll('<','\\u003c'),'</script><script>',
  read(path.join(__dirname,'catalogue.js')),'</script>',end].join('\n')
- inject('<nav aria-label="후보 목록">',content)
+ inject('<nav aria-label="화면 목록"',content)
  const staging=target+'.writing'
  fs.writeFileSync(staging,buf)
  fs.renameSync(staging,target)

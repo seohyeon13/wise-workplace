@@ -12,11 +12,13 @@ window.ManualGallery=(()=>{
    dispose?.()
    dispose=null
  }
+ function payload(){
+   return data??=JSON.parse(document.getElementById('manual-payload').textContent)
+ }
  function show(main,hashValue){
    close()
    document.getElementById('manual-link').setAttribute('aria-current','page')
-   data??=JSON.parse(document.getElementById('manual-payload').textContent)
-   const {games,items,sheets,thumbs,clips}=data
+   const {games,items,sheets,thumbs,clips}=payload()
    const types=Object.values(games)
    const a=items.find(o=>hash(o)==='#'+hashValue)||items.find(o=>o.id==='clean')
    const game=games[a.id],steps=game.steps
@@ -367,5 +369,5 @@ window.ManualGallery=(()=>{
    raf=requestAnimationFrame(tick)
    dispose=()=>{control.abort();cancelAnimationFrame(raf);clearTimeout(playback);movie.pause();movie.removeAttribute('src');movie.load()}
  }
- return {show,close}
+ return {show,close,get items(){return payload().items}}
 })()

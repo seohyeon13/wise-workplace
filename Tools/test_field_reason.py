@@ -137,11 +137,19 @@ def verify(folder, mouse=False):
     for name in ('Stopped', 'AfterTab', 'Restored'):
         check(name, 10, marks)
         with Image.open(folder / (name + '.png')) as shot:
-            # The only CTA is the yellow E button, centered at the bottom.
+            # Inspect the white completion icon and the two outer yellow
+            # margins, avoiding the E keycap and the action text.
+            frame = shot.convert('RGB')
+
+            def pixel(x, y):
+                return frame.getpixel((round(x * shot.width / 1280), round(y * shot.height / 720)))
+
             def yellow(x):
-                r, g, b = shot.convert('RGB').getpixel((round(x * shot.width / 1280), round(580 * shot.height / 720)))
+                r, g, b = pixel(x, 610)
                 return r > 190 and g > 135 and b < 145
-            assert yellow(580) and yellow(700) and not yellow(516), name
+
+            assert yellow(555) and yellow(722) and not yellow(516) and not yellow(765), name
+            assert any(min(pixel(640, y)) > 220 for y in range(90, 135)), name
     assert not selected('Advancing')
     result = check('Complete', 13, marks)
     assert int(result['grade']) == 10 - marks, result

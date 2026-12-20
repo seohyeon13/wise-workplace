@@ -1,0 +1,236 @@
+/* The title and field both use a 16:9 composition. Scale the two columns
+   together until the viewport needs a single scrollable panel. */
+.factory-title.catalog-open {
+  --gold:#ffd257;
+  --light:#f9fafb;
+  --sub:#c6cace;
+  --edge:#ffffff2b;
+  --tile:#ffffff0d;
+  --charcoal:#111518;
+  --unit:clamp(.77px,min(.06944445vw,.123457vh),1.65px);
+  color:var(--light);
+  font:500 calc(20 * var(--unit))/1.4 var(--ui);
+  letter-spacing:-.025em;
+  word-break:keep-all;
+}
+.catalog-open .assembly-scene { left:50%;transform:translate(-50%,-50%) }
+.factory-title.catalog-open:before { background:linear-gradient(90deg,#070a0ce8,#07090b55 51%,#1111) }
+.catalog-open svg { flex:none;width:1.08em;height:1.08em }
+.catalog-user {position:absolute;top:7.5%;left:5.35%;display:flex;align-items:center;gap:.55em;margin:0;font-size:.95em;font-weight:650;max-width:25%;white-space:nowrap}
+.catalog-user b {min-width:0;overflow:hidden;text-overflow:ellipsis}
+.catalog-open .title-content {padding:9vh 0 9vh 5.35vw;width:32%;justify-content:safe center;text-shadow:0 2px 6px #0008}
+.catalog-open .title-content h2 {font:710 2.9em/1.32 var(--game-font);letter-spacing:-.045em;margin:0 0 .69em}
+.catalog-open .history-hint {margin:0;font-size:1.2em;line-height:1.62;color:var(--sub)}
+.catalog-open .title-options {gap:0}
+.factory-title:not(.catalog-open) .title-options small {font:inherit}
+.factory-title:not(.catalog-open) .title-options small:before {content:"· "}
+.catalog-open .title-options button,.catalog-open .title-options .volume-control {
+  font:600 1.35em/1.3 var(--ui);display:flex;align-items:center;gap:.65em;min-height:2.3em
+}
+.catalog-open .title-options small,.catalog-open .volume-control strong {font-size:.7em;color:var(--sub);font-weight:500}
+.catalog-open .volume-control input {width:4.1em;--volume-color:white}
+.catalog-open .volume-control strong {min-width:0}
+.catalog-open .title-options button:is(.on,:hover,:focus-visible),.catalog-open .title-content .title-back:hover {color:var(--gold)}
+.catalog-open .title-options button.on:before {color:var(--gold);font-size:.7em;left:-1.55em}
+.catalog-open .title-content .title-back {display:flex;align-items:center;gap:.5em;margin-top:1.9em;font:650 1.1em/1.4 var(--ui)}
+.catalog-panel {
+  position:absolute;top:5.18%;bottom:5.18%;right:3.61%;width:59.72%;padding:1.8em 2.1em;
+  background:rgba(16,19,21,.96);box-shadow:0 22px 85px #0003;border:1px solid var(--edge);
+  border-radius:.9em;display:flex;flex-direction:column;overflow:auto;scrollbar-width:thin;
+  scrollbar-color:#ffffff45 transparent
+}
+.catalog-panel :is(h2,h3,p) {margin:0}
+.catalog-panel :is(button,select,input) {font:inherit;letter-spacing:inherit;color:inherit;padding:0;background:none;border:0}
+.catalog-panel button {display:inline-flex;align-items:center;justify-content:center;gap:.42em;font-weight:650}
+.catalog-panel :is(button,select,input):focus-visible {outline:2px solid var(--gold);outline-offset:-2px}
+.catalog-panel button:enabled:hover {color:var(--gold)}
+.catalog-panel small,.catalog-panel p {font-size:.9em;color:var(--sub)}
+.catalog-heading,.catalog-footer,.catalog-heading span,.catalog-footer p,.practice-crumb {display:flex;align-items:center;gap:.65em;flex:none}
+.catalog-heading>div {margin-right:auto}
+.catalog-heading span {color:var(--gold);font-size:.95em;font-weight:700;gap:.45em}
+.catalog-heading h2 {font-size:2.05em;letter-spacing:-.045em;line-height:1.2;margin-top:.24em}
+.catalog-panel .catalog-close {align-self:start;flex:none;width:2.3em;height:2.3em;border-radius:50%;border:1px solid var(--edge);margin-left:.6em}
+.catalog-panel .catalog-close svg {width:1.3em;height:1.3em}
+.catalog-footer {margin-top:auto;padding-top:.85em;justify-content:space-between}
+.catalog-footer p {gap:.5em}
+.catalog-footer p svg,.catalog-footer button {color:var(--gold)}
+.catalog-panel .catalog-action,.catalog-panel .primary {
+  min-height:2.5em;white-space:nowrap;gap:1em;background:var(--gold);color:var(--charcoal);border-radius:.5em;padding:.45em 1.15em
+}
+.catalog-panel :is(.catalog-action,.primary):hover {background:#ffe084;color:var(--charcoal)}
+.catalog-empty {padding:2em 0;text-align:center}
+.catalog-panel :is(.admin-list,.record-list) {overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#ffffff45 transparent}
+
+/* The timeline is the only scrolling area, keeping both filters and controls in reach. */
+.panel-history {width:58.27%;padding:2.1em 2.3em}
+.record-filters {display:flex;gap:1.65em;border-bottom:1px solid var(--edge);margin:1.55em 0 1.15em}
+.record-filters button {font-size:1.05em;padding:0 .1em .68em;border-bottom:.18em solid transparent;color:var(--sub)}
+.record-filters [aria-pressed=true] {color:var(--gold);border-color:currentColor}
+.record-list {flex:1;min-height:11em}
+.record-list section {font-size:calc(20 * var(--unit))}
+.record-list section+section {margin-top:1.25em}
+.record-list section h3 {font-size:.9em;color:var(--sub)}
+.record-timeline {margin:.6em 0 0 .4em;padding-left:1.2em;border-left:1px solid var(--edge)}
+.record-line {position:relative;min-height:5.7em;display:flex;align-items:center;border-bottom:1px solid var(--edge)}
+.record-line:before {content:"";position:absolute;left:-1.5em;width:.55em;height:.55em;border-radius:50%;background:#989da2;box-shadow:0 0 0 .25em #1d2024}
+.record-list section:first-child .record-line:first-child:before {background:var(--gold)}
+.record-line .record-open {font-size:inherit;width:100%;min-height:inherit;text-align:left;display:grid;grid-template-columns:5.1em 1fr 6em 5.15em;gap:.8em;padding:.55em 0}
+.record-open:disabled {opacity:1}
+.record-date {font-size:1.13em}
+.record-date small {display:block;font-size:.8em;margin-top:.18em;font-weight:400}
+.record-detail span {display:flex;align-items:center;gap:.36em;font-size:.95em}
+.record-detail b {display:block;font-size:1.15em;margin-top:.26em;line-height:1.35;overflow-wrap:anywhere}
+.record-detail .passed {color:var(--gold)}
+.record-open strong {font-size:1.6em;white-space:nowrap;letter-spacing:-.035em}
+.record-open strong small {font-size:.56em;font-weight:500}
+.record-open>svg {justify-self:end}
+.record-line .report-link {position:absolute;right:.15em;min-height:2.45em;font-size:.85em;padding:0 .65em;border:1px solid var(--edge);border-radius:.44em}
+.record-empty {display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:100%;gap:.8em}
+.record-empty>svg {color:var(--gold);width:3.4em;height:3.4em;stroke-width:1.4}
+.record-empty h3 {font-size:1.45em}
+.record-empty p {font-size:1em}
+.record-empty button {margin-top:.65em}
+
+/* Graphics, plant cards and the two action buttons use the live session data. */
+.quality-preview {flex:1;min-height:5em;max-height:10.5em;margin:1.27em 0 .9em;position:relative;overflow:hidden;border-radius:.5em}
+.quality-preview img {width:100%;height:100%;display:block;object-fit:cover;object-position:48% 44%;position:absolute}
+.preview-performance {filter:blur(2px)}
+.preview-balanced {filter:blur(1px)}
+.quality-preview span {position:absolute;bottom:.72em;right:.78em;display:flex;align-items:center;gap:.55em;background:#101317e0;border-radius:.33em;padding:.35em .75em;font-size:.9em;font-weight:650}
+.quality-list {display:grid;gap:.5em}
+.quality-list button {border:1px solid var(--edge);border-radius:.5em;min-height:4.7em;text-align:left;padding:.7em 1em;gap:1em}
+.quality-list button>svg:first-child {width:1.65em;height:1.65em}
+.quality-list button>svg:last-child {margin-left:auto}
+.quality-list [aria-pressed=true] {border-color:var(--gold);color:var(--gold);background:#ffc2260e}
+.quality-list b {font-size:1.15em}
+.quality-list b small {margin-left:.8em;font-size:.7em;color:var(--gold)}
+.quality-list span>small {display:block;margin-top:.25em;font-weight:450}
+.panel-quality .catalog-footer {padding-top:1.2em}
+.practice-crumb {margin:1.05em 0 .85em;justify-content:space-between;font-weight:620}
+.practice-grid {display:grid;gap:.8em;grid-template-columns:repeat(2,minmax(0,1fr));min-height:16em;flex:1;max-height:22em}
+.practice-plants {grid-template-rows:repeat(3,minmax(5.7em,1fr));min-height:18.7em}
+.practice-cases {grid-template-rows:repeat(2,minmax(7.5em,1fr))}
+.practice-grid button {
+  position:relative;isolation:isolate;overflow:hidden;border:1px solid var(--edge);border-radius:.55em;display:flex;
+  flex-direction:column;text-align:left;align-items:stretch;justify-content:end;gap:.28em;padding:.8em .95em
+}
+.practice-plants button {padding:.6em .75em}
+.practice-grid button:is(:hover,:focus-visible) {border-color:var(--gold)}
+.practice-grid img,.practice-grid button:after {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.practice-grid button:after {content:"";z-index:-1;background:linear-gradient(180deg,#07090938,#090b0f35 24%,#06080bf5)}
+.practice-grid b {position:absolute;top:.65em;left:.78em;background:#0b1017d9;padding:.22em .58em;border-radius:.35em;font-size:.85em;color:white}
+.practice-grid span {font-size:1.1em;display:flex;align-items:center;gap:.4em;justify-content:space-between;line-height:1.3;text-shadow:0 1px 4px #000}
+.practice-grid strong {display:flex;align-items:center;gap:.2em;white-space:nowrap;color:var(--gold);font-size:.86em}
+.practice-grid small {font-weight:450}
+.panel-practice .catalog-footer {padding-top:1.5em}
+
+.panel-admin {width:64.16%}
+.admin-controls,.admin-controls label,.admin-chips,.case-controls,.case-summary {display:flex;align-items:center;gap:.5em}
+.admin-controls {margin:1.2em 0 .85em}
+.admin-controls label,.admin-controls button {
+  border-radius:.5em;border:1px solid var(--edge);background:var(--tile);font-size:.95em;min-height:2.74em;position:relative;padding:0 .85em
+}
+.admin-controls label:first-child {width:25.65%;flex:none;min-width:0;padding:0}
+.admin-controls label:nth-child(2) {flex:1;min-width:0}
+.admin-controls label:focus-within {border-color:var(--gold)}
+.admin-controls select {width:100%;cursor:pointer;appearance:none;padding:.63em 2.4em .63em .85em;text-overflow:ellipsis}
+.admin-controls option {background:#171c20}
+.admin-controls select+svg {position:absolute;right:.85em;pointer-events:none}
+.admin-controls input {min-width:0;flex:1;height:2.6em}
+.admin-controls input::placeholder {color:var(--sub)}
+.admin-controls button {white-space:nowrap;flex:none}
+.admin-chips {flex-wrap:wrap}
+.admin-chips button {font-size:.85em;border:1px solid var(--edge);border-radius:.36em;padding:.41em .7em;white-space:nowrap}
+.admin-chips [aria-pressed=true],.admin-chips [aria-pressed=true]:hover {background:var(--gold);color:var(--charcoal);border-color:transparent}
+.case-summary {font-size:.9em;color:var(--sub);font-weight:600;margin:1.3em 0 .3em;white-space:nowrap}
+.case-summary span {overflow:hidden;text-overflow:ellipsis;margin-right:.45em}
+.case-summary b,.admin-list.single .admin-description small:first-child {color:var(--gold)}
+.admin-list {min-height:8.5em;flex:1;max-height:16.7em;scroll-snap-type:y proximity}
+.admin-row {display:grid;grid-template-columns:6.95em minmax(0,1fr) auto;align-items:center;column-gap:1em;border-bottom:1px solid var(--edge);min-height:33.33%;padding:.48em 0;scroll-snap-align:start}
+.admin-row img {width:100%;height:4em;object-fit:cover;border-radius:.4em}
+.admin-description b {display:block;font-size:1.1em;margin:.1em 0;line-height:1.32;overflow-wrap:anywhere}
+.admin-description small {display:flex;align-items:center;gap:.45em;font-size:.85em}
+.case-controls button {min-height:2.45em;font-size:.88em;white-space:nowrap;border:1px solid var(--edge);border-radius:.52em;padding:.38em .85em;gap:.32em}
+.admin-list.single .admin-row {grid-template-columns:46% 1fr;column-gap:1.55em;align-items:end;background:var(--tile);border:1px solid var(--edge);border-radius:.6em;padding:1.3em;margin-top:1em}
+.admin-list.single img {height:12.2em;grid-row:1/3;align-self:center}
+.admin-list.single .admin-description b {font-size:1.65em;margin:.54em 0 .36em}
+.admin-list.single .admin-description small {font-size:.95em}
+.admin-list.single .case-controls {align-self:start;margin-top:1.6em}
+.panel-admin .catalog-footer button {font-size:.95em;white-space:nowrap}
+.panel-admin .catalog-footer button:hover {text-decoration:underline}
+@media (max-width:1100px) or (max-height:625px) {
+  .catalog-open .title-content {width:34%;padding-left:4.1vw}
+  .catalog-open .title-content h2 {font-size:2.4em}
+  .catalog-panel {top:3%;bottom:3%;right:2%;padding:1.25em 1.5em;width:64%}
+  .panel-admin {width:65%}
+  .catalog-user {left:4.1%;top:5%}
+  .admin-controls {margin:.8em 0}
+  .admin-chips {gap:.38em}
+  .case-summary {margin-top:.74em}
+  .admin-row {column-gap:.65em}
+  .catalog-heading h2 {font-size:1.75em}
+  .panel-history .record-open {grid-template-columns:4.1em 1fr 5em 5.1em;gap:.55em}
+  .record-line .record-open strong {font-size:1.35em}
+  .panel-practice .catalog-footer {padding-top:.8em}
+}
+@media (max-width:960px) or (max-height:530px) {
+  .factory-title.catalog-open {font-size:clamp(15px,2.1vw,20px)}
+  .catalog-open .title-content,.catalog-user {display:none}
+  .catalog-panel {inset:2%;width:auto;padding:1.5em}
+  .practice-grid {max-height:none}
+  .quality-preview {max-height:16em}
+  .admin-list {max-height:none}
+  .admin-row {min-height:5.65em}
+}
+@media (max-width:670px) {
+  .catalog-panel {inset:8px;padding:1.1em}
+  .catalog-heading h2 {font-size:1.62em;line-height:1.24}
+  .catalog-heading .catalog-close {width:2.35em;height:2.35em;margin:0}
+  .catalog-footer {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.65em;align-items:center}
+  .catalog-footer p {display:block;min-width:0;line-height:1.45;white-space:normal;overflow-wrap:anywhere}
+  .catalog-footer p svg {margin-right:.4em;vertical-align:middle}
+  .record-filters {gap:1.4em;margin:1.35em 0 .8em}
+  .record-timeline {padding-left:.75em}
+  .record-line:before {left:-1.06em}
+  .record-list section {font-size:inherit}
+  .panel-history .record-open {grid-template-columns:minmax(0,1fr) auto;column-gap:.5em;row-gap:.25em;padding-block:.85em}
+  .record-date {display:flex;align-items:baseline;gap:.55em;font-size:.9em;grid-column:1/2}
+  .record-date small {margin:0;font-size:.95em}
+  .record-detail {grid-column:1;grid-row:2}
+  .record-detail b {font-size:1.04em}
+  .record-open strong {grid-column:2;grid-row:2;justify-self:end}
+  .record-open>svg {grid-column:2;grid-row:1}
+  .record-line .report-link {top:.4em;min-height:2.1em}
+  .quality-list button {padding:.82em .75em;gap:.6em}
+  .quality-list button>svg:first-child {width:1.3em;height:1.3em}
+  .quality-list span>small {line-height:1.45}
+  .practice-grid {gap:.65em;overflow:auto;grid-template-columns:1fr;grid-template-rows:none;grid-auto-rows:minmax(7em,1fr)}
+  .practice-cases {grid-auto-rows:minmax(8.2em,1fr)}
+  .practice-grid button {padding:.7em}
+  .practice-crumb {margin-top:1.3em}
+  .practice-crumb small {white-space:nowrap}
+  .catalog-footer .catalog-action {gap:.3em;padding:.57em .78em}
+  .admin-controls {flex-wrap:wrap;gap:.5em}
+  .admin-controls label:first-child {width:auto;flex:1}
+  .admin-controls label:nth-child(2) {order:3;flex:0 0 100%}
+  .admin-controls button {min-width:0}
+  .admin-chips {gap:.42em}
+  .admin-chips button {padding:.44em .56em}
+  .admin-list .admin-row {grid-template-columns:30% minmax(0,1fr);row-gap:.7em;padding:.85em 0}
+  .admin-row img {height:4.5em}
+  .case-controls {grid-column:1/-1}
+  .case-controls button {flex:1;padding:.57em .36em;font-size:.94em}
+  .admin-list.single .admin-row {display:flex;flex-direction:column;align-items:stretch;margin:.5em 0 0;gap:.7em;padding:.8em}
+  .admin-list.single img {height:clamp(4em,17vh,12em)}
+  .admin-list.single .case-controls {margin:0;align-self:stretch}
+  .admin-list.single .admin-description b {font-size:1.34em;margin:.22em 0}
+}
+@media (max-height:580px) {
+  .catalog-panel {padding:.9em}
+  .catalog-heading h2 {font-size:1.4em}
+  .catalog-heading>div {display:flex;gap:1em;align-items:center}
+  .catalog-heading span {font-size:.8em}
+  .practice-plants {min-height:13em;grid-template-rows:none;grid-auto-rows:minmax(6em,1fr);overflow:auto}
+  .practice-cases {min-height:13em;grid-template-rows:none;grid-auto-rows:minmax(7em,1fr);overflow:auto}
+  .catalog-footer {padding-top:.65em}
+}

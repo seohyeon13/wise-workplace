@@ -160,6 +160,7 @@ struct FFieldShift : TSharedFromThis<FFieldShift>
         if(next!=State)UE_LOG(LogTemp,Verbose,TEXT("SF_PAGE %d"),int(next));
         if(next==Page::Game){CloseHome();OnShelf=false;}
         if(next==Page::Notes)ReadShelf();
+        if(next!=State&&(State==Page::Cases||State==Page::Finish))NotebookPhotos.Reset();
         if(next!=Page::Finish&&State==Page::Finish){CasePrint.Reset();PrintId=0;}
         if(next==Page::Finish&&State!=Page::Review)SelectedRow=-1;
         if(State!=next){ResetTaps();ReviewingFinalReason=false;PendingObject=-1;}
@@ -484,6 +485,7 @@ struct FFieldShift : TSharedFromThis<FFieldShift>
     #include "Dialogue.inl"
     #include "Pod.inl"
     #include "Control.inl"
+    #include "Notebook.inl"
     #include "Screens.inl"
     #include "Tests.inl"
     #include "Marker.inl"

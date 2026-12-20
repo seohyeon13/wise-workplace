@@ -27,7 +27,7 @@
         const double number=edge-b.Size(score,19.)-20.;
         const double bars=number-b.Size(progress,19.)-20.;
         const double cell=FMath::Min(31.,(bars-(b.W-side)-10.)/FMath::Max(1,total));
-        const Color done=Color::FromSRGBColor(FColor(143,227,184));
+        const Color done=Color::White;
         const Color now=Color::FromSRGBColor(FColor(255,210,87));
         for(int i=0;i<total;i++)
             b.Box(bars-(total-i)*cell,25.,cell-5.,8.,i<current?done:i==current?now:Color(1,1,1,.35f),2.);

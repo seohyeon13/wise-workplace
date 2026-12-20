@@ -261,34 +261,69 @@ struct Paint
         Text(action,x+1.5,y-14.,32.,Color(0,0,0,.82f),limit);
         Text(action,x,y-16.,32.,White,limit,0.,true);
     }
-    // C03-1. Scale plan geometry and the live route in the same world space.
+    void OutlineKey(const FString& key,double x,double y,double width,Color ink)const
+    {
+        const double right=x+width,bottom=y+33.;
+        for(double dx:{x,right})Line(dx,y+4.,dx,bottom-4.,ink);
+        for(double dy:{y,bottom})Line(x+4.,dy,right-4.,dy,ink);
+        for(double side:{-1.,1.})for(double up:{-1.,1.}){
+            const double cx=side<0.?x:right,cy=up<0.?y:bottom;
+            Line(cx-side*4.,cy,cx-side,cy-up,ink);
+            Line(cx-side,cy-up,cx,cy-up*4.,ink);
+        }
+        Text(key,x+width*.5,y+5.,16.,ink,width-8.,.5,true);
+    }
+    void LocationPin(double x,double y,Color ink)const
+    {
+        V2 last(x-6.,y-2.);
+        for(int i=1;i<=12;++i){
+            const double t=UE_DOUBLE_PI*i/12.;
+            const V2 pt(x-6.*FMath::Cos(t),y-2.-6.*FMath::Sin(t));
+            Line(last.X,last.Y,pt.X,pt.Y,ink,1.6);
+            last=pt;
+        }
+        for(double side:{-6.,6.})Line(x+side,y-2.,x,y+8.,ink,1.6);
+        Disc({x,y-2.},2.,ink);
+    }
+
+    // One world transform for the campus, thresholds, live position and route.
     V2 Large(const Site& area,const V& offset,V p,double yaw,const V* goal,const FString& tag,const WalkGuide& route,bool visiting) const
     {
-        const Color frame=Color::FromSRGBColor(FColor(11,26,32));
-        const Color border=Color::FromSRGBColor(FColor(72,106,117));
-        const Color teal=Color::FromSRGBColor(FColor(30,87,75));
-        const Color blue=Color::FromSRGBColor(FColor(33,76,111));
-        const Color dark=Color::FromSRGBColor(FColor(23,47,56));
+        const Color frame=Color::FromSRGBColor(FColor(16,19,21));
+        const Color border=Color::FromSRGBColor(FColor(56,60,63));
+        const Color land=Color::FromSRGBColor(FColor(23,27,29));
+        const Color lane=Color::FromSRGBColor(FColor(105,113,123));
+        const Color dim=Color::FromSRGBColor(FColor(198,202,206));
         const Color yellow=Color::FromSRGBColor(FColor(255,210,87));
-        const Color path=Color::FromSRGBColor(FColor(127,240,207));
-        Rect(0.,0.,W,H,Color(.002f,.006f,.008f,.81f));
+        const Color door=Color::White;
         const JA& ext=List(area.Graph,TEXT("extent"));
         if(ext.Num()<4)return V2(-200.,-100.);
         const double sx=FMath::Max(1.,N(ext,2)-N(ext,0)),sy=FMath::Max(1.,N(ext,3)-N(ext,1));
-        const double scale=FMath::Min((W-120.)/sy,(H-198.)/sx);
-        const double w=sy*scale+36.,h=sx*scale+32.,x=(W-w)*.5,y=(H-h)*.5-7.;
+        const double w=FMath::Min(W-140.,H*1.405),h=FMath::Min(H-196.,w*.57);
+        const double x=(W-w)*.5,y=(H-h)*.5+7.;
+        const double scale=FMath::Min((w-62.)/sy,(h-48.)/sx);
         const V2 mid(x+w*.5,y+h*.5);
         auto project=[&](V2 q){const V2 d=q-area.Middle;return V2(-d.Y,d.X)*scale+mid;};
-        const FString title=TEXT("공장 단지  ·  해진조선 통합 배치도");
-        Text(visiting?TEXT("자유 탐방 · ")+title:title,x,y-46.,21.,White,goal?w*.43:w,0.,true);
-        Box(x-6.,y-3.,w+12.,h+12.,Color(0,0,0,.33f),13.);
+        const double head=y-38.,line=y+h+30.;
+        Rect(0.,0.,W,H,Color(.003f,.005f,.006f,.78f));
+        Box(x-33.,y-76.,w+66.,h+138.,border,10.);
+        Box(x-32.,y-75.,w+64.,h+136.,frame,9.);
+        for(int i=0;i<4;i++){
+            const double left=x+2.+5.5*i,top=head-5.-3.*(i%2);
+            Line(left,top,left,top+13.,yellow,1.5);
+            if(i<3)for(double dy:{0.,13.})Line(left,top+dy,left+5.5,top+dy+(i%2?3.:-3.),yellow,1.5);
+        }
+        Text(visiting?TEXT("자유 탐방"):TEXT("현장 점검"),x+27.,head-11.,16.,yellow,68.,0.,true);
+        Text(TEXT("통합 지도"),x+106.,head-20.,27.,White,114.,0.,true);
+        Rect(x+229.,head-12.,1.,24.,border);
+        Text(TEXT("공장 단지    /    해진조선"),x+250.,head-11.,16.,dim,174.);
+        OutlineKey(TEXT("M"),x+w-100.,head-16.5,32.,White);
+        Text(TEXT("지도 닫기"),x+w-59.,head-11.,16.,White,61.,0.,true);
         Box(x,y,w,h,border,9.);
-        Box(x+2.,y+2.,w-4.,h-4.,frame,8.);
-        Rect(x+12.,y+12.,w-24.,h-24.,Color(.006f,.017f,.023f));
-        // The same painted paths and thresholds used by the walking campus.
-        // Clip the ends of the dock lanes to the extent of the plan.
-        const Color lane=Color::FromSRGBColor(FColor(50,89,96));
-        const Color door=Color::FromSRGBColor(FColor(161,206,219));
+        Box(x+1.,y+1.,w-2.,h-2.,land,8.);
+        const Color grid(1,1,1,.026f);
+        for(double u=x+32.;u<x+w-4.;u+=32.)Rect(u,y+1.,1.,h-2.,grid);
+        for(double v=y+32.;v<y+h-4.;v+=32.)Rect(x+1.,v,w-2.,1.,grid);
         auto pathPoint=[&](const JA& q){
             return project(V2(FMath::Clamp(N(q,0),N(ext,0),N(ext,2)),FMath::Clamp(N(q,1),N(ext,1),N(ext,3))));
         };
@@ -296,48 +331,62 @@ struct Paint
             const auto& r=item->AsArray();
             if(r.Num()<3)continue;
             const V2 a=pathPoint(r[0]->AsArray()),b=pathPoint(r[1]->AsArray());
-            Line(a.X,a.Y,b.X,b.Y,lane,FMath::Max(2.4,N(r,2)*scale));
+            Line(a.X,a.Y,b.X,b.Y,lane,FMath::Max(4.,N(r,2)*scale*1.11));
         }
         const auto& plan=List(area.Graph,TEXT("plan"));
+        const V2 pos=XY(p+offset);
+        const V2 gate=XY(Pos(area.Graph,TEXT("gate")));
+        const bool entrance=V2::DistSquared(pos,gate)<FMath::Square(950.);
+        FString place=entrance?TEXT("정문"):pos.Y<-12200.?TEXT("해진조선"):TEXT("공장 단지");
         for(const auto& item:plan){
             const auto& r=item->AsArray();
             if(r.Num()<8)continue;
-            const FString type=r[0]->AsString();
-            if(type!=TEXT("hall")&&type!=TEXT("water")&&type!=TEXT("dock")&&type!=TEXT("ship"))continue;
-            const FString color=r[7]->AsString();
-            const Color fill=color==TEXT("cobalt")||color==TEXT("navy")?blue:
-                color==TEXT("kelp")||color==TEXT("teal")||color==TEXT("pad")?teal:
-                color==TEXT("maroon")?Color::FromSRGBColor(FColor(108,48,60)):
-                type==TEXT("water")||type==TEXT("dock")?Color(.004f,.039f,.065f):dark;
-            const V2 at=project(V2(N(r,1),N(r,2)));
+            const FString type=r[0]->AsString(),name=r[6]->AsString();
+            const bool sea=type==TEXT("water")||type==TEXT("dock"),ship=type==TEXT("ship");
+            if(type!=TEXT("hall")&&!sea&&!ship)continue;
+            const V2 center(N(r,1),N(r,2)),pt=project(center);
             const double a=N(r,4)*scale,b=N(r,3)*scale;
             if(a<5.||b<5.)continue;
-            Box(at.X-a*.5,at.Y-b*.5,a,b,border,4.);
-            Box(at.X-a*.5+1.7,at.Y-b*.5+1.7,a-3.4,b-3.4,fill,3.);
+            const bool gateHouse=name==TEXT("정문");
+            const Color fill=gateHouse?yellow:Color::FromSRGBColor(sea?FColor(37,52,65):
+                ship||center.Y<-12200.?FColor(80,86,92):name.StartsWith(TEXT("F"))?FColor(85,86,81):FColor(67,76,88));
+            const double left=pt.X-a*.5,top=pt.Y-b*.5;
+            Box(left,top,a,b,Color::FromSRGBColor(FColor(127,132,137)),4.);
+            Box(left+1.2,top+1.2,a-2.4,b-2.4,fill,3.);
+            if(!sea&&a>22.)Rect(left+5.,top+5.,a-10.,1.5,Color(1,1,1,.32f));
+            const bool group=name.StartsWith(TEXT("F3"));
+            if(!entrance&&!sea&&FMath::Abs(pos.X-center.X)<N(r,3)*.5&&FMath::Abs(pos.Y-center.Y)<N(r,4)*.5){
+                if(ship)place=TEXT("석탄 운반선");
+                else if(!name.IsEmpty())place=group?TEXT("F3"):name;
+            }
+            if(!name.IsEmpty()&&!group&&!gateHouse&&name!=TEXT("출하"))
+                Text(name,pt.X,pt.Y-11.,name.Len()>2?14.:17.,White,a-5.,.5,true);
         }
         for(const auto& item:List(area.Graph,TEXT("doors"))){
             const V2 q=project(XY(Pos(item->AsObject(),TEXT("at"))));
-            Box(q.X-4.,q.Y-4.,8.,8.,frame,2.);
-            Box(q.X-3.,q.Y-3.,6.,6.,door,1.);
+            Rect(q.X-5.,q.Y-5.,10.,10.,frame);
+            Rect(q.X-3.5,q.Y-3.5,7.,7.,door);
         }
         for(const auto& item:plan){
             const auto& r=item->AsArray();
             if(r.Num()<9||r[0]->AsString()!=TEXT("pin"))continue;
             const FString label=r[6]->AsString();
-            if(label.IsEmpty())continue;
             const V2 at=project(V2(N(r,1),N(r,2)));
-            const double px=label.Len()>2?14.:16.;
-            const bool plaque=(!N(r,8)||label==TEXT("F3")||label.Len()>3);
-            const double width=Size(label,px)+13.;
-            if(plaque){
-                Box(at.X-width*.5,at.Y-13.,width,26.,dark,4.);
+            if(label==TEXT("정문"))Text(label,at.X,at.Y+18.,14.,White,52.,.5,true);
+            else if(label==TEXT("1 도크"))Text(label,at.X,at.Y+9.,15.,White,94.,.5,true);
+            else if(label==TEXT("F3"))Text(label,at.X+16.,at.Y-25.,15.,White,54.,.5,true);
+            else if(label==TEXT("석탄 운반선")){
+                // The vessel is long and narrow. Keep the label inside its hull.
+                for(int i=0;i<label.Len();++i)
+                    Text(label.Mid(i,1),at.X-13.,at.Y-40.+i*16.,14.,White,20.,.5,true);
             }
-            Text(label,at.X,at.Y-px*.65,px,White,112.,.5,true);
         }
+        Text(TEXT("공장  단지"),mid.X-sy*.28*scale,y+h-48.,14.,dim,123.,.5,true);
+        Text(TEXT("해진조선"),mid.X+sy*.16*scale,y+h-48.,14.,dim,123.,.5,true);
         auto marker=[&](V v){
             V2 pt=project(XY(v+offset));
-            pt.X=FMath::Clamp(pt.X,x+12.,x+w-12.);
-            pt.Y=FMath::Clamp(pt.Y,y+12.,y+h-12.);
+            pt.X=FMath::Clamp(pt.X,x+18.,x+w-18.);
+            pt.Y=FMath::Clamp(pt.Y,y+18.,y+h-18.);
             return pt;
         };
         const V2 player=marker(p);
@@ -347,42 +396,40 @@ struct Paint
                 V2 last=player;
                 for(const V& q:route.Line){
                     const V2 step=marker(q);
-                    Line(last.X,last.Y,step.X,step.Y,pass?path:frame,pass?5.:8.);
+                    Line(last.X,last.Y,step.X,step.Y,pass?yellow:frame,pass?4.:7.);
                     last=step;
                 }
-                Line(last.X,last.Y,end.X,end.Y,pass?path:frame,pass?5.:8.);
+                Line(last.X,last.Y,end.X,end.Y,pass?yellow:frame,pass?4.:7.);
             }
             const double length=route.Line.IsEmpty()?V::Dist2D(p,*goal):route.Length;
             const FString caption=tag+TEXT("  ")+Distance(length);
-            // A fixed header keeps the entire path and door thresholds visible,
-            // including the short connection between the factory and pier.
-            const double cw=FMath::Min(w*.55,Size(caption,21.)+57.);
-            const double ax=x+w-cw,ay=y-56.;
-            Box(ax,ay,cw,43.,yellow,8.);
-            Spot({ax+21.,ay+21.5},frame,6.);
-            Text(caption,ax+39.,ay+8.,21.,frame,cw-53.,0.,true);
+            const double cw=FMath::Min(w-582.,Size(caption,17.)+46.);
+            const double ax=x+w-cw-141.;
+            Box(ax,head-18.,cw,36.,yellow,7.);
+            Spot({ax+17.,head},frame,5.);
+            Text(caption,ax+32.,head-11.,17.,frame,cw-43.,0.,true);
             Spot(end,yellow,10.);
+            Spot({x+303.,line},yellow,5.);
+            Text(TEXT("목표"),x+319.,line-10.,15.,White);
+            Line(x+375.,line,x+401.,line,yellow,4.);
+            Text(TEXT("이동 경로"),x+413.,line-10.,15.,White);
         }
-        Arrow(player,yaw+90.,14.,White);
-        const double line=y+h+44.;
-        if(goal){
-            Spot({x+8.,line},yellow,5.);
-            Text(TEXT("목표"),x+25.,line-11.,17.,White);
-            Line(x+79.,line,x+104.,line,path,4.);
-            Text(TEXT("이동 경로"),x+113.,line-11.,17.,White);
-        }
-        const double me=x+(goal?214.:9.);
-        Arrow({me,line},-90.,8.,White);
-        Text(TEXT("내 위치"),me+17.,line-11.,17.,White);
-        if(me+322.<x+w-131.){
-            Line(me+100.,line,me+125.,line,lane,5.);
-            Text(TEXT("보행로"),me+134.,line-11.,17.,White);
-            Box(me+214.,line-4.,8.,8.,door,1.);
-            Text(TEXT("출입문"),me+232.,line-11.,17.,White);
-        }
-        Keycap(TEXT("M"),x+w-131.,line-16.,33.,32.,frame,Color::White);
-        Text(TEXT("지도 닫기"),x+w-87.,line-12.,18.,White,87.,0.,true);
-        return V2(x+w-131.,line);
+        Disc(player,23.,Color(1.f,.66f,.08f,.24f));
+        Disc(player,17.,land);
+        Disc(player,14.,yellow);
+        const V2 d=XY(Facing(yaw+90.)),side(-d.Y,d.X);
+        for(double sign:{-1.,1.})
+            Facet(player+d*10.,player-d*7.+side*sign*8.,player-d*3.,frame,frame,frame);
+        LocationPin(x+9.,line,yellow);
+        Text(TEXT("내 위치"),x+26.,line-10.,15.,White,55.,0.,true);
+        Line(x+96.,line,x+124.,line,lane,5.);
+        Text(TEXT("보행로"),x+133.,line-10.,15.,White,56.,0.,true);
+        Rect(x+200.,line-5.,10.,10.,door);
+        Text(TEXT("출입문"),x+221.,line-10.,15.,White,56.,0.,true);
+        const FString position=TEXT("내 위치    ·    ")+place;
+        LocationPin(x+w-Size(position,16.)-17.,line,yellow);
+        Text(position,x+w,line-11.,16.,yellow,264.,1.,true);
+        return V2(x+w-115.,head);
     }
 };
 }
