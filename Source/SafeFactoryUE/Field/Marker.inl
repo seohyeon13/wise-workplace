@@ -52,6 +52,33 @@
             if(radius<.5)return;
             B.C->K2_DrawPolygon(nullptr,p*B.S,V2(radius,radius)*B.S,22,ink);
         }
+        // Flat ellipse drawn as a thin outline; reads as a glow ring on the floor.
+        void Ring(V2 p,double rx,double ry,Color ink,double wide)
+        {
+            V2 prev=p+V2(rx,0.);
+            for(int i=1;i<=28;++i){
+                const double a=i*UE_DOUBLE_TWO_PI/28.;
+                const V2 next=p+V2(FMath::Cos(a)*rx,FMath::Sin(a)*ry);
+                B.Line(prev.X,prev.Y,next.X,next.Y,ink,wide);
+                prev=next;
+            }
+        }
+        // Rounded navy speech bubble with a gold outline and a short tail
+        // that points down at the target (tailX<0 hides the tail).
+        void Bubble(V2 p,double w,double h,Color edge,double tailX)
+        {
+            const Color navy(.0078f,.0145f,.0420f,.955f);
+            const double r=h*.5,border=2.5;
+            RoundBox(p+V2(0.,4.),w+4.,h+4.,r+2.,Color(0,0,0,.30f));
+            RoundBox(p,w,h,r,edge);
+            RoundBox(p,w-2.*border,h-2.*border,r-border,navy);
+            if(tailX>=0.){
+                const double base=p.Y+h*.5,x=FMath::Clamp(tailX,p.X-w*.5+r,p.X+w*.5-r);
+                Face(V2(x-10.,base-border-1.),V2(x+10.,base-border-1.),V2(x,base+10.),edge);
+                Face(V2(x-6.5,base-border-1.5),V2(x+6.5,base-border-1.5),V2(x,base+6.),navy);
+            }
+            Flush();
+        }
         // The point is a projection of the physical target. Fit the handle
         // and the title in the available space without ever clamping the point.
         void Down(const V& apex,double t,Color color,const FString& label,
@@ -71,29 +98,34 @@
             const double size=FMath::Min(available,wanted);
             const double h=FMath::Min(39.,size*.55);
             const double r=FMath::Min(21.,h*.617);
-            const double w=r*.358;
-            const double glint=FMath::Sin(t*2.4)*.17;
-            const Color rim(.057f,.029f,.006f,.91f);
-            auto frame=[&](double edge,const Color& left,const Color& right){
-                V2 low=tip+V2(0.,edge*.63);
-                V2 axis=tip+V2(r*glint,-h-edge);
-                V2 l=tip+V2(-r-edge,-h-edge),d=tip+V2(r+edge,-h-edge);
-                Face(low,l,axis,left);Face(low,axis,d,right);
-                if(size-h>2.){
-                    const V2 a=tip+V2(-w-edge,-size-edge),b=tip+V2(w+edge,-size-edge);
-                    const V2 c=tip+V2(-w-edge,-h),e=tip+V2(w+edge,-h);
-                    Face(c,a,b,left);Face(c,b,e,left);
-                }
+            // Gold chevron over pulsing floor rings at the projected target.
+            const double pulse=.5+.5*FMath::Sin(t*3.);
+            for(int k=0;k<3;++k){
+                const double rr=r*(.75+.42*k+.22*pulse);
+                Ring(tip,rr,rr*.36,Color(color.R,color.G,color.B,.62f-.17f*k),1.7);
+            }
+            Circle(tip,r*.32,Color(color.R,color.G,color.B,.35f+.2f*float(pulse)));
+            const double bob=2.5*FMath::Sin(t*3.);
+            auto chevron=[&](double grow,const Color& left,const Color& right){
+                const double k=r*.46,lift=h*.28-bob;
+                const V2 o=tip-V2(0.,lift);
+                const V2 l0=o+V2(-r-grow,-h*.72-grow),m0=o+V2(0.,-grow),m1=o+V2(0.,k+grow),l1=o+V2(-r-grow,-h*.72+k+grow);
+                const V2 r0=o+V2(r+grow,-h*.72-grow),r1=o+V2(r+grow,-h*.72+k+grow);
+                Face(l0,m0,m1,left);Face(l0,m1,l1,left);
+                Face(m0,r0,r1,right);Face(m0,r1,m1,right);
             };
-            const Color gleam=FMath::Lerp(color,Color::White,.25f);
-            frame(FMath::Min(2.,r*.21),rim,rim);
-            frame(0.,gleam,color);
+            const Color gleam=FMath::Lerp(color,Color::White,.3f);
+            chevron(1.8,Color(.057f,.029f,.006f,.85f),Color(.057f,.029f,.006f,.85f));
+            chevron(0.,gleam,color);
             Flush();
             if(nearTarget&&!worker&&!chief)return;
             const double font=nearTarget?16.:20.;
-            const double width=FMath::Clamp(B.Size(label,font)+35.,151.,347.);
+            const FString sub=chief?TEXT("최종 확인 요청"):worker?TEXT("다가가서 대화하세요"):TEXT("조치 위치");
+            const double icon=nearTarget?0.:56.;
+            const double width=nearTarget?FMath::Clamp(B.Size(label,font)+40.,151.,347.):
+                FMath::Clamp(FMath::Max(B.Size(label,font)*1.05,B.Size(sub,12.5))+icon+42.,200.,400.);
             const double half=width*.5;
-            const double height=nearTarget?32.:56.;
+            const double height=nearTarget?34.:62.;
             const double above=tip.Y-size-11.-height*.5;
             V2 center(FMath::Clamp(tip.X,half+10.,B.W-half-10.),above);
             auto safe=[&](V2 p){
@@ -113,12 +145,23 @@
                 B.Line(edge,y,tip.X+(center.X<tip.X?-r:r),tip.Y-h,color,1.62);
             }
             Tag=center;
-            CardAt(center,width,height,color,true);
-            if(!nearTarget){
-                B.Center(chief?TEXT("최종 확인 요청"):worker?TEXT("다가가서 대화하세요"):TEXT("조치 위치"),
-                         center.X,center.Y-20.,12.5,chief?Color(1.f,.777f,.206f):Color(1.f,.49f,.195f),width-20.);
+            const bool over=FMath::Abs(center.X-tip.X)<half&&center.Y<tip.Y;
+            Bubble(center,width,height,color,over?tip.X:-1.);
+            if(nearTarget){
+                B.Text(label,center.X,center.Y-10.,font,B.White,width-30.,.5,true);
+                return;
             }
-            B.Center(label,center.X,center.Y+(nearTarget?-10.:-4.),font,B.White,width-25.);
+            // Gold circle with a speech icon (or "!" for an action spot).
+            const double left=center.X-half;
+            const V2 dot(left+height*.5+2.,center.Y);
+            Circle(dot,height*.31,color);
+            const Color navy(.0078f,.0145f,.0420f,1.f);
+            if(worker||chief){
+                for(int k=-1;k<=1;++k)Circle(dot+V2(k*6.2,0.),2.3,navy);
+            }else B.Text(TEXT("!"),dot.X,dot.Y-11.,20.,navy,0.,.5,true);
+            const double x0=left+icon+8.;
+            B.Text(sub,x0,center.Y-23.,12.5,Color(1.f,.93f,.80f),width-icon-30.);
+            B.Text(label,x0,center.Y-4.,font,B.White,width-icon-30.,0.,true);
         }
     };
     // Helmet crest relative to the neck pivot in the imported neutral pose.
@@ -201,7 +244,7 @@
         const FString label=worker?Str(Interview(NearestWorker),TEXT("host"))+TEXT(" 작업자"):
             chief?TEXT("작업반장"):item?Str(item,TEXT("label")):Str(target,TEXT("label"));
         // Pickups already have a clickable gold label in DrawObjectMarks.
-        if(!Performing&&!take)drawer.Down(apex,Now,chief?yellow:orange,label,chief,worker,nearby);
+        if(!Performing&&!take)drawer.Down(apex,Now,yellow,label,chief,worker,nearby);
         if(TraceHands&&Arg(TEXT("FieldPointerTrace"))&&Frame%4==0)
             UE_LOG(LogTemp,Display,TEXT("SF_POINTER_TOP S%02d mode=%d token=%d top=%s pin=%s tag=%s"),
                 Test.Active(),chief?2:worker?1:0,Aim,*top.ToString(),*apex.ToString(),*MarkerTag.ToString());
