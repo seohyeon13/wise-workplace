@@ -92,8 +92,10 @@ struct ProcessCell
         };
         for(auto& item:List(row,TEXT("props"))){
             const JO prop=item->AsObject();
+            const int index=bind(Str(prop,TEXT("key")));
+            if(site.Model.IsValidIndex(index)&&site.Model[index].CrewLabel)continue;
             auto& r=Props.AddDefaulted_GetRef();
-            r.Mesh=bind(Str(prop,TEXT("key")));
+            r.Mesh=index;
             r.Sample=Num(prop,TEXT("data"),-1);
             r.FollowsHands=Yes(prop,TEXT("follow"));
             r.Begin=Real(prop,TEXT("begin"));r.End=Real(prop,TEXT("end"));

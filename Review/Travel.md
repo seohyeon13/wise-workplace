@@ -21,7 +21,13 @@
 
 Windows 실행본 `20261219-025717`과 `20261219-110854`에서 정문 앞 같은 지점에 정지한 뒤 같은 입력을 보냈다. 초당 20프레임으로 고정한 게임 시간으로 첫 입력부터 30m를 통과할 때까지 쟀다. 달리기는 첫 번째 짧은 입력과 키를 뗀 시간도 포함한다.
 
-## 576개 경로의 평균
+## 현재 보행로와 평가 순서
+
+교차로에서는 보행로가 만나는 부분을 녹색으로 잇고 바깥쪽에만 흰 선을 그린다. F2 계단 앞 통로는 뒤쪽 큰길까지 이어진다. F1 방호대와 F2 저장 설비, 조선소의 적재물 앞에서는 실제로 걸을 수 있는 통로로 돌아간다. S03의 복구 과제와 울타리 밖 P2는 이 연결 대상에서 제외했다.
+
+[현재 보행 거리표](Travel/Walkways.csv)는 정문에서 24개 입구까지의 거리와 사례별 인계 지점에서 다른 23개 입구까지의 거리를 담고 있다. 게임과 웹은 이 576개 거리로 새로 뽑은 다섯 사례의 방문 순서를 정한다. 이미 시작한 평가의 순서는 유지한다.
+
+## 최초 동선 단축 전후 비교
 
 | 항목 | 이전 | 변경 후 | 감소율 |
 |---|---:|---:|---:|
@@ -45,3 +51,5 @@ python Tools/test_field_links.py 20261219-110854 GateAfter --pace-only
 python Tools/test_field_links.py 20261219-110854 CampusLinks
 python Tools/Manual/campus.py 20261219-110854 --label CampusReturn --no-routes
 ```
+
+보행로를 변경하면 `python Tools/field_campus.py`로 맵과 길 찾기 데이터를 생성하고 `python Tools/test_field_walkways.py`로 연결부를 검사한다. 새 맵이 포함된 실행본에서 `python Tools/test_field_links.py <빌드번호> CampusLinks --export-distances`를 실행하면 전체 검사를 통과한 거리표를 저장한다. 이어서 `python Tools/field_evidence.py`와 `python Tools/export_training_book.py`를 순서대로 실행해 게임과 웹 교재를 갱신하고, 배포본에도 갱신한 교재를 포함한다.

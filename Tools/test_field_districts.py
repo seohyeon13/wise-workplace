@@ -85,7 +85,7 @@ def prepare(index,stills=False,fps=13):
             last=not item['take'] and item['group']&~done==0
             act('focus',d=2,n=i);arrive(ident)
             act('target',d=11,n=i);act('motor',tag+'Tap'+str(i))
-            act('tap',d=2,n=i,fallback=False)
+            act('tap',d=2,n=i)
             if last:answer(1)
             if not item['take']:act('exercise',ident,n=i)
             if stills or n in (7,12,21):
@@ -112,7 +112,7 @@ def verify(index,name,save,wanted):
     assert [int(i)for i,n in bounds]==sheet,bounds
     route=re.findall(r'SF_CHECK HIKED_(\S+)',log)
     assert len(route)==len(wanted)+3*len(sheet)+2+int(7 in sheet),route
-    touch=re.findall(r'SF_POINTER n=(\d+) cursor=\d+ hit=(-?\d+).*?near=(\d+)',log)
+    touch=re.findall(r'SF_OBJECT_KEY n=(\d+) aim=(-?\d+) near=(\d+)',log)
     assert len(touch)==len(wanted) and all(x==y and near=='1' for x,y,near in touch),touch
     assert len(re.findall('SF_CHECK OK_ITEM_',log))==len(wanted)
     phases=['SF_CHECK FifthReport','SF_SUPPORT_CALL incoming','SF_CHECK Ring','SF_SUPPORT_CALL answered',

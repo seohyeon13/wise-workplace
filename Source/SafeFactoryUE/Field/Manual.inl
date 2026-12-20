@@ -125,7 +125,7 @@
         Manual.StartStep();
         ToastEnd=0.;
         Show(Page::Manual);
-        Pointer.Reset();SetPointer(true);
+        Pointer.Reset();
         UE_LOG(LogTemp,Display,TEXT("SF_MANUAL_BEGIN S%02d token=%d game=%s steps=%d"),Test.Active(),Chosen,*Manual.Id,Manual.Size());
     }
     void CancelExercise()

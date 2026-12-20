@@ -4,6 +4,7 @@ import {Config, PixelStreaming} from '@epicgames-ps/lib-pixelstreamingfrontend-u
 import {api,aiDestination,fullscreen,readPref,setPref} from './api'
 import {measureFrames} from './frames'
 import {fitStream} from './viewport'
+import {pointerMode,movePanelPointer} from './fieldPointer'
 import Icon from './Icon.vue'
 import './live.css'
 const props=defineProps({game:Object,sound:Boolean,aiProvider:String})
@@ -94,10 +95,11 @@ watch(()=>!!sheet.value,async shown=>{
     menu.value?.querySelector('.ue-notebook')?.focus({preventScroll:true})
   }else surface.value?.focus({preventScroll:true})
 })
-const pointer=computed(()=>!!(sheet.value||view.value.pointer||view.value.pod||bar.value||view.value.finish))
+const pointer=computed(()=>pointerMode(view.value,focus.value,bar.value||sheet.value))
+const panelPoint=ref(null)
 const stage=computed(()=>!connected.value?1:videoReady.value?3:2)
 const menu=ref(),opening=ref(false)
-let intentionalRelease=false,lockTimer
+let intentionalRelease=false,resumeCapture=false,lockTimer
 let ps,config,tick,deadline,promptTimer
 let serial=0,applied=0,chain=Promise.resolve()
 let closed=false,dropCount=0,composing=false,dirty=false,stamp='',waiting=false
@@ -184,22 +186,33 @@ function connect(){
   poll()
   deadline=setTimeout(()=>{if(!ready.value&&!closed)streamProblem.value='연결이 지연되고 있습니다. 같은 현장에 다시 연결해 주세요.'},110000)
 }
-function release(){
+function release(temporary=false){
   clearTimeout(lockTimer)
-  if(document.pointerLockElement){
+  if(surface.value&&document.pointerLockElement===surface.value){
+    resumeCapture=temporary
     intentionalRelease=true
     document.exitPointerLock()
   }
 }
+function returnToField(){
+  if(!resumeCapture||view.value.page!==0||bar.value||sheet.value||view.value.pod||
+     opening.value||!ready.value||!surface.value||error.value)return
+  resumeCapture=false
+  if(document.hidden||!document.hasFocus()||document.pointerLockElement)return
+  // A browser may require another click after an explicit Escape. Leave
+  // the normal click handler available and never retry on blur or a timer.
+  try{surface.value.requestPointerLock?.()?.catch?.(()=>{})}catch{}
+}
 function inputs(){
   if(!config||closed)return
-  const mouse=pointer.value
-  if(mouse)release()
+  const mouse=pointer.value==='browser'
+  if(mouse)release(!!(bar.value||sheet.value||view.value.pod))
   if(config.isFlagEnabled('HoveringMouse')!==mouse)config.setFlagEnabled('HoveringMouse',mouse)
   const keyboard=ready.value&&!(opening.value||bar.value||sheet.value||view.value.pod||error.value)
   if(config.isFlagEnabled('KeyboardInput')!==keyboard)config.setFlagEnabled('KeyboardInput',keyboard)
   const mouseInput=ready.value&&!bar.value&&!sheet.value&&!opening.value&&!error.value
   if(config.isFlagEnabled('MouseInput')!==mouseInput)config.setFlagEnabled('MouseInput',mouseInput)
+  if(mouseInput&&!mouse)returnToField()
 }
 function menuTabs(e){
   const buttons=Array.from(menu.value?.querySelectorAll('button:enabled,input:enabled')||[])
@@ -236,9 +249,22 @@ function activate(){
   sound()
   if(view.value.pod)window.requestAnimationFrame(()=>entry.value?.focus({preventScroll:true}))
 }
+function panelMove(e){
+  if(pointer.value!=='panel'||!ready.value||document.pointerLockElement!==surface.value)return
+  const pt=movePanelPointer(ps?._webRtcController?.mouseController,
+    surface.value.querySelector('video'),e.movementX,e.movementY,!panelPoint.value)
+  if(pt)panelPoint.value=pt
+}
+function panelDown(e){
+  // Never click a button at the camera's last (invisible) position.
+  if(focus.value&&view.value.pointer&&!panelPoint.value&&pointer.value!=='browser'){
+    e.stopImmediatePropagation()
+    e.preventDefault()
+  }
+}
 function lockChanged(){
   const hadFocus=focus.value
-  focus.value=!!document.pointerLockElement
+  focus.value=!!surface.value&&document.pointerLockElement===surface.value
   clearTimeout(lockTimer)
   const userReleased=hadFocus&&!focus.value&&!intentionalRelease
   intentionalRelease=false
@@ -314,7 +340,7 @@ function onVisibility(){
   if(connected.value&&videoReady.value)control((bar.value||document.hidden)?'pause':'playing')
   sound()
 }
-function blur(){clearTimeout(lockTimer);if(ready.value&&!closed)control('blur')}
+function blur(){resumeCapture=false;clearTimeout(lockTimer);if(ready.value&&!closed)control('blur')}
 function reload(){window.location.reload()}
 function result(){if(state.value.assessment)leave(state.value.assessment)}
 async function leave(id=''){
@@ -327,7 +353,8 @@ async function leave(id=''){
   else emit('leave')
 }
 watch(()=>props.sound,sound)
-watch(pointer,inputs)
+watch(pointer,()=>{panelPoint.value=null;inputs()})
+watch(()=>view.value.page,()=>{panelPoint.value=null})
 watch(ready,shown=>{
   inputs();sound()
   if(shown&&view.value.pod)nextTick(()=>entry.value?.focus({preventScroll:true}))
@@ -349,6 +376,7 @@ onMounted(()=>{
   document.addEventListener('visibilitychange',onVisibility)
   document.addEventListener('fullscreenchange',resizeMode)
   document.addEventListener('pointerlockchange',lockChanged)
+  document.addEventListener('mousemove',panelMove,true)
   connect()
 })
 onBeforeUnmount(()=>{
@@ -360,6 +388,7 @@ onBeforeUnmount(()=>{
   document.removeEventListener('visibilitychange',onVisibility)
   document.removeEventListener('fullscreenchange',resizeMode)
   document.removeEventListener('pointerlockchange',lockChanged)
+  document.removeEventListener('mousemove',panelMove,true)
   release()
   if(config){
     config.setFlagEnabled('KeyboardInput',false)
@@ -380,7 +409,12 @@ onBeforeUnmount(()=>{
 <template>
   <main class="ue-stage" :class="{'field-active':view.page===0}" aria-label="슬기로운 현장생활 실시간 현장" @contextmenu.prevent>
     <div class="ue-frame" :class="{loading:!ready||ending||error}" :inert="!ready||ending||!!error||bar||!!sheet">
-      <div ref="surface" class="ue-canvas" tabindex="-1" @pointerdown.capture="activate"/>
+      <div ref="surface" class="ue-canvas" tabindex="-1" @pointerdown.capture="activate"
+        @mousedown.capture="panelDown" @dblclick.capture="panelDown"/>
+      <svg v-if="panelPoint&&pointer==='panel'" aria-hidden="true" class="ue-panel-pointer"
+        :style="{transform:'translate('+panelPoint.x+'px,'+panelPoint.y+'px)'}" viewBox="0 0 22 28">
+        <path d="M1 1 20 17 12 17 16 25 12 27 8 18 1 24Z" fill="white" stroke="#081721" stroke-width="1.8" stroke-linejoin="round"/>
+      </svg>
       <input v-if="view.pod&&!bar&&ready" class="ue-compose" aria-label="포드에게 질문"
         type="text" autocomplete="off" maxlength="500" spellcheck="false" ref="entry"
         :title="view.case&&aiProvider?'질문과 현장 기록이 '+aiDestination(aiProvider)+' 전송될 수 있습니다. 개인정보는 입력하지 마세요.':undefined"

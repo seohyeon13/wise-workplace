@@ -180,7 +180,7 @@
     }
     void DrawTargets(const Paint& b)
     {
-        MarkerTag=V2(-999.,-999.);Tags.Reset();
+        MarkerTag=V2(-999.,-999.);
         const JO j=Job();
         const JO target=Child(j,TEXT("marker"));
         if(!Test.Active()||!target||!PC->PlayerCameraManager)return;
@@ -200,7 +200,7 @@
         const bool nearby=Close||V::Dist2D(eye,top)<184.;
         const FString label=worker?Str(Interview(NearestWorker),TEXT("host"))+TEXT(" 작업자"):
             chief?TEXT("작업반장"):item?Str(item,TEXT("label")):Str(target,TEXT("label"));
-        // Pickups already have a clickable gold label in DrawObjectMarks.
+        // Pickups already have a gold label in DrawObjectMarks.
         if(!Performing&&!take)drawer.Down(apex,Now,chief?yellow:orange,label,chief,worker,nearby);
         if(TraceHands&&Arg(TEXT("FieldPointerTrace"))&&Frame%4==0)
             UE_LOG(LogTemp,Display,TEXT("SF_POINTER_TOP S%02d mode=%d token=%d top=%s pin=%s tag=%s"),

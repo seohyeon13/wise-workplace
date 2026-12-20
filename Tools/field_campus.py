@@ -6,6 +6,7 @@ changing the dimensions of machinery, animation or interaction targets.
 """
 from field_arch import *
 from field_routes import bake
+from field_walkways import paint
 
 EXTENT = [-13800, -38500, 16100, 7240]
 ORIGINS = [(0, 0), (5830, -260), (-5480, -430), (0, 3900), (0, -24800),
@@ -96,10 +97,8 @@ def through_hall():
         # The rear face of a 3.4 cm plate rests on their tips.
         mount = 58. + 3.4 / 2
         x, y = dx-12702, dy-3310
-        strip((x,y+245),(x,y-180),177,1.27)
         poster('F1   자원 재활용', x,y+mount,333,225,39,90,'teal')
         x, y = dx-9600, dy+1605
-        strip((x-241,y),(x+199,y),172,1.26)
         poster('A1   프레스동',x-mount,y,333,218,39,180,'cobalt')
 
 
@@ -217,14 +216,21 @@ def layout(main, port):
     # Discard the approach roads and gardens from the original Main site.
     for a,b,w in main['paths']:
         i = zone(a)
-        if not i or zone(b)!=i:
+        if not i or zone(b)!=i or (abs(a[0])==12660 and a[1]==-4380):
+            # The standalone F1/F2 entrance strips belong to the removed
+            # Main forecourt. Their new approaches are drawn below.
             continue
         if i==3 or (abs(a[0])>9480 and abs(b[0])>9480 and
                     max(a[1],b[1])<=2670 and min(a[1],b[1])>=-12000):
             d['paths'].append([move(a,i),move(b,i),w])
     for a, b, w in port['paths']:
-        if max(a[1], b[1]) <= CUT:
-            d['paths'].append([move(a, 4), move(b, 4), w])
+        if min(a[1], b[1]) > CUT:
+            continue
+        # Apply the same clip as quay() to the long yard spine.
+        if max(a[1], b[1]) > CUT:
+            assert a[0] == b[0]
+            a, b = ([p[0], min(p[1], CUT)] for p in (a, b))
+        d['paths'].append([move(a, 4), move(b, 4), w])
     for inst in port['instances']:
         if inst[2] <= CUT and not inst[0].startswith(('Car', 'Truck', 'Supply')):
             d['instances'].append([inst[0], *move(inst[1:], 4)])
@@ -242,11 +248,111 @@ def layout(main, port):
         quay(source, port['meshes'][70], backdrop=True)
 
 
+def pedestrian_paint():
+    """Connect retained aisles to the relocated doors and draw the union."""
+    paths = world.d['paths']
+    # The inclined gangway and the S03 exercise have independent surfaces.
+    # Neither is a static junction on the pedestrian deck.
+    retained = [(a, b, w) for a, b, w in paths
+                if (a[0] == b[0] or a[1] == b[1]) and a != move((-11602, 653), 1)]
+    added = []
+    doors = {d['index']: d['at'][:2] for d in world.d['doors']}
+
+    def lane(a, b, width=180):
+        added.append([a, b, width])
+
+    def via_door(index, start, turn, aisle, end):
+        # Turn at the clear row behind the personnel door. Each 160 cm
+        # strip extends half a width beyond a bend to fill the outside corner.
+        x, y = doors[index]
+        assert turn < y < start and x < aisle and end < turn
+        lane((x, start), (x, turn-80), 160)
+        lane((x-80, turn), (aisle+80, turn), 160)
+        lane((aisle, turn+80), (aisle, end), 160)
+
+    for x in (-1690, 1690):
+        lane((x, 2490), (x, -4540))
+        lane((x, 1100), (math.copysign(1220, x), 1100))
+    lane((1690, -2160), (1215, -2160))
+    lane((-740, 6690), (-740, 2490), 194)
+    lane((-11810, 2490), (11505, 2490), 198)
+    lane((-11810, -4015), (11505, -4015), 178)
+    for x in (-2670, 2670):
+        lane((x, 2490), (x, -4015), 168)
+
+    # Match each retained gallery's centre and width at the threshold.
+    bx, by = move((-12770, 2070), 1)
+    lane((bx, 2490), (bx, by), 246)
+    # Narrow toward the rear jamb, keeping the eastern edge continuous.
+    neck, rear = move((-12734, -3081), 1)
+    lane((neck, rear), (neck, -4015), 174)
+    east = move((-9811, 1623), 1)
+    lane(east, (-1690, east[1]), 161)
+    west = move((-13214, 794), 1)
+    lane(west, (bx, west[1]), 162)
+    fx, fy = move((-12660, -4942), 5)
+    lane((fx, -4015), (fx, fy), 207)
+    cx, cy = move((12912, 2667), 2)
+    lane((cx, 2490), (cx, cy), 174)
+    lane(move((12912, -2794), 2), (cx, -4015), 174)
+    sx, sy = move((12661, -4690), 6)
+    lane((sx, -4015), (sx, sy), 177)
+
+    # Rear approaches, annex and port. Carry both sides of a turn to the
+    # outer edge, so a pair of centre-line endpoints cannot leave a notch.
+    yard_row = -11775  # clear the freestanding direction board at -11935
+    lane((-5910, -4015), (-5910, yard_row-96), 172)
+    lane((5610, -4015), (5610, yard_row-96), 184)
+    lane((-5910, -10120), (5610, -10120), 182)
+    lane((996, -10120), (996, SEAM), 211)
+    lane((-5996, yard_row), (5702, yard_row), 192)
+    lane((-5910, -4540), (5610, -4540), 176)
+    lane((-4024, -5092), (-4024, -4540), 144)
+    lane((-1487, -5125), (-1487, -4540), 148)
+
+    for index, start, end in (
+            (11, 2490, 1363), (12, 2490, 1363), (13, -4015, -5404),
+            (14, -4015, -5050), (16, -5990, -6676), (17, -5990, -6676),
+            (18, 2490, 1192), (19, 2490, 1192), (26, -12998, -15486)):
+        x, y = doors[index]
+        assert end <= y <= start
+        lane((x, start), (x, end), 160)
+    # F1's guard rail has a pedestrian opening to the side of the door.
+    # In F2 the silos occupy the direct line from both doors to the road.
+    lane((doors[14][0]-80, -4970), (-7370, -4970), 160)
+    lane((-7450, -4890), (-7450, -5404), 160)
+    lane((doors[16][0]-80, -6070), (doors[17][0]+80, -6070), 160)
+    lane((-6580, doors[15][1]), (-5910, doors[15][1]), 160)
+    lane((-6500, doors[15][1]-80), (-6500, -8729), 160)
+    lane(tuple(doors[20]), (cx, doors[20][1]), 160)
+
+    # Take the clear rows around the warehouse racks and hull fixtures.
+    # The disused P2 shop and the restricted CO2 room stay off this network.
+    via_door(22, yard_row, -13600, -1860, -15058)
+    via_door(23, -19481, -20360, -3900, -21930)
+    via_door(24, -19481, -19910, 8100, -21808)
+    lane((-4799, -12998), (-4799, -13489), 217)
+    lane((-7341, -12511), (-6723.5, -12511), 161)
+    lane((-6810, -12430.5), (-6810, -13084.5), 173)
+    lane((-6896.5, -12998), (-6810, -12998), 173)
+    # The yard branches originally ended just short of their cross aisles.
+    for x, start, end, width in ((-4799, 9881, 9742, 217),
+                                 (-4131, 2751, 2870, 188),
+                                 (6544, 2734, 2992, 196)):
+        lane(move((x, start), 4), move((x, end), 4), width)
+    green, white = paint(retained, added)
+    # The highest inherited aisle edge is at 0.971 cm, the first yard
+    # direction arrow at 1.07 cm. Repaint junctions between those layers.
+    for colour, height, quads in (('path', 1.02, green), ('chalk', 1.111, white)):
+        for x, y, u, v in quads:
+            flat(colour, x, y, u, v, height)
+    paths.extend(added)
+
+
 def walkways():
     mill, chem = ORIGINS[1], ORIGINS[2]
     bx, by = mill[0]-12770, mill[1]
-    fx, fy = ORIGINS[5][0]-12660, ORIGINS[5][1]
-    cx = chem[0]+12925
+    cx = chem[0]+12912
     # World-space corridors. Near presses, raised work platforms, open
     # water and the gangway the operator keeps the normal precision pace.
     world.d['travelLanes'] = [
@@ -273,44 +379,15 @@ def walkways():
         hit(0, (SEAM+7270)/2, -12, 29900, 7270-SEAM, 24)
         world.d["boxes"].insert(0, world.d["boxes"].pop())
         tarmac((-13532, 3360), (13532, 3360), 680)
+        # Keep raised crosswalk markings visible above the connected paint.
         for x in (-2230, 2230):
             tarmac((x, 3000), (x, -4250), 498)
-            zebra(x, 2505, 0, 498)
-            zebra(x, -4015, 0, 498)
-        zebra(-2230, 1605+by, 0, 498)
+            zebra(x, 2490, 0, 498, z=1.2)
+            zebra(x, -4015, 0, 498, z=1.2)
+        zebra(-2230, 1623+by, 0, 498, z=1.2)
         for x in (-740, bx, cx):
-            zebra(x, 3360, 90, 680)
-        for x in (-1690, 1690):
-            strip((x, 2490), (x, -4750))
-            strip((x, 1100), (math.copysign(1220, x), 1100))
-        strip((1690, -2160), (1215, -2160))
-        strip((mill[0]-9401,1605+by),(-1690,1605+by),172,.63)
-        strip((-740, 6690), (-740, 2490), 194, .91)
-        strip((-11810, 2490), (11505, 2490), 198, 1.04)
-        strip((-11810, -4015), (11505, -4015), 178, .99)
-        # Keep the north-south runs outside the relocated walls. The B2
-        # spine crosses both thresholds and joins the F1 approach.
-        for x in (-2670, 2670):
-            strip((x,2490),(x,-4015),168,1.12)
-        strip((bx,2475),(bx,by+2070),183,1.19)
-        strip((bx+68,by-3490),(bx+68,-4015),177,1.27)
-        strip((fx,-4015),(fx,fy-4942),192,1.29)
-        strip((cx,2490),(cx,chem[1]+2667),173,1.21)
-        strip((cx,chem[1]-2794),(cx,-4015),173,1.21)
-        strip((-5910,-4015),(-5910,-10120),172,1.12)
-        strip((5610,-4015),(5610,-11890),184,1.12)
-        strip((-5910,-10120),(5610,-10120),182,1.23)
-        strip((986, -10120), (986, -13700), 238, 1.4)
-        strip((-5430, -11890), (5610, -11890), 192, 1.52)
-        strip((-2188, -11890), (-2188, -13312), 179, 1.69)
-        strip((-5910, -4540), (5610, -4540), 176)
-        for r in world.d['doors']:
-            x, y, _ = r['at']
-            if r['index'] >= 21 or abs(r['yaw']) != 90:
-                continue
-            row = min((2490, -4015, -4540, -10120, -11890), key=lambda p: abs(p-y))
-            if row > y and row-y < 2500:
-                strip((x, y+18), (x, row), 160, .86)
+            zebra(x, 3360, 90, 680, z=1.2)
+        pedestrian_paint()
     with surface('Campus · boundary', far=23000):
         # The two quays, gangway and dock keep their authored safety rails.
         fence((-13660, 7140), (-13660, -13027))

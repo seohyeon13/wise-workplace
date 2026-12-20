@@ -54,14 +54,14 @@ def actions(mouse=False):
     wait(10, 'Stop')
     add('snap', 'Stopped')
     add('press', 'Tab', 5)
-    add('snap', 'Peek')
+    add('snap', 'AfterTab')
     add('press', 'Tab', 5)
     add('snap', 'Restored')
     add('press', 'E', 8)
 
     for i, name in enumerate(['Lock', 'Sign', 'Power', 'Latch', 'Tag']):
         add('hand', n=i, delay=12)
-        add('tap', n=i, delay=3, fallback=True)
+        add('tap', n=i, delay=3)
         if i >= 2:
             add('answer', n=0, delay=3)
             add('snap', name + 'Correct')
@@ -133,8 +133,15 @@ def verify(folder, mouse=False):
         assert len(selected(name)) == 1, name
     assert selected('Correct') == selected('Held')
     check('Advancing', 0, marks, moving=True)
-    check('Stopped', 10, marks)
-    check('Restored', 10, marks)
+    # Tab must neither dismiss the result nor replace it with a field preview.
+    for name in ('Stopped', 'AfterTab', 'Restored'):
+        check(name, 10, marks)
+        with Image.open(folder / (name + '.png')) as shot:
+            # The only CTA is the yellow E button, centered at the bottom.
+            def yellow(x):
+                r, g, b = shot.convert('RGB').getpixel((round(x * shot.width / 1280), round(580 * shot.height / 720)))
+                return r > 190 and g > 135 and b < 145
+            assert yellow(580) and yellow(700) and not yellow(516), name
     assert not selected('Advancing')
     result = check('Complete', 13, marks)
     assert int(result['grade']) == 10 - marks, result

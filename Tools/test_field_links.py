@@ -1,8 +1,20 @@
 """Run real capsule traversal and the all-pairs route audit on a packaged campus."""
 import argparse
+import csv
 import json
 import re
 from test_replay_impact import FLAGS, root, test
+
+
+def export_distances(journeys):
+    """Keep the historical speed comparison separate from the live course data."""
+    path = root/'Review/Travel/Walkways.csv'
+    with path.open('w', encoding='utf-8-sig', newline='') as stream:
+        out = csv.writer(stream, lineterminator='\n')
+        out.writerow(('출발', '도착', '거리(m)', '실외 가속 구간(m)'))
+        for source, target, length, outdoor in sorted(journeys):
+            out.writerow(('정문' if int(source) == 0 else 'S'+source, 'S'+target, length, outdoor))
+    print('Saved', path)
 
 
 def time_gate(build, name, campus, flags):
@@ -101,6 +113,8 @@ if __name__=='__main__':
     modes=ap.add_mutually_exclusive_group()
     modes.add_argument('--walk-only',action='store_true')
     modes.add_argument('--pace-only',action='store_true')
+    modes.add_argument('--export-distances',action='store_true',
+                       help='Write the current course distances after a successful full audit')
     args=ap.parse_args()
     bank=root/'Builds'/args.build/'Windows/SafeFactoryUE/Content/FieldData'
     campus=json.loads((bank/'Campus.json').read_text('utf8'))
@@ -126,3 +140,5 @@ if __name__=='__main__':
     for step,expected in [('OutdoorWalk',202.),('Released',0.)]:
         m=re.search('SF_CHECK SPEED '+step+r' actual=([\d.]+)',log)
         assert m and abs(float(m[1])-expected)<1.,(step,m[1] if m else 'absent')
+    if args.export_distances:
+        export_distances(journeys)

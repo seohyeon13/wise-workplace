@@ -110,6 +110,16 @@ return glass*(.062+level*flash*1.37)*ridges*fres;
             pin(const(.219,462),'ROUGHNESS')
         elif kind=='SFTrace':
             m.set_editor_property('two_sided',True)
+            if db['atlas']=='T_WorkwearU03':
+                # The U03 rig has a second, sewn-in back panel underneath its
+                # scene badge. Mask only the atlas cells used by shift_body.patches.
+                # Sleeves, tablets and equipment have their own cells or atlases.
+                m.set_editor_property('blend_mode',u.BlendMode.BLEND_MASKED)
+                pin(custom(-370,1,"""
+float2 cell=floor(UV*float2(4.,10.));
+float tile=cell.y*4.+cell.x;
+return ((tile>=8. && tile<=15.) || tile==37.) ? 0. : 1.;
+""",UV=uv),'OPACITY_MASK')
             sm=expr(u.MaterialExpressionTextureSample,-904,-130,texture=t,sampler_type=u.MaterialSamplerType.SAMPLERTYPE_COLOR)
             page=expr(u.MaterialExpressionScalarParameter,-1440,20,parameter_name='Checklist',default_value=0.)
             address=custom(-112,2,"""

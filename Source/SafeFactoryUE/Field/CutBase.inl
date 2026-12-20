@@ -377,6 +377,7 @@ struct Shoot
                 JO shape=Item(All,TEXT("meshes"),meshId);
                 if(!shape)continue;
                 Surface part;part.Read(shape);
+                if(part.CrewLabel)continue;
                 if(!Lot.Build(part)){UE_LOG(LogTemp,Warning,TEXT("SF_SHOT_PART %s"),*k);continue;}
                 r.Mesh=part.Mesh;
                 if(Num(desc,TEXT("links"))>0){

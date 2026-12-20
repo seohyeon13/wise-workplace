@@ -1,7 +1,7 @@
 """Record placement and equipment motions for the offline guide.
 
 A deterministic rehearsal is used solely for capture. It uses the same target
-projections, double clicks, question states, hand rigs and material transitions
+projections, paired E presses, question states, hand rigs and material transitions
 as the assessment. No player preferences, progress or world data are modified.
 """
 from field_reel import *

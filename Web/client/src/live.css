@@ -4,6 +4,7 @@
 .ue-canvas{position:absolute;inset:0;overflow:hidden;outline:none;touch-action:none}
 .ue-canvas video{width:100%!important;height:100%!important;object-fit:contain;display:block}
 .ue-canvas audio{display:none}
+.ue-panel-pointer{position:absolute;inset:0 auto auto 0;z-index:1;width:22px;height:28px;pointer-events:none;filter:drop-shadow(0 1px 2px #0007)}
 /* PodChat.inl places the text field in a centred 1280 x 720 ScaleToFit panel. */
 .ue-compose{position:absolute;z-index:2;left:calc(50% - 85 * var(--unit));top:calc(50% + 214 * var(--unit));width:calc(572 * var(--unit));height:calc(52 * var(--unit));padding:0 calc(15 * var(--unit));background:#fff;color:#13203c;border:2px solid #14213a;border-radius:2px;font:600 calc(20 * var(--unit)) var(--ui);outline:none;box-shadow:none;user-select:text}
 .ue-compose::placeholder{color:#526075;font-weight:400}

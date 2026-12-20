@@ -1,4 +1,4 @@
-"""Exercise S20 through actual double clicks and compare the two site states."""
+"""Exercise S20 with two E presses per prop and compare the two site states."""
 import argparse
 import json
 import re

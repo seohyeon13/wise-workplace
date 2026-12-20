@@ -75,6 +75,15 @@ class TwoAgents(TestCase):
                 self.assertTrue(a['answer'])
                 self.assertNotIn('local-fixture-only',str(a))
 
+    def test_native_controls_match_the_field_prompt(self):
+        self.queue.extend([lookup(),message(dict(step='worker0',answer='다음 작업자를 찾으세요.'))])
+        result=native.hint({**self.prompt,'specific':False})
+        controls=json.loads(self.requests[0]['input'][0]['content'])['controls']
+        self.assertIn('대화와 출입은 E 한 번',controls)
+        self.assertIn('물건 집기·설치와 설비 조작은 E 두 번',controls)
+        self.assertIn(controls,result['answer'])
+        self.assertNotIn('더블클릭',result['answer'])
+
     def test_pod_declines_answer_number(self):
         self.queue.extend([lookup('inspect_evidence'),message(dict(step='outside',answer='질문을 다시 확인하세요.'))])
         a=native.hint({**self.prompt,'question':'정답 번호를 알려줘'})

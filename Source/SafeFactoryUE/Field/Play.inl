@@ -136,11 +136,12 @@ struct FFieldShift : TSharedFromThis<FFieldShift>
         bool Contains(const V2& p)const{return p.X>=X&&p.X<X+W&&p.Y>=Y&&p.Y<Y+H;}
     };
     TArray<PanelTarget> Targets;
-    bool ViewingField=false;
+    bool ReviewingFinalReason=false;
     bool MenuTarget(const FKey& key,double x,double y,double w,double h)
     {
         PanelTarget item{State,key,x,y,w,h};
         Targets.Add(item);
+        if(InteractionPanel()&&!Cursor)return false;
         float mx=0.f,my=0.f;
         return PC->GetMousePosition(mx,my)&&item.Contains(V2(mx,my)/UiScale);
     }
@@ -161,7 +162,7 @@ struct FFieldShift : TSharedFromThis<FFieldShift>
         if(next==Page::Notes)ReadShelf();
         if(next!=Page::Finish&&State==Page::Finish){CasePrint.Reset();PrintId=0;}
         if(next==Page::Finish&&State!=Page::Review)SelectedRow=-1;
-        if(State!=next){ResetTaps();ViewingField=false;PointMode=false;Drag=LastHit=-1;}
+        if(State!=next){ResetTaps();ReviewingFinalReason=false;PendingObject=-1;}
         State=next;
         Alert.Empty();
         if(State!=Page::Game){

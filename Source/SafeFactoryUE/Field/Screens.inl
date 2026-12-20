@@ -16,7 +16,7 @@
     }
     FString AfterAction(int id,int bit,bool alt,bool review)const
     {
-        if(bit==STOP)return TEXT("표시된 물건을 더블클릭해 집고 실제 설비에 설치하세요.");
+        if(bit==STOP)return TEXT("물건 근처에서 E를 두 번 눌러 집고, 설치 지점에서도 E를 두 번 누르세요.");
         if(bit==512)return Str(Test.Case(id),TEXT("conclusion"));
         if(review){
             const int needs=Num(Basis(id,bit,alt),TEXT("needs"));
@@ -44,42 +44,40 @@
         const Color yellow=Color::FromSRGBColor(FColor(255,210,87));
         const double x=center-354.,top=(b.H-720.)*.5;
         const bool caseResult=CourseRun&&!review&&bit==512;
-        const bool peek=!review&&ViewingField&&!caseResult;
-        const double by=peek?b.H-86.:top+572.;
-        if(!peek){
-            b.Rect(0.,0.,b.W,b.H,Color(.003f,.008f,.01f,.60f));
-            b.Vignette({center,b.H*.5},{855.,607.},.97);
-            b.Disc({center,top+100.},42.,mint);
-            b.Check(center,top+100.,night,2.18);
-            const FString heading=review?TEXT("조치 기록 · "):TEXT("확인 완료 · ");
-            b.Text(heading+Id(id)+TEXT(" ")+Card(c),center,top+155.,19.,mint,790.,.5,true);
-            b.Text(Label(id,bit,alt),center,top+191.,36.,b.White,934.,.5,true);
-            const auto question=bit==STOP?Child(Test.Book,TEXT("stop")):
-                bit==512?Child(Test.Book,TEXT("verify")):Child(Test.Goal(id,bit),TEXT("reason"));
-            const auto& options=List(question,TEXT("options"));
-            const int correct=Num(question,TEXT("index"),-1);
-            FString message;
-            if(bit==STOP)message=TEXT("위험이 임박하면 작업부터 멈추고 사람을 먼저 대피시켜야 합니다.");
-            else if(options.IsValidIndex(correct))message=options[correct]->AsString();
-            b.Center(message,center,top+250.,22.,b.White,930.);
-            b.Box(x,top+304.,708.,178.,Color(1,1,1,.09f),11.);
-            b.Wrap(why,x+22.,top+320.,664.,18.,b.White,3,9.);
-            b.Text(TEXT("근거"),x+22.,top+408.,18.,mint,83.,0.,true);
-            b.Text(cite,x+120.,top+408.,18.,b.White,566.);
-            b.Text(TEXT("공단 사례"),x+22.,top+438.,18.,mint,88.,0.,true);
-            b.Text(Str(c,TEXT("caseTitle")),x+120.,top+438.,18.,b.White,566.);
-            b.Center(next,center,top+510.,18.,b.Mist,1010.);
-        }else b.Box(center-234.,by-8.,468.,76.,night,16.);
-        const double left=center-(peek?204.:review?205.:164.);
+        const double by=top+572.;
+        b.Rect(0.,0.,b.W,b.H,Color(.003f,.008f,.01f,.60f));
+        b.Vignette({center,b.H*.5},{855.,607.},.97);
+        b.Disc({center,top+100.},42.,mint);
+        b.Check(center,top+100.,night,2.18);
+        const FString heading=review?TEXT("조치 기록 · "):TEXT("확인 완료 · ");
+        b.Text(heading+Id(id)+TEXT(" ")+Card(c),center,top+155.,19.,mint,790.,.5,true);
+        b.Text(Label(id,bit,alt),center,top+191.,36.,b.White,934.,.5,true);
+        const auto question=bit==STOP?Child(Test.Book,TEXT("stop")):
+            bit==512?Child(Test.Book,TEXT("verify")):Child(Test.Goal(id,bit),TEXT("reason"));
+        const auto& options=List(question,TEXT("options"));
+        const int correct=Num(question,TEXT("index"),-1);
+        FString message;
+        if(bit==STOP)message=TEXT("위험이 임박하면 작업부터 멈추고 사람을 먼저 대피시켜야 합니다.");
+        else if(options.IsValidIndex(correct))message=options[correct]->AsString();
+        b.Center(message,center,top+250.,22.,b.White,930.);
+        b.Box(x,top+304.,708.,178.,Color(1,1,1,.09f),11.);
+        b.Wrap(why,x+22.,top+320.,664.,18.,b.White,3,9.);
+        b.Text(TEXT("근거"),x+22.,top+408.,18.,mint,83.,0.,true);
+        b.Text(cite,x+120.,top+408.,18.,b.White,566.);
+        b.Text(TEXT("공단 사례"),x+22.,top+438.,18.,mint,88.,0.,true);
+        b.Text(Str(c,TEXT("caseTitle")),x+120.,top+438.,18.,b.White,566.);
+        b.Center(next,center,top+510.,18.,b.Mist,1010.);
         const double width=review?252.:166.;
+        const double left=center-(review?205.:caseResult?164.:width*.5);
         const bool over=MenuTarget(EKeys::E,left,by,width,60.);
         b.Box(left,by,width,60.,over?b.White:yellow,11.);
         b.Keycap(TEXT("E"),left+14.,by+13.,34.,33.,night,Color::White);
         b.Text(review?TEXT("조치 기록으로 돌아가기"):caseResult?(Test.Phase==Stage::Results?TEXT("최종 결과"):TEXT("다음 사례")):TEXT("계속 진행"),left+60.,by+16.,21.,night,width-73.,0.,true);
+        if(!review&&!caseResult)return;
         const double right=left+width+29.;
-        const bool tab=MenuTarget(EKeys::Tab,right,by,peek?224.:145.,60.);
+        const bool tab=MenuTarget(EKeys::Tab,right,by,145.,60.);
         b.Keycap(TEXT("TAB"),right,by+13.,53.,33.,night,Color::White);
-        b.Text(review?TEXT("이전"):caseResult?TEXT("결과표"):peek?TEXT("확인 내용 다시 보기"):TEXT("현장 보기"),right+64.,by+18.,18.,tab?yellow:b.White,peek?163.:87.,0.,true);
+        b.Text(review?TEXT("이전"):TEXT("결과표"),right+64.,by+18.,18.,tab?yellow:b.White,87.,0.,true);
     }
     // C06 / C07. The browser uses the same two columns with its own
     // fullscreen, audio and frame meter controls. Standalone keeps its keys.
@@ -385,7 +383,7 @@
         b.Shade();
         if(State==Page::Exit){ExitPage(b);return;}
         if(State==Page::Result){
-            if(CourseRun&&Selected==512&&!Test.Closed.IsEmpty()&&!ViewingField)SessionSummary(b,Test);
+            if(CourseRun&&Selected==512&&!Test.Closed.IsEmpty()&&!ReviewingFinalReason)SessionSummary(b,Test);
             else Explain(b,Number,Selected,Alternate,b.W*.5,false);
             return;
         }
@@ -401,7 +399,7 @@
             b.Frame(x,y,w,h,tag,TEXT("현장 진행 안내"));
             const FString lines[][2]={
                 {TEXT("이동"),TEXT("WASD / 방향키   이동     W 또는 ↑ 두 번 눌러 유지   달리기     SPACE   점프     V   시점")},
-                {TEXT("현장"),TEXT("E   대화 · 출입문    더블클릭   물건 집기 · 설비 조작    M   지도")},
+                {TEXT("현장"),TEXT("E   대화 · 출입문    E 두 번   물건 집기 · 설치 · 설비 조작    M   지도")},
                 {TEXT("수첩"),TEXT("숫자 키 · 클릭   선택     Esc   현장 메뉴와 수첩    H   안내 표시    Tab   이전")},
                 {TEXT("포드"),TEXT("Q   안전 도우미    질문을 입력하거나 예시를 고른 뒤 Enter로 전송합니다. 새 사고 힌트 한 건당 1점 감점, Esc로 닫기")},
                 {TEXT("진행"),TEXT("현장 도착 후 사고를 재연합니다. Tab   재연 건너뛰기    E 또는 Enter   점검 시작")},

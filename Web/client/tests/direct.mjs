@@ -16,7 +16,7 @@ let log=[],defects=[],session,cs,id,vu={}
 const mode=process.argv[2]||'gate'
 const qa=process.env.SF_QA_NAME||mode
 assert.ok(/^[a-zA-Z0-9_-]{1,60}$/.test(qa))
-assert.ok(['gate','interaction','work','mouse','restore','visit','transition','joinery'].includes(mode),'Unknown browser test')
+assert.ok(['gate','interaction','work','mouse','capture','restore','visit','transition','joinery'].includes(mode),'Unknown browser test')
 const clock=Date.now()
 const write=(...words)=>{
  const line=[((Date.now()-clock)/1000).toFixed(1),...words.map(v=>typeof v=='string'?v:JSON.stringify(v))].join(' ')
@@ -180,6 +180,20 @@ if(mode==='interaction'){
 }
 const pageIs=v=>vu.view?.page===v
 const atPage=async(v,delayMs=0,ms=12000)=>{await waitState('page '+v,r=>r.page===v,ms);if(delayMs)await delay(delayMs)}
+const cursor=p.locator('.ue-panel-pointer')
+const captured=()=>p.evaluate(()=>document.pointerLockElement===document.querySelector('.ue-canvas'))
+const physical=[640,360]
+async function panelMove(x,y,steps=5){
+ if(mode!=='capture')return p.mouse.move(x,y,{steps})
+ assert.ok(await captured(),'lost capture before mouse gesture')
+ const point=await cursor.boundingBox({timeout:200}).catch(()=>null)
+ physical[0]+=x-(point?.x??640)
+ physical[1]+=y-(point?.y??360)
+ await p.mouse.move(...physical,{steps})
+ const shown=await cursor.boundingBox({timeout:2500})
+ assert.ok(shown&&Math.abs(shown.x-x)<4&&Math.abs(shown.y-y)<4,
+   'panel pointer at '+JSON.stringify(shown)+' instead of '+[x,y])
+}
 async function reason(tag,first=1){
  await atPage(9,680)
  await snap(tag+'Reason',300)
@@ -215,12 +229,12 @@ async function exercise(tag){
        return [x+step.grip*Math.cos(t),y+step.grip*Math.sin(t)]
      })
    }
-   await p.mouse.move(...at(path[0]),{steps:5})
+   await panelMove(...at(path[0]))
    await delay(140)
    await p.mouse.down()
    if(step.mode!=='hold'){
      for(const [j,q] of path.slice(1).entries()){
-       await p.mouse.move(...at(q),{steps:5})
+       await panelMove(...at(q))
        await delay(85)
        // Let go after the first turn or the first wet strip. A partial
        // gesture must preserve the current step and leave scoring alone.
@@ -255,17 +269,11 @@ async function worker(tag){
  await key('e',710)
  await atPage(0)
 }
-async function object(tag,x,y){
+async function object(tag){
  await placeForTest()
  await snap(tag+'Target')
- if(x){
-   await p.mouse.move(x,y,{steps:14})
-   await delay(570)
-   await p.mouse.dblclick(x,y,{delay:70})
- }else{
-   await key('e',235)
-   await key('e',510)
- }
+ await key('e',185)
+ await key('e',510)
  await delay(960)
  await snap(tag+'Activate')
  const need=pageIs(9)
@@ -394,10 +402,10 @@ if(mode==='work'){
  await pod('어디를 먼저 확인할까?')
  assert.equal(vu.view.mistakes,1)
  await worker('A')
- await object('B',640,340)
+ await object('B')
  for(const k of ['C','D','E','F','G','H']){
    if(vu.view.mask===135)break
-   await object(k,null,null)
+   await object(k)
  }
  assert.equal(vu.view.mask,135)
  const cost=vu.view.mistakes
@@ -424,6 +432,64 @@ if(mode==='work'){
  await snap('Ledger')
  await p.locator('.results').waitFor()
 }
+if(mode==='capture'){
+ await go(1)
+ await atPage(0,1100)
+ await p.mouse.click(...physical)
+ await p.waitForFunction(()=>!!document.pointerLockElement)
+ await p.evaluate(()=>{
+   window.unlocks=0
+   document.addEventListener('pointerlockchange',()=>{if(!document.pointerLockElement)window.unlocks++})
+ })
+ async function checkLock(tag){
+   assert.ok(await captured(),tag+' lost lock')
+   assert.equal(await p.evaluate(()=>window.unlocks),0,tag+' released and recaptured')
+   assert.equal(await cursor.count(),0,tag+' unexpected cursor')
+   await snap(tag,200)
+ }
+ await placeForTest()
+ await key('e')
+ await atPage(7,850)
+ await checkLock('TalkLocked')
+ await p.mouse.down()
+ await p.mouse.up()
+ await delay(420)
+ assert.equal(vu.view.page,7,'a hidden pointer activated the dialogue')
+ assert.equal(await cursor.count(),0)
+ await panelMove(1030,598)
+ await snap('PanelPointer',250)
+ await p.mouse.down()
+ await p.mouse.up()
+ await atPage(9,500)
+ await checkLock('ReasonLocked')
+ await reason('Worker')
+ await atPage(10,720,20000)
+ await p.mouse.move(physical[0]+=22,physical[1]+=12)
+ await checkLock('ContinueLocked')
+ await key('e',650)
+ await atPage(0)
+ for (const tag of ['FirstItem','SecondItem','Switch']){
+   await object(tag)
+   await checkLock(tag+'Locked')
+ }
+ await key('q')
+ await waitState('pod',v=>v.pod)
+ await p.waitForFunction(()=>!document.pointerLockElement)
+ await snap('TextEntryReleased')
+ await key('Escape')
+ await atPage(0,700)
+ assert.ok(await captured(),'closing the pod did not restore capture')
+ await snap('TextEntryReturn',120)
+ await key('F10',680)
+ assert.equal(await captured(),false)
+ await p.getByRole('dialog',{name:'현장 메뉴'}).waitFor()
+ await snap('MenuReleased')
+ await click('계속하기')
+ await p.waitForFunction(()=>!!document.pointerLockElement,null,{timeout:3000})
+ assert.ok(await captured(),'resuming from the menu did not restore capture')
+ assert.equal(await p.evaluate(()=>window.unlocks),2,'unexpected unlock outside text entry and menu')
+ await snap('MenuReturn')
+}
 if(mode==='mouse'){
  await go(1)
  await delay(2400)
@@ -440,18 +506,16 @@ if(mode==='mouse'){
  await atPage(0)
  await placeForTest()
  await snap('Target')
- const hit=async(x,y)=>{
-   await p.mouse.move(x,y,{steps:9})
-   await delay(510)
-   await p.mouse.dblclick(x,y,{delay:70})
-   await delay(880)
- }
- await hit(680,279)
- await snap('Click')
- if(pageIs(0)){
-   await hit(642,340)
-   await snap('ClickTwo')
- }
+ await key('Tab',420)
+ assert.equal(vu.view.pointer,false)
+ await p.mouse.dblclick(640,360,{delay:70})
+ await delay(420)
+ await snap('NoMouseActivation')
+ assert.equal(vu.view.page,0)
+ assert.equal(vu.view.pointer,false)
+ await key('e',180)
+ await key('e',510)
+ await snap('DoubleE')
  if(pageIs(9))await reason('Power')
  else if(pageIs(25))await exercise('Power')
  await delay(4700)
