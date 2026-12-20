@@ -5,14 +5,22 @@ import Proof from './Proof.vue'
 import Icon from './Icon.vue'
 const props=defineProps({exam:Object,session:Object})
 const emit=defineEmits(['home','open','draft','retry'])
+const trainee=props.session.user?.role==='trainee'
+const inCourse=!!props.exam.courseId
+const currentCourse=props.session.training?.current
+const courseDone=inCourse&&!currentCourse
 function low(c){
-  return !props.exam.practice&&(props.exam.legacy?c.sif&&c.points===0:c.points<props.exam.minimum)
+  return (!props.exam.practice||inCourse)&&(props.exam.legacy?c.sif&&c.points===0:c.points<props.exam.minimum)
 }
 const failed=props.exam.cases.filter(low)
 const first=props.exam.cases.findIndex(failed.length?low:c=>c.points<10)
 const retry=!props.exam.practice&&!props.exam.passed
+const nextLabel=trainee?(courseDone?'교육 결과 보기':currentCourse?'교육 이어하기':'교육 안내 보기')
+  :retry?'재시험 시작':props.exam.practice?'다른 사례 체험':'새 시험 시작'
 function nextExam(){
-  if(retry)emit('retry')
+  if(!trainee&&props.exam.practice)emit('home','admin')
+  else if(trainee&&!currentCourse)emit('home','start')
+  else if(retry)emit('retry')
   else emit('open',null)
 }
 const pick=ref(Math.max(0,first))
@@ -34,11 +42,11 @@ const day=computed(()=>new Date(props.exam.updated).toLocaleDateString('ko-KR',{
       <section class="result-paper" :class="{single:exam.practice}" aria-label="점검 결과표">
         <header class="results-title">
           <div>
-            <h1>{{exam.practice?'연습 결과':'현장 안전점검 결과'}}</h1>
+            <h1>{{inCourse?'교육 현장 결과':exam.practice?'연습 결과':'현장 안전점검 결과'}}</h1>
             <time :title="dateText(exam.updated)">{{day}}</time>
           </div>
           <b class="score-line" :aria-label="exam.count*10+'점 만점에 '+exam.total+'점'">{{exam.total}}<small>점</small></b>
-          <strong class="result-stamp" :class="{retry:!exam.practice&&!exam.passed}">{{exam.practice?'연습':exam.passed?'이수':'재시험'}}</strong>
+          <strong class="result-stamp" :class="{retry:!exam.practice&&!exam.passed}">{{inCourse?'교육':exam.practice?'연습':exam.passed?'이수':'재시험'}}</strong>
         </header>
         <div class="case-tabs" aria-label="복습할 현장">
           <div class="case-label"><span>점검 현장</span><span>사업장</span><span>점수</span></div>
@@ -48,14 +56,15 @@ const day=computed(()=>new Date(props.exam.updated).toLocaleDateString('ko-KR',{
             <span class="case-score" :class="{improve:low(c)}">{{c.points}}<small v-if="low(c)">과락</small></span>
           </button>
         </div>
-        <p class="pass-line" v-if="exam.practice">연습 점수는 종합 점검에 반영되지 않습니다.</p>
+        <p class="pass-line" v-if="inCourse">교육 결과에 반영된 점수입니다. 5건 모두 각각 {{exam.minimum}}점 이상이어야 이수합니다.</p>
+        <p class="pass-line" v-else-if="exam.practice">연습 점수는 {{trainee?'교육 결과':'종합 점검'}}에 반영되지 않습니다.</p>
         <p class="pass-line" v-else-if="exam.legacy">이전 평가 기준 · 60점 중 40점 이상, 중대 위험 현장별 1점 이상</p>
         <p class="pass-line" v-else>5건 모두 각각 {{exam.minimum}}점 이상이어야 이수합니다.</p>
         <p class="risk-zero" v-if="retry">{{failed.length?failed.length+'건 과락 · ':''}}5건을 새로 배정받아 재시험을 진행하세요.</p>
         <nav class="result-nav">
           <button @click="emit('home','')"><Icon name="home" size="16"/> 시작 화면</button>
           <button @click="emit('home','history')"><Icon name="tag" size="15"/> 내 점검 기록</button>
-          <button @click="nextExam">{{retry?'재시험 시작':exam.practice?'종합 점검 시작':'새 시험 시작'}} <Icon name="arrow" size="16"/></button>
+          <button @click="nextExam">{{nextLabel}} <Icon name="arrow" size="16"/></button>
         </nav>
       </section>
       <section class="result-side">
@@ -72,7 +81,7 @@ const day=computed(()=>new Date(props.exam.updated).toLocaleDateString('ko-KR',{
           <div>
             <button @click="emit('open',entry.number)">다시 연습</button>
             <button v-if="!exam.practice" class="primary" @click="emit('draft')">{{exam.reportId?'보고서 열기':'보고서 작성'}}</button>
-            <button v-else class="primary" @click="emit('open',null)">종합 점검 시작</button>
+            <button v-else class="primary" @click="nextExam">{{nextLabel}}</button>
           </div>
         </div>
       </section>
@@ -109,7 +118,7 @@ const day=computed(()=>new Date(props.exam.updated).toLocaleDateString('ko-KR',{
       </article>
     </section>
     <div class="result-footer wide-row"><p class="muted small">{{session.catalogue.note}}</p>
-      <button class="btn" @click="nextExam">{{retry?'재시험 시작':exam.practice?'종합 점검 시작':'새 시험 시작'}} <Icon name="arrow" size="17"/></button></div>
+      <button class="btn" @click="nextExam">{{nextLabel}} <Icon name="arrow" size="17"/></button></div>
   </main>
 </template>
 <style>

@@ -61,7 +61,11 @@ def selection(values):
             and len(set(values))==len(values),'사고 유형을 하나 이상 선택해 주세요.')
     return [k for k in TYPE_LABELS if k in values]
 
-def policy():
+def policy(owner):
+    # Signed-in accounts use the company selection. Only legacy profiles
+    # without a role can refer to the old workstation setting.
+    if owner.role:
+        return selection(owner.company.types) if owner.company and owner.company.types else []
     from .models import ExamPolicy
     types=ExamPolicy.objects.filter(pk=1).values_list('types',flat=True).first()
     return selection(types) if types else list(TYPE_LABELS)

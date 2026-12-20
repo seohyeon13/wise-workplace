@@ -7,7 +7,7 @@ from unittest.mock import patch
 from django.test import TestCase, Client, SimpleTestCase, override_settings
 from . import book, native, engine, report_agent, coach
 from .bridge import InputQueue, Instance, Bridge, read, write, changed, stream_flags, resume_checkpoint, exit_message
-from .models import Assessment
+from .models import Assessment, Profile
 from .test_native import sample, payload
 from .tests import new_user
 
@@ -114,7 +114,7 @@ class Controls(SimpleTestCase):
                         request['quality']=selected
                     game.active=None
                     game.launch(None,request)
-                    start.assert_called_once_with(game,None,'exam',0,selected or 'clear')
+                    start.assert_called_once_with(game,None,'exam',0,selected or 'clear',course=None)
                     start.reset_mock()
 
     def test_invalid_quality_cannot_launch_or_modify_a_checkpoint(self):
@@ -266,29 +266,43 @@ class Controls(SimpleTestCase):
             self.assertEqual(read(p)['title'],'문이 열렸습니다')
 
 class GameApi(TestCase):
-    def test_saved_types_shared_for_new_exams_only(self):
+    def test_company_types_apply_to_new_exams_only(self):
         manager=Client(enforce_csrf_checks=True)
+        csrf=manager.get('/api/session').json()['csrf']
+        signup=dict(role='manager',username='policy01',password='password123',name='관리자',company='테스트')
+        self.assertEqual(manager.post('/api/auth/signup',signup,content_type='application/json',
+                                      HTTP_X_CSRFTOKEN=csrf).status_code,200)
         info=manager.get('/api/session').json()
-        self.assertEqual(len(info['types']),6)
+        self.assertEqual(info['types'],[])
         self.assertEqual(info['catalogue']['limit'],book.BOOK['pass'])
         self.assertEqual(info['catalogue']['count'],5)
         def apply(types):
-            return manager.post('/api/exam-types',{'types':types},content_type='application/json',
+            return manager.post('/api/company/types',{'types':types},content_type='application/json',
                                 HTTP_X_CSRFTOKEN=info['csrf'])
-        for invalid in ([],None,'all',[{}],['x'],['fall','fall']):
+        for invalid in ([],None,'all',[{}],['x'],['fall','fall'],['chem']):
             self.assertEqual(apply(invalid).status_code,400)
         self.assertEqual(apply(['elec','fall']).status_code,200)
-        other=new_user()
-        first=engine.begin(other)
-        self.assertCountEqual(Client().get('/api/session').json()['types'],['elec','fall'])
-        self.assertEqual(apply(['chem']).status_code,200)
-        self.assertCountEqual(engine.owned(other,first['id']).types,['elec','fall'])
-        self.assertEqual(engine.begin(other)['types'],['chem'])
+        profile=Profile.objects.get(user__username='policy01')
+        first=engine.begin(profile)
+        second=Client()
+        self.assertTrue(second.login(username='policy01',password='password123'))
+        self.assertCountEqual(second.get('/api/session').json()['types'],['elec','fall'])
+        self.assertEqual(apply(['chem','fire']).status_code,200)
+        self.assertCountEqual(engine.owned(profile,first['id']).types,['elec','fall'])
+        self.assertCountEqual(engine.begin(profile)['types'],['chem','fire'])
+        self.assertCountEqual(second.get('/api/history').json()['types'],['chem','fire'])
 
     def test_browser_never_sends_a_score(self):
         client=Client(enforce_csrf_checks=True)
         self.assertEqual(client.get('/api/history').status_code,401)
         session=client.get('/api/session').json()
+        self.assertIsNone(session['user'])
+        self.assertNotIn('entries',session)
+        signup={'role':'manager','username':'safety01','password':'password123','name':'관리자','company':'테스트'}
+        cred={'HTTP_X_CSRFTOKEN':session['csrf']}
+        self.assertEqual(client.post('/api/auth/signup',signup,content_type='application/json',**cred).status_code,200)
+        session=client.get('/api/session').json()
+        self.assertEqual(session['user']['role'],'manager')
         self.assertEqual(len(session['catalogue']['cases']),24)
         self.assertFalse(session['ai'])
         self.assertFalse(session['native']['enabled'])
@@ -308,7 +322,8 @@ class GameApi(TestCase):
         e=native.finish(owner,payload(*[sample(n)for n in book.BOOK['cycles'][0][:5]]))
         r=report_agent.draft(owner,e['assessment'])
         c=Client()
-        c.get('/api/session')
+        c.post('/api/auth/signup',{'role':'manager','username':'other01','password':'password123','name':'타인','company':'다른 회사'},
+               content_type='application/json')
         for p in ('/api/exam/'+e['assessment'],'/api/report/'+r['id']):
             self.assertEqual(c.get(p).status_code,404)
         self.assertEqual(c.post('/api/report/'+r['id']+'/publish',{'version':0},content_type='application/json').status_code,404)

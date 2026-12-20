@@ -2,16 +2,40 @@ import uuid
 from django.conf import settings
 from django.db import models
 
+class Company(models.Model):
+    """A workplace. Its manager chooses which accident types trainees study."""
+    name=models.CharField(max_length=60)
+    code=models.CharField(max_length=12,unique=True)  # invitation code for trainees
+    types=models.JSONField(default=list)  # typeId values from book.json, at least two
+    created=models.DateTimeField(auto_now_add=True)
+    updated=models.DateTimeField(auto_now=True)
+
 class Profile(models.Model):
+    ROLES=[('','미지정'),('manager','안전 관리자'),('trainee','교육 대상자')]
     user=models.OneToOneField(settings.AUTH_USER_MODEL,on_delete=models.CASCADE)
     nickname=models.CharField(max_length=40,default='현장 점검자')
+    role=models.CharField(max_length=10,choices=ROLES,default='',blank=True)
+    company=models.ForeignKey(Company,null=True,blank=True,on_delete=models.SET_NULL,related_name='members')
     group=models.IntegerField(default=-1)
     papers=models.JSONField(default=list)  # remaining rows of a 4 x 6 assignment
     created=models.DateTimeField(auto_now_add=True)
 
 class ExamPolicy(models.Model):
-    """One instructor selection for this local installation, across browser profiles."""
+    """Legacy local selection for profiles created before company accounts."""
     types=models.JSONField(default=list)
+
+class Course(models.Model):
+    """Five random cases drawn from the company's types when a trainee starts.
+    The types are copied so a later change by the manager affects only new courses."""
+    id=models.UUIDField(primary_key=True,default=uuid.uuid4,editable=False)
+    owner=models.ForeignKey(Profile,on_delete=models.CASCADE,related_name='courses')
+    company=models.ForeignKey(Company,null=True,on_delete=models.SET_NULL,related_name='courses')
+    types=models.JSONField(default=list)
+    schedule=models.JSONField(default=list)
+    started=models.DateTimeField(auto_now_add=True)
+    finished=models.DateTimeField(null=True,blank=True)
+    class Meta:
+        ordering=['-started']
 
 class Assessment(models.Model):
     id=models.UUIDField(primary_key=True,default=uuid.uuid4,editable=False)
@@ -28,9 +52,13 @@ class Assessment(models.Model):
     started=models.DateTimeField(auto_now_add=True)
     updated=models.DateTimeField(auto_now=True)
     finished=models.DateTimeField(null=True,blank=True)
+    # A single-case game played as one slot of a trainee course.
+    course=models.ForeignKey(Course,null=True,blank=True,on_delete=models.SET_NULL,related_name='rounds')
+    slot=models.PositiveSmallIntegerField(null=True,blank=True)
     class Meta:
         ordering=['-updated']
-        constraints=[models.UniqueConstraint(fields=['owner','external'],condition=~models.Q(external=''),name='unique_native_paper')]
+        constraints=[models.UniqueConstraint(fields=['owner','external'],condition=~models.Q(external=''),name='unique_native_paper'),
+                     models.UniqueConstraint(fields=['course','slot'],condition=models.Q(course__isnull=False),name='one_round_per_slot')]
 
 class Attempt(models.Model):
     assessment=models.ForeignKey(Assessment,on_delete=models.CASCADE,related_name='attempts')

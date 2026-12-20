@@ -30,7 +30,7 @@ try{
       const url=new URL(route.request().url())
       if(url.origin!==origin)return route.abort()
       if(url.pathname==='/api/session'||url.pathname==='/api/history')
-        return route.fulfill({json:{catalogue:{plants,limit,cases,types:{elec:'전기',fall:'추락'}},types:['elec','fall'],entries:[],native}})
+        return route.fulfill({json:{user:{role:'manager',name:'관리자',company:{name:'테스트',types:['elec','fall']}},catalogue:{plants,limit,cases,types:{elec:'전기',fall:'추락'}},types:['elec','fall'],entries:[],native}})
       if(url.pathname==='/api/native'){
         requests.push(route.request().postDataJSON().mode)
         // Capture the loader while the local session is still being created.

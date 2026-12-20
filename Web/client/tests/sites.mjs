@@ -17,8 +17,8 @@ const path=process.env.SF_CHROME||['C:/Program Files/Google/Chrome/Application/c
 const b=await chromium.launch({executablePath:path,headless:true,args:['--disable-background-networking']})
 try{
  const p=await b.newPage({viewport:{width:1280,height:720},locale:'ko-KR',reducedMotion:'reduce'})
- const errors=[],actions=[],policies=[]
- let selected=Object.keys(catalogue.types)
+ const errors=[],actions=[]
+ const selected=['elec','fall']
  await p.route('**/*',r=>{
    const u=new URL(r.request().url())
    if(u.origin!==origin)return r.abort()
@@ -28,14 +28,12 @@ try{
    if(!target.startsWith(dist+sep)||!fs.existsSync(target))return r.abort()
    return r.fulfill({path:target,contentType:mime[extname(target)]})
  })
- await p.route('**/api/exam-types',r=>{
-    selected=r.request().postDataJSON().types
-    policies.push(selected)
-    return r.fulfill({json:{types:selected}})
+ p.on('request',req=>{
+   if(req.url().endsWith('/api/exam-types')||req.url().endsWith('/api/company/types'))errors.push(req.url())
  })
  p.setDefaultTimeout(8000)
  p.on('pageerror',e=>errors.push(e.message.slice(0,160)))
- await p.route('**/api/session',r=>r.fulfill({json:{catalogue,types:selected,native:{enabled:true,running:false,stillTitle:true},entries:[],ai:false}}))
+ await p.route('**/api/session',r=>r.fulfill({json:{user:{role:'manager',name:'관리자',company:{name:'테스트',types:['elec','fall']}},catalogue,types:selected,native:{enabled:true,running:false,stillTitle:true},entries:[],ai:false}}))
  // Intercept every launch here, including unexpected ones. This test verifies
  // button routing without opening the engine or creating an attempt.
  await p.route('**/api/native',r=>{
@@ -74,30 +72,17 @@ try{
  await snap('yard')
  await p.locator('.panel-practice .title-panel-exam').click()
  assert.equal(await p.locator('.route-list li').count(),5)
+ assert.match(await p.locator('.picked-types').textContent(),/전기.*추락/)
  await p.keyboard.press('Escape')
- await click('관리자 화면')
+ await click('사례별 체험')
  const rows=p.locator('.admin-row')
  const select=p.getByLabel('사업장 선택')
  const search=p.getByLabel('시나리오 검색')
  assert.equal(await rows.count(),24)
  await snap('manage')
- const policiesUI=p.locator('.exam-types')
- assert.equal(await policiesUI.locator('button[aria-pressed=true]').count(),6)
- await click('전체 해제')
- assert(await p.locator('.policy-actions button').first().isDisabled())
- for(const name of ['전기','추락'])
-   await policiesUI.getByRole('button',{name,exact:true}).click()
- assert.match(await p.locator('.type-summary').textContent(),/3건과 2건/)
- await click('유형 저장')
- await p.getByText('저장 완료',{exact:true}).waitFor()
- assert.deepEqual(policies,[[...['전기','추락'].map(name=>data.cases.find(c=>c.category===name).typeId)]])
- await snap('selected')
- await click('점검 시작 화면 →')
- await p.locator('.picked-types').waitFor()
- assert.match(await p.locator('.picked-types').textContent(),/전기.*추락/)
- await p.keyboard.press('Escape')
- await click('관리자 화면')
- assert.equal(await policiesUI.locator('button[aria-pressed=true]').count(),2)
+ assert.equal(await p.locator('.panel-admin h2').innerText(),'사례별 체험')
+ assert.equal(await p.locator('.panel-admin .title-panel-exam,.exam-types,.policy-actions').count(),0)
+ assert.equal(await p.getByRole('button',{name:'관리자 화면'}).count(),0)
  for(let i=0;i<6;i++){
    await select.selectOption(String(i))
    assert.equal(await rows.count(),4)
@@ -123,7 +108,7 @@ try{
  await click('조건 초기화')
  for(const [w,h] of [[1920,1080],[1024,768],[920,735],[768,1024],[390,844],[360,630]]){
     await p.setViewportSize({width:w,height:h})
-    const overflow=await p.locator('.panel-admin,.admin-controls,.admin-row,.admin-list,.exam-types,.policy-actions').evaluateAll(rows=>rows.filter(r=>r.scrollWidth-r.clientWidth>2).map(r=>r.className))
+    const overflow=await p.locator('.panel-admin,.admin-controls,.admin-row,.admin-list').evaluateAll(rows=>rows.filter(r=>r.scrollWidth-r.clientWidth>2).map(r=>r.className))
     assert.deepEqual(overflow,[],w+' overflow')
     if(w===390)await snap('compact')
  }

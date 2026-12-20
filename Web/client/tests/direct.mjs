@@ -1,3 +1,4 @@
+import {prepareManager} from './qa-manager.mjs'
 import {chromium} from 'playwright-core'
 import fs from 'node:fs'
 import {resolve} from 'node:path'
@@ -94,7 +95,7 @@ async function go(n=0,film=false){
    await p.locator('.title-panel-exam').click()
  }else{
    await click('설정')
-   await click('관리자 화면')
+   await click('사례별 체험')
    await p.getByLabel('시나리오 검색').fill('S'+String(n).padStart(2,'0'))
    await p.locator('.admin-row').first().getByRole('button',{name:film?/재연/:/현장/}).click()
  }
@@ -138,6 +139,7 @@ try{
   }
  })
  // Rendering the button can finish before an async response event handler.
+ await prepareManager(ctx,root)
  const initialSession=p.waitForResponse(r=>r.url()===root+'/api/session')
  await p.goto(root)
  const response=await initialSession

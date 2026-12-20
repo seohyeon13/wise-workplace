@@ -158,7 +158,7 @@ def hint(payload):
         return advise(a,q,native=dict(directions=directions,specific=bool(payload.get('specific'))),env=state)
 
 @transaction.atomic
-def finish(owner,payload,*,legacy=False):
+def finish(owner,payload,*,legacy=False,course=None):
     key=field_id(payload.get('key'))
     attempts=array(payload,'completed',6)
     practice=payload.get('practice',False)
@@ -185,5 +185,8 @@ def finish(owner,payload,*,legacy=False):
             Event.objects.bulk_create([Event(attempt=a,kind=k,bit=bit,label=label[:220],result=result,detail=detail[:550])
                                        for k,bit,label,result,detail in history])
             Hint.objects.bulk_create([Hint(attempt=a,delivered=True,charged=True,context=signature(a,h['question']),**h) for h in lines])
+    if course and e.practice:
+        from .training import attach
+        attach(owner,e,*course)
     result=assessment_summary(e)
     return dict(assessment=str(e.pk),total=result['total'],passed=result['passed'],practice=e.practice)

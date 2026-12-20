@@ -41,6 +41,7 @@ def assessment_summary(e,expand=False):
     grade=(not failed and (not legacy or points>=40)) if graded else None
     return dict(id=str(e.pk),practice=e.practice,channel=e.channel,phase=e.phase,completed=len(ended),
                 revision=e.revision,position=e.position,count=count,legacy=legacy,types=e.types,
+                courseId=str(e.course_id) if e.course_id else None,
                 title=CASES[e.schedule[0]]['name'] if e.practice else ('이전 종합 점검 · 6건' if legacy else '종합 점검 · 5건'),
                 total=points,minimum=40 if legacy else MINIMUM,critical=failed and not e.practice,
                 passed=grade,started=e.started,updated=e.updated,
@@ -89,7 +90,7 @@ def new_round(e):
 def begin(owner,practice=None,types=None):
     owner=Profile.objects.select_for_update().get(pk=owner.pk)
     if practice is not None:require(type(practice) is int and practice in CASES)
-    kinds=[] if practice else (policy() if types is None else selection(types))
+    kinds=[] if practice else (policy(owner) if types is None else selection(types))
     e=Assessment.objects.create(owner=owner,types=kinds,schedule=[practice] if practice else draw(kinds),
                                 practice=bool(practice))
     new_round(e)

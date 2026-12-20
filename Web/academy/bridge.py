@@ -330,16 +330,23 @@ class InputQueue:
             self._queue.popleft()
 
 class Instance:
-    def __init__(self, bridge, owner, mode, number, quality=DEFAULT_QUALITY, *, retry_types=None):
+    def __init__(self, bridge, owner, mode, number, quality=DEFAULT_QUALITY, *, retry_types=None, course=None):
         self.bridge, self.owner = bridge, owner
         self.mode, self.number = mode, number
+        # (course id, slot) when this game is one slot of a trainee course.
+        self.course = course
         self.id = uuid.uuid4().hex
         self.home = bridge.home(owner)
         self.link = self.home / 'sessions' / self.id
         self.link.mkdir(parents=True, exist_ok=False)
         self.save = self.home / 'Training.json'
-        self.types=retry_types or book.policy()
-        write(self.link / 'session.json', {'mode':mode, 'case':number, 'types':self.types})
+        self.types = retry_types or book.policy(owner)
+        setup = {'mode':mode, 'case':number}
+        if self.types:
+            setup['types'] = self.types
+        if course:
+            setup.update(course=course[0], slot=course[1])
+        write(self.link / 'session.json', setup)
         self.sig = Signaller(bridge.origin)
         self.touched = time.monotonic()
         self.view, self.results = {}, {}
@@ -399,7 +406,7 @@ class Instance:
                 payload = read(file)
                 if not payload:
                     continue
-                record = native.finish(self.owner, payload)
+                record = native.finish(self.owner, payload, course=self.course)
                 self.results[native.field_id(payload['key'])] = record['assessment']
                 self.error = ''
                 file.replace(file.with_suffix('.imported'))
@@ -520,7 +527,10 @@ class Bridge:
             # its last message. Import by run UUID so a retry is idempotent.
             for item in (base/'sessions').glob('*/result-*.json'):
                 try:
-                    native.finish(owner, read(item),legacy=True)
+                    setup = read(item.parent / 'session.json')
+                    slot = setup.get('slot')
+                    course = (setup['course'], slot) if setup.get('course') and type(slot) is int else None
+                    native.finish(owner, read(item), legacy=True, course=course)
                     item.replace(item.with_suffix('.imported'))
                 except book.Rejected:
                     log.warning('Incomplete record retained.')
@@ -546,7 +556,7 @@ class Bridge:
                         resumeTypes=state.get('types',[]) if pending else [],
                         scores=route_scores(state), stillTitle=still_title())
 
-    def launch(self, owner, data):
+    def launch(self, owner, data, course=None):
         mode = book.short(data,'mode',16)
         if mode not in MODES:
             return self.control(owner, mode, data)
@@ -575,9 +585,9 @@ class Bridge:
                     previous_exam=owned(owner,native.field_id(data.get('assessment')))
                     book.require(assessment_summary(previous_exam)['passed'] is False,
                                  '재시험 대상인 점검을 선택해 주세요.',409)
-                    self.active=Instance(self,owner,mode,0,quality,retry_types=previous_exam.types or book.policy())
+                    self.active=Instance(self,owner,mode,0,quality,retry_types=previous_exam.types or book.policy(owner))
                 else:
-                    self.active = Instance(self,owner,mode,number,quality)
+                    self.active = Instance(self,owner,mode,number,quality,course=course)
             except OSError:
                 raise book.Rejected('게임을 시작할 수 없습니다. 저장 경로와 게임 파일을 확인해 주세요.',503)
             return self.status(owner)

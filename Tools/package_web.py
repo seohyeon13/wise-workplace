@@ -43,15 +43,16 @@ def bundle_client(dst,dist):
     # Sources for the actual interface only. No unused photograph-based exercise.
     names(CLIENT,'index.html package-lock.json package.json vite.config.js NOTICE-PixelStreaming.txt',dst)
     names(CLIENT/'src',
-        'main.js api.js frames.js App.vue TitleScreen.vue LiveGame.vue Result.vue Report.vue Proof.vue Icon.vue '
+        'main.js api.js frames.js viewport.js App.vue TitleScreen.vue LiveGame.vue Result.vue Report.vue Proof.vue Icon.vue '
+        'AuthScreen.vue ManagerPage.vue roles.css '
         'live.css base.css titleScreen.css typography.css report.css',dst/'src')
     names(CLIENT/'public','assembly-hall.mp4 assembly-hall.jpg mark.svg',dst/'public')
-    names(CLIENT/'tests','direct.mjs app.test.mjs sites.mjs escape.mjs bench.mjs inspection.mjs',dst/'tests')
+    names(CLIENT/'tests','direct.mjs app.test.mjs viewport.test.mjs sites.mjs escape.mjs bench.mjs inspection.mjs qa-manager.mjs',dst/'tests')
     if not (dist/'index.html').is_file():raise FileNotFoundError(dist)
     active=(CLIENT/'dist3d'/'index.html')
     if active.is_file() and sha256(active)!=sha256(dist/'index.html'):
         raise ValueError("The playable client differs from the requested build.")
-    for entry in ('index','LiveGame','Result','Report'):
+    for entry in ('index','LiveGame','Result','Report','ManagerPage'):
         if len(list((dist/'assets').glob(entry+'-*.js')))!=1:
             raise ValueError('Use a clean Vue build directory.')
     for item in files(dist):
@@ -78,7 +79,7 @@ def bundle_server(dst,dist):
     names(WEB,'start.py manage.py requirements.txt .gitignore',dst)
     names(WEB/'portal','__init__.py settings.py urls.py wsgi.py',dst/'portal')
     names(WEB/'academy','__init__.py book.py bridge.py cast.py coach.py engine.py models.py native.py '
-          'report_agent.py tests.py test_native.py test_transport.py test_agents.py views.py data/book.json',
+          'report_agent.py training.py tests.py test_native.py test_transport.py test_agents.py test_roles.py views.py data/book.json',
           dst/'academy')
     # Include every schema update so a clean copy can save exam policies.
     migrations=WEB/'academy/migrations'

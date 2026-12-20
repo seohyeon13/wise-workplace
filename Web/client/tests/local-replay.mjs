@@ -1,3 +1,4 @@
+import {prepareManager} from './qa-manager.mjs'
 import {chromium} from 'playwright-core'
 import fs from 'node:fs'
 import {resolve} from 'node:path'
@@ -95,7 +96,7 @@ async function go(n=0,film=false){
    await p.locator('.panel-start .title-panel-exam').click()
  }else{
    await click('설정')
-   await click('관리자 화면')
+   await click('사례별 체험')
    await snap('Admin',850)
    await p.getByLabel('시나리오 검색').fill('S'+String(n).padStart(2,'0'))
    await snap('Selection',590)
@@ -117,6 +118,7 @@ try{
     return el
   }
  })
+ await prepareManager(ctx,root)
  await p.goto(root);await delay(800)
  await p.getByRole('button',{name:'점검 시작하기'}).waitFor()
  await p.waitForFunction(()=>!document.querySelector('.factory-title nav button')?.disabled)
