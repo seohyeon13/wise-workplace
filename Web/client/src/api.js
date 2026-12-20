@@ -25,6 +25,7 @@ export async function api(path, body, signal) {
 export const dateText=(s)=>new Date(s).toLocaleString('ko-KR',{year:'numeric',month:'2-digit',day:'2-digit', hour:'2-digit',minute:'2-digit',hour12:false})
 export const pad=(n)=>String(n).padStart(2,'0')
 export const code=(n)=>'S'+pad(n)
+export const aiDestination=provider=>provider==='GMS'?'GMS를 통해 OpenAI에':'OpenAI에'
 export const still=(n,v=1)=>'/media/stills/'+code(n)+'-'+v+'.webp'
 export function lessonNote(line){return line?.replace(/\s+/g,' ').trim()}
 // Lock just a short Escape press in app fullscreen. The browser retains

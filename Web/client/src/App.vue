@@ -178,9 +178,9 @@ onBeforeUnmount(()=>{
   <AuthScreen v-else-if="session&&!session.user" @done="signedIn"/>
   <ManagerPage v-else-if="session&&(manage||firstSetup)&&!game" :session="session" :first="firstSetup"
        @home="home()" @changed="typesChanged" @logout="logout"/>
-  <LiveGame v-else-if="game" :key="game.id" :game="game" :sound="sound" :ai="session.ai"
+  <LiveGame v-else-if="game" :key="game.id" :game="game" :sound="sound" :ai-provider="session.aiProvider"
         @sound="toggle" @result="resume($event,true)" @leave="home()"/>
-  <Report v-else-if="report" :key="report.id" :record="report" :ai="session.ai"
+  <Report v-else-if="report" :key="report.id" :record="report" :ai-provider="session.aiProvider"
        @change="report=$event" @leave="resume(report.draft.assessmentId)" @home="home('history')"/>
   <Result v-else-if="exam" :key="exam.id" :exam="exam" :session="session"
        @open="open" @retry="launch('retry',undefined,exam.id)" @draft="draft" @home="home" @report="getReport"/>

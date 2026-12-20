@@ -3,7 +3,9 @@ from __future__ import annotations
 import json
 import uuid
 from unittest.mock import patch
-from django.test import TestCase,override_settings
+from django.conf import settings
+from django.test import SimpleTestCase,TestCase,override_settings
+from portal import settings as portal_settings
 from . import book,coach,native,report_agent
 from .tests import new_user
 from .test_native import payload,sample
@@ -16,8 +18,10 @@ def lookup(name='inspect_progress'):
     return dict(status='completed',output=[dict(type='function_call',name=name,
         arguments='{}',call_id='lookup-test')])
 
-@override_settings(OPENAI_API_KEY='local-fixture-only',OPENAI_REVIEW_MODEL='mock')
+@override_settings(AI_PROVIDER='OpenAI',AI_API_KEY='local-fixture-only',AI_MODEL='mock')
 class TwoAgents(TestCase):
+    endpoint='https://api.openai.com/v1/responses'
+
     def setUp(self):
         self.http=patch('academy.coach.httpx.Client')
         self.addCleanup(self.http.stop)
@@ -28,9 +32,11 @@ class TwoAgents(TestCase):
             # Fail immediately before any external I/O.
             from types import SimpleNamespace
             import copy
-            self.assertEqual(url,'https://api.openai.com/v1/responses')
+            self.assertEqual(url,self.endpoint)
+            self.assertEqual(headers['Authorization'],'Bearer '+settings.AI_API_KEY)
             self.assertIs(json['store'],False)
-            self.assertNotIn('local-fixture-only',repr(json))
+            self.assertEqual(json['model'],settings.AI_MODEL)
+            self.assertNotIn(settings.AI_API_KEY,repr(json))
             self.requests.append(copy.deepcopy(json))
             reply=self.queue.pop(0)
             if isinstance(reply,Exception):raise reply
@@ -47,6 +53,7 @@ class TwoAgents(TestCase):
         self.queue.extend([lookup(),message(dict(step='worker0',answer='교육 자료를 확인했습니다.'))])
         a=native.hint(self.prompt)
         self.assertEqual(a['source'],'ai')
+        self.assertIn(settings.AI_PROVIDER,a['basis'])
         self.assertTrue(a['charge'])
         self.assertEqual(a['answer'],self.prompt['directions'])
         self.assertEqual(len(self.requests),2)
@@ -85,10 +92,14 @@ class TwoAgents(TestCase):
              **{'focus_'+fact['scenario']:'이 사건과 관련된 조치를 복습하세요.'for fact in focus})))
         report=report_agent.draft(self.owner,ref)
         self.assertEqual(report['draft']['source'],'ai')
-        self.queue.append(message(dict(opinion='대피와 최종 인계까지 확인했습니다. 다음 현장의 선행조건을 복습해 주세요.')))
+        self.assertEqual(report['draft']['provider'],settings.AI_PROVIDER)
+        self.queue.append(message(dict(strength='대피와 최종 인계까지 확인했습니다.',
+               reflection='반복 실습 계획을 세웠습니다.',next_action='다음 현장의 선행조건을 복습해 주세요.')))
         r=report_agent.publish(self.owner,report['id'],dict(author='이름전송검사',version=0,
             feeling='점검 의견',future='실습을 반복하려고 합니다.',total=0))
         self.assertEqual(r['final']['reviewSource'],'ai')
+        self.assertEqual(r['final']['reviewProvider'],settings.AI_PROVIDER)
+        self.assertEqual(r['final']['review'],'대피와 최종 인계까지 확인했습니다. 반복 실습 계획을 세웠습니다. 다음 현장의 선행조건을 복습해 주세요.')
         self.assertEqual(r['final']['author'],'이름전송검사')
         self.assertNotIn('이름전송검사',str(self.requests))
         self.assertNotIn(ref,str(self.requests))
@@ -100,3 +111,64 @@ class TwoAgents(TestCase):
         for line in ['60점입니다.','무조건 합격입니다.','<script>','https://example.test']:
             with self.assertRaises(coach.Unavailable):
                 report_agent.clean(line,150)
+
+
+@override_settings(AI_PROVIDER='GMS',AI_API_KEY='gms-fixture-only',AI_MODEL='gms-test-model')
+class GmsAgents(TwoAgents):
+    endpoint='https://gms.ssafy.io/gmsapi/api.openai.com/v1/responses'
+
+    def test_no_retry_on_another_host_and_no_false_provider_label(self):
+        self.queue.extend([302,401,429])
+        answer=native.hint(self.prompt)
+        self.assertEqual((answer['source'],answer['charge']),('fallback',False))
+        entries=[sample(n)for n in book.BOOK['cycles'][0][:5]]
+        pk=native.finish(self.owner,payload(*entries))['assessment']
+        report=report_agent.draft(self.owner,pk)
+        self.assertEqual((report['draft']['source'],report['draft']['provider']),('fallback',''))
+        final=report_agent.publish(self.owner,report['id'],dict(version=0))['final']
+        self.assertEqual((final['reviewSource'],final['reviewProvider']),('fallback',''))
+        self.assertEqual(len(self.requests),3)
+
+    def test_session_only_discloses_provider_name(self):
+        self.owner.role='manager'
+        self.owner.save()
+        self.client.force_login(self.owner.user)
+        data=self.client.get('/api/session').json()
+        self.assertTrue(data['ai'])
+        self.assertEqual(data['aiProvider'],'GMS')
+        self.assertNotIn(settings.AI_API_KEY,json.dumps(data))
+        self.assertNotIn(self.endpoint,json.dumps(data))
+
+
+class ProviderChoice(SimpleTestCase):
+    def select(self,items,offline=False,system=None):
+        with patch.object(portal_settings,'PUBLIC_DATA_OFFLINE',offline), \
+             patch.object(portal_settings,'local_envs',return_value=items) as sources, \
+             patch.dict(portal_settings.os.environ,system or {},clear=True):
+            result=portal_settings.provider()
+            if offline:sources.assert_not_called()
+            else:sources.assert_called_once_with('env-location.txt')
+            return result
+
+    def test_gms_precedes_old_key_and_uses_its_own_model(self):
+        for alias in ['GMS_API_KEY','GMS_KEY','GMS키']:
+            combo={alias:'  fixture-gms  ','OPENAI_API_KEY':'old','OPENAI_REVIEW_MODEL':'old-model'}
+            self.assertEqual(self.select([combo]),('GMS','fixture-gms','gpt-4o-mini'))
+            self.assertEqual(self.select([dict(combo,GMS_MODEL='chosen')]),('GMS','fixture-gms','chosen'))
+        self.assertEqual(self.select([dict(OPENAI_API_KEY='direct')]),('OpenAI','direct','gpt-4o-mini'))
+
+    def test_offline_and_system_opt_in(self):
+        system={'GMS_API_KEY':'from-system','GMS_MODEL':'selected'}
+        self.assertEqual(self.select([],system=system),('','',''))
+        system['SF_USE_PROVIDER']='1'
+        self.assertEqual(self.select([],system=system),('GMS','from-system','selected'))
+        self.assertEqual(self.select([dict(GMS_API_KEY='fixture')],True,system),('','',''))
+
+
+class OpinionFormat(SimpleTestCase):
+    def test_length_and_sentence_count(self):
+        self.assertEqual(report_agent.format_opinion(['조치를 마쳤습니다','순서를 확인했습니다.','다시 복습하세요.']),
+                         '조치를 마쳤습니다. 순서를 확인했습니다. 다시 복습하세요.')
+        for parts in (['첫째. 둘째.','셋째. 넷째.','다섯째.'],['가'*120]*3,['적합합니다.','합격입니다.','마쳤습니다.']):
+            with self.assertRaises(coach.Unavailable):
+                report_agent.format_opinion(parts)

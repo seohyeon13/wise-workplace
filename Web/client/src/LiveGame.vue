@@ -1,12 +1,12 @@
 <script setup>
 import {computed,ref,onMounted,onBeforeUnmount,nextTick,watch} from 'vue'
 import {Config, PixelStreaming} from '@epicgames-ps/lib-pixelstreamingfrontend-ue5.8'
-import {api,fullscreen,readPref,setPref} from './api'
+import {api,aiDestination,fullscreen,readPref,setPref} from './api'
 import {measureFrames} from './frames'
 import {fitStream} from './viewport'
 import Icon from './Icon.vue'
 import './live.css'
-const props=defineProps({game:Object,sound:Boolean,ai:Boolean})
+const props=defineProps({game:Object,sound:Boolean,aiProvider:String})
 const emit=defineEmits(['leave','result','sound'])
 const surface=ref(),entry=ref()
 const large=ref(!!document.fullscreenElement)
@@ -383,10 +383,11 @@ onBeforeUnmount(()=>{
       <div ref="surface" class="ue-canvas" tabindex="-1" @pointerdown.capture="activate"/>
       <input v-if="view.pod&&!bar&&ready" class="ue-compose" aria-label="포드에게 질문"
         type="text" autocomplete="off" maxlength="500" spellcheck="false" ref="entry"
+        :title="view.case&&aiProvider?'질문과 현장 기록이 '+aiDestination(aiProvider)+' 전송될 수 있습니다. 개인정보는 입력하지 마세요.':undefined"
         :value="draft" :readonly="view.waiting" @input="edit"
         @compositionstart="composing=true" @compositionend="e=>{composing=false;edit(e)}"
         @keydown.enter="submit"
-        :placeholder="view.waiting?'포드가 확인 중이에요…':view.case?'현장에 대해 질문하세요':'길 찾기나 탐방 방법을 물어보세요'">
+        :placeholder="view.waiting?'포드가 확인 중이에요…':view.case?(aiProvider?aiProvider+' · ':'')+'현장에 대해 질문하세요':'길 찾기나 탐방 방법을 물어보세요'">
       <button v-if="ready&&view.finish&&state.assessment&&!bar" class="ue-finish" :class="{exam:!view.practice}" @click="result">
         <kbd>B</kbd> {{view.course?'교육 결과와 보고서':view.practice?'연습 결과':'점검 결과와 보고서'}} <Icon name="arrow" size="18"/>
       </button>

@@ -1,9 +1,9 @@
 <script setup>
 import {ref,computed,reactive,onMounted,onBeforeUnmount,watch,nextTick} from 'vue'
-import {api,readPref,setPref} from './api'
+import {api,aiDestination,readPref,setPref} from './api'
 import './report.css'
 import Icon from './Icon.vue'
-const props=defineProps({record:Object,ai:Boolean})
+const props=defineProps({record:Object,aiProvider:String})
 const emit=defineEmits(['leave','change','home'])
 const pages=['점검 개요 · 조치 기록','집중 검토 사례','작성자 의견','검토 의견']
 const fields=[['feeling','느낀 점'],['reason','조치가 필요했던 이유'],['future','향후 조치']]
@@ -16,9 +16,9 @@ const doc=computed(()=>editing.value?draft.value:issued.value)
 const author=computed(()=>editing.value?data.author:doc.value.author)
 const today=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Seoul'})
 const date=computed(()=>((editing.value?today():doc.value.writtenAt)||today()).replaceAll('-', '. ')+'.')
-const source=t=>t==='ai'?'AI 검토':t==='fallback'?'현장 자료 검토 · AI 연결 실패':'현장 자료 검토'
+const source=(t,provider)=>t==='ai'?(provider?provider+' · ':'')+'AI 검토':t==='fallback'?'현장 자료 검토 · AI 연결 실패':'현장 자료 검토'
 const timeLabel=s=>'제'+s.version+'판 · '+new Date(s.issued).toLocaleString('ko-KR',{dateStyle:'short',timeStyle:'short'})
-const reviewBy=computed(()=>source(editing.value?doc.value.source:doc.value.reviewSource))
+const reviewBy=computed(()=>editing.value?source(doc.value.source,doc.value.provider):source(doc.value.reviewSource,doc.value.reviewProvider))
 watch(data,()=>{if(editing.value)setPref(storage,data)})
 function fit(){
   const w=window.innerWidth
@@ -102,7 +102,7 @@ onBeforeUnmount(()=>{window.removeEventListener('resize',fit);window.removeEvent
     </ol>
     <div class="report-helper no-print">
       <strong>{{editing?'작성 안내':'발급 완료'}}</strong>
-      <span v-if="editing">1쪽에 이름, 3쪽에 의견을 적고 발급하세요. {{ai?'의견은 OpenAI에 전송됩니다. 개인정보를 입력하지 마세요.':'점검 기록으로 검토 의견을 작성합니다.'}}</span>
+      <span v-if="editing">1쪽에 이름, 3쪽에 의견을 적고 발급하세요. {{aiProvider?'의견은 '+aiDestination(aiProvider)+' 전송됩니다. 개인정보를 입력하지 마세요.':'점검 기록으로 검토 의견을 작성합니다.'}}</span>
       <span v-else>제{{issued.version}}판 · 발급이 완료되었습니다. 내 점검 기록에서 다시 열 수 있습니다.</span>
     </div>
     </aside>
@@ -147,7 +147,7 @@ onBeforeUnmount(()=>{window.removeEventListener('resize',fit);window.removeEvent
               </section>
             </template>
             <section v-if="i===1">
-              <h2>Ⅲ. 집중 검토 사례 <small>{{source(doc.source)}}</small></h2>
+              <h2>Ⅲ. 집중 검토 사례 <small>{{source(doc.source,doc.provider)}}</small></h2>
               <p class="sheet-lead">조치 순서, 잘못된 판단과 포드 도움 횟수를 토대로 복습할 사례를 골랐습니다. 오류가 적을 때는 중대 위험 사례를 우선했습니다.</p>
               <ol class="sheet-focus">
                 <li v-for="f in doc.focus" :key="f.scenario">

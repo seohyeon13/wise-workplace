@@ -6,7 +6,7 @@
 
 [자유 탐방 시작 지점](SafeFactoryUE_UIUX_Candidates.html#F05)　·　[자물쇠 잠그기](SafeFactoryUE_UIUX_Candidates.html#MINI-S01-03)　·　[사일로 스위치 돌리기](SafeFactoryUE_UIUX_Candidates.html#MINI-S19-02)
 
-[기술 소개 · 교재 제작에 사용한 공공 API 5종과 AI 에이전트](SafeFactoryUE_Tech.html)　·　[외부 API 3종 연동 계획](Review/External-APIs.md)　·　[현재 프로젝트 UI/UX 화면 모음](SafeFactoryUE_UIUX_Picker.html)　·　[사고 재연 예시](SafeFactoryUE_UIUX_Picker.html#S01)　·　[화질 비교와 성능 측정](Review/Clarity.md)　·　[성능을 고려한 실사 표현](Review/Realism.md)
+[기술 소개 · 교재 제작에 사용한 공공 API 5종과 AI 에이전트](SafeFactoryUE_Tech.html)　·　[결과 화면의 외부 API 3종 연동](Review/External-APIs.md)　·　[현재 프로젝트 UI/UX 화면 모음](SafeFactoryUE_UIUX_Picker.html)　·　[사고 재연 예시](SafeFactoryUE_UIUX_Picker.html#S01)　·　[화질 비교와 성능 측정](Review/Clarity.md)　·　[성능을 고려한 실사 표현](Review/Realism.md)
 
 
 [길 안내 화살표 5안 비교](SafeFactoryUE_Arrow_Candidates.html)를 열면 게임에 적용한 **5번 하단 방향계**가 먼저 보입니다. HTML은 장면별 예시 각도를 보여 줍니다. 게임에서는 카메라와 다음 길목 사이의 각도에 맞춰 화살표가 계속 회전합니다.

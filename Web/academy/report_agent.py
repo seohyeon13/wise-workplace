@@ -1,6 +1,7 @@
 """Evidence-first port of the original reporting agent (4 A4 sheets)."""
 from __future__ import annotations
 import re
+from django.conf import settings
 from django.db import transaction
 from django.utils import timezone
 from .book import CASES,CLOSE,ALT,STOP,goal,goals,proof,require,short,integer
@@ -186,22 +187,37 @@ def compose(e):
     cases=[dict(**{k:f[k] for k in ('scenario','title','type','sif','score','solved','hazard','correct','law',
         'wrong','order','reason','hints')},summary=words['summary_'+f['scenario']]) for f in facts]
     return dict(assessmentId=str(e.pk),source=source,createdAt=timezone.now().isoformat(),
+        provider=settings.AI_PROVIDER if source=='ai' else '',
         total=overall['total'],max=10*len(facts),legacy=overall['legacy'],minimum=overall['minimum'],passed=overall['passed'],critical=overall['critical'],
         overview=words['overview'],errors=count,hints=help_count,cases=cases,channel=e.channel,
         focus=[dict(**{k:f[k]for k in ('scenario','title','hazard','correct','law')},
             why=words['focus_'+f['scenario']],**focus_material(attempts[f['scenario']])) for f in focus],guide=GUIDE)
 
+def format_opinion(parts):
+    # Keep every section intact. Never cut off the end of a generated sentence.
+    sentences=[]
+    for part in parts:
+        text=clean(part,350)
+        sentences.append(text if text.endswith(('.','!','?','。')) else text+'.')
+    review=clean(' '.join(sentences),350)
+    if not 3<=len(re.split(r'(?<=[.!?。])\s+',review))<=4:
+        raise Unavailable('format')
+    return review
+
 def opinion(draft,answers):
     facts=dict(cases=draft['cases'],focus=draft['focus'],answers={k:answers[k] for k in FIELDS})
+    fields=('strength','reflection','next_action')
     try:
         result=ask(
           '너는 안전교육 보고서의 검토 에이전트다. 교육생의 점검 기록과 본인 의견(feeling=느낀 점, '
-          'reason=조치 이유, future=향후 조치)을 검토한다. 실제로 잘한 점과 보완할 점을 하나씩 짚고, '
-          '의견이 기록과 어떻게 연결되는지 설명한다. 의견이 비어 있으면 기록만 쓴다. '
+          'reason=조치 이유, future=향후 조치)을 검토한다. 세 항목에 보고서체로 한 문장씩 쓴다. '
+          'strength에는 현장명과 실제로 잘한 행동 하나를 쓴다. '
+          'reflection에는 작성자 의견 한 가지를 구체적인 점검 기록과 연결한다. 의견이 비어 있으면 기록만 쓴다. '
+          'next_action에는 집중 검토 사례에 근거해 다음 실습에서 보완할 점 한 가지를 제안한다. '
           '실수나 누락을 지어내지 않는다. 기록과 의견을 구분한다. 임의의 수치, 법조문, 점수, 이수 여부는 쓰지 않는다. '
-          '점검 현장의 구체적인 이름과 행동을 포함해 보고서체로 3~4문장 350자 이내로 작성한다.',
-          facts,['opinion'],timeout=24,tokens=850)
-        return clean(result['opinion'],520),'ai'
+          '각 항목은 110자 이내로 작성하고 마침표로 끝낸다.',
+          facts,fields,timeout=24,tokens=850)
+        return format_opinion(result[k] for k in fields),'ai'
     except Unavailable as ex:
         return review_opinion(draft,answers),'rule' if str(ex)=='offline' else 'fallback'
 
@@ -239,7 +255,8 @@ def publish(owner,pk,data):
             r.version+=1
             doc={**r.draft,'title':'현장 안전점검 결과 보고서','writtenAt':timezone.localdate().isoformat(),
                  'author':answers['author'],'answers':{k:answers[k] for k in FIELDS},'review':review,
-                 'reviewSource':source,'version':r.version}
+                 'reviewSource':source,'reviewProvider':settings.AI_PROVIDER if source=='ai' else '',
+                 'version':r.version}
             r.final=doc;r.answers=answers;r.save()
             Edition.objects.create(report=r,version=r.version,final=doc)
             return public(r)

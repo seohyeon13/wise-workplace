@@ -43,7 +43,7 @@ def bundle_client(dst,dist):
     # Sources for the actual interface only. No unused photograph-based exercise.
     names(CLIENT,'index.html package-lock.json package.json vite.config.js NOTICE-PixelStreaming.txt',dst)
     names(CLIENT/'src',
-        'main.js api.js frames.js viewport.js App.vue TitleScreen.vue LiveGame.vue Result.vue Report.vue Proof.vue Icon.vue '
+        'main.js api.js frames.js viewport.js App.vue TitleScreen.vue LiveGame.vue Result.vue Report.vue Proof.vue Evidence.vue Icon.vue '
         'AuthScreen.vue ManagerPage.vue roles.css '
         'live.css base.css titleScreen.css typography.css report.css',dst/'src')
     names(CLIENT/'public','assembly-hall.mp4 assembly-hall.jpg mark.svg',dst/'public')
@@ -78,7 +78,7 @@ def bundle_client(dst,dist):
 def bundle_server(dst,dist):
     names(WEB,'start.py manage.py requirements.txt .gitignore',dst)
     names(WEB/'portal','__init__.py settings.py urls.py wsgi.py',dst/'portal')
-    names(WEB/'academy','__init__.py book.py bridge.py cast.py coach.py engine.py models.py native.py '
+    names(WEB/'academy','__init__.py book.py bridge.py cast.py coach.py engine.py evidence.py models.py native.py test_evidence.py '
           'report_agent.py training.py tests.py test_native.py test_transport.py test_agents.py test_roles.py views.py data/book.json',
           dst/'academy')
     # Include every schema update so a clean copy can save exam policies.
@@ -176,7 +176,8 @@ def audit(stage):
         if (p.name.startswith('.env') or p.suffix.lower() in {'.sqlite3','.log','.tmp','.pdb','.pem.key'}
             or any(f in rel.parts for f in ('Saved','__pycache__','node_modules','.git','Recordings'))
             or ('sessions' in rel.parts and rel.parts[0]!='Python')
-            or 'env-location.txt' in lower or 'session-secret' in lower or lower.startswith('web/runtime/')):
+            or 'env-location.txt' in lower or 'public-data-env.txt' in lower
+            or 'session-secret' in lower or lower.startswith('web/runtime/')):
             raise ValueError(f'Private content {rel}')
         if rel.parts[0] in ('Web','UnrealSource','Guide') and p.suffix.lower() in ('.js','.ts','.mjs','.json','.vue','.py','.txt','.md','.cpp','.cs','.inl','.h','.html','.css'):
             data=p.read_bytes()

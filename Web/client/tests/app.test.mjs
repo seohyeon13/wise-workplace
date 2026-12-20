@@ -63,7 +63,7 @@ test('No embedded key, score endpoint, or replacement exercise in the live view'
   const ui=(await Promise.all(components.map(p=>read('../src/'+p)))).join('\n')
   assert.match(ui,/new PixelStreaming/)
   assert.match(ui,/api\('native'/)
-  assert.doesNotMatch(ui,/OPENAI_API_KEY|api\.openai\.com|Inspection\.vue|api\('start'|휘도 조절|저화질|고화질/)
+  assert.doesNotMatch(ui,/OPENAI_API_KEY|GMS_API_KEY|AI_API_KEY|gms\.ssafy\.io|api\.openai\.com|Inspection\.vue|api\('start'|휘도 조절|저화질|고화질/)
   assert.equal(lessonNote(' 현장  기록\n'),'현장 기록')
 })
 test('The browser sends session CSRF only on JSON POST and reports failures',async t=>{

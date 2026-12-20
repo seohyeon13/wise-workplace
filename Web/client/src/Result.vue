@@ -1,6 +1,6 @@
 <script setup>
 import {computed,ref} from 'vue'
-import {still,dateText} from './api'
+import {still,dateText,aiDestination} from './api'
 import Proof from './Proof.vue'
 import Icon from './Icon.vue'
 const props=defineProps({exam:Object,session:Object})
@@ -78,7 +78,7 @@ const day=computed(()=>new Date(props.exam.updated).toLocaleDateString('ko-KR',{
         <a class="detail-jump" href="#result-detail" @click.prevent="$refs.review.focus();$refs.review.scrollIntoView({block:'start'})">조치와 근거 자세히 보기 <Icon name="down" size="16"/></a>
         <div class="issue-row">
           <p v-if="!exam.practice&&exam.reportId">발급본을 보거나 PDF로 저장할 수 있습니다.</p>
-          <p v-else-if="!exam.practice&&session.ai">보고서를 작성하면 검토를 위해 점검 기록을 OpenAI로 전송합니다.</p>
+          <p v-else-if="!exam.practice&&session.ai">보고서를 작성하면 점검 기록을 {{aiDestination(session.aiProvider)}} 전송합니다.</p>
           <div>
             <button v-if="canPractise" @click="emit('open',entry.number)">{{coursePaper?'이 사례만 연습':'다시 연습'}}</button>
             <button v-if="!exam.practice" class="primary" @click="emit('draft')">{{exam.reportId?'보고서 열기':'보고서 작성'}}</button>
@@ -106,7 +106,7 @@ const day=computed(()=>new Date(props.exam.updated).toLocaleDateString('ko-KR',{
         </div>
         <p class="note" v-else>기록된 행동·순서·이유 오류가 없습니다.</p>
         <h3>내가 수행한 조치와 근거</h3>
-        <Proof :items="entry.trail"/>
+        <Proof :key="exam.id" :items="entry.trail" :exam-id="exam.id" :round="pick"/>
         <details v-if="entry.advice.length" class="pod-review">
           <summary>포드 대화 {{entry.advice.length}}건</summary>
           <div v-for="(m,i) in entry.advice" :key="i"><b>{{m.question}}</b><p>{{m.answer}}</p><small class="muted">{{m.basis}}</small></div>
@@ -178,7 +178,7 @@ const day=computed(()=>new Date(props.exam.updated).toLocaleDateString('ko-KR',{
 .case-review .note.warn{background:#fff3e5;color:#864524}
 .case-review .note p{margin-top:5px}.case-review .note small{display:block;font-size:13px;margin-top:2px}
 .results .proof-list{margin-top:-8px}
-.results .proof-list p,.results .proof-list details>div,.pod-review summary{color:#415c4c}
+.results .proof-list details>p,.results .proof-list details>div,.pod-review summary{color:#415c4c}
 .results .proof-list summary svg:first-child,.results a,.results .proof-list details a{color:#1d694d}
 .results a:hover{color:#103c2c}
 .results :is(.case-review,.result-footer) .btn{color:#1c4736;border-color:#a9c0af;justify-self:start}
