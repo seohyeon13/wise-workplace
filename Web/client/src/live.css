@@ -4,6 +4,7 @@
 .ue-canvas{position:absolute;inset:0;overflow:hidden;outline:none;touch-action:none}
 .ue-canvas video{width:100%!important;height:100%!important;object-fit:contain;display:block}
 .ue-canvas audio{display:none}
+.ue-panel-pointer{position:absolute;inset:0 auto auto 0;z-index:1;width:22px;height:28px;pointer-events:none;filter:drop-shadow(0 1px 2px #0007)}
 /* PodChat.inl places the text field in a centred 1280 x 720 ScaleToFit panel. */
 .ue-compose{position:absolute;z-index:2;left:calc(50% - 85 * var(--unit));top:calc(50% + 214 * var(--unit));width:calc(572 * var(--unit));height:calc(52 * var(--unit));padding:0 calc(15 * var(--unit));background:#fff;color:#13203c;border:2px solid #14213a;border-radius:2px;font:600 calc(20 * var(--unit)) var(--ui);outline:none;box-shadow:none;user-select:text}
 .ue-compose::placeholder{color:#526075;font-weight:400}
@@ -38,6 +39,7 @@
 .ue-load .ue-load-home{min-height:46px;padding:5px 15px;font-size:clamp(14px,1.55vw,23px)}
 .ue-load.commuting{--home-gap:clamp(8px,2.4vmin,24px);grid-template-rows:1fr;padding-block:calc(54px + var(--home-gap) + env(safe-area-inset-top,0px))}
 .ue-load.commuting .ue-journey{padding:0}
+.ue-load.commuting h2{font-size:clamp(29px,min(4.65vw,8.25vh),86px)}
 .ue-load.commuting .ue-load-home{position:absolute;top:calc(var(--home-gap) + env(safe-area-inset-top,0px));left:calc(var(--home-gap) + env(safe-area-inset-left,0px))}
 .ue-load-home:hover{color:var(--focus)}
 .ue-load.session-start{position:fixed;z-index:135}
@@ -66,8 +68,10 @@
 .ue-group svg{width:1.13em;height:1.13em}
 .ue-group strong{opacity:.88;font-size:.8em;font-weight:600}
 .ue-group [aria-pressed=true] strong,.ue-group input:checked+strong{color:var(--focus)}
-.ue-group label:focus-within{outline:2px solid var(--focus);outline-offset:4px}
-.ue-group input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:1;margin:0}
+.ue-group label:not(.volume-control):focus-within{outline:2px solid var(--focus);outline-offset:4px}
+.ue-group input[type=checkbox]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:1;margin:0}
+.ue-group .volume-control input{width:clamp(100px,12cqw,235px)}
+.ue-group .volume-control strong{color:var(--focus);opacity:1}
 @media(max-aspect-ratio:11/10){
  .ue-pause,.ue-pause.expanded{background:linear-gradient(105deg,#061318f5,#061319bf);place-items:start stretch}
  .ue-pause section{width:100%;aspect-ratio:auto;min-height:100%;padding:6vh 7vw;display:flex;flex-direction:column;gap:22px}

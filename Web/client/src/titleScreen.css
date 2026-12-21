@@ -11,6 +11,8 @@
 .title-content h1 { margin: 0 0 min(6vh, 48px); font-size: clamp(52px, 6.4vw, 104px); line-height: 1.18; letter-spacing: -.045em; }
 .title-content h2 { font-size: clamp(32px, 4vw, 60px); margin: 0 0 24px; }
 .title-content nav, .title-options { display: grid; justify-items: start; gap: 8px; }
+.title-options .volume-control { --volume-color: #d0e6d4; font: 600 clamp(15px, 1.3vw, 22px) var(--ui); }
+.title-options .volume-control input { width: clamp(125px, 13vw, 220px); }
 .title-fullscreen-hint { margin: clamp(18px, 3vh, 32px) 0 0; font-size: clamp(14px, 1.2vw, 18px); }
 @media (prefers-reduced-motion: no-preference) {
   .title-fullscreen-hint { animation: fullscreen-hint-pulse 2.8s ease-in-out infinite; }
@@ -25,7 +27,7 @@
 .title-content ol { max-height: 40vh; overflow-y: auto; padding-inline-start: 2em; line-height: 2; }
 .title-content .title-options button.on::before { content: '❯'; color: #a5bbac; position: absolute; right: 108%; }
 
-/* 메인화면 오른쪽 패널: 사업장별 연습 / 관리자 시나리오 선택 */
+/* 교육과 점검 시작 */
 .title-panel { position: absolute; top: 6vh; bottom: 6vh; right: 4vw; width: min(560px, 44vw); box-sizing: border-box; padding: 28px 28px 22px; display: flex; flex-direction: column; border-radius: 18px; background: #0e1a16c2; border: 1px solid #ffffff22; backdrop-filter: blur(14px); box-shadow: 0 20px 60px #0008; animation: title-panel-in .22s ease-out; }
 @keyframes title-panel-in { from { opacity: 0; transform: translateX(24px); } }
 @media (prefers-reduced-motion: reduce) { .title-panel { animation: none; } }
@@ -104,105 +106,20 @@
   .route-list li { gap: .55em; }
 }
 .title-panel h2 { margin: 4px 0 6px; font-size: 30px; letter-spacing: -.03em; }
-.title-panel-lead { margin: 0; font-size: 14px; color: #b7c4bb; }
-.title-panel-list { margin-top: 16px; display: grid; gap: 6px; align-content: start; overflow-y: auto; min-height: 0; flex: 1; padding-right: 4px; }
-.practice-type { border-radius: 10px; background: #ffffff0c; border: 1px solid #ffffff14; }
-.quality-list { gap: 10px; margin: 22px 0 16px; }
-.quality-list button { display: grid; gap: 7px; padding: 17px 18px; border: 1px solid #ffffff25; border-radius: 10px; background: #ffffff0c; text-align: left; word-break: keep-all; }
-.quality-list button:hover { background: #ffffff1c; }
-.quality-list button[aria-pressed=true] { border-color: #d9e87a; background: #d9e87a14; }
-.quality-list b { display: flex; align-items: center; gap: 9px; font-size: 18px; }
-.quality-list b::after { content: ''; width: 14px; height: 14px; margin-left: auto; border: 1px solid #a5bbac; border-radius: 50%; }
-.quality-list [aria-pressed=true] b { color: #d9e87a; }
-.quality-list [aria-pressed=true] b::after { background: #d9e87a; border-color: #d9e87a; box-shadow: inset 0 0 0 3px #233329; }
-.quality-list b span { padding: 2px 6px; border-radius: 4px; background: #ffffff16; font-size: 12px; }
-.quality-list small { color: #d1dbd4; font-size: 14px; line-height: 1.6; }
-.practice-type.open { background: #ffffff16; border-color: #d9e87a88; }
-.practice-head { width: 100%; display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 8px; padding: 12px 14px; border: 0; background: none; text-align: left; }
-.practice-head:disabled { opacity: .45; cursor: default; }
-.practice-no { color: #a5bbac; font-size: 13px; }
-.practice-name b { display: block; font-size: 18px; }
-.practice-name small { display: block; margin-top: 2px; font-size: 13px; color: #b0beb5; }
-.practice-count { font-size: 13px; color: #b0beb5; white-space: nowrap; }
-.practice-cases { display: grid; gap: 4px; padding: 0 12px 12px; }
-.practice-cases button { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 12px; border: 0; border-radius: 8px; background: #00000033; text-align: left; font-size: 15px; }
-.practice-cases button small { display: block; font-size: 12px; color: #a9b7ae; margin-top: 2px; }
-.practice-cases button:hover { background: #00000055; }
-.practice-cases .go { color: #d9e87a; white-space: nowrap; }
 .title-panel-exam { margin-top: 14px; display: flex; justify-content: space-between; padding: 14px 16px; border: 0; border-radius: 10px; background: #d9e87a; color: #16241d !important; font-weight: 700; font-size: 16px; }
 .title-panel-exam:hover { background: #e4f08d; }
-.admin-search { margin-top: 14px; padding: 10px 14px; border-radius: 9px; background: #00000040; border: 1px solid #ffffff22; color: #e9ebec; font: inherit; font-size: 14px; }
-.admin-search::placeholder { color: #93a299; }
-.admin-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-.admin-chips button { padding: 5px 12px; border-radius: 99px; border: 1px solid #ffffff33; background: #ffffff10; font-size: 13px; }
-.admin-chips button.on { background: #d9e87a; border-color: #d9e87a; color: #16241d; font-weight: 700; }
-.admin-list { gap: 4px; }
-.admin-row { display: grid; grid-template-columns: 44px 1fr auto auto; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 8px; background: #ffffff0c; font-size: 14px; }
-.admin-row-id { font-size: 12px; color: #a5bbac; }
-.admin-row-name small { display: block; font-size: 12px; color: #a9b7ae; margin-top: 2px; }
-.admin-row button { padding: 5px 10px; border-radius: 7px; border: 1px solid #ffffff33; background: none; font-size: 12px; white-space: nowrap; }
-.admin-row button.primary { background: #d9e87a; border-color: #d9e87a; color: #16241d; font-weight: 700; }
 @media (max-width: 900px) {
   .title-panel { inset: 16px; width: auto; }
   .factory-title:has(.title-panel) .title-content { visibility: hidden; }
 }
-.title-panel-list { scrollbar-width: thin; scrollbar-color: #ffffff40 transparent; }
-
-/* Keep the physical work site and incident type visible together. */
-.panel-practice,.panel-admin{width:min(605px,49vw);font-variant-numeric:tabular-nums}
-.panel-practice .practice-head{grid-template-columns:28px minmax(0,1fr) auto;gap:8px}
-.practice-type.open .practice-no,.case-summary button{color:#d9e87a}
-.practice-no,.case-code,.admin-row-id,.case-summary{font-family:var(--ui);letter-spacing:.02em;font-size:12px}
-.practice-count{display:inline-flex;align-items:center;gap:9px}
-.chev{width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 3px 4px 0}
-.practice-type.open .chev{transform:rotate(225deg);margin:4px 3px 0 0}
-.case-code{color:#b0c9bb;width:27px;flex:none}
-.case-name{flex:1}
-.practice-name,.admin-row-name,.case-name,.title-panel-lead{word-break:keep-all;overflow-wrap:anywhere}
-.practice-cases button{gap:10px}
-.practice-cases button:hover,.admin-row:focus-within,.admin-row:hover{background:#ffffff15}
-.admin-controls{display:grid;grid-template-columns:minmax(165px,41%) 1fr;gap:8px;margin-top:13px}
-.admin-controls select,.admin-controls input{width:100%;min-width:0;min-height:38px;background:#07161185;color:#eee;border:1px solid #ffffff36;border-radius:8px;padding:8px 10px;font-family:inherit;font-size:14px;margin:0;color-scheme:dark}
-.admin-controls select:focus-visible{outline:2px solid #d9e87a;outline-offset:2px}
-.admin-controls option{background:#14231d;color:#edeee7}
-.admin-chips button{padding:5px clamp(7px,.73vw,12px)}
-.case-summary{display:flex;align-items:center;justify-content:space-between;margin-top:10px;min-height:23px;color:#bacbc1}
-.case-summary button{font-family:var(--game-font);padding:1px 3px}
-.admin-list{margin-top:4px}
-.panel-admin .admin-row{grid-template-columns:32px minmax(0,1fr) auto auto;gap:8px;padding:11px 10px}
-.admin-row-name small,.practice-cases button small{color:#b9c9c0;line-height:1.5}
-.admin-row button{padding:7px 9px}
-.admin-row button:hover{background:#eff5df;color:#14251e}
 .title-panel .title-panel-exam{gap:10px;text-align:left}
 .title-panel-exam>span:last-child{white-space:nowrap}
-@media (max-width:1000px){
- .panel-practice,.panel-admin{inset:16px;width:auto;max-width:650px;margin-inline:auto}
- .factory-title:has(.panel-practice,.panel-admin) .title-content{visibility:hidden}
-}
 @media (max-height:640px) {
- .panel-practice,.panel-admin{top:8px;bottom:8px;padding:18px 20px}
- .title-panel-tag{display:none}
- .title-panel h2{margin-top:0;font-size:24px}
- .admin-controls{margin-top:9px}
- .admin-chips,.case-summary{margin-top:6px}
+  .title-panel h2{margin-top:0;font-size:24px}
 }
 @media(max-width:530px),(min-width:1001px) and (max-width:1080px){
- .panel-admin .admin-row{grid-template-columns:30px minmax(0,1fr) auto;padding:9px 8px;gap:6px}
- .panel-admin .admin-row-name{grid-column:2/4}
- .panel-admin .admin-row button{grid-column:2;justify-self:end;min-width:88px}
- .panel-admin .admin-row button.primary{grid-column:3}
- .admin-controls{grid-template-columns:minmax(0,44%) 1fr}
- .admin-controls input,.admin-controls select{font-size:12px;padding:7px}
- .title-panel .title-panel-exam{font-size:14px;padding:13px}
- .practice-cases button{padding:8px;gap:6px;font-size:14px}
- .practice-head .practice-name b{font-size:16px}
- .practice-head .practice-name small{font-size:12px}
- .admin-chips{gap:4px}
- .admin-chips button{font-size:12px;padding:4px 6px}
+  .title-panel .title-panel-exam{font-size:14px;padding:13px}
 }
-
-.panel-admin{overflow-y:auto;scrollbar-width:thin}
-.panel-admin .admin-list{min-height:124px}
 .route-panel .picked-types{font-size:1.06em;line-height:1.4;color:var(--route-done);margin-bottom:.85em}
 .route-list li:last-child{margin-top:0}
 .route-list .done.low b{color:#ffa397}

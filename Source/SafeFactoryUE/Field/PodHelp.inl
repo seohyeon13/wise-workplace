@@ -48,7 +48,7 @@
         if(Pick(x)){
             if(!VisibleObject(x))return Str(x,TEXT("name"))+TEXT(" 관련 작업은 이미 처리했어요. ")+Task;
             return Str(x,TEXT("name"))+TEXT(" 위치는 ‘")+Str(x,TEXT("where"))+TEXT("’예요. ")+
-                PodWhere(x)+TEXT("에서 물건을 찾아 가까이 다가간 뒤 더블클릭하세요.");
+                PodWhere(x)+TEXT("에서 물건에 다가간 뒤 E를 두 번 누르세요.");
         }
         const int bit=Num(x,TEXT("bit"));
         if(const int missing=Test.Missing(bit))return TEXT("이 작업에는 먼저 확인할 항목이 있어요. ")+Missing(missing);
@@ -62,8 +62,7 @@
             if(source&&VisibleObject(source))return PodItem(source);
         }
         answer=PodWhere(x)+TEXT("에 있는 ‘")+Caption(x)+TEXT("’ 표시를 찾으세요. ");
-        if(Source(x)>=0)answer+=TEXT("소지품에서 ‘")+Str(Object(Source(x)),TEXT("name"))+TEXT("’ 선택 후 ");
-        return answer+TEXT("대상에 다가가 더블클릭하세요. 이번 동작은 ‘")+Str(x,TEXT("verb"))+TEXT("’예요.");
+        return answer+TEXT("대상에 다가가 E를 두 번 누르세요. 이번 동작은 ‘")+Str(x,TEXT("verb"))+TEXT("’예요.");
     }
     PodLine ComposePod(const FString& text)const
     {

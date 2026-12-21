@@ -10,11 +10,11 @@ DEST=ROOT/'Content/FieldData'
 def trip_lengths():
     """Directed distances measured by UE RouteAudit. Row zero is the gate."""
     mm=[0]*(25*25)
-    with (ROOT/'Review/Travel/Routes.csv').open(encoding='utf-8-sig',newline='') as f:
+    with (ROOT/'Review/Travel/Walkways.csv').open(encoding='utf-8-sig',newline='') as f:
         for row in csv.DictReader(f):
             a=0 if row['출발']=='정문' else int(row['출발'].removeprefix('S'))
             b=int(row['도착'].removeprefix('S'))
-            length=Decimal(row['새 거리(m)'])*1000
+            length=Decimal(row['거리(m)'])*1000
             if not (0<=a<=24 and 1<=b<=24 and a!=b and 0<length==int(length) and not mm[25*a+b]):
                 raise ValueError(f'Invalid or duplicate route {a} -> {b}')
             mm[25*a+b]=int(length)

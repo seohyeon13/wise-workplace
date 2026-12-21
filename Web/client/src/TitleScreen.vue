@@ -1,12 +1,15 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { dateText, code, DEFAULT_QUALITY } from './api'
+import { code, DEFAULT_QUALITY, QUALITY_PRESETS as presets } from './api'
 import Icon from './Icon.vue'
+import VolumeControl from './VolumeControl.vue'
 import './titleScreen.css'
 import './roles.css'
+import './titleCatalog.css'
+import TitleHistory from './TitleHistory.vue'
 
-const props=defineProps({session:Object,sound:Boolean,initial:String,quality:{type:String,default:DEFAULT_QUALITY}})
-const emit=defineEmits(['sound','quality','open','resume','native','refresh','report','course','manage','logout'])
+const props=defineProps({session:Object,sound:Boolean,volume:Number,initial:String,quality:{type:String,default:DEFAULT_QUALITY}})
+const emit=defineEmits(['sound','volume','quality','open','resume','native','refresh','report','course','manage','logout'])
 const user=computed(()=>props.session?.user||null)
 const trainee=computed(()=>user.value?.role==='trainee')
 const roleName=computed(()=>trainee.value?'교육생':'안전 관리자')
@@ -19,13 +22,8 @@ const typeNames=computed(()=>{
 })
 const page=ref(props.initial==='history'?'history':['settings','practice','admin','quality'].includes(props.initial)?'settings':'main')
 const panel=ref(['admin','practice','start','quality'].includes(props.initial)?props.initial:'')
-const presets=[
-  {id:'performance',label:'프레임 우선',note:'움직일 때 끊긴다면 선택하세요. 그래픽 부하를 줄입니다.'},
-  {id:'balanced',label:'균형',note:'이 PC의 메모리에 맞춰 선명도와 움직임을 조절합니다.'},
-  {id:'clear',label:'화질 우선',note:'글씨와 먼 설비가 더 선명해집니다. 프레임이 낮아질 수 있습니다.'}
-]
 const qualityName=computed(()=>presets.find(p=>p.id===props.quality)?.label)
-const open=ref(''), filter=ref('all'),query=ref(''),recordFilter=ref('recent'),video=ref(null)
+const open=ref(''), filter=ref('all'),query=ref(''),video=ref(null)
 const rows=computed(()=>{
   const all=props.session?.catalogue.cases||[]
   // Trainees practise only the accident types their manager chose.
@@ -35,8 +33,45 @@ const kinds=computed(()=>props.session?.catalogue.types||{})
 const allKinds=computed(()=>Object.keys(kinds.value))
 const savedKinds=computed(()=>props.session?.types||allKinds.value)
 const plants=computed(()=>props.session?.catalogue.plants||[])
-const groups=computed(()=>plants.value.map((p,i)=>({...p,rows:rows.value.filter(r=>r.facility===i)})).filter(g=>g.rows.length))
-const site=ref('all'),list=ref(null)
+const covers={A1:1,B2:14,F1:4,F2:15,F3:9,Y1:17}
+const groups=computed(()=>plants.value.map((p,i)=>{
+  const choices=rows.value.filter(r=>r.facility===i)
+  return {...p,rows:choices,cover:choices.find(r=>r.number===covers[p.code])?.number??choices[0]?.number}
+}).filter(p=>p.rows.length))
+const plant=computed(()=>groups.value.find(p=>p.code===open.value))
+const catalogOpen=computed(()=>['quality','practice'].includes(panel.value)||panel.value==='admin'&&!trainee.value)
+const catalogTitle=computed(()=>panel.value==='quality'?'현장 화질':panel.value==='admin'?'사례별 체험':plant.value?.title||'사업장별 연습')
+const catalogCaption=computed(()=>panel.value==='quality'?'그래픽 설정':panel.value==='admin'?'관리자 메뉴':
+  plant.value?'사업장별 연습　 /　'+plant.value.code:'사업장 선택')
+const still=n=>'/media/stills/'+code(n)+'-1.webp'
+function choose(p){
+  open.value=p.code
+  nextTick(()=>document.querySelector('.practice-crumb button')?.focus({preventScroll:true}))
+}
+function returnToPlants(){
+  const previous=open.value
+  open.value=''
+  nextTick(()=>Array.from(document.querySelectorAll('.practice-head')).find(b=>b.dataset.plant===previous)?.focus())
+}
+watch(panel,()=>{open.value=''})
+const site=ref('all'),list=ref(null),atEnd=ref(false),nextCount=ref(3)
+const hasFilter=computed(()=>query.value.trim()||filter.value!=='all'||site.value!=='all')
+function updateList(){
+  const el=list.value
+  if(!el?.firstElementChild)return
+  const height=el.firstElementChild.offsetHeight||1
+  atEnd.value=el.scrollTop+el.clientHeight>=el.scrollHeight-2
+  nextCount.value=Math.min(3,Math.max(1,filtered.value.length-Math.round(el.scrollTop/height)-3))
+}
+function moreCases(){
+  const el=list.value
+  if(!el?.firstElementChild)return
+  el.scrollTop=atEnd.value?0:el.scrollTop+el.firstElementChild.offsetHeight*3
+  updateList()
+}
+watch([site,filter,query,panel],()=>{
+  if(list.value){list.value.scrollTop=0;updateList()}
+},{flush:'post'})
 function normal(s){return String(s).normalize('NFKC').toLowerCase().replace(/[\s·+.-]/g,'')}
 const filtered=computed(()=>{
   const words=query.value.trim().split(/\s+/).map(normal)
@@ -49,35 +84,6 @@ const filtered=computed(()=>{
   })
 })
 function allSites(){site.value=filter.value='all';query.value=''}
-function choose(p,event){
-  const item=event.currentTarget.parentElement
-  open.value=open.value===p.code?'':p.code
-  if(open.value)nextTick(()=>{
-    const box=list.value
-    if(!box||!item.isConnected)return
-    const top=item.getBoundingClientRect().top-box.getBoundingClientRect().top
-    if(top<0||top+item.offsetHeight>box.clientHeight)
-      box.scrollTop+=top
-  })
-}
-watch([site,filter,query],()=>{if(list.value)list.value.scrollTop=0})
-// Older courses have only individual scores. Each new course has its own
-// clickable five-case assessment, so it needs no separate summary row.
-const legacyCourses=computed(()=>{
-  const papers=new Set((props.session?.entries||[]).filter(e=>e.courseId&&!e.practice&&e.phase==='finished').map(e=>e.courseId))
-  return (training.value.history||[]).filter(c=>!papers.has(c.id))
-})
-const records=computed(()=>(props.session?.entries||[]).filter(e=>{
-  if(e.phase!=='finished')return false
-  if(recordFilter.value==='practice')return e.practice&&!e.courseId
-  if(recordFilter.value==='exam')return !e.practice||!!e.courseId
-  return true
-}))
-function recordTitle(r){
-  if(r.courseId)return r.practice?'이전 교육 · '+r.title:`정식 평가 · ${r.count}건 · ${r.passed?'이수':'재교육'}`
-  if(r.practice)return '연습 · '+r.title
-  return r.title+(r.passed?' · 이수':' · 재시험')
-}
 const native=computed(()=>props.session?.native||{})
 const size=computed(()=>props.session?.catalogue.count||5)
 const continuing=computed(()=>native.value.resume&&!confirmRestart.value)
@@ -100,7 +106,7 @@ function startRoute(){
   else if(native.value.resume&&!confirmRestart.value)emit('native','resume')
   else emit('open',null)
 }
-watch(groups,v=>{if(v.length&&!open.value)open.value=v[0].code},{immediate:true})
+
 
 function toggle(name){panel.value=panel.value===name?'':name}
 function start(){
@@ -110,6 +116,7 @@ function start(){
 }
 function back(){
   if(confirmRestart.value){confirmRestart.value=false;return}
+  if(panel.value==='practice'&&plant.value){returnToPlants();return}
   if(panel.value){panel.value='';return}
   if(page.value!=='main')page.value='main'
 }
@@ -147,8 +154,11 @@ function restart(e){const v=e.currentTarget; v.style.opacity=0; v.currentTime=0;
 </script>
 
 <template>
-  <main class="factory-title">
-    <p v-if="user" class="title-user"><b>{{user.name}}</b> · {{user.company?.name}} · {{roleName}}</p>
+  <main class="factory-title" :class="{'catalog-open':page==='history'||catalogOpen}">
+    <p v-if="user&&(page==='history'||catalogOpen)" class="catalog-user" :title="user.name">
+      <Icon name="user"/><b>{{user.company?.name||user.name}}</b> · {{roleName}}
+    </p>
+    <p v-else-if="user" class="title-user"><b>{{user.name}}</b> · {{user.company?.name}} · {{roleName}}</p>
     <div class="assembly-scene" aria-hidden="true">
       <video class="assembly-video" ref="video" muted playsinline preload="none" disablePictureInPicture
           @ended="restart" @error="$event.currentTarget.style.display='none'"/>
@@ -158,7 +168,7 @@ function restart(e){const v=e.currentTarget; v.style.opacity=0; v.currentTime=0;
         <h1>슬기로운<br>현장생활</h1>
         <nav aria-label="시작 메뉴">
           <button v-if="!trainee" aria-label="관리자 페이지" @click="emit('manage')">관리자 페이지</button>
-          <button :aria-label="trainee?'교육 시작하기':'점검 시작하기'" @click="start" :disabled="!session">{{trainee?'교육 시작하기':'점검 시작하기'}}</button>
+          <button :aria-label="trainee?'교육 시작하기':'점검 시작하기'" :aria-expanded="panel==='start'" @click="start" :disabled="!session">{{trainee?'교육 시작하기':'점검 시작하기'}}</button>
           <button aria-label="내 점검 기록" @click="history" :disabled="!session">내 점검 기록</button>
           <button aria-label="설정" @click="page='settings';panel=''" :disabled="!session">설정</button>
           <button aria-label="로그아웃" @click="emit('logout')">로그아웃</button>
@@ -168,101 +178,118 @@ function restart(e){const v=e.currentTarget; v.style.opacity=0; v.currentTime=0;
       <template v-else>
         <h2>{{page==='settings'?'설정':'내 점검 기록'}}</h2>
         <div v-if="page==='settings'" class="title-options">
-          <button @click="emit('sound')" :aria-pressed="sound">현장 소리 · {{sound?'켜짐':'꺼짐'}}</button>
-          <button :class="{on:panel==='quality'}" :aria-expanded="panel==='quality'" @click="toggle('quality')">화질 · {{qualityName}}</button>
+          <button @click="emit('sound')" :aria-pressed="sound">현장 소리 <small>{{sound?'켜짐':'꺼짐'}}</small></button>
+          <VolumeControl :value="sound?volume:0" @change="emit('volume',$event)"/>
+          <button :class="{on:panel==='quality'}" :aria-expanded="panel==='quality'" @click="toggle('quality')">화질 <small>{{qualityName}}</small></button>
           <button :class="{on:panel==='practice'}" :aria-expanded="panel==='practice'" @click="toggle('practice')">사업장별 연습</button>
           <button v-if="!trainee" :class="{on:panel==='admin'}" :aria-expanded="panel==='admin'" @click="toggle('admin')">사례별 체험</button>
         </div>
-        <div v-else class="record-box">
-          <div v-if="trainee&&legacyCourses.length&&recordFilter!=='practice'" class="record-list course-records">
-            <div v-for="c in legacyCourses" :key="c.id" class="record-line">
-              <button disabled>
-                <span><b>교육 과정 · {{c.cases.map(x=>x.category).filter((v,i,a)=>a.indexOf(v)===i).join(', ')}}</b><small>{{dateText(c.finished)}}</small></span>
-                <span>{{c.total}} / {{c.maximum}}점 · {{c.passed?'이수':'재교육'}}</span>
-              </button>
-            </div>
-          </div>
-          <div class="record-filters">
-            <button v-for="[v,k] in [['recent','전체'],['exam',trainee?'정식 평가':'종합 점검'],['practice','연습']]" :key="v" :aria-pressed="recordFilter===v" @click="recordFilter=v">{{k}}</button>
-          </div>
-          <div class="record-list">
-            <div v-for="r in records" :key="r.id" class="record-line">
-              <button @click="emit('resume',r.id)">
-                <span><b>{{recordTitle(r)}}</b><small>{{dateText(r.updated)}}</small></span>
-                <span>{{r.total}} / {{r.count*10}}점 ›</span>
-              </button>
-              <button v-if="r.reportId" class="report-link" @click="emit('report',r.reportId)">보고서</button>
-            </div>
-            <p v-if="!records.length">완료된 기록이 없습니다.</p>
-          </div>
-        </div>
-        <button class="title-back" @click="panel='';page='main'">← 시작 화면</button>
+        <p v-else class="history-hint">점검을 마친 날짜순으로<br>내 결과를 살펴보세요.</p>
+        <button class="title-back" aria-label="← 시작 화면" @click="panel='';page='main'"><Icon v-if="catalogOpen||page==='history'" name="left"/> <template v-else>← </template>시작 화면</button>
       </template>
     </section>
 
-    <aside v-if="panel" class="title-panel" :class="'panel-'+panel" :aria-label="panel==='start'?'점검 시작':panel==='admin'?'사례별 체험':panel==='quality'?'화질 설정':'사업장별 연습'">
-      <button class="title-panel-close" aria-label="닫기" @click="panel=''"><Icon name="close" :size="panel==='start'?28:22"/></button>
+    <TitleHistory v-if="page==='history'" :session="session" :trainee="trainee"
+      @resume="emit('resume',$event)" @report="emit('report',$event)" @close="back" @start="page='main';start()"/>
+
+    <aside v-else-if="catalogOpen" class="catalog-panel" :class="'panel-'+panel" :aria-label="catalogTitle">
+      <header class="catalog-heading">
+        <div>
+          <span><Icon :name="panel==='quality'?'monitor':panel==='admin'?'play':'factory'"/>{{catalogCaption}}</span>
+          <h2>{{catalogTitle}}</h2>
+        </div>
+        <button class="catalog-close" aria-label="닫기" @click="panel=''"><Icon name="close" :size="26"/></button>
+      </header>
       <template v-if="panel==='quality'">
-        <span class="title-panel-tag">GRAPHICS</span>
-        <h2>현장 화질</h2>
-        <p class="title-panel-lead">이 브라우저에 저장되며 다음에 현장을 열 때 적용됩니다.</p>
-        <div class="title-panel-list quality-list" role="group" aria-label="현장 화질">
+        <div class="quality-preview">
+          <img src="/quality-preview.png" alt="프레스 작업장" :class="'preview-'+quality">
+          <span><Icon name="image"/>{{qualityName}}</span>
+        </div>
+        <div class="quality-list" role="group" aria-label="현장 화질">
           <button v-for="preset in presets" :key="preset.id" :aria-pressed="quality===preset.id" @click="emit('quality',preset.id)">
-            <b>{{preset.label}}<span v-if="preset.id===DEFAULT_QUALITY">기본</span></b>
-            <small>{{preset.note}}</small>
+            <Icon :name="preset.icon" :size="32"/>
+            <span>
+              <b>{{preset.label}}<small v-if="preset.id===DEFAULT_QUALITY">기본</small><small v-else-if="preset.resolution" class="resolution">{{preset.resolution}}</small></b>
+              <small>{{preset.note}}</small>
+            </span>
+            <Icon :name="quality===preset.id?'verified':'radio'" :size="24"/>
           </button>
         </div>
-        <p class="title-panel-lead">현장에서 Esc를 눌러 수첩을 열거나 FPS 표시를 켤 수 있습니다.</p>
+        <footer class="catalog-footer"><p><Icon name="info"/>이 브라우저에 저장되며 다음 현장 입장부터 적용됩니다.</p></footer>
       </template>
+
       <template v-else-if="panel==='practice'">
-        <span class="title-panel-tag">PRACTICE</span>
-        <h2>사업장별 연습</h2>
-        <p class="title-panel-lead">{{trainee?'우리 회사 교육 유형의 작업을 하나씩 연습합니다. 연습 점수는 교육 결과에 반영되지 않습니다.':'본단지 5개 공장과 해진조선에서 한 가지 작업을 연습합니다.'}}</p>
-        <div class="title-panel-list" ref="list">
-          <section v-for="t in groups" :key="t.code" class="practice-type" :class="{open:open===t.code}">
-            <button class="practice-head" :aria-expanded="open===t.code" @click="choose(t,$event)">
-              <span class="practice-no">{{t.code}}</span>
-              <span class="practice-name"><b>{{t.title}}</b><small>{{t.route}}</small></span>
-              <span class="practice-count">{{t.rows.length}}건 <span class="chev" aria-hidden="true"></span></span>
-            </button>
-            <div v-if="open===t.code" class="practice-cases">
-              <button v-for="r in t.rows" :key="r.id" @click="emit('native','practice',r.number)">
-                <span class="case-code">{{code(r.number)}}</span>
-                <span class="case-name">{{r.name}}<small>{{r.area}} · {{r.category}}</small></span><span class="go">연습 →</span>
-              </button>
-            </div>
-          </section>
+        <div class="practice-crumb">
+          <button v-if="plant" @click="returnToPlants"><Icon name="left"/>사업장 목록</button>
+          <span v-else>연습할 사업장을 선택하세요</span>
+          <small aria-live="polite">{{plant?'연습 사례 '+plant.rows.length+'건':groups.length+'개 사업장'}}</small>
         </div>
-        <button class="title-panel-exam" @click="start"><span>{{trainee?'교육 과정 · 현장 5곳':'종합 점검 · 무작위 5건'}}</span><span>{{trainee?'교육 안내 →':'시험 안내 →'}}</span></button>
+        <div v-if="plant" class="practice-cases practice-grid" key="cases">
+          <button v-for="r in plant.rows" :key="r.id" @click="emit('native','practice',r.number)">
+            <img :src="still(r.number)" alt="">
+            <b>{{code(r.number)}}</b>
+            <span>{{r.name}}<strong>연습 <Icon name="chevron"/></strong></span>
+            <small>{{r.area}}　·　{{r.category}}</small>
+          </button>
+        </div>
+        <div v-else-if="groups.length" class="practice-plants practice-grid" key="plants">
+          <button v-for="t in groups" class="practice-head" :key="t.code" :data-plant="t.code" :title="t.route" @click="choose(t)">
+            <img :src="still(t.cover)" alt="">
+            <b>{{t.code}}</b>
+            <span>{{t.title}}<strong>{{t.rows.length}}건 <Icon name="chevron"/></strong></span>
+          </button>
+        </div>
+        <p v-else class="catalog-empty">연습할 수 있는 사례가 없습니다. 회사 교육 유형을 확인해 주세요.</p>
+        <footer class="catalog-footer">
+          <p><Icon name="info"/>{{trainee?'연습 점수는 교육 결과에 반영되지 않습니다.':'연습 기록은 종합 점검과 별도로 저장됩니다.'}}</p>
+          <button class="catalog-action" @click="start">{{trainee?'교육 안내':'점검 안내'}} <Icon name="arrow"/></button>
+        </footer>
       </template>
+
       <template v-else-if="panel==='admin'&&!trainee">
-        <span class="title-panel-tag">CASES</span>
-        <h2>사례별 체험</h2>
-        <p class="title-panel-lead">사고 재연을 보거나 조치 현장에서 바로 시작하세요. 체험 점수는 이수에 반영되지 않습니다.</p>
         <div class="admin-controls">
-          <select v-model="site" aria-label="사업장 선택">
-            <option value="all">전체 사업장</option>
-            <option v-for="(p,i) in plants" :key="p.code" :value="i">{{p.code}} · {{p.title}}</option>
-          </select>
-          <input class="admin-search" type="search" aria-label="시나리오 검색" placeholder="사례 번호, 작업, 구역 검색" v-model="query">
+          <label>
+            <select v-model="site" aria-label="사업장 선택">
+              <option value="all">전체 사업장</option>
+              <option v-for="(p,i) in plants" :key="p.code" :value="i">{{p.code}} · {{p.title}}</option>
+            </select>
+            <Icon name="down"/>
+          </label>
+          <label><Icon name="search"/><input class="admin-search" type="search" aria-label="시나리오 검색" placeholder="사례 번호, 작업, 구역 검색" v-model="query"></label>
+          <button v-if="hasFilter" aria-label="조건 초기화" @click="allSites"><Icon name="rewind"/>초기화</button>
         </div>
         <div class="admin-chips" role="group" aria-label="사고 유형 필터">
-          <button v-for="(label,k) in {all:'전체',...kinds}" :key="k" :class="{on:filter===k}" :aria-pressed="filter===k" @click="filter=k">{{label}}</button>
+          <button v-for="(label,k) in {all:'전체',...kinds}" :key="k" :aria-pressed="filter===k" @click="filter=k"><Icon :name="k==='all'?'grid':k"/>{{label}}</button>
         </div>
-        <div class="case-summary"><span aria-live="polite">{{filtered.length}} / {{rows.length}}건</span>
-          <button v-if="query||filter!=='all'||site!=='all'" @click="allSites">조건 초기화</button>
+        <div class="case-summary" aria-live="polite">
+          <span>{{query.trim()?'‘'+query.trim()+'’ 검색 결과':hasFilter?'조건에 맞는 사례':'전체 사례'}}</span>
+          <b>{{filtered.length}}</b> / {{rows.length}}건
         </div>
-        <div class="title-panel-list admin-list" ref="list">
+        <div class="admin-list" :class="{single:filtered.length===1}" ref="list" @scroll="updateList">
           <div v-for="r in filtered" :key="r.id" class="admin-row">
-            <span class="admin-row-id">{{code(r.number)}}</span>
-            <span class="admin-row-name">{{r.name}}<small>{{plants[r.facility].code}} · {{r.area}} · {{r.category}}</small></span>
-            <button @click="emit('open',r.number)">사고 재연</button>
-            <button class="primary" @click="emit('open',r.number,true)">조치 현장 →</button>
+            <img :src="still(r.number)" alt="" loading="lazy">
+            <div class="admin-description">
+              <small><Icon v-if="filtered.length===1" :name="r.typeId"/>{{code(r.number)}}　/　{{r.category}}</small>
+              <b>{{r.name}}</b>
+              <small>{{filtered.length===1?plants[r.facility].title:plants[r.facility].code}} · {{r.area}}</small>
+            </div>
+            <div class="case-controls">
+              <button @click="emit('open',r.number)"><Icon name="play"/>사고 재연</button>
+              <button class="primary" aria-label="조치 연습 현장" @click="emit('open',r.number,true)"><Icon name="arrow"/>조치 연습</button>
+            </div>
           </div>
-          <p v-if="!filtered.length" class="title-panel-lead">조건에 맞는 작업이 없습니다.</p>
+          <p v-if="!filtered.length" class="catalog-empty">조건에 맞는 작업이 없습니다.</p>
         </div>
+        <footer class="catalog-footer">
+          <p><Icon name="info"/>체험 점수는 이수에 반영되지 않습니다.</p>
+          <button v-if="filtered.length>3" @click="moreCases"><Icon :name="atEnd?'rewind':'arrow'"/>{{atEnd?'처음으로':'다음 '+nextCount+'건'}}</button>
+        </footer>
       </template>
-      <div v-else-if="trainee&&running&&native.mode!=='course'" class="route-panel course-panel">
+    </aside>
+
+    <aside v-else-if="panel==='start'" class="title-panel panel-start" aria-label="점검 시작">
+      <button class="title-panel-close" aria-label="닫기" @click="panel=''"><Icon name="close" :size="28"/></button>
+      <div v-if="trainee&&running&&native.mode!=='course'" class="route-panel course-panel">
         <p class="route-kicker">{{user.company?.name}} 안전교육</p>
         <h2>개별 연습이 진행 중입니다</h2>
         <p class="route-rule">정식 평가를 시작하려면 연습 현장에서 메뉴를 열고 시작 화면으로 돌아오세요.</p>
@@ -330,27 +357,3 @@ function restart(e){const v=e.currentTarget; v.style.opacity=0; v.currentTime=0;
     </aside>
   </main>
 </template>
-<style>
-.record-box{width:min(90vw,630px);background:#0a1612bf;border:1px solid #ffffff20;border-radius:13px;padding:17px;backdrop-filter:blur(15px)}
-.record-filters{display:flex;flex-wrap:wrap;gap:9px}
-.record-filters button,.title-content .report-link{font-size:14px;border-radius:50px;border:1px solid #ffffff40;padding:6px 12px}
-.record-filters button[aria-pressed=true],.title-content .report-link:hover{background:#d9e87a;color:#11241e;text-shadow:none}
-.record-list{margin-top:14px;overflow:auto;max-height:48vh;scrollbar-width:thin}
-.record-line{display:flex;align-items:center;gap:12px;padding:11px 4px;border-bottom:1px solid #ffffff30}
-.record-line>button:first-child{display:flex;gap:8px;align-items:center;justify-content:space-between;text-align:left;flex:1;font-size:16px}
-.record-line>button:first-child:hover{color:#d9e87a}
-.record-line>button>span:last-child{font-size:14px;white-space:nowrap}
-.record-line small{display:block;color:#bdc9c1;font-size:12px;margin-top:6px}
-@media(max-width:600px){
-  .title-panel{padding:20px 15px;inset:9px}
-  .title-panel h2{font-size:24px}
-  .admin-row{padding:10px 3px;gap:4px;grid-template-columns:30px 1fr auto auto;font-size:13px}
-  .admin-row button{padding:6px 5px}
-  .practice-head{grid-template-columns:20px 1fr auto;padding:10px}
-  .practice-cases{padding:0 5px 8px}
-  .record-box{padding:10px;width:100%}
-  .record-line{gap:5px}
-  .record-line>button:first-child{flex-wrap:wrap}
-  .title-content .report-link{padding:5px 7px}
-}
-</style>

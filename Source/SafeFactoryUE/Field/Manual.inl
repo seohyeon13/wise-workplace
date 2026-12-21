@@ -37,7 +37,7 @@
         }
         FKey Required()const
         {
-            if(HoldStep()||Accumulates()||Switching())return EKeys::SpaceBar;
+            if(HoldStep()||Accumulates()||Switching()||Segment+1>=Points())return FKey();
             const V2 d=PointAt(Segment+1)-PointAt(Segment);
             if(FMath::Abs(d.X)>=FMath::Abs(d.Y))return d.X>0.?EKeys::Right:EKeys::Left;
             return d.Y>0.?EKeys::Down:EKeys::Up;
@@ -125,7 +125,7 @@
         Manual.StartStep();
         ToastEnd=0.;
         Show(Page::Manual);
-        Pointer.Reset();SetPointer(true);
+        Pointer.Reset();
         UE_LOG(LogTemp,Display,TEXT("SF_MANUAL_BEGIN S%02d token=%d game=%s steps=%d"),Test.Active(),Chosen,*Manual.Id,Manual.Size());
     }
     void CancelExercise()
@@ -227,13 +227,14 @@
     }
     bool ExerciseKey(FKey key,EInputEvent event)
     {
-        if(key!=EKeys::SpaceBar&&key!=EKeys::Left&&key!=EKeys::Right&&key!=EKeys::Up&&key!=EKeys::Down)return false;
-        if(event==IE_Released&&Manual.Key==key){
-            Manual.Key=FKey();
-            if(Manual.HoldStep())Manual.Progress=0.;
-        }else if(event==IE_Pressed&&!Manual.Down&&Manual.ReadyAt<=0.){
-            if(key==Manual.Required()){Manual.Key=key;Manual.MissUntil=0.;}
-            else Manual.MissUntil=Now+.85;
+        // Consume Space here so it cannot jump or confirm another panel.
+        if(key==EKeys::SpaceBar)return true;
+        if(key!=EKeys::Left&&key!=EKeys::Right&&key!=EKeys::Up&&key!=EKeys::Down)return false;
+        if(event==IE_Released&&Manual.Key==key)Manual.Key=FKey();
+        else if(event==IE_Pressed&&!Manual.Down&&Manual.ReadyAt<=0.){
+            const FKey required=Manual.Required();
+            if(key==required){Manual.Key=key;Manual.MissUntil=0.;}
+            else if(required.IsValid())Manual.MissUntil=Now+.85;
         }
         return true;
     }
@@ -252,37 +253,14 @@
         }
         if(g.Down){
             float mx=0.f,my=0.f;
-            if(PC->GetMousePosition(mx,my))ExerciseSample(V2(mx,my)/UiScale-g.Origin);
+            if(ExerciseTestPointer.IsSet())ExerciseSample(ExerciseTestPointer.GetValue());
+            else if(PC->GetMousePosition(mx,my))ExerciseSample(V2(mx,my)/UiScale-g.Origin);
             else g.ResetStroke();
-        }
-        if(g.ReadyAt>0.)return;
-        if(!g.Down&&g.Key!=g.Required())return;
-        if(g.Down&&!g.HoldStep())return;
+            // Only a real press inside a hold target can accumulate time.
+            // Wipes, rotations and switches advance in ExerciseSample.
+            if(!g.Down||!g.HoldStep())return;
+        }else if(!g.Key.IsValid()||g.Key!=g.Required())return;
         const double dt=FMath::Clamp(Delta,0.,.1);
-        if(g.Switching()){
-            g.Progress+=dt/.72;
-            if(g.Progress>=1.)ExerciseNext();
-            return;
-        }
-        if(g.Wiping()){
-            // Space steers toward the nearest remaining wet cell, including
-            // when switching to the keyboard halfway through a manual wipe.
-            V2 d=V2::ZeroVector;
-            double best=1.e30;
-            for(V2 q:g.Wet){
-                const V2 to=q-g.Cursor;
-                if(to.SizeSquared()<best){d=to;best=d.SizeSquared();}
-            }
-            if(g.WipeTo(g.Cursor+d*FMath::Min(1.,dt*420./FMath::Max(1.,d.Size()))))ExerciseNext();
-            return;
-        }
-        if(g.Rotating()){
-            const double turns=dt/Real(g.Row(),TEXT("secondsPerTurn"),1.2);
-            g.Angle+=2.*PI*turns;
-            g.Progress+=turns/g.Turns();
-            if(g.Progress>=1.)ExerciseNext();
-            return;
-        }
         const double duration=g.HoldStep()?Real(g.Row(),TEXT("duration"),.5):
             FMath::Clamp((g.PointAt(g.Segment+1)-g.PointAt(g.Segment)).Size()/312.,.13,1.3);
         g.Progress+=dt/duration;
@@ -348,7 +326,7 @@
                         V2(corner.X/640.,corner.Y/height),V2(w/640.,cell/height),Color::White,BLEND_Translucent);
                     i=j;
                 }
-                if(g.Down||g.Key.IsValid()){
+                if(g.Down){
                     pos=V2(FMath::Clamp(g.Cursor.X,62.,578.),FMath::Clamp(g.Cursor.Y,52.,332.));
                 }else if(g.Progress>.85&&!g.Wet.IsEmpty()){
                     ring(g.Wet[0],22.+2.*FMath::Sin(Now*4.),green,3.);
@@ -377,7 +355,7 @@
             sheet(sx+pivot.X-w*.5,sy+pivot.Y-h*.5,w,h,N(sprite,0),N(sprite,1),angle);
             ring(g.PointAt(g.Points()-1),24.,green,3.);
             ring(grip,27.,b.Coal,6.);
-            ring(grip,27.,g.Down||g.Key.IsValid()?white:green,3.);
+            ring(grip,27.,g.Down?white:green,3.);
         }else if(!done){
             const auto& sprite=List(row,TEXT("sprite"));
             const V2 start=g.PointAt(0),end=g.PointAt(g.Points()-1),cur=g.Current();
@@ -447,7 +425,6 @@
         if(done)b.Text(TEXT("조작을 마쳤습니다."),sx,y+534.,17.,green);
         else{
             const FKey key=g.Required();
-            const FString name=key==EKeys::SpaceBar?TEXT("Space"):key==EKeys::Down?TEXT("↓"):key==EKeys::Up?TEXT("↑"):key==EKeys::Left?TEXT("←"):TEXT("→");
             b.Text(g.Wiping()?TEXT("마우스를 떼도 닦은 곳은 그대로 남습니다. 남은 물기만 닦으세요."):
                    g.Rotating()?(g.Down&&!g.OnDial?TEXT("초록색 원 안으로 돌아오면 이어서 돌릴 수 있습니다."):
                        TEXT("손을 떼어도 돌린 만큼 남습니다. 편한 위치에서 이어서 돌리세요.")):
@@ -455,8 +432,15 @@
                    g.MissUntil>Now?TEXT("표시된 시작점에서 다시 시도하세요. 감점은 없습니다."):
                    g.HoldStep()?TEXT("원 안을 누른 채로 기다리세요."):TEXT("밝은 원을 잡고 점선을 따라 이동한 뒤 십자 표시에서 놓으세요."),
                    sx,y+534.,16.,g.MissUntil>Now?b.Gold:b.Mist,632.);
-            b.Text(TEXT("키보드"),right,y+534.,16.,b.Mist);
-            b.Keycap(name,right+66.,y+528.,76.,34.,b.Type,b.Paper);
-            b.Text(TEXT("길게 누르기"),right+158.,y+534.,16.,b.Paper,139.);
+            if(key.IsValid()){
+                const FString name=key==EKeys::Down?TEXT("↓"):key==EKeys::Up?TEXT("↑"):key==EKeys::Left?TEXT("←"):TEXT("→");
+                b.Text(TEXT("키보드"),right,y+534.,16.,b.Mist);
+                b.Keycap(name,right+66.,y+528.,76.,34.,b.Type,b.Paper);
+                b.Text(TEXT("길게 누르기"),right+158.,y+534.,16.,b.Paper,139.);
+            }else{
+                b.Text(TEXT("마우스 왼쪽 버튼"),right,y+534.,16.,b.Mist);
+                b.Text(g.HoldStep()?TEXT("누르고 있기"):g.Wiping()?TEXT("문지르기"):TEXT("잡고 돌리기"),
+                       right+158.,y+534.,16.,b.Paper,139.);
+            }
         }
     }

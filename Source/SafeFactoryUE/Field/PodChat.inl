@@ -164,7 +164,7 @@
         if(!viewport||!FSlateApplication::IsInitialized()||PodPanel||Speaking)return;
         if(PodSession!=PodName()){OpenGuide.Reset();PodSession=PodName();}
         Show(Page::Pod);
-        Drag=-1;PointMode=false;Pointer.Reset();
+        PendingObject=-1;Pointer.Reset();
         SetPointer(true);
         auto choices=SNew(SVerticalBox);
         for(int i=0;i<3;i++)

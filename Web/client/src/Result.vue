@@ -1,6 +1,6 @@
 <script setup>
 import {computed,ref} from 'vue'
-import {still,dateText} from './api'
+import {still,dateText,aiDestination} from './api'
 import Proof from './Proof.vue'
 import Icon from './Icon.vue'
 const props=defineProps({exam:Object,session:Object})
@@ -15,7 +15,7 @@ function low(c){
 const failed=props.exam.cases.filter(low)
 const first=props.exam.cases.findIndex(failed.length?low:c=>c.points<10)
 const retry=!props.exam.practice&&!props.exam.passed
-const nextLabel=trainee?(currentCourse?'교육 이어하기':coursePaper?(retry?'재교육 안내':'새 교육 안내'):'교육 안내 보기')
+const nextLabel=trainee?(currentCourse?'교육 이어하기':coursePaper?(retry?'재교육 안내':null):'교육 안내 보기')
   :retry?'재시험 시작':props.exam.practice?'다른 사례 체험':'새 시험 시작'
 function nextExam(){
   if(!trainee&&props.exam.practice)emit('home','admin')
@@ -25,7 +25,7 @@ function nextExam(){
 }
 const pick=ref(Math.max(0,first))
 const entry=computed(()=>props.exam.cases[pick.value])
-const canPractise=computed(()=>!trainee||props.session.training?.types?.includes(entry.value.typeId))
+const canPractise=computed(()=>!coursePaper&&(!trainee||props.session.training?.types?.includes(entry.value.typeId)))
 const mistakes=computed(()=>entry.value.actions.filter(x=>x.kind==='mistake'))
 const sum=k=>props.exam.cases.reduce((n,c)=>n+c[k],0)
 const feedback=computed(()=>{
@@ -64,8 +64,8 @@ const day=computed(()=>new Date(props.exam.updated).toLocaleDateString('ko-KR',{
         <p class="risk-zero" v-if="retry">{{failed.length?failed.length+'건 과락 · ':''}}5건을 새로 배정받아 {{coursePaper?'재교육':'재시험'}}을 진행하세요.</p>
         <nav class="result-nav">
           <button @click="emit('home','')"><Icon name="home" size="16"/> 시작 화면</button>
-          <button @click="emit('home','history')"><Icon name="tag" size="15"/> 내 점검 기록</button>
-          <button @click="nextExam">{{nextLabel}} <Icon name="arrow" size="16"/></button>
+          <button v-if="!coursePaper" @click="emit('home','history')"><Icon name="tag" size="15"/> 내 점검 기록</button>
+          <button v-if="nextLabel" @click="nextExam">{{nextLabel}} <Icon name="arrow" size="16"/></button>
         </nav>
       </section>
       <section class="result-side">
@@ -78,9 +78,9 @@ const day=computed(()=>new Date(props.exam.updated).toLocaleDateString('ko-KR',{
         <a class="detail-jump" href="#result-detail" @click.prevent="$refs.review.focus();$refs.review.scrollIntoView({block:'start'})">조치와 근거 자세히 보기 <Icon name="down" size="16"/></a>
         <div class="issue-row">
           <p v-if="!exam.practice&&exam.reportId">발급본을 보거나 PDF로 저장할 수 있습니다.</p>
-          <p v-else-if="!exam.practice&&session.ai">보고서를 작성하면 검토를 위해 점검 기록을 OpenAI로 전송합니다.</p>
+          <p v-else-if="!exam.practice&&session.ai">보고서를 작성하면 점검 기록을 {{aiDestination(session.aiProvider)}} 전송합니다.</p>
           <div>
-            <button v-if="canPractise" @click="emit('open',entry.number)">{{coursePaper?'이 사례만 연습':'다시 연습'}}</button>
+            <button v-if="canPractise" @click="emit('open',entry.number)">다시 연습</button>
             <button v-if="!exam.practice" class="primary" @click="emit('draft')">{{exam.reportId?'보고서 열기':'보고서 작성'}}</button>
             <button v-else class="primary" @click="nextExam">{{nextLabel}}</button>
           </div>
@@ -106,7 +106,7 @@ const day=computed(()=>new Date(props.exam.updated).toLocaleDateString('ko-KR',{
         </div>
         <p class="note" v-else>기록된 행동·순서·이유 오류가 없습니다.</p>
         <h3>내가 수행한 조치와 근거</h3>
-        <Proof :items="entry.trail"/>
+        <Proof :key="exam.id" :items="entry.trail" :exam-id="exam.id" :round="pick"/>
         <details v-if="entry.advice.length" class="pod-review">
           <summary>포드 대화 {{entry.advice.length}}건</summary>
           <div v-for="(m,i) in entry.advice" :key="i"><b>{{m.question}}</b><p>{{m.answer}}</p><small class="muted">{{m.basis}}</small></div>
@@ -115,11 +115,11 @@ const day=computed(()=>new Date(props.exam.updated).toLocaleDateString('ko-KR',{
           <summary>전체 행동 기록</summary>
           <p v-for="(v,i) in entry.actions" :key="i">{{i+1}}. {{v.label}} <small class="muted">{{v.detail}}</small></p>
         </details>
-        <button class="btn" @click="emit('open',entry.number)"><Icon name="rewind" size="17"/>이 사례 다시 연습</button>
+        <button v-if="canPractise" class="btn" @click="emit('open',entry.number)"><Icon name="rewind" size="17"/>이 사례 다시 연습</button>
       </article>
     </section>
     <div class="result-footer wide-row"><p class="muted small">{{session.catalogue.note}}</p>
-      <button class="btn" @click="nextExam">{{nextLabel}} <Icon name="arrow" size="17"/></button></div>
+      <button v-if="nextLabel" class="btn" @click="nextExam">{{nextLabel}} <Icon name="arrow" size="17"/></button></div>
   </main>
 </template>
 <style>
@@ -151,7 +151,7 @@ const day=computed(()=>new Date(props.exam.updated).toLocaleDateString('ko-KR',{
 .results .risk-zero{margin-top:6px;font-weight:600}
 .result-nav{margin-top:auto;padding-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 19px}
 .result-nav button{font-size:clamp(12px,1vw,15px);display:flex;align-items:center;gap:6px;color:var(--muted);padding:5px 0;background:transparent;border:0}
-.result-nav button:last-child{margin-left:auto}
+.result-nav button:last-child:not(:first-child){margin-left:auto}
 .result-nav button:hover,.results .detail-jump:hover{text-decoration:underline;text-underline-offset:.2em;color:#132521}
 .result-side{display:flex;flex-direction:column;align-items:stretch;gap:12px;font-size:clamp(14px,1.38vw,21px)}
 .result-side img{display:block;width:100%;aspect-ratio:1.96;object-fit:cover;border:clamp(5px,.63vw,10px) solid #fff;box-shadow:0 4px 9px #0003}
@@ -161,6 +161,7 @@ const day=computed(()=>new Date(props.exam.updated).toLocaleDateString('ko-KR',{
 .issue-row{margin-top:auto}
 .issue-row p{font-size:clamp(12px,1.02vw,16px);margin-bottom:10px;color:#47544f}
 .issue-row>div{display:grid;grid-template-columns:1fr 1.35fr;gap:1vw}
+.issue-row button:only-child{grid-column:1/-1}
 .results .issue-row button{background:white;color:var(--ink);border:1px solid var(--ink);font:700 clamp(16px,1.65vw,25px)/1.35 var(--game-font);min-height:clamp(48px,4.45vw,72px);padding:.45em}
 .results .issue-row button.primary{background:var(--ink);color:white}
 .results .issue-row button:hover{background:#f5edc7;color:var(--ink)}
@@ -178,7 +179,7 @@ const day=computed(()=>new Date(props.exam.updated).toLocaleDateString('ko-KR',{
 .case-review .note.warn{background:#fff3e5;color:#864524}
 .case-review .note p{margin-top:5px}.case-review .note small{display:block;font-size:13px;margin-top:2px}
 .results .proof-list{margin-top:-8px}
-.results .proof-list p,.results .proof-list details>div,.pod-review summary{color:#415c4c}
+.results .proof-list details>p,.results .proof-list details>div,.pod-review summary{color:#415c4c}
 .results .proof-list summary svg:first-child,.results a,.results .proof-list details a{color:#1d694d}
 .results a:hover{color:#103c2c}
 .results :is(.case-review,.result-footer) .btn{color:#1c4736;border-color:#a9c0af;justify-self:start}
@@ -202,7 +203,7 @@ const day=computed(()=>new Date(props.exam.updated).toLocaleDateString('ko-KR',{
  .result-stamp{width:clamp(44px,13vw,73px);font-size:clamp(16px,4.3vw,26px)}
  .result-stamp.retry{font-size:clamp(12px,3.4vw,19px)}
  .result-side h2{margin:14px 0 5px}
- .result-nav button:last-child{margin-left:0}
+ .result-nav button:last-child:not(:first-child){margin-left:0}
  .case-tabs>*{font-size:clamp(12px,3.35vw,16px)}
  .case-tabs .case-label{font-size:14px}.case-tabs span{padding:7px 6px}
  .issue-row>div{gap:10px}

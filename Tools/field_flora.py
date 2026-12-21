@@ -14,13 +14,18 @@ def plant(kind,x,y,z,yaw,scale,cull=22800,shadow=True,lean=0.,tilt=0.):
     q=np.broadcast_to(np.asarray(scale),(3,))
     k['plants'].append([*cm((x,y,z)),heading(yaw),*np.round(q,4).tolist(),round(lean,3),round(tilt,3)])
 
-def border(x,y,w,d,z,hedge,seed,original=False):
+def border(x,y,w,d,z,hedge,seed):
     rng=random.Random(92986+seed)
     u=rng.uniform
     curb=8.7
     B('cement',x,y,(z-7.)*.5,w,d,z+7.,1.38,256.)
     # A slightly recessed soil line and a lighter arris around the curb.
-    B('verge',x,y,z-.33,w-curb*2.,d-curb*2.,3.,.41,179.)
+    soil_z,soil_depth=z-.33,3.
+    B('verge',x,y,soil_z,w-curb*2.,d-curb*2.,soil_depth,.41,179.)
+    # One walkable slab across the entire bed. Keep the low rim traversable
+    # and share the visible turf height with both the pawn and the route grid.
+    top,bottom=soil_z+soil_depth*.5,-7.
+    hit(x,y,(top+bottom)*.5,w,d,top-bottom,trace=8)
     for sign in (-1,1):
         B('ash',x,y+sign*(d-curb)*.5,z+.89,w,curb,2.63,.68,247.)
         B('ash',x+sign*(w-curb)*.5,y,z+.91,curb,d-2*curb,2.6,.61,248.)
@@ -29,10 +34,6 @@ def border(x,y,w,d,z,hedge,seed,original=False):
     total=max(1,round(span/(121. if hedge else 247.)))
     root=z+.53
     def xy(a,b):return (x+a,y+b) if w>=d else (x+b,y+a)
-    for j in range(1,int(span/203.)):
-        px,py=xy(-span*.5+203.*j,0.)
-        if w>=d:B('rail',px,py,z+.57,.86,d,3.71)
-        else:B('rail',px,py,z+.57,w,.86,3.71)
     for i in range(total):
         a=(i+.5)/total-.5
         width=min(depth*.591,138.)
@@ -49,7 +50,6 @@ def border(x,y,w,d,z,hedge,seed,original=False):
         x0,y0=xy(a,b)
         s=u(.34,.872)
         plant('Fescue',x0,y0,root,u(-180.,180.),(s,s,s*u(.67,1.16)),4350,False)
-    if original:hit(x,y,(z-6.)*.5,w,d,z+7.,trace=8)
 def tree_at(x,y,z,yaw,s,kind,inside=True):
     v=np.broadcast_to(s,3)
     plant(kind,x,y,z,yaw,v,25100 if inside else 34200,inside)
@@ -93,7 +93,7 @@ def original_gardens():
     row(1367.,-3190.,1507.,-2934.,1,.56)
     assert len(rows)==S['landscape']['planters']
     with surface('Campus · nursery borders',16200,ao=False):
-        for i,(x,y,u,v,hedge) in enumerate(rows):border((x+u)*.5,(y+v)*.5,u-x,v-y,11.,hedge,i,True)
+        for i,(x,y,u,v,hedge) in enumerate(rows):border((x+u)*.5,(y+v)*.5,u-x,v-y,11.,hedge,i)
     count=0
     for key,asset in S['objects'].items():
         if key.startswith(('Tree','Planting','Avenue')) and asset['group']=='Landscape':

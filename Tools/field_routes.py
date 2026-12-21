@@ -68,6 +68,10 @@ def campus(grid):
             (xa,ya,za),(xb,yb,zb)=r['bounds']
             if zb>20 and za<177:
                 wall(grid,xa,ya,xb,yb)
+    # The triage stand projects into the edge of the east approach.
+    triage = press['shift']['fixtures']['Triage']
+    (xa,ya,_),(xb,yb,_) = triage['bounds']
+    wall(grid,xa,ya,xb,yb)
     # The actual shipping portal is offset 3 m east of the hall centre.
     # Protect its jambs and bollards, and stop the route at the pedestrian
     # gallery fence. See dock_hall.py and Review/dock-passage.json.
@@ -105,7 +109,8 @@ def surface_levels(grid,levels):
         x,y,z,w,d,h,yaw,pitch,roll=r[:9]
         # Top and bottom of a sloping guardrail vary along the pitch axis.
         a=math.radians(pitch)
-        m=box(x,y,w*math.cos(a),d,yaw)
+        # Include the ends of inclined railings, not just their centreline.
+        m=box(x,y,w*math.cos(a)+h*abs(math.sin(a)),d,yaw)
         u,v,dx,dy=cv2.boundingRect(m)
         lo,hi=max(0,u),min(u+dx,width)
         bot,top=max(0,v),min(v+dy,height)
@@ -130,6 +135,36 @@ def surface_levels(grid,levels):
             grid[1:][diff]=1;grid[:-1][diff]=1
         else:
             grid[:,1:][diff]=1;grid[:,:-1][diff]=1
+def connected_paint(site, walkable):
+    """Mark only the gate-connected, walkable interior of actual floor paint."""
+    from field_walkways import footprint
+    surface = np.zeros_like(walkable, dtype='uint8')
+    mill = site['zones'][1]['at']
+    repair = [mill[0]-11602, mill[1]+653]
+    for a, b, width in site['paths']:
+        if a == repair or (a[0] != b[0] and a[1] != b[1]):
+            continue  # S03 movable stripe and the sloping ship gangway
+        x, y, u, v = footprint((a, b, width))
+        left, top = np.ceil((np.array([x,y])-origin)/CELL).astype(int)
+        right, bottom = np.floor((np.array([u,v])-origin)/CELL).astype(int)
+        surface[max(0,top):bottom+1, max(0,left):right+1] = 1
+    # Inset the union, not each strip, so adjoining ends stay connected.
+    inner = cv2.erode(surface, np.ones((3,3),'uint8'))
+    # A grid cell straddling a jamb is wider than the usable opening.
+    # Preserve a straight path down the middle of each sliding door.
+    for door in site['doors']+site['entryNames']:
+        x, y = uv(door['at'])
+        yy, xx = np.mgrid[-5:6,-5:6]
+        angle = math.radians(door['yaw'])
+        sideways = xx*math.sin(angle)-yy*math.cos(angle)
+        width = .5 if door['index'] in (1,2) else 1.5
+        inner[y-5:y+6,x-5:x+6][np.abs(sideways)>width] = 0
+    _, labels = cv2.connectedComponents(inner & walkable, connectivity=4)
+    x, y = uv(site['gate'])
+    assert labels[y,x], 'The gate must be on the walkway'
+    return labels == labels[y,x]
+
+
 def bake(name):
     global district,origin,width,height
     district=read(FOLDER/(name+'.json'))
@@ -234,6 +269,10 @@ def bake(name):
     np.savez(DEBUG/(name+'.npz'),walls=walls,cost=cost,level=levels,regions=regions,origin=origin)
     print(name,width,height,'components',n,'walkable',int(attached.sum()),'reachability',sum(checks),'/',len(checks))
     if not all(checks):return False
+    if name == 'Campus':
+        # A zero cell remains a wall. Bits 0–6 retain the clearance/door cost.
+        assert cost.max() < 128
+        cost[connected_paint(district, cost > 0)] |= 128
     with (FOLDER/(name+'.walk')).open('wb') as f:
         f.write(struct.pack('<4siiiii',b'WALK',width,height,*origin,CELL))
         f.write(cost.tobytes())

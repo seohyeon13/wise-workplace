@@ -194,6 +194,8 @@ def vehicle(k,x,y,yaw=0,s=1.,z=0,collide=True):
             hit(*r,*d,trace=2)
 def post_sign(txt,x,y,w=312,h=75,angle=90,color='navy',z=224):
     with local((x,y,0),angle-90):
-        for s in [-1,1]:B('rail',w*.384*s,0,z/2,7,8,z)
+        for s in [-1,1]:
+            B('rail',w*.384*s,0,z/2,7,8,z)
+            hit(w*.384*s,0,z/2,7,8,z,trace=3)
         poster(txt,0,0,z,w,h,90,color,t=6)
-        hit(0,0,z*.5,w,12,z,trace=3)
+        hit(0,0,z,w,6,h,trace=3)

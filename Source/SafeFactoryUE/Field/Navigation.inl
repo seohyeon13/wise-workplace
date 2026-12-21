@@ -17,7 +17,15 @@ struct WalkGuide
     int ID(int x,int y)const{return y*W+x;}
     int GridX(double x)const{return FMath::RoundToInt((x-L)/Unit);}
     int GridY(double y)const{return FMath::RoundToInt((y-T)/Unit);}
-    int Cost(int i)const{return int(Cells[24+i]);}
+    bool Guided=false,HasPaint=false;
+    int Cost(int i)const{return Cells[24+i]&127;}
+    bool Marked(int i)const{return (Cells[24+i]&128)!=0;}
+    bool OnPath(const V& at)const
+    {
+        if(!HasPaint)return false;
+        const int x=GridX(at.X),y=GridY(at.Y);
+        return x>=0&&x<W&&y>=0&&y<H&&Marked(ID(x,y))&&Z(ID(x,y))<45;
+    }
     int Z(int i)const{return int(Cells[24+W*H+i])*3;}
     V Center(int i)const{return V(L+i%W*Unit,T+i/W*Unit,Z(i));}
     void Empty()
@@ -44,6 +52,7 @@ struct WalkGuide
             ||Cells.Num()!=24+2*a[0]*a[1])return false;
         W=a[0];H=a[1];L=a[2]-FMath::RoundToInt(offset.X);T=a[3]-FMath::RoundToInt(offset.Y);Unit=a[4];
         Best.SetNumUninitialized(W*H);Parent.SetNumUninitialized(W*H);
+        for(int i=0;i<W*H;++i)if(Marked(i)){HasPaint=true;break;}
         return true;
     }
     int Nearest(const V& at,int radius=12)const
@@ -69,12 +78,17 @@ struct WalkGuide
         int x=dx<0?-1:1,y=dy<0?-W:W;
         dx=FMath::Abs(dx);dy=FMath::Abs(dy);
         int u=0,v=0,p=s;
+        const bool painted=Guided&&Marked(s)&&Marked(e);
+        bool crossed=false;
         while(u<dx||v<dy){
             const int delta=(1+u+u)*dy-(1+v+v)*dx;
             if(!delta&&(!Cost(p+x)||!Cost(p+y)))return false;
+            if(!delta&&painted&&(!Marked(p+x)||!Marked(p+y)))return false;
             if(delta<=0){p+=x;++u;}
             if(delta>=0){p+=y;++v;}
             if(!Cost(p)||Cost(p)>limit)return false;
+            if(Guided&&Marked(p)!=Marked(s))crossed=true;
+            else if(crossed)return false;
         }
         return true;
     }
@@ -84,18 +98,22 @@ struct WalkGuide
         bool operator<(const Node& b)const{return F==b.F?G>b.G:F<b.F;}
     };
     TArray<Node> Heap;
-    bool Trace(int start,int end)
+    // An unset end finds the nearest reachable entry by walking cost.
+    // This is also run backwards from off-path landings and raised decks.
+    bool Trace(int start,int end,bool onPaint=false)
     {
         Line.Reset();Length=0.;
-        if(start<0||end<0)return false;
+        if(start<0)return false;
+        const bool joining=end<0;
         if(start==end){Line.Add(Center(end));return true;}
         const int goalX=end%W,goalY=end/W;
         auto h=[&](int i){
+            if(joining)return 0;
             const int a=FMath::Abs(i%W-goalX),b=FMath::Abs(i/W-goalY);
             // A continuous estimate avoids the cost jump at 43 m. A very
             // greedy long-range search favoured cuts through two closed
             // doors over a slightly longer run along the open promenade.
-            return 16*FMath::Max(a,b)+6*FMath::Min(a,b);
+            return (onPaint?10:16)*FMath::Max(a,b)+(onPaint?4:6)*FMath::Min(a,b);
         };
         // Outdoor paths start at 10. Indoor paths start at 13. Wall
         // clearance and the time to open a door are baked into the grid.
@@ -111,6 +129,7 @@ struct WalkGuide
             Heap.HeapPop(node,EAllowShrinking::No);
             int p=node.Cell;
             if(node.G!=Best[p])continue;
+            if(joining&&Marked(p)){end=p;break;}
             if(p==end)break;
             ++expanded;
             Best[p]=-1;
@@ -120,7 +139,9 @@ struct WalkGuide
                 const int q=p+delta[i];
                 const int w=Cost(q);
                 if(!w||Best[q]<0)continue;
+                if(onPaint&&!Marked(q))continue;
                 if(i>=4 && (!Cost(p+delta[i&1]) ||!Cost(p+delta[2+((i-4)>>1)])))continue;
+                if(i>=4&&onPaint&&(!Marked(p+delta[i&1])||!Marked(p+delta[2+((i-4)>>1)])))continue;
                 const int g=node.G+(i<4?w:(w*14+5)/10);
                 if(g>=Best[q])continue;
                 Parent[q]=int8(i);
@@ -128,7 +149,7 @@ struct WalkGuide
                 Heap.HeapPush(Node{q,g,g+h(q)});
             }
         }
-        if(Best[end]>=0x7f7f7f7f)return false;
+        if(end<0||Best[end]>=0x7f7f7f7f)return false;
         TArray<int32> chain;
         for(int i=end;i!=start;i-=delta[Parent[i]]){
             if(chain.Num()>W*H)return false;
@@ -151,11 +172,37 @@ struct WalkGuide
         if(Arg(TEXT("FieldRouteLog")))UE_LOG(LogTemp,Display,TEXT("SF_PATH %s -> %s  %d cells  %d points  %d nodes"),*Center(start).ToString(),*Center(end).ToString(),chain.Num(),Line.Num(),expanded);
         return true;
     }
-    void Update(const V& offset,V origin,V end,double now)
+    bool BuildLine(int start,int end)
+    {
+        if(end<0){Line.Reset();return false;}
+        if(!Guided)return Trace(start,end);
+        TArray<V> prefix,suffix;
+        if(!Marked(start)){
+            if(!Trace(start,-1))return false;
+            start=ID(GridX(Line.Last().X),GridY(Line.Last().Y));
+            prefix=MoveTemp(Line);
+        }
+        if(!Marked(end)){
+            if(!Trace(end,-1))return false;
+            for(int i=Line.Num()-2;i>=0;--i)suffix.Add(Line[i]);
+            suffix.Add(Center(end));
+            end=ID(GridX(Line.Last().X),GridY(Line.Last().Y));
+        }
+        if(start!=end){
+            if(!Trace(start,end,true))return false;
+            prefix.Append(Line);
+        }
+        prefix.Append(suffix);
+        if(prefix.IsEmpty())prefix.Add(Center(end));
+        Line=MoveTemp(prefix);
+        return true;
+    }
+    void Update(const V& offset,V origin,V end,double now,bool followPaint=false)
     {
         if(!Load(offset))return;
         origin.Z-=90.;
-        const bool fresh=Rebuilt<0.||!end.Equals(Dest,2.);
+        const bool fresh=Rebuilt<0.||!end.Equals(Dest,2.)||Guided!=(followPaint&&HasPaint);
+        Guided=followPaint&&HasPaint;
         if(!fresh && (now-Checked<.082 || V::DistSquared(Previous,origin)<FMath::Square(6.)))return;
         Checked=now;
         Previous=origin;
@@ -170,6 +217,7 @@ struct WalkGuide
             for(int i=1;i<FMath::Min(Line.Num(),11);++i){
                 if(V::Dist2D(Line[i-1],origin)>189.)break;
                 const int next=ID(GridX(Line[i].X),GridY(Line[i].Y));
+                if(Guided&&Marked(p)!=Marked(ID(GridX(Line[i-1].X),GridY(Line[i-1].Y))))break;
                 if(Straight(p,next))advance=i;
             }
             if(advance>0){LastBase=origin;Line.RemoveAt(0,advance,EAllowShrinking::No);}
@@ -187,7 +235,7 @@ struct WalkGuide
         if(need && (fresh||now-Rebuilt>.25)){
             Rebuilt=now;LastBase=origin;
             const int q=Nearest(end,8);
-            if(!Trace(p,q)){
+            if(!BuildLine(p,q)){
                 if(Arg(TEXT("FieldRouteLog")))UE_LOG(LogTemp,Display,TEXT("SF_PATH_FAILED %s -> %s"),*origin.ToString(),*end.ToString());
                 return;
             }
@@ -205,6 +253,7 @@ struct WalkGuide
         if(Line.Num()>2&&V::Dist2D(corner,Previous)<96.){
             int p=Nearest(Previous);
             for(int i=1;i<Line.Num()-1&&V::Dist2D(corner,Previous)<96.;++i){
+                if(Guided&&(p<0||Marked(p)!=Marked(ID(GridX(corner.X),GridY(corner.Y)))))break;
                 if(!Straight(p,ID(GridX(Line[i].X),GridY(Line[i].Y))))break;
                 corner=Line[i];
             }

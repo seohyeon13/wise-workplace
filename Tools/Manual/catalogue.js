@@ -5,18 +5,20 @@ window.ManualGallery=(()=>{
  const len=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1])
  const mix=(a,b,t)=>a.map((x,i)=>x+(b[i]-x)*t)
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v))
- const code=k=>({ArrowRight:'→',ArrowLeft:'←',ArrowDown:'↓',ArrowUp:'↑',Space:'Space'})[k]
+ const code=k=>({ArrowRight:'→',ArrowLeft:'←',ArrowDown:'↓',ArrowUp:'↑'})[k]
  let mode='games',query='',dispose=null,data
  function close(){
    document.getElementById('manual-link')?.removeAttribute('aria-current')
    dispose?.()
    dispose=null
  }
+ function payload(){
+   return data??=JSON.parse(document.getElementById('manual-payload').textContent)
+ }
  function show(main,hashValue){
    close()
    document.getElementById('manual-link').setAttribute('aria-current','page')
-   data??=JSON.parse(document.getElementById('manual-payload').textContent)
-   const {games,items,sheets,thumbs,clips}=data
+   const {games,items,sheets,thumbs,clips}=payload()
    const types=Object.values(games)
    const a=items.find(o=>hash(o)==='#'+hashValue)||items.find(o=>o.id==='clean')
    const game=games[a.id],steps=game.steps
@@ -81,7 +83,7 @@ window.ManualGallery=(()=>{
    const switching=()=>row()?.mode==='switch'
    const accumulates=()=>wipe()||rotate()
    function key(){
-     if(hold()||accumulates()||switching()||!row())return 'Space'
+     if(!row()||hold()||accumulates()||switching())return null
      const [x,y]=points()[segment], [u,v]=points()[segment+1]
      return Math.abs(u-x)>=Math.abs(v-y)?(u>x?'ArrowRight':'ArrowLeft'):(v>y?'ArrowDown':'ArrowUp')
    }
@@ -234,13 +236,14 @@ window.ManualGallery=(()=>{
    on(document,'visibilitychange',stroke)
    on(window,'keydown',e=>{
      if(!row()||e.altKey||e.metaKey||e.ctrlKey||e.target.closest('input,textarea,select,button,dialog,video'))return
-     if(!code(e.code))return
+     if(e.code==='Space'){e.preventDefault();return}
+     if(!key()||!code(e.code))return
      e.preventDefault()
      if(e.repeat||pointer!==null)return
      if(e.code===key()){held=e.code;missUntil=0}
      else missUntil=performance.now()+850
    })
-   on(window,'keyup',e=>{if(held===e.code){held='';if(hold())progress=0}})
+   on(window,'keyup',e=>{if(held===e.code)held=''})
    byId('restart').onclick=()=>{restart();board.focus({preventScroll:true})}
    const green='#c6ea62',dark='#101c1b'
    function line(p,q,c,w){
@@ -268,7 +271,7 @@ window.ManualGallery=(()=>{
            ctx.drawImage(image,u*1.5,v*1.5,width*1.5,cell*1.5,u,v,width,cell)
            i=j
          }
-         if(pointer!==null||held)pos=[clamp(cursor[0],62,578),clamp(cursor[1],52,332)]
+         if(pointer!==null)pos=[clamp(cursor[0],62,578),clamp(cursor[1],52,332)]
          else if(progress>.85&&wet.length)circle(wet[0],22+2*Math.sin(t*.004),green,3)
        }else{
          for(let i=0;i<s.turns;i++){
@@ -290,7 +293,7 @@ window.ManualGallery=(()=>{
        ctx.drawImage(image,x*1.5,y*1.5,w*1.5,h*1.5,-w/2,-h/2,w,h)
        ctx.restore()
        circle(q.at(-1),24,green,3)
-       circle(grip,27,dark,6);circle(grip,27,pointer!==null||held?'white':green,3)
+       circle(grip,27,dark,6);circle(grip,27,pointer!==null?'white':green,3)
        return
      }
      const end=q.at(-1),cur=current()
@@ -329,19 +332,7 @@ window.ManualGallery=(()=>{
      if(signal.aborted)return
      const dt=Math.min((t-last)/1000,.1)
      last=t
-     if(switching()&&held){
-       progress+=dt/.72
-       if(progress>=1)complete()
-     }else if(wipe()&&held){
-       const next=wet.reduce((best,p)=>len(cursor,p)<len(cursor,best)?p:best)
-       wipeTo(mix(cursor,next,Math.min(1,dt*420/Math.max(1,len(cursor,next)))))
-     }else if(rotate()&&held){
-       const turns=dt/row().secondsPerTurn
-       angle+=2*Math.PI*turns
-       progress+=turns/row().turns
-       if(progress>=1)complete()
-       else updateMeter()
-     }else if(row()&&(pointer!==null?hold():held===key())){
+     if(row()&&(pointer!==null?hold():held&&held===key())){
        const duration=hold()?row().duration:clamp(len(points()[segment],points()[segment+1])/312,.13,1.3)
        progress+=dt/duration
        if(progress>=1){
@@ -358,7 +349,8 @@ window.ManualGallery=(()=>{
          switching()?'흰 표시를 잡고 화살표 방향으로 돌린 뒤 OFF에서 놓으세요.':
          t<missUntil?'표시된 시작점에서 다시 시도하세요. 감점은 없습니다.':
          hold()?'원 안을 누른 채로 기다리세요.':'밝은 원을 잡고 점선을 따라 이동한 뒤 십자 표시에서 놓으세요.'
-       byId('keys').innerHTML='키보드 <kbd>'+code(key())+'</kbd> 길게 누르기'
+       byId('keys').innerHTML=key()?'키보드 <kbd>'+code(key())+'</kbd> 길게 누르기':
+         '마우스 왼쪽 버튼 · '+(hold()?'누르고 있기':wipe()?'문지르기':'잡고 돌리기')
      }
      paint(t)
      raf=requestAnimationFrame(tick)
@@ -367,5 +359,5 @@ window.ManualGallery=(()=>{
    raf=requestAnimationFrame(tick)
    dispose=()=>{control.abort();cancelAnimationFrame(raf);clearTimeout(playback);movie.pause();movie.removeAttribute('src');movie.load()}
  }
- return {show,close}
+ return {show,close,get items(){return payload().items}}
 })()
