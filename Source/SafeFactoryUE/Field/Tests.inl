@@ -1,6 +1,7 @@
     // Runs only with -unattended -FieldTest=<name>. A replay can only read
     // an alphanumeric file name inside Saved/FieldReview/Tests.
     TArray<JV> Script;
+    TOptional<V2> ExerciseTestPointer;
     V CameraCenter=V::ZeroVector;
     int Seq=0,Delay=0,WaitFrames=0;
     bool TraceHands=false;
@@ -93,6 +94,10 @@
         for(const auto& entry:List(item,TEXT("rig"))){
             const auto track=entry->AsObject();
             const int id=Num(track,TEXT("mesh"),-1);
+            if(Area.Model.IsValidIndex(id)&&Area.Model[id].CrewLabel){
+                checkMesh(id,false,TEXT("crew-label"));
+                continue;
+            }
             const bool needed=grip?t>=Real(track,TEXT("from"))&&t<Real(track,TEXT("through"),100.):
                 Area.Model.IsValidIndex(id)&&Area.Model[id].If.Visible(Test.Active(),mask);
             checkMesh(id,needed,TEXT("rig"));
@@ -412,6 +417,7 @@
     }
     void RunQA()
     {
+        ExerciseTestPointer.Reset();
         if(!Script.IsValidIndex(Seq))return;
         if(!SkinCheck.IsEmpty())SampleOperator();
         if(Delay>0){--Delay;return;}
@@ -458,14 +464,23 @@
             if(++WaitFrames>Num(item,TEXT("max"),324))LogState(TEXT("TIMEOUT_EXERCISE_")+key);
             else if(State==Page::Manual){
                 auto& g=Manual;
+                if(WaitFrames==1&&Yes(item,TEXT("probeSpace"))){
+                    if(g.Step!=0||g.Progress!=0.||g.Key.IsValid()||g.ReadyAt>0.)LogState(TEXT("TIMEOUT_SPACE_ADVANCED_")+key);
+                    else UE_LOG(LogTemp,Display,TEXT("SF_QA ignored Space %s"),*key);
+                }
                 if(g.ReadyAt>0.)return;
                 if(g.Token!=n){LogState(TEXT("TIMEOUT_EXERCISE_TOKEN"));}
-                else if(Yes(item,TEXT("mouse"))&&!g.HoldStep()){
+                else if(g.HoldStep()){
+                    // Offscreen runs have no OS cursor. Keep sampling the pressed point.
+                    ExerciseTestPointer=g.PointAt(0);
+                    if(!g.Down)ExerciseClick({g.Origin+g.PointAt(0),true,false});
+                    return;
+                }else if(Yes(item,TEXT("mouse"))||!g.Required().IsValid()){
                     const V2 origin=g.Origin;
                     if(g.Accumulates()){
                         const int before=g.Step;
                         const bool first=g.Progress<.001;
-                        auto click=[&](V2 p,bool down){ExerciseClick({origin+p,down,false,Now});};
+                        auto click=[&](V2 p,bool down){ExerciseClick({origin+p,down,false});};
                         if(g.Wiping()){
                             // Two separate, fast swipes in reverse order. A
                             // second pass on dry floor must not grant credit.
@@ -502,10 +517,10 @@
                         }else if(g.Step!=before+1)UE_LOG(LogTemp,Error,TEXT("SF_QA incomplete gesture %s"),*key);
                         return;
                     }
-                    ExerciseClick({origin+g.PointAt(0),true,false,Now});
+                    ExerciseClick({origin+g.PointAt(0),true,false});
                     const int count=g.Points();
                     for(int i=1;i<count&&g.Down;++i)ExerciseSample(g.PointAt(i));
-                    ExerciseClick({origin+g.PointAt(count-1),false,false,Now});
+                    ExerciseClick({origin+g.PointAt(count-1),false,false});
                     return;
                 }else{
                     if(!g.Key.IsValid())ExerciseKey(g.Required(),IE_Pressed);
@@ -601,20 +616,15 @@
         }
         if(op==TEXT("target"))LookAtObject(n);
         if(op==TEXT("tap")){
-            V2 aim=V2(-10.,-10.);
-            for(auto& m:Tags)if(m.Key==n)aim=m.Title;
-            const int result=Hover(aim);
-            const bool valid=result==n;
-            UE_LOG(LogTemp,Display,TEXT("SF_POINTER n=%d cursor=%d hit=%d pos=%.0f,%.0f near=%d aim=%d"),n,Cursor,result,aim.X,aim.Y,CanReach(Object(n)),Aim);
-            if(!valid&&!Yes(item,TEXT("fallback"))){LogState(TEXT("TIMEOUT_HIT_")+Ito(n));}
-            else if(valid){
-                const double start=FPlatformTime::Seconds();
-                for(int pass=0;pass<2;++pass){
-                    Click({aim,true,pass==1,start+.16*pass});
-                    Click({aim,false,false,start+.16*pass+.06});
-                }
+            const bool valid=State==Page::Game&&InField()&&Close&&Aim==n&&CanReach(Object(n));
+            UE_LOG(LogTemp,Display,TEXT("SF_OBJECT_KEY n=%d aim=%d near=%d"),n,Aim,valid);
+            if(!valid)LogState(TEXT("TIMEOUT_TARGET_")+Ito(n));
+            else{
+                Press(EKeys::E);
+                if(!WaitingForSecondPress()||Performing||State!=Page::Game)
+                    LogState(TEXT("TIMEOUT_FIRST_E_")+Ito(n));
+                else Press(EKeys::E);
             }
-            else RequestObject(n);
         }
         if(op==TEXT("thing"))RequestObject(n);
         if(op==TEXT("pocket"))SetTool(n);
@@ -633,7 +643,8 @@
         }
         if(op==TEXT("lookState")&&Arg(TEXT("FieldLookQA"))){
             const auto look=PC->GetControlRotation().GetNormalized();
-            UE_LOG(LogTemp,Display,TEXT("SF_LOOK_STATE %s yaw=%.3f pitch=%.3f fp=%d"),*key,look.Yaw,look.Pitch,int(Flag(P,TEXT("FirstPerson"))));
+            UE_LOG(LogTemp,Display,TEXT("SF_LOOK_STATE %s yaw=%.3f pitch=%.3f fp=%d cursor=%d page=%d"),
+                *key,look.Yaw,look.Pitch,int(Flag(P,TEXT("FirstPerson"))),int(PC->bShowMouseCursor),int(State));
             int32 width=0,height=0;
             PC->GetViewportSize(width,height);
             V2 screen;
@@ -653,7 +664,7 @@
         if(op==TEXT("clickui")&&Arg(TEXT("FieldLineQA"))){
             const V2 pt(Real(item,TEXT("x")),Real(item,TEXT("y")));
             if(!Targets.ContainsByPredicate([&](const PanelTarget& q){return q.Owner==State&&q.Contains(pt);}))LogState(TEXT("TIMEOUT_MENU_")+key);
-            else Click({pt,true,false,FPlatformTime::Seconds()});
+            else Click({pt,true,false});
         }
         if(op==TEXT("clockcheck")&&Arg(TEXT("FieldLineQA"))){
             if(State!=Page::Film||!Film.On||Film.Paused||Film.Clock<Real(item,TEXT("t")))LogState(TEXT("TIMEOUT_MOVIE_")+key);
@@ -844,12 +855,12 @@
             for(auto& a:Area.Crowd){
                 if(!a.Rig)continue;
                 if(a.Patch>=0){
-                    const V spine=a.Rig->GetSocketLocation(TEXT("vest"));
                     const V base=a.Rig->GetSocketLocation(TEXT("belt"));
-                    const double delta=a.Badge?V::Dist(a.Badge->GetComponentLocation(),spine):999.;
                     const double drift=a.Body?V::Dist(a.Body->GetComponentLocation(),base):(a.Patrol?999.:0.);
-                    UE_LOG(LogTemp,Display,TEXT("SF_CREW_PATCH id=%d visible=%d drift=%.3f body=%.3f belt=%s name=%s"),
-                        a.Patch,a.Badge&&a.Badge->IsVisible(),delta,drift,*(base-Area.Origin).ToString(),*a.Key);
+                    const bool visible=Area.Model.IsValidIndex(a.Patch)&&Area.Model[a.Patch].Mesh&&Area.Model[a.Patch].Mesh->IsVisible();
+                    if(visible)LogState(TEXT("TIMEOUT_CREW_LABEL_")+Ito(a.Patch));
+                    UE_LOG(LogTemp,Display,TEXT("SF_CREW_PATCH id=%d visible=%d body=%.3f belt=%s name=%s"),
+                        a.Patch,visible,drift,*(base-Area.Origin).ToString(),*a.Key);
                 }
                 const V center=a.Rig->Bounds.Origin-Area.Origin;
                 UE_LOG(LogTemp,Display,TEXT("SF_POSE at=%s center=%s alt=%d offset=%.2f time=%.2f name=%s"),

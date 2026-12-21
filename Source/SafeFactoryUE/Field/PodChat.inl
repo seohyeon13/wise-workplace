@@ -8,6 +8,16 @@
     TSharedPtr<STextBlock> PodCost;
     using WidgetRef=TSharedRef<SWidget>;
     static const FSlateBrush* PodFill(){return FCoreStyle::Get().GetBrush(TEXT("WhiteBrush"));}
+    // Rounded, soft shapes for the Pod conversation. Linear colours:
+    // cream paper, lavender chips, navy actions and a white input pill.
+    static Color PodCream(){return Color(1.f,.918f,.80f);}
+    static Color PodLavender(){return Color(.74f,.77f,.93f);}
+    static Color PodNavy(){return Color(.035f,.058f,.215f);}
+    static Color PodInk(){return Color(.012f,.022f,.085f);}
+    FSlateRoundedBoxBrush PodPaperBrush{Color(1.f,.918f,.80f),36.f,Color(.62f,.66f,.90f),4.f};
+    FSlateRoundedBoxBrush PodChipBrush{Color::White,26.f};
+    FSlateRoundedBoxBrush PodTagBrush{Color::White,14.f};
+    FSlateRoundedBoxBrush PodInputBrush{Color::White,26.f,Color(.62f,.66f,.90f),2.f};
     static WidgetRef PodText(const FString& text,int pt,Color color,bool bold=false,double wrap=0.)
     {
         return SNew(STextBlock).Text(FText::FromString(text)).Font(FCoreStyle::GetDefaultFontStyle(bold?TEXT("Bold"):TEXT("Regular"),pt))
@@ -34,19 +44,22 @@
             const V2 a=ring(i,false),c=ring(i,true),d=ring(i+1,false),e=ring(i+1,true);
             b.Facet(a,c,d,dark,dark,dark);b.Facet(c,e,d,dark,dark,dark);
         }
+        // A soft tail from the lens into the rounded speech bubble (drawn in Slate).
         const V2 tip(centre.X+29.,centre.Y+5.);
-        b.Facet(tip,{x+470.,y+73.},{x+470.,y+558.},Color(1,.96f,.72f,.11f),warm,warm);
-        b.Rect(x+470.,y+73.,765.,485.,Color(1.f,.898f,.687f));
+        b.Facet(tip,{x+484.,y+150.},{x+484.,y+330.},Color(1,.96f,.72f,.11f),warm,warm);
     }
     void PodBubble(bool mine,const FString& text,const FString& source=FString())
     {
         if(!PodLog)return;
-        const Color body(.008f,.017f,.046f),muted(.068f,.095f,.149f);
+        const Color body=PodInk(),muted(.068f,.095f,.149f);
         auto item=SNew(SVerticalBox);
         const bool title=!mine&&source.IsEmpty()&&text.Len()<=22;
         const int size=title?31:mine?13:text.Len()<85?20:15;
         item->AddSlot().AutoHeight()[PodText(text,size,mine?muted:body,true,673.)];
-        if(!source.IsEmpty())item->AddSlot().AutoHeight().Padding(0,7,0,0)[PodText(source,11,muted,false,673.)];
+        // The source is a small rounded tag under the answer.
+        if(!source.IsEmpty())item->AddSlot().AutoHeight().HAlign(HAlign_Left).Padding(0,10,0,0)
+            [SNew(SBorder).BorderImage(&PodTagBrush).BorderBackgroundColor(PodLavender()).Padding(FMargin(14.f,5.f))
+                [PodText(source,11,PodNavy(),true,640.)]];
         PodLog->AddSlot().HAlign(HAlign_Fill).Padding(0,0,12,9)[item];
     }
     void PodReceipt(const PodLine& line,bool repeat=false)
@@ -119,14 +132,22 @@
     WidgetRef PodButton(const FString& caption,int option)
     {
         const bool question=option>=0;
-        const Color navy(.008f,.019f,.048f);
+        // Suggested questions are lavender pills with a chevron; actions are navy pills.
+        TSharedRef<SWidget> label=PodText(caption,13,Color::White,true);
+        if(question){
+            TSharedRef<SHorizontalBox> row=SNew(SHorizontalBox);
+            row->AddSlot().FillWidth(1).VAlign(VAlign_Center)[PodText(caption,18,PodNavy(),true)];
+            row->AddSlot().AutoWidth().VAlign(VAlign_Center)[PodText(TEXT("›"),22,PodNavy(),true)];
+            label=row;
+        }
         return SNew(SButton).ButtonStyle(FCoreStyle::Get(),TEXT("NoBorder"))
             .IsFocusable(false).ContentPadding(0).HAlign(HAlign_Fill).VAlign(VAlign_Fill)
             .OnClicked(AsShared(),&FFieldShift::PodChoice,option)
             [
-                SNew(SBorder).BorderImage(PodFill()).BorderBackgroundColor(question?Color(0,0,0,0):navy)
-                .HAlign(question?HAlign_Left:HAlign_Center).VAlign(VAlign_Center).Padding(0)
-                [PodText(caption,question?20:13,question?navy:Color::White,true)]
+                SNew(SBorder).BorderImage(&PodChipBrush).BorderBackgroundColor(question?PodLavender():PodNavy())
+                .HAlign(question?HAlign_Fill:HAlign_Center).VAlign(VAlign_Center)
+                .Padding(question?FMargin(26.f,0.f,22.f,0.f):FMargin(0.f))
+                [label]
             ];
     }
     void DetachPod()
@@ -143,26 +164,33 @@
         if(!viewport||!FSlateApplication::IsInitialized()||PodPanel||Speaking)return;
         if(PodSession!=PodName()){OpenGuide.Reset();PodSession=PodName();}
         Show(Page::Pod);
-        Drag=-1;PointMode=false;Pointer.Reset();
+        PendingObject=-1;Pointer.Reset();
         SetPointer(true);
         auto choices=SNew(SVerticalBox);
         for(int i=0;i<3;i++)
-            choices->AddSlot().FillHeight(1.f)[PodButton(PodPrompt(i),i)];
+            choices->AddSlot().FillHeight(1.f).Padding(0,4,0,6).HAlign(HAlign_Left)
+                [SNew(SBox).WidthOverride(470.f)[PodButton(PodPrompt(i),i)]];
         PodInputStyle=FCoreStyle::Get().GetWidgetStyle<FEditableTextBoxStyle>(TEXT("NormalEditableTextBox"));
         PodInputStyle.SetBackgroundImageNormal(*PodFill()).SetBackgroundImageHovered(*PodFill())
             .SetBackgroundImageFocused(*PodFill()).SetBackgroundImageReadOnly(*PodFill());
         const Color ink(.01f,.024f,.06f);
-        auto entry=SNew(SHorizontalBox)
-            +SHorizontalBox::Slot().FillWidth(1).Padding(0,0,12,0)
+        auto field=SNew(SHorizontalBox)
+            +SHorizontalBox::Slot().FillWidth(1).Padding(14,0,12,0).VAlign(VAlign_Center)
             [SAssignNew(PodField,SEditableTextBox)
                 .Font(FCoreStyle::GetDefaultFontStyle(TEXT("Regular"),14))
                 .Style(&PodInputStyle).BackgroundColor(Color::White).ForegroundColor(ink).FocusedForegroundColor(ink).ReadOnlyForegroundColor(ink)
                 .HintText(FText::FromString(Test.Active()?TEXT("현장에 대해 질문하세요"):TEXT("길 찾기나 탐방 방법을 물어보세요")))
                 .ClearKeyboardFocusOnCommit(false).SelectAllTextOnCommit(false)
-                .IsCaretMovedWhenGainFocus(false).Padding(FMargin(10.f,7.f))
+                .IsCaretMovedWhenGainFocus(false).Padding(FMargin(6.f,7.f))
                 .OnKeyDownHandler(AsShared(),&FFieldShift::PodKey)
                 .OnTextCommitted(AsShared(),&FFieldShift::CommitPod)]
-            +SHorizontalBox::Slot().AutoWidth()[SNew(SBox).WidthOverride(96.f)[PodButton(TEXT("보내기"),-2)]];
+            +SHorizontalBox::Slot().AutoWidth()[SNew(SBox).WidthOverride(118.f)[PodButton(TEXT("보내기"),-2)]];
+        auto entry=SNew(SBorder).BorderImage(&PodInputBrush).BorderBackgroundColor(Color::White)
+            .Padding(FMargin(4.f))[field];
+        // A lavender pill labels the free-form question box.
+        auto ask=SNew(SBorder).BorderImage(&PodChipBrush).BorderBackgroundColor(PodLavender())
+            .HAlign(HAlign_Center).VAlign(VAlign_Center)[PodText(TEXT("직접 묻기"),12,PodNavy(),true)];
+        auto bubble=SNew(SBorder).BorderImage(&PodPaperBrush).BorderBackgroundColor(Color::White);
         auto paper=SNew(SVerticalBox)
             +SVerticalBox::Slot().FillHeight(1.f)
                 [SAssignNew(PodLog,SScrollBox).ConsumeMouseWheel(EConsumeMouseWheel::Always)]
@@ -173,9 +201,10 @@
                 [SNew(SBox).WidthOverride(w).HeightOverride(h)[child]];
         };
         auto scene=SNew(SOverlay)
-            +SOverlay::Slot()[position(510,101,686,437,paper)]
+            +SOverlay::Slot()[position(470,73,765,485,bubble)]
+            +SOverlay::Slot()[position(516,101,680,437,paper)]
             +SOverlay::Slot()[position(45,573,137,55,PodButton(TEXT("닫기   Esc"),-1))]
-            +SOverlay::Slot()[position(470,586,84,38,PodText(TEXT("직접 묻기"),12,Color::White,true))]
+            +SOverlay::Slot()[position(452,574,96,52,ask)]
             +SOverlay::Slot()[position(555,574,680,52,entry)]
             +SOverlay::Slot()[position(470,639,765,44,SAssignNew(PodCost,STextBlock)
                 .Font(FCoreStyle::GetDefaultFontStyle(TEXT("Regular"),12)).ColorAndOpacity(Color::White))];

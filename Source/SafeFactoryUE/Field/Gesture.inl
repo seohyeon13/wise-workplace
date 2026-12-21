@@ -114,7 +114,7 @@
         }
         ReleaseDrives();
         Move=MoveSession();
-        Performing=0;Chosen=-1;LastHit=-1;
+        Performing=0;Chosen=-1;PendingObject=-1;
         Area.LastFlags=-32;
     }
     void BeginMotion()
@@ -126,7 +126,7 @@
             ch->UnCrouch();
             ch->GetCharacterMovement()->StopMovementImmediately();
         }
-        SelectPointer(false);Pointer.Reset();ResetTaps();
+        SetPointer(false);Pointer.Reset();ResetTaps();
         Performing=Num(x,TEXT("bit"));AltPerform=Yes(x,TEXT("alternate"));MotionStart=Now;
         ToastEnd=0.;Selected=Performing;Alternate=AltPerform;
         Move=MoveSession();
@@ -166,6 +166,7 @@
             const auto part=v->AsObject();
             const int index=Num(part,TEXT("mesh"),-1);
             if(!Area.Model.IsValidIndex(index)||!Move.Data.Legal(Num(part,TEXT("data"),-1),10))continue;
+            if(Area.Model[index].CrewLabel)continue;
             Area.Model[index].Controlled=true;Move.Driven.AddUnique(index);
         }
         Move.OldHidden=P->IsHidden();Move.Aligned=true;
@@ -276,7 +277,7 @@
         for(auto& v:List(x,TEXT("rig"))){
             JO part=v->AsObject();
             int mesh=Num(part,TEXT("mesh"),-1),start=Num(part,TEXT("data"),-1);
-            if(!Move.Data.Legal(start,10))continue;
+            if(!Move.Driven.Contains(mesh)||!Move.Data.Legal(start,10))continue;
             if(auto* m=Component(mesh)){
                 const bool on=t>=Real(part,TEXT("from"),0.)&&t<Real(part,TEXT("through"),100.);
                 if(on)m->SetRelativeTransform(Move.Data.Sample(start,f,10,true));
@@ -355,7 +356,6 @@
     {
         TakeEffect(x);
         Chosen=-1;
-        Tags.Reset();
         Area.LastFlags=-32;
         Objective(true);
     }

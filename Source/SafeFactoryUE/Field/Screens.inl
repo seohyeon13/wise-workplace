@@ -1,85 +1,80 @@
-    // Use the same metrics for the 720p minimum, high-DPI and ultrawide.
-    void DrawTrail(const Paint& b,const Round& r,double x,double y,double w,bool select)const
+    FString AfterAction(int id,int bit,bool alt,bool review,FString& title)const
     {
-        double row=select?53.:41.;
-        for(int k=0;k<=r.Trail.Num();++k){
-            int bit=k<r.Trail.Num()?r.Trail[k]:512;
-            if(bit==512 && !select)break;
-            const JO spec=Basis(r.Scenario,bit,(r.Mask&ALT)!=0);
-            b.Rect(x,y,w,row-3,b.Navy);
-            if(select)b.Key(Ito(k+1),x+9,y+11.,27.,25.);
-            else b.Rect(x+12,y+14,8,8,b.Mint);
-            b.Text(Label(r.Scenario,bit,(r.Mask&ALT)!=0),x+(select?49.:33.),y+(select?4.:8.),16.,b.White,w-58.);
-            if(select)b.Text(Str(spec,TEXT("cite")),x+49,y+27.,13.,b.Fog,w-61.);
-            y+=row;
+        title=TEXT("다음 단계");
+        if(bit==STOP){
+            title=TEXT("조작 방법");
+            return TEXT("물건 근처에서 E를 두 번 눌러 집고, 설치 지점에서도 E를 두 번 누르세요.");
         }
-    }
-    FString AfterAction(int id,int bit,bool alt,bool review)const
-    {
-        if(bit==STOP)return TEXT("표시된 물건을 더블클릭해 집고 실제 설비에 설치하세요.");
-        if(bit==512)return Str(Test.Case(id),TEXT("conclusion"));
+        if(bit==512){title=TEXT("점검 정리");return Str(Test.Case(id),TEXT("conclusion"));}
         if(review){
+            title=TEXT("선행 조치");
             const int needs=Num(Basis(id,bit,alt),TEXT("needs"));
             if(!needs)return TEXT("작업 중지 후 이 조치를 선택할 수 있습니다.");
             TArray<FString> prior;
-            for(int k:{1,2,4,8,HELPER})if(k&needs)prior.Add(Label(id,k));
-            return TEXT("먼저 확인한 조치    ")+FString::Join(prior,TEXT(" / "));
+            for(int k:{1,2,4,8,HELPER})if(k&needs)prior.Add(Label(id,k,alt));
+            return FString::Join(prior,TEXT(" / "));
         }
         if(Test.Done())return TEXT("요청한 조치를 모두 확인했습니다. 담당자에게 인계하세요.");
         TArray<FString> choices;
         for(int a:{1,2,4,8,HELPER})
             if((Test.All(id)&a)&&!(Test.Current.Mask&a)&&!Test.Missing(a))choices.Add(Label(id,a));
         if(choices.IsEmpty())return TEXT("현장에서 다음 조치를 확인하세요.");
-        if(choices.Num()==1)return TEXT("다음에 가능한 조치    ")+choices[0];
-        return TEXT("지금 선택 가능   ·   순서 자유    ")+FString::Join(choices,TEXT(" / "));
+        title=choices.Num()==1?TEXT("다음 조치"):TEXT("선택 가능한 조치");
+        return FString::Join(choices,TEXT(" 또는 "));
     }
-    // D05-1. The explanation, reference and actual case always appear together.
+    // D05 and the notebook use the same content, but distinct return actions.
     void Explain(const Paint& b,int id,int bit,bool alt,double center,bool review)
     {
+        const NotebookStyle s(b);
         const auto spec=Basis(id,bit,alt);
         const JO c=Test.Case(id);
         const FString why=Str(spec,TEXT("why")),cite=Str(spec,TEXT("cite"));
-        const FString next=AfterAction(id,bit,alt,review);
-        const Color night=Color::FromSRGBColor(FColor(11,18,21)),mint=Color::FromSRGBColor(FColor(143,227,184));
-        const Color yellow=Color::FromSRGBColor(FColor(255,210,87));
-        const double x=center-354.,top=(b.H-720.)*.5;
+        FString follow;
+        const FString next=AfterAction(id,bit,alt,review,follow);
         const bool caseResult=CourseRun&&!review&&bit==512;
-        const bool peek=!review&&ViewingField&&!caseResult;
-        const double by=peek?b.H-86.:top+572.;
-        if(!peek){
-            b.Rect(0.,0.,b.W,b.H,Color(.003f,.008f,.01f,.60f));
-            b.Vignette({center,b.H*.5},{855.,607.},.97);
-            b.Disc({center,top+100.},42.,mint);
-            b.Check(center,top+100.,night,2.18);
-            const FString heading=review?TEXT("조치 기록 · "):TEXT("확인 완료 · ");
-            b.Text(heading+Id(id)+TEXT(" ")+Card(c),center,top+155.,19.,mint,790.,.5,true);
-            b.Text(Label(id,bit,alt),center,top+191.,36.,b.White,934.,.5,true);
-            const auto question=bit==STOP?Child(Test.Book,TEXT("stop")):
-                bit==512?Child(Test.Book,TEXT("verify")):Child(Test.Goal(id,bit),TEXT("reason"));
-            const auto& options=List(question,TEXT("options"));
-            const int correct=Num(question,TEXT("index"),-1);
-            FString message;
-            if(bit==STOP)message=TEXT("위험이 임박하면 작업부터 멈추고 사람을 먼저 대피시켜야 합니다.");
-            else if(options.IsValidIndex(correct))message=options[correct]->AsString();
-            b.Center(message,center,top+250.,22.,b.White,930.);
-            b.Box(x,top+304.,708.,178.,Color(1,1,1,.09f),11.);
-            b.Wrap(why,x+22.,top+320.,664.,18.,b.White,3,9.);
-            b.Text(TEXT("근거"),x+22.,top+408.,18.,mint,83.,0.,true);
-            b.Text(cite,x+120.,top+408.,18.,b.White,566.);
-            b.Text(TEXT("공단 사례"),x+22.,top+438.,18.,mint,88.,0.,true);
-            b.Text(Str(c,TEXT("caseTitle")),x+120.,top+438.,18.,b.White,566.);
-            b.Center(next,center,top+510.,18.,b.Mist,1010.);
-        }else b.Box(center-234.,by-8.,468.,76.,night,16.);
-        const double left=center-(peek?204.:review?205.:164.);
-        const double width=review?252.:166.;
-        const bool over=MenuTarget(EKeys::E,left,by,width,60.);
-        b.Box(left,by,width,60.,over?b.White:yellow,11.);
-        b.Keycap(TEXT("E"),left+14.,by+13.,34.,33.,night,Color::White);
-        b.Text(review?TEXT("조치 기록으로 돌아가기"):caseResult?(Test.Phase==Stage::Results?TEXT("최종 결과"):TEXT("다음 사례")):TEXT("계속 진행"),left+60.,by+16.,21.,night,width-73.,0.,true);
-        const double right=left+width+29.;
-        const bool tab=MenuTarget(EKeys::Tab,right,by,peek?224.:145.,60.);
-        b.Keycap(TEXT("TAB"),right,by+13.,53.,33.,night,Color::White);
-        b.Text(review?TEXT("이전"):caseResult?TEXT("결과표"):peek?TEXT("확인 내용 다시 보기"):TEXT("현장 보기"),right+64.,by+18.,18.,tab?yellow:b.White,peek?163.:87.,0.,true);
+        const auto question=bit==STOP?Child(Test.Book,TEXT("stop")):
+            bit==512?Child(Test.Book,TEXT("verify")):Child(Test.Goal(id,bit),TEXT("reason"));
+        const auto& options=List(question,TEXT("options"));
+        const int correct=Num(question,TEXT("index"),-1);
+        FString message;
+        if(bit==STOP)message=TEXT("위험이 임박하면 작업부터 멈추고 사람을 먼저 대피시켜야 합니다.");
+        else if(options.IsValidIndex(correct))message=options[correct]->AsString();
+
+        const double x=center-424.,caption=b.Size(follow,17.);
+        const double boxH=b.Size(why,19.)<766.?153.:b.Size(why,19.)<1440.?184.:214.;
+        const double extra=b.Size(next,17.)>818.-caption?26.:0.;
+        const double top=(b.H-371.-boxH-extra)*.5,boxY=top+244.,bottom=boxY+boxH;
+        b.Rect(0.,0.,b.W,b.H,Color(.002f,.003f,.005f,.68f));
+        b.Disc({center,top+40.},40.,s.White);
+        b.Check(center,top+40.,s.Ink,2.15);
+        const FString heading=review?TEXT("조치 기록  ·  "):TEXT("확인 완료  ·  ");
+        b.Text(heading+Id(id)+TEXT(" ")+Card(c),center,top+96.,18.,s.White,848.,.5,true);
+        b.Text(Label(id,bit,alt),center,top+129.,36.,s.White,930.,.5,true);
+        b.Center(message,center,top+193.,22.,s.White,907.);
+        s.CardBox(x,boxY,848.,boxH);
+        b.Wrap(why,x+26.,boxY+19.,778.,19.,s.White,boxH>200.?3:boxH>170.?2:1,11.);
+        b.Text(TEXT("근거"),x+26.,bottom-79.,17.,s.White,85.,0.,true);
+        b.Text(cite,x+128.,bottom-79.,17.,s.Sub,692.);
+        b.Text(TEXT("공단 사례"),x+26.,bottom-47.,17.,s.White,90.,0.,true);
+        b.Text(Str(c,TEXT("caseTitle")),x+128.,bottom-47.,17.,s.Sub,692.);
+        const double tx=center-FMath::Min(848.,caption+18.+b.Size(next,17.))*.5;
+        b.Text(follow,tx,bottom+20.,17.,s.White,caption+1.,0.,true);
+        b.Wrap(next,tx+caption+16.,bottom+20.,832.-caption,17.,s.Sub,extra>0.?2:1,8.);
+
+        const bool two=review||caseResult;
+        const double width=review?300.:209.,by=bottom+68.+extra;
+        const double left=center-(width+(two?129.:0.))*.5;
+        const bool over=MenuTarget(EKeys::E,left,by,width,58.);
+        b.Box(left,by,width,58.,over?s.White:s.Gold,9.);
+        const FString action=review?TEXT("조치 기록으로 돌아가기"):caseResult?(Test.Phase==Stage::Results?TEXT("최종 결과"):TEXT("다음 사례")):TEXT("계속 진행");
+        const double bw=FMath::Min(width-76.,b.Size(action,21.)),keyX=left+(width-bw-46.)*.5;
+        b.Keycap(TEXT("E"),keyX,by+12.,32.,32.,s.Ink,s.White);
+        b.Text(action,keyX+46.,by+15.,21.,s.Ink,bw,0.,true);
+        if(!two)return;
+        const double right=left+width+26.;
+        const bool tab=MenuTarget(EKeys::Tab,right,by,110.,58.);
+        s.Key(TEXT("Tab"),right,by+12.,45.,tab);
+        b.Text(review?TEXT("이전"):TEXT("결과표"),right+54.,by+17.,18.,tab?s.Gold:s.White,65.,0.,true);
     }
     // C06 / C07. The browser uses the same two columns with its own
     // fullscreen, audio and frame meter controls. Standalone keeps its keys.
@@ -278,80 +273,92 @@
             b.Center(i?TEXT("조치 기록 보기"):TEXT("R  다시 연습"),sx+width*.5,y+607.,21.,over||!i?ink:Color::White,width-20.);
         }
     }
-    void DrawPaper(const Paint& b)
-    {
-        const Assessment& paper=Paper();
-        const bool full=paper.Phase==Stage::Results;
-        const double h=615.,w=772.,x=(b.W-w)*.5,y=(b.H-h)*.5;
-        const int score=paper.Score();
-        FString total=Ito(score)+TEXT("  /  ")+Ito(paper.Closed.Num()*10)+TEXT("점");
-        b.Frame(x,y,w,h,paper.Practice?TEXT("개별 연습   /   조치 기록"):TEXT("현장 평가   /   제 ")+Ito(paper.Sheet+1)+TEXT(" 회"),
-               !full?TEXT("진행 중인 평가"):paper.Practice?TEXT("현장 연습 완료"):paper.Passed()?TEXT("평가 통과"):TEXT("다시 확인이 필요합니다"),total);
-        b.Text(paper.Practice?TEXT("연습 점수는 평가 기록에 포함되지 않습니다."):TEXT("통과 기준   5건 모두 각각 6점 이상  ·  한 건이라도 미달하면 재시험"),x+24,y+106,15.,paper.Critical()?b.Brick:b.Fog,w-48);
-        int row=0;
-        for(const auto& r:paper.Closed){
-            const int id=r.Scenario;
-            auto c=paper.Case(id);
-            const double a=y+140+row*61.;
-            b.Rect(x+21,a,w-42,56,b.Navy);
-            b.Key(Ito(row+1),x+32,a+15,29,26);
-            b.Text(Str(paper.Floor(r.Floor),TEXT("code"))+TEXT("   ")+Card(c),x+79,a+6.,17.,b.White,380.);
-            b.Text(Id(id)+TEXT("   /   ")+Str(c,TEXT("category"))+TEXT("   ·   ")+Str(c,TEXT("primaryArticle")),x+79,a+31,13.5,b.Fog,380.);
-            b.End(FString::Printf(TEXT("조치 %d   선행 %d   이유 %d   힌트 %d"),r.Actions,r.Premature,r.Reasons,r.Hints.Num()),x+w-142,a+18.,13.5,r.Mistakes?b.Gold:b.Fog,234.);
-            b.End(Ito(r.Points())+TEXT(" / 10"),x+w-38,a+14,21.,paper.Failed(r)?b.Brick:b.Mint,92.);
-            row++;
-        }
-        b.Line(x+24,y+h-97.,x+w-24,y+h-97.,b.Stem);
-        b.Text(TEXT("사례 번호를 누르면 조치 기록과 근거를 볼 수 있습니다."),x+24,y+h-82.,16.,b.White,w-48.);
-        b.Key(TEXT("E"),x+24,y+h-46);
-        b.Text((Home||OnShelf)?TEXT("수첩으로 돌아가기"):TEXT("현장 복귀"),x+65,y+h-43,15.,b.White);
-        if(full&&!paper.Practice)b.End(TEXT("9   다음 평가"),x+w-24,y+h-43,15.,b.Gold);
-    }
-    // D03 · D04. One full-width choice area per displayed answer. The answer
-    // order belongs to the assessment and stays fixed after a wrong choice.
+    // D03 · D04. A centred card: action title, three numbered answer rows and
+    // a result line. The answer order belongs to the assessment and stays
+    // fixed after a wrong choice. Rows are hit targets for keys 1-3.
     void Decisions(const Paint& b)
     {
         const auto& opts=List(Reason(),TEXT("options"));
-        const double top=b.H*.39,wide=b.W/FMath::Max(1,Answers.Num());
-        b.Fade(0,0,b.W,top,Color(.002f,.004f,.006f,.85f),Color(.002f,.004f,.006f,.42f));
-        const FString question=Selected==STOP?TEXT("작업을 왜 멈춰야 할까요?"):
-            Selected==512?TEXT("최종 확인이 왜 필요할까요?"):TEXT("이 조치가 왜 필요할까요?");
-        b.Text(question,60.,40.,44.,b.White,b.W-282.,0.,true);
-        b.End(Ito(Test.Current.Points())+TEXT("점"),b.W-60.,62.,24.,b.White,144.);
-        double noteY=111.;
-        if(Selected!=STOP&&Selected!=512){
-            b.Text(Label(Test.Active(),Selected,Alternate),60.,noteY,20.,b.White,b.W-120.);
-            noteY+=39.;
-        }
         const bool accepted=ShowingCorrectReason();
-        if(accepted){
-            const TCHAR* message=Selected==STOP?TEXT("맞습니다. 위험 범위에서 먼저 벗어나게 합니다."):TEXT("맞습니다.");
-            b.Text(message,60.,noteY,22.,b.Mint,b.W-120.,0.,true);
-        }else if(!Alert.IsEmpty())b.Text(Alert,60.,noteY,22.,Color(1.f,.46f,.37f),b.W-120.);
-        const FKey keys[]={EKeys::One,EKeys::Two,EKeys::Three};
-        const Color green(.008f,.15f,.069f);
-        Hot=0;
-        for(int i=0;i<Answers.Num()&&i<3;++i){
-            const double x=i*wide,content=x+43.;
-            const bool right=accepted&&i==MarkedChoice,wrong=!accepted&&i==MarkedChoice;
-            const bool over=!accepted&&MenuTarget(keys[i],x,top,wide,b.H-top);
-            if(over)Hot=i+11;
-            const Color paper=right?green:wrong?Color(.38f,.012f,.009f,.92f):
-                over?Color(1.f,.72f,.13f,.974f):Color(.002f,.005f,.008f,.87f);
-            const Color ink=over&&!wrong?b.Ink:b.White;
-            b.Rect(x,top,wide,b.H-top,paper);
-            if(i)b.Rect(x,top,1.5,b.H-top,Color(1,1,1,.5f));
-            if(right){
-                const V2 center(content+25.,top+84.);
-                b.Disc(center,26.,b.White);
-                b.Disc(center,18.5,green);
-            }else if(wrong){
-                b.Line(content+5.,top+67.,content+38.,top+100.,ink,6.);
-                b.Line(content+5.,top+100.,content+38.,top+67.,ink,6.);
-            }else b.Text(Ito(i+1),content,top+45.,54.,ink,75.);
-            if(opts.IsValidIndex(Answers[i]))
-                b.Wrap(opts[Answers[i]]->AsString(),content,top+139.,wide-84.,25.,ink,6,14.,true);
+        const Color qGold(1.f,.76f,.16f),qRed(.93f,.27f,.21f),qGreen(.42f,.80f,.27f);
+        const Color qPanel(.067f,.074f,.082f,.975f),qRow(.035f,.038f,.043f,.97f);
+        b.Rect(0,0,b.W,b.H,Color(.001f,.002f,.004f,.42f));
+        const int qCount=FMath::Min(Answers.Num(),3);
+        const double qRowH=64.,qGap=12.;
+        const double pw=FMath::Min(b.W-120.,940.),ph=262.+qCount*(qRowH+qGap);
+        const double x0=(b.W-pw)*.5,y0=FMath::Max(24.,(b.H-ph)*.5);
+        b.Box(x0-1.5,y0-1.5,pw+3.,ph+3.,Color(1.f,1.f,1.f,.14f),20.);
+        b.Box(x0,y0,pw,ph,qPanel,18.);
+        b.Box(x0+22.,y0+24.,6.,ph-48.,qGold,3.);
+        // Hazard stripes in the top right corner, fading towards the title.
+        for(int k=0;k<5;++k){
+            const double sx=x0+pw-206.+k*34.,sy=y0+16.,sh=28.;
+            const Color ink(qGold.R,qGold.G,qGold.B,.25f+.16f*k);
+            b.Facet(V2(sx,sy+sh),V2(sx+16.,sy),V2(sx+34.,sy),ink,ink,ink);
+            b.Facet(V2(sx,sy+sh),V2(sx+34.,sy),V2(sx+18.,sy+sh),ink,ink,ink);
         }
+        const double tx=x0+52.,tw=pw-86.;
+        const FString qSite=NameOf(Test.Current.Floor);
+        b.Text((qSite.IsEmpty()?FString():qSite+TEXT(" · "))+TEXT("조치 이유 확인"),tx,y0+26.,14.,b.Fog,tw-240.);
+        const FString qTitle=Selected==STOP?FString(TEXT("작업 중지·안전구역 이탈 요청")):
+            Selected==512?FString(TEXT("최종 확인 요청")):Label(Test.Active(),Selected,Alternate);
+        b.Text(qTitle,tx,y0+50.,32.,b.White,tw-90.,0.,true);
+        b.End(Ito(Test.Current.Points())+TEXT("점"),x0+pw-34.,y0+60.,20.,b.White,90.);
+        b.Text(TEXT("이 조치를 한 이유를 하나 선택하세요."),tx,y0+102.,19.,b.White,tw-150.,0.,true);
+        {
+            const double pillW=124.,pillX=x0+pw-34.-pillW,pillY=y0+98.;
+            b.Box(pillX,pillY,pillW,30.,qGold,15.);
+            b.Box(pillX+1.5,pillY+1.5,pillW-3.,27.,qPanel,13.5);
+            b.Center(TEXT("오답 시 −1점"),pillX+pillW*.5,pillY+6.,14.,qGold,pillW-16.);
+        }
+        const FKey keys[]={EKeys::One,EKeys::Two,EKeys::Three};
+        Hot=0;
+        double ry=y0+144.;
+        for(int i=0;i<qCount;++i,ry+=qRowH+qGap){
+            const double rx=tx,rw=tw;
+            const bool right=accepted&&i==MarkedChoice,wrong=!accepted&&i==MarkedChoice;
+            const bool over=!accepted&&MenuTarget(keys[i],rx,ry,rw,qRowH);
+            if(over)Hot=i+11;
+            const Color qEdge=right?qGreen:wrong?qRed:over?qGold:Color(1.f,1.f,1.f,.13f);
+            const Color qFill=right?Color(.06f,.16f,.05f,.97f):wrong?Color(.22f,.05f,.04f,.97f):
+                over?Color(.13f,.11f,.05f,.97f):qRow;
+            const double bw=right||wrong||over?2.:1.;
+            b.Box(rx-bw,ry-bw,rw+2.*bw,qRowH+2.*bw,qEdge,10.+bw);
+            b.Box(rx,ry,rw,qRowH,qFill,10.);
+            const double nx=rx+16.,ny=ry+(qRowH-32.)*.5;
+            b.Box(nx-1.,ny-1.,44.,34.,Color(1.f,1.f,1.f,.55f),7.);
+            b.Box(nx,ny,42.,32.,qFill,6.);
+            b.Center(FString::Printf(TEXT("%02d"),i+1),nx+21.,ny+7.,15.,b.White,38.);
+            const double textX=nx+60.,room=rw-(textX-rx)-((right||wrong)?60.:24.);
+            if(opts.IsValidIndex(Answers[i])){
+                const FString qText=opts[Answers[i]]->AsString();
+                const double px=17.;
+                const bool two=b.Size(qText,px)>room;
+                b.Wrap(qText,textX,ry+qRowH*.5-(two?px+2.5:px*.62),room,px,b.White,2,5.);
+            }
+            if(right||wrong){
+                const V2 c(rx+rw-30.,ry+qRowH*.5);
+                b.Disc(c,14.,right?qGreen:qRed);
+                if(right)b.Check(c.X,c.Y,b.White,.9);
+                else{
+                    b.Line(c.X-5.,c.Y-5.,c.X+5.,c.Y+5.,b.White,2.4);
+                    b.Line(c.X-5.,c.Y+5.,c.X+5.,c.Y-5.,b.White,2.4);
+                }
+            }
+        }
+        const double fy=ry+6.;
+        const V2 badge(tx+17.,fy+18.);
+        if(accepted){
+            b.Disc(badge,17.,qGreen);
+            b.Check(badge.X,badge.Y,b.White,1.1);
+            b.Text(TEXT("정답입니다"),tx+46.,fy+2.,24.,b.White,300.,0.,true);
+            if(Selected==STOP)b.Text(TEXT("위험 범위에서 먼저 벗어나게 합니다."),tx+46.,fy+36.,15.,b.Fog,tw-60.);
+        }else if(!Alert.IsEmpty()){
+            b.Disc(badge,17.,qRed);
+            b.Line(badge.X-6.,badge.Y-6.,badge.X+6.,badge.Y+6.,b.White,2.8);
+            b.Line(badge.X-6.,badge.Y+6.,badge.X+6.,badge.Y-6.,b.White,2.8);
+            b.Text(Alert,tx+46.,fy+8.,18.,Color(1.f,.55f,.47f),tw-60.);
+        }else b.Text(TEXT("숫자 키 1 · 2 · 3을 누르거나 클릭해서 고르세요."),tx,fy+10.,15.,b.Fog,tw);
     }
     static FKey NumberKey(int n){
         const FKey digits[]={EKeys::One,EKeys::Two,EKeys::Three,EKeys::Four,EKeys::Five,EKeys::Six,EKeys::Seven,EKeys::Eight,EKeys::Nine};
@@ -385,62 +392,17 @@
         b.Shade();
         if(State==Page::Exit){ExitPage(b);return;}
         if(State==Page::Result){
-            if(CourseRun&&Selected==512&&!Test.Closed.IsEmpty()&&!ViewingField)SessionSummary(b,Test);
+            if(CourseRun&&Selected==512&&!Test.Closed.IsEmpty()&&!ReviewingFinalReason)SessionSummary(b,Test);
             else Explain(b,Number,Selected,Alternate,b.W*.5,false);
             return;
         }
         if(State==Page::Finish){DrawPaper(b);return;}
-        const double w=699.,h=624.,x=(b.W-w)*.5,y=(b.H-h)*.5,top=y+114.,rw=w-48.;
-        FString tag=Area.Yard?TEXT("HAEJIN    /    해진조선"):TEXT("SAFE FACTORY    /    본단지");
-        auto row=[&](int n,const FString& title,const FString& desc=FString(),double by=70.,bool hi=false){
-            const bool hover=MenuTarget(NumberKey(n),x+24.,top+(n-1)*by,rw,by-6.);
-            b.Row(n,title,desc,x+24.,top+(n-1)*by,rw,by-6.,false,hi||hover);
-        };
         if(State==Page::Types){TypesPage(b);return;}
-        if(State==Page::Help){
-            b.Frame(x,y,w,h,tag,TEXT("현장 진행 안내"));
-            const FString lines[][2]={
-                {TEXT("이동"),TEXT("WASD / 방향키   이동     W 또는 ↑ 두 번 눌러 유지   달리기     SPACE   점프     V   시점")},
-                {TEXT("현장"),TEXT("E   대화 · 출입문    더블클릭   물건 집기 · 설비 조작    M   지도")},
-                {TEXT("수첩"),TEXT("숫자 키 · 클릭   선택     Esc   현장 메뉴와 수첩    H   안내 표시    Tab   이전")},
-                {TEXT("포드"),TEXT("Q   안전 도우미    질문을 입력하거나 예시를 고른 뒤 Enter로 전송합니다. 새 사고 힌트 한 건당 1점 감점, Esc로 닫기")},
-                {TEXT("진행"),TEXT("현장 도착 후 사고를 재연합니다. Tab   재연 건너뛰기    E 또는 Enter   점검 시작")},
-                {TEXT("판정"),TEXT("조치·선행조건·이유 오류는 각각 1점씩 감점합니다. 서로 독립인 조치는 순서와 관계없이 인정합니다.")},
-                {TEXT("평가"),TEXT("5건 모두 각각 10점 만점에 6점 이상이면 이수합니다. 하나라도 미달하면 전체 재시험입니다.")},
-                {TEXT("출처"),TEXT("규칙 조문은 산업안전보건기준에 관한 규칙입니다. 조치별 원문 링크는 동봉된 현장 조치 근거집에서 확인할 수 있습니다.")}
-            };
-            for(int i=0;i<int(UE_ARRAY_COUNT(lines));i++){
-                b.Chip(lines[i][0],x+24,top+56.*i,58.,b.Band,b.Mint);
-                b.Wrap(lines[i][1],x+101,top+56.*i+1.,w-133,15.5,b.White,3,4.);
-            }
-        }else if(State==Page::Drills){
-            b.Frame(x,y,w,h,tag,TEXT("사례별 연습   /   사업장 선택"),TEXT("01   /   02"));
-            for(int i=0;i<6;i++){
-                JO f=Test.Floor(i);
-                row(i+1,Str(f,TEXT("code"))+TEXT("    ")+Str(f,TEXT("title")),Str(f,TEXT("route")),73.);
-            }
-        }else if(State==Page::Cases){
-            JO f=Test.Floor(Facility);
-            b.Frame(x,y,w,h,TEXT("사례별 연습    /    ")+Str(f,TEXT("code")),NameOf(Facility),TEXT("02   /   02"));
-            const JA& rows=List(f,TEXT("choices"));
-            for(int i=0;i<rows.Num();i++){
-                int id=int(N(rows,i));
-                auto c=Test.Case(id);
-                row(i+1,Id(id)+TEXT("    ")+Card(c),Str(c,TEXT("category"))+TEXT("    /    ")+Str(c,TEXT("area")),86.);
-            }
-            b.Text(TEXT("번호를 선택하고 표시된 작업 구역으로 이동하세요."),x+26,y+504.,16.,b.Fog,rw);
-        }else if(Paper().Closed.IsValidIndex(Detail)){
+        if(State==Page::Help){HelpPage(b);return;}
+        if(State==Page::Drills||State==Page::Cases){PracticePages(b);return;}
+        if(Paper().Closed.IsValidIndex(Detail)){
             const auto& r=Paper().Closed[Detail];
-            int id=r.Scenario;
-            if(State==Page::Proof){Explain(b,id,Proof,(r.Mask&ALT)!=0,b.W*.5,true);return;}
-            auto c=Test.Case(id);
-            b.Frame(x,y,w,h,Id(id)+TEXT("   /   ")+NameOf(r.Floor),Card(c),Ito(r.Points())+TEXT("점   /   10점"));
-            DrawTrail(b,r,x+24,top,rw,true);
-            b.Wrap(TEXT("공단 사례   /   ")+Str(c,TEXT("caseTitle")),x+24,y+458.,rw,16.,b.Gold,2);
-            b.Text(TEXT("자료 번호   ")+Str(c,TEXT("reference")),x+24,y+508.,14.,b.Fog,rw);
-            b.Text(TEXT("기록 번호를 눌러 조치별 근거를 확인하세요."),x+24,y+542.,15.,b.White,rw);
+            if(State==Page::Proof)Explain(b,r.Scenario,Proof,(r.Mask&ALT)!=0,b.W*.5,true);
+            else ActionRecord(b,r);
         }
-        b.Line(x+23,y+h-52.,x+w-23,y+h-52.,b.Stem);
-        const bool previous=MenuTarget(EKeys::Tab,x+19.,y+h-49.,152.,48.);
-        b.Text(TEXT("Tab   이전"),x+24,y+h-36.,14.,previous?b.White:b.Mint);
     }

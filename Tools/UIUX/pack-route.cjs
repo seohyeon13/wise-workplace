@@ -1,6 +1,6 @@
-// Build the small alpha atlas for the C01 option 8 wayfinding overlay.
+// Build the small alpha atlas for the field navigation labels.
 // From the project root: node Tools/UIUX/pack-route.cjs [--verify]
-// Use the same embedded Korean font and the same SVG strokes as the offline picker.
+// Use the embedded Korean font from the offline UI catalogue.
 const fs = require('node:fs')
 const path = require('node:path')
 const { pathToFileURL } = require('node:url')
@@ -23,15 +23,14 @@ async function main(){
   try{
     const page=await browser.newPage({offline:true,viewport:{width:1280,height:720},deviceScaleFactor:1,reducedMotion:'reduce'})
     page.setDefaultTimeout(95000)
-    await page.goto(pathToFileURL(path.join(root,'SafeFactoryUE_UIUX_Candidates.html')).href+'#C01-8',{waitUntil:'load'})
-    await page.waitForSelector('#big .n-go')
+    await page.goto(pathToFileURL(path.join(root,'SafeFactoryUE_UIUX_Candidates.html')).href+'#C01',{waitUntil:'load'})
+    await page.waitForSelector('[data-hist="C01"]')
     data=await page.evaluate(async ({titles,short})=>{
       const w=384,h=1536
       const area=document.createElement('canvas')
       area.width=w;area.height=h
       const g=area.getContext('2d',{willReadFrequently:true})
-      const ref=document.querySelector('#big .n-go').closest('.st')
-      const face=getComputedStyle(ref.querySelector('.n-dark b')).fontFamily
+      const face=getComputedStyle(document.body).fontFamily
       await document.fonts.load('800 26px '+face,titles.concat(short).join(''))
       await document.fonts.ready
       const rows=[]
@@ -47,18 +46,25 @@ async function main(){
       if(titles.length>28)throw Error('Check new destinations')
       titles.forEach((t,i)=>label(t,2,44*i,26,28,380))
       short.forEach((t,i)=>label(t,2+48*(i%8),1232+44*Math.floor(i/8),i<11?22:t.length===1?18:19,i<11?28:26,45))
-      const arrows=Array.from(ref.querySelectorAll('.n-go'))
-      if(arrows.length!==7)throw Error('Wrong route reference')
-      arrows.forEach((el,i)=>{
+      // Keep the legacy seven chevrons in their original atlas slots. The
+      // current compass no longer renders the old C01 option in the catalogue.
+      const positions=[[640,598,1],[640,528,.8],[639,470,.64],[637,422,.5],[635,384,.39],[633,354,.3],[632,330,.23]]
+      const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
+      document.body.appendChild(svg)
+      positions.forEach(([cx,cy,z],i)=>{
+        const el=document.createElementNS(svg.namespaceURI,'path')
+        el.setAttribute('d',`M${cx-34*z} ${cy+17*z}L${cx} ${cy-17*z}L${cx+34*z} ${cy+17*z}`)
+        svg.appendChild(el)
         const b=el.getBBox()
         const x=48+96*(i%4),y=1352+64*Math.floor(i/4)
         g.save()
         g.translate(x-b.x-b.width*.5,y-b.y-b.height*.5)
-        g.lineCap='round';g.lineJoin='round';g.lineWidth=Number(el.getAttribute('stroke-width'))
+        g.lineCap='round';g.lineJoin='round';g.lineWidth=17*z
         g.strokeStyle='white'
         g.stroke(new Path2D(el.getAttribute('d')))
         g.restore()
       })
+      svg.remove()
       g.beginPath();g.arc(336,1416,6,0,Math.PI*2);g.fill()
       const rgba=g.getImageData(0,0,w,h).data,alpha=new Uint8Array(w*h)
       for(let i=0;i<alpha.length;i++)alpha[i]=rgba[i*4+3]

@@ -1,13 +1,15 @@
 <script setup>
 import {computed,ref,onMounted,onBeforeUnmount,nextTick,watch} from 'vue'
 import {Config, PixelStreaming} from '@epicgames-ps/lib-pixelstreamingfrontend-ue5.8'
-import {api,fullscreen,readPref,setPref} from './api'
+import {api,aiDestination,fullscreen,readPref,setPref} from './api'
 import {measureFrames} from './frames'
 import {fitStream} from './viewport'
+import {pointerMode,movePanelPointer} from './fieldPointer'
 import Icon from './Icon.vue'
+import VolumeControl from './VolumeControl.vue'
 import './live.css'
-const props=defineProps({game:Object,sound:Boolean,ai:Boolean})
-const emit=defineEmits(['leave','result','sound'])
+const props=defineProps({game:Object,loadingLabel:String,sound:Boolean,volume:Number,aiProvider:String})
+const emit=defineEmits(['leave','result','sound','volume'])
 const surface=ref(),entry=ref()
 const large=ref(!!document.fullscreenElement)
 function resizeMode(){large.value=!!document.fullscreenElement}
@@ -94,10 +96,11 @@ watch(()=>!!sheet.value,async shown=>{
     menu.value?.querySelector('.ue-notebook')?.focus({preventScroll:true})
   }else surface.value?.focus({preventScroll:true})
 })
-const pointer=computed(()=>!!(sheet.value||view.value.pointer||view.value.pod||bar.value||view.value.finish))
+const pointer=computed(()=>pointerMode(view.value,focus.value,bar.value||sheet.value))
+const panelPoint=ref(null)
 const stage=computed(()=>!connected.value?1:videoReady.value?3:2)
 const menu=ref(),opening=ref(false)
-let intentionalRelease=false,lockTimer
+let intentionalRelease=false,resumeCapture=false,lockTimer
 let ps,config,tick,deadline,promptTimer
 let serial=0,applied=0,chain=Promise.resolve()
 let closed=false,dropCount=0,composing=false,dirty=false,stamp='',waiting=false
@@ -131,14 +134,15 @@ async function poll(){
     useLocalPlayout()
     rejected.value=false
     await control((bar.value||document.hidden)?'pause':'playing')
-    sound()
+    applySound()
   }else await control('tick')
   if(!closed&&!ending.value)tick=setTimeout(poll,ready.value?155:280)
 }
-function sound(){
+function applySound(){
   if(!ps)return
   const audio=ps._webRtcController?.streamController?.audioElement
   if(!audio)return
+  audio.volume=props.volume/100
   audio.muted=!props.sound||!ready.value||bar.value||document.hidden
   if(!audio.muted&&audio.paused) audio.play().catch(()=>{})
 }
@@ -146,7 +150,7 @@ function play(){
   if(!ps)return
   rejected.value=false
   ps.play()
-  sound()
+  applySound()
 }
 function saveEvent(name,fn){
   const listener=e=>{if(!closed)fn(e)}
@@ -184,22 +188,33 @@ function connect(){
   poll()
   deadline=setTimeout(()=>{if(!ready.value&&!closed)streamProblem.value='연결이 지연되고 있습니다. 같은 현장에 다시 연결해 주세요.'},110000)
 }
-function release(){
+function release(temporary=false){
   clearTimeout(lockTimer)
-  if(document.pointerLockElement){
+  if(surface.value&&document.pointerLockElement===surface.value){
+    resumeCapture=temporary
     intentionalRelease=true
     document.exitPointerLock()
   }
 }
+function returnToField(){
+  if(!resumeCapture||view.value.page!==0||bar.value||sheet.value||view.value.pod||
+     opening.value||!ready.value||!surface.value||error.value)return
+  resumeCapture=false
+  if(document.hidden||!document.hasFocus()||document.pointerLockElement)return
+  // A browser may require another click after an explicit Escape. Leave
+  // the normal click handler available and never retry on blur or a timer.
+  try{surface.value.requestPointerLock?.()?.catch?.(()=>{})}catch{}
+}
 function inputs(){
   if(!config||closed)return
-  const mouse=pointer.value
-  if(mouse)release()
+  const mouse=pointer.value==='browser'
+  if(mouse)release(!!(bar.value||sheet.value||view.value.pod))
   if(config.isFlagEnabled('HoveringMouse')!==mouse)config.setFlagEnabled('HoveringMouse',mouse)
   const keyboard=ready.value&&!(opening.value||bar.value||sheet.value||view.value.pod||error.value)
   if(config.isFlagEnabled('KeyboardInput')!==keyboard)config.setFlagEnabled('KeyboardInput',keyboard)
   const mouseInput=ready.value&&!bar.value&&!sheet.value&&!opening.value&&!error.value
   if(config.isFlagEnabled('MouseInput')!==mouseInput)config.setFlagEnabled('MouseInput',mouseInput)
+  if(mouseInput&&!mouse)returnToField()
 }
 function menuTabs(e){
   const buttons=Array.from(menu.value?.querySelectorAll('button:enabled,input:enabled')||[])
@@ -223,7 +238,7 @@ async function toggleMenu(){
   clearTimeout(lockTimer)
   bar.value=!bar.value
   inputs()
-  sound()
+  applySound()
   if(bar.value)nextTick(()=>menu.value?.querySelector('.ue-primary')?.focus())
   await control(bar.value||document.hidden?'pause':'playing')
   if(!bar.value){
@@ -233,12 +248,25 @@ async function toggleMenu(){
 }
 function activate(){
   if(closed)return
-  sound()
+  applySound()
   if(view.value.pod)window.requestAnimationFrame(()=>entry.value?.focus({preventScroll:true}))
+}
+function panelMove(e){
+  if(pointer.value!=='panel'||!ready.value||document.pointerLockElement!==surface.value)return
+  const pt=movePanelPointer(ps?._webRtcController?.mouseController,
+    surface.value.querySelector('video'),e.movementX,e.movementY,!panelPoint.value)
+  if(pt)panelPoint.value=pt
+}
+function panelDown(e){
+  // Never click a button at the camera's last (invisible) position.
+  if(focus.value&&view.value.pointer&&!panelPoint.value&&pointer.value!=='browser'){
+    e.stopImmediatePropagation()
+    e.preventDefault()
+  }
 }
 function lockChanged(){
   const hadFocus=focus.value
-  focus.value=!!document.pointerLockElement
+  focus.value=!!surface.value&&document.pointerLockElement===surface.value
   clearTimeout(lockTimer)
   const userReleased=hadFocus&&!focus.value&&!intentionalRelease
   intentionalRelease=false
@@ -274,7 +302,7 @@ function key(e){
   if(e.code==='KeyB'&&view.value.finish&&state.value.assessment){
     e.preventDefault();e.stopImmediatePropagation();result();return
   }
-  if(!e.repeat)sound()
+  if(!e.repeat)applySound()
   if(view.value.pod&&e.key==='Escape'&&!e.isComposing){
     e.stopImmediatePropagation();e.preventDefault()
     clearTimeout(promptTimer)
@@ -312,9 +340,9 @@ function onVisibility(){
   if(closed||ending.value)return
   if(document.hidden)blur()
   if(connected.value&&videoReady.value)control((bar.value||document.hidden)?'pause':'playing')
-  sound()
+  applySound()
 }
-function blur(){clearTimeout(lockTimer);if(ready.value&&!closed)control('blur')}
+function blur(){resumeCapture=false;clearTimeout(lockTimer);if(ready.value&&!closed)control('blur')}
 function reload(){window.location.reload()}
 function result(){if(state.value.assessment)leave(state.value.assessment)}
 async function leave(id=''){
@@ -326,10 +354,11 @@ async function leave(id=''){
   if(id)emit('result',id)
   else emit('leave')
 }
-watch(()=>props.sound,sound)
-watch(pointer,inputs)
+watch([()=>props.sound,()=>props.volume],applySound)
+watch(pointer,()=>{panelPoint.value=null;inputs()})
+watch(()=>view.value.page,()=>{panelPoint.value=null})
 watch(ready,shown=>{
-  inputs();sound()
+  inputs();applySound()
   if(shown&&view.value.pod)nextTick(()=>entry.value?.focus({preventScroll:true}))
 })
 watch(()=>view.value.pod,async pod=>{
@@ -349,6 +378,7 @@ onMounted(()=>{
   document.addEventListener('visibilitychange',onVisibility)
   document.addEventListener('fullscreenchange',resizeMode)
   document.addEventListener('pointerlockchange',lockChanged)
+  document.addEventListener('mousemove',panelMove,true)
   connect()
 })
 onBeforeUnmount(()=>{
@@ -360,6 +390,7 @@ onBeforeUnmount(()=>{
   document.removeEventListener('visibilitychange',onVisibility)
   document.removeEventListener('fullscreenchange',resizeMode)
   document.removeEventListener('pointerlockchange',lockChanged)
+  document.removeEventListener('mousemove',panelMove,true)
   release()
   if(config){
     config.setFlagEnabled('KeyboardInput',false)
@@ -380,9 +411,15 @@ onBeforeUnmount(()=>{
 <template>
   <main class="ue-stage" :class="{'field-active':view.page===0}" aria-label="슬기로운 현장생활 실시간 현장" @contextmenu.prevent>
     <div class="ue-frame" :class="{loading:!ready||ending||error}" :inert="!ready||ending||!!error||bar||!!sheet">
-      <div ref="surface" class="ue-canvas" tabindex="-1" @pointerdown.capture="activate"/>
+      <div ref="surface" class="ue-canvas" tabindex="-1" @pointerdown.capture="activate"
+        @mousedown.capture="panelDown" @dblclick.capture="panelDown"/>
+      <svg v-if="panelPoint&&pointer==='panel'" aria-hidden="true" class="ue-panel-pointer"
+        :style="{transform:'translate('+panelPoint.x+'px,'+panelPoint.y+'px)'}" viewBox="0 0 22 28">
+        <path d="M1 1 20 17 12 17 16 25 12 27 8 18 1 24Z" fill="white" stroke="#081721" stroke-width="1.8" stroke-linejoin="round"/>
+      </svg>
       <input v-if="view.pod&&!bar&&ready" class="ue-compose" aria-label="포드에게 질문"
         type="text" autocomplete="off" maxlength="500" spellcheck="false" ref="entry"
+        :title="view.case&&aiProvider?'질문과 현장 기록이 '+aiDestination(aiProvider)+' 전송될 수 있습니다. 개인정보는 입력하지 마세요.':undefined"
         :value="draft" :readonly="view.waiting" @input="edit"
         @compositionstart="composing=true" @compositionend="e=>{composing=false;edit(e)}"
         @keydown.enter="submit"
@@ -393,7 +430,7 @@ onBeforeUnmount(()=>{
     </div>
     <aside v-if="!ready||ending||error" class="ue-load" :class="{commuting:!ending&&!error}" role="status" aria-live="polite">
       <div class="ue-journey">
-        <h2>{{ending?'시작 화면으로 돌아갑니다':error?'연결이 끊겼습니다':'교육 시작합니다.'}}</h2>
+        <h2>{{ending?'시작 화면으로 돌아갑니다':error?'연결이 끊겼습니다':loadingLabel}}</h2>
         <p v-if="error">{{error}}</p>
         <div v-else-if="!ending" class="ue-line" aria-hidden="true"><i :style="{width:(stage*32)+'%'}"/></div>
         <button v-if="!ending&&(rejected||error)" class="ue-retry" @click="error?reload():play()">{{error?'다시 연결':'화면 재생'}}</button>
@@ -425,6 +462,7 @@ onBeforeUnmount(()=>{
           <button type="button" :aria-pressed="sound" aria-label="현장 소리" @click="emit('sound')">
             <Icon :name="sound?'sound':'mute'" size="23"/>현장 소리 <strong>{{sound?'켜짐':'꺼짐'}}</strong>
           </button>
+          <VolumeControl :value="sound?volume:0" @change="emit('volume',$event)"/>
           <label><Icon name="gauge" size="23"/>FPS 표시<input type="checkbox" aria-label="FPS 표시" v-model="meter"><strong>{{meter?'켜짐':'꺼짐'}}</strong></label>
           <button @click="fullscreen" :aria-label="large?'전체화면 끄기':'전체화면 켜기'" :aria-pressed="large">
             <Icon name="screen" size="23"/>전체화면 <strong>{{large?'켜짐':'꺼짐'}}</strong>

@@ -25,12 +25,17 @@ struct Surface
     double Ramp=1.,Shaft=0.,Velocity=-1.,LastSample=-1.;
     double DropAt=-1.,ExitSpeed=0.;
     Condition If;
-    bool Shadow=true,Controlled=false,Inventory=false;
+    bool Shadow=true,Controlled=false,Inventory=false,CrewLabel=false;
     UProceduralMeshComponent* Mesh=nullptr;
     double DistanceTo(const V& p) const {return ((p-Center).GetAbs()-Half).ComponentMax(V::ZeroVector).Size();}
     void Read(const JO& row)
     {
         Key=Str(row,TEXT("key"));
+        // Older scene packs carry separate vest lettering. Keep their mesh indices
+        // for animation tracks, but never instantiate these decorative surfaces.
+        CrewLabel=Key.Contains(TEXT(" · vest "))||Key.Contains(TEXT(" · 명찰 "))||
+            Key.Contains(TEXT(" : team patch "))||Key.Contains(TEXT(" / 소속 표찰 "));
+        if(CrewLabel)Controlled=true;
         At=Pos(row);
         Center=Pos(row,TEXT("center"));
         Half=Pos(row,TEXT("extent"));
@@ -213,7 +218,6 @@ struct Person
     FString Key,Task;
     double Yaw=0.,Phase=0.,Size=1.,Time=0.,Angle=0.,Base=0.;
     int Story=0,Alt=0,Uniform=0,Patch=-1;
-    UProceduralMeshComponent* Badge=nullptr;
     UBoxComponent* Body=nullptr;
     bool Port=false,Chief=false,Patrol=false;
     USkeletalMeshComponent* Rig=nullptr;
@@ -617,24 +621,6 @@ struct Site
         c->VisibilityBasedAnimTickOption=EVisibilityBasedAnimTickOption::OnlyTickPoseWhenRendered;
         if(P.Chief)c->SetScalarParameterValueOnMaterials(TEXT("LeadHelmet"),1.f);
         if(!slot)c->SetScalarParameterValueOnMaterials(TEXT("Workwear"),0.f);
-        if(Model.IsValidIndex(P.Patch)){
-            // The decal is modelled in the vest's rest frame. Remove the FBX
-            // joint basis once, then let UE follow this actual animated bone.
-            auto& patch=Model[P.Patch];
-            const FName vest(TEXT("vest"));
-            const int index=c->GetBoneIndex(vest);
-            if(index!=INDEX_NONE && Build(patch)){
-                const auto& skel=WorkSuit[slot]->GetRefSkeleton();
-                const auto& rest=skel.GetRefBonePose();
-                FTransform basis=rest[index];
-                for(int j=skel.GetParentIndex(index);j!=INDEX_NONE;j=skel.GetParentIndex(j))basis*=rest[j];
-                const FTransform bind(FQuat::Identity,basis.GetLocation());
-                P.Badge=patch.Mesh;
-                P.Badge->AttachToComponent(c,FAttachmentTransformRules::SnapToTargetIncludingScale,vest);
-                P.Badge->SetRelativeTransform(bind.GetRelativeTransform(basis));
-                P.Badge->SetVisibility(!Playback);
-            }else UE_LOG(LogTemp,Warning,TEXT("SF_BADGE_MISSING %s"),*P.Key);
-        }
         if(P.Patrol&&c->GetBoneIndex(TEXT("belt"))!=INDEX_NONE){
             // Patrols move relative to their start point. Their collision
             // follows the belt and never leaves a blocked spot at that point.
@@ -764,7 +750,7 @@ struct Site
     }
     bool Build(Surface& S)
     {
-        if(!Reader || !IsValid(Root) || S.Mesh)return false;
+        if(!Reader || !IsValid(Root) || S.Mesh || S.CrewLabel)return false;
         if(S.Offset<4 || S.Bytes<12 || S.Bytes>75000000 || S.Offset+S.Bytes>Reader->TotalSize())return false;
         Reader->Seek(S.Offset);
         int32 count=0;
@@ -941,10 +927,6 @@ struct Site
                 const double d=V::DistSquared2D(a.At,p);
                 if(a.Show(selected) && d<FMath::Square(a.Patrol?7400.:4900.) && !a.Rig)NearPerson(a);
                 if((!a.Show(selected)||d>FMath::Square(a.Patrol?8900.:6400.)) && a.Rig){
-                    if(a.Badge){
-                        a.Badge->DestroyComponent();a.Badge=nullptr;
-                        if(Model.IsValidIndex(a.Patch))Model[a.Patch].Mesh=nullptr;
-                    }
                     if(a.Body){a.Body->DestroyComponent();a.Body=nullptr;}
                     a.Rig->DestroyComponent();a.Rig=nullptr;
                 }

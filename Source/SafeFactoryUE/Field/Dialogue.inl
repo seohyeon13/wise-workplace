@@ -1,6 +1,6 @@
     // Dialogue is anchored to the actual actor. Preserve the previous view,
     // including first person, when leaving a conversation or returning to work.
-    bool Speaking=false,HadCursor=false,WasHidden=false;
+    bool Speaking=false,WasHidden=false;
     int LineIndex=0;
     double TalkStarted=0.,ViewYaw=0.;
     Rot ViewBefore=Rot::ZeroRotator;
@@ -23,8 +23,7 @@
             PC->SetViewTarget(PrevView.IsValid()?PrevView.Get():P);
             PC->SetControlRotation(ViewBefore);
             PC->PlayerCameraManager->SetGameCameraCutThisFrame();
-            PC->bShowMouseCursor=HadCursor;
-            if(!HadCursor)PC->SetInputMode(FInputModeGameOnly());
+            SetPointer(false);
         }
         if(P)P->SetActorHiddenInGame(WasHidden);
         PrevView.Reset();
@@ -45,7 +44,6 @@
         ViewBefore=PC->GetControlRotation();
         PrevView=PC->GetViewTarget();
         WasHidden=P->IsHidden();
-        HadCursor=PC->bShowMouseCursor;
         Portrait=World->SpawnActor<ACameraActor>();
         if(Portrait.IsValid()){
             Portrait->GetCameraComponent()->bConstrainAspectRatio=false;
@@ -54,8 +52,6 @@
             P->SetActorHiddenInGame(true);
         }
         Speaking=true;
-        PC->bShowMouseCursor=true;
-        PC->SetInputMode(FInputModeGameAndUI().SetLockMouseToViewportBehavior(EMouseLockMode::LockOnCapture).SetHideCursorDuringCapture(false));
         UE_LOG(LogTemp,Display,TEXT("SF_TALK id=%d who=%d distance=%.1f p=%s"),Test.Active(),boss?-1:Partner,V::Dist2D(Here,at),*at.ToString());
     }
     void ConversationCamera()

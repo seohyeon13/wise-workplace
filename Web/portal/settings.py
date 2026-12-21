@@ -1,5 +1,6 @@
 """Local submission. Server data and credentials are kept outside both web roots."""
 import os
+import sys
 from pathlib import Path
 from django.core.management.utils import get_random_secret_key
 from dotenv import dotenv_values
@@ -52,22 +53,30 @@ if os.getenv('SF_GAME_PORT'):
 STATIC_URL='/static/'
 # A development machine can refer to the old project's env file without
 # putting its contents into this repository, a child process or a bundle.
-def provider():
-    import sys
-    if os.getenv('SF_OFFLINE')=='1' or 'test' in sys.argv:
-        return '', ''
-    reference=RUNTIME/'env-location.txt'
+PUBLIC_DATA_OFFLINE = os.getenv('SF_OFFLINE')=='1' or 'test' in sys.argv
+
+def local_envs(*references):
+    if PUBLIC_DATA_OFFLINE:
+        return
     places=[BASE_DIR/'.env.local',BASE_DIR/'.env']
-    if reference.is_file():
+    for name in references:
         try:
-            places.append(Path(reference.read_text('utf8').strip()))
-        except (ValueError, OSError):
+            places.append(Path((RUNTIME/name).read_text('utf-8-sig').strip()))
+        except (ValueError,OSError):
             pass
     for loc in places:
-        if loc.is_file():
-            env=dotenv_values(loc,interpolate=False)
-            if env.get('OPENAI_API_KEY'):
-                return (env['OPENAI_API_KEY'],env.get('OPENAI_REVIEW_MODEL') or 'gpt-4o-mini')
+        try:
+            if loc.is_file():
+                yield dotenv_values(loc,interpolate=False,encoding='utf-8-sig')
+        except (ValueError,OSError):
+            continue
+
+def provider():
+    if PUBLIC_DATA_OFFLINE:
+        return '', ''
+    for env in local_envs('env-location.txt'):
+        if env.get('OPENAI_API_KEY'):
+            return env['OPENAI_API_KEY'],env.get('OPENAI_REVIEW_MODEL') or 'gpt-4o-mini'
     return '', 'gpt-4o-mini'
 
 _LOCAL_KEY,_LOCAL_MODEL=provider()
@@ -76,3 +85,15 @@ OPENAI_API_KEY=_LOCAL_KEY
 if _LOCAL_MODEL and os.getenv('SF_USE_PROVIDER')=='1':
     OPENAI_API_KEY=os.getenv('OPENAI_API_KEY') or _LOCAL_KEY
 OPENAI_REVIEW_MODEL=os.getenv('OPENAI_REVIEW_MODEL') or _LOCAL_MODEL
+
+def public_data_keys():
+    # A public-data-only reference must never opt the user into AI review.
+    law=kosha=''
+    for env in local_envs('public-data-env.txt','env-location.txt'):
+        law=law or (env.get('LAW_OC') or '').strip()
+        kosha=kosha or (env.get('DATA_GO_KR_SERVICE_KEY') or '').strip()
+        if law and kosha:
+            break
+    return law,kosha
+
+LAW_OC,DATA_GO_KR_SERVICE_KEY=public_data_keys()
