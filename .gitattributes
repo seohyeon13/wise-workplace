@@ -42,3 +42,12 @@ output/Gameplay.mp4 filter=lfs diff=lfs merge=lfs -text
 
 Web/media/*.mp4 binary
 
+# The packaged copy is checksummed. Preserve every byte on all platforms.
+SafeFactory/** -text
+SafeFactory/Game/**/*.exe filter=lfs diff=lfs merge=lfs -text
+SafeFactory/Game/**/*.dll filter=lfs diff=lfs merge=lfs -text
+SafeFactory/Game/**/*.pak filter=lfs diff=lfs merge=lfs -text
+SafeFactory/Game/**/*.ucas filter=lfs diff=lfs merge=lfs -text
+SafeFactory/Game/**/*.utoc filter=lfs diff=lfs merge=lfs -text
+SafeFactory/Guide/Gameplay.mp4 filter=lfs diff=lfs merge=lfs -text
+

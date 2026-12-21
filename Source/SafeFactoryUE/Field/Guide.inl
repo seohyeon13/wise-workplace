@@ -191,6 +191,83 @@
     };
     GuideSheet RouteArt;
 
+    TWeakObjectPtr<UProceduralMeshComponent> Directions;
+    double LastPaint=-1.;
+    void FloorDirections()
+    {
+        const bool show=State==Page::Game&&!Quiet&&!Close&&!Performing&&IsGoal&&
+            Test.Phase==Stage::Entrance&&!Route.Line.IsEmpty()&&IsValid(Campus.Root);
+        if(!show){
+            if(Directions.IsValid())Directions->SetVisibility(false);
+            LastPaint=-1.;
+            return;
+        }
+        if(!Directions.IsValid()){
+            auto* mesh=NewPart<UProceduralMeshComponent>(Campus.Root,V::ZeroVector);
+            mesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+            mesh->SetGenerateOverlapEvents(false);
+            mesh->SetCastShadow(false);
+            mesh->SetMaterial(0,Campus.Palette[2]); // YardLamp uses linear RGB in UV1/2.
+            mesh->RegisterComponent();
+            Directions=mesh;
+        }else if(LastPaint==Route.Checked)return;
+        LastPaint=Route.Checked;
+        // Real floor geometry keeps arrows behind doors, workers and the
+        // player. Both rows flank the boots when looking straight ahead.
+        FProcMeshSection part;
+        auto triangle=[&](V a,V b,V c,FColor ink){
+            const uint32 base=part.ProcVertexBuffer.Num();
+            for(V point:{a,b,c}){
+                auto& v=part.ProcVertexBuffer.AddDefaulted_GetRef();
+                v.Position=point;v.Normal=V::UpVector;v.Color=ink;
+                const Color tint=Color::FromSRGBColor(ink);
+                v.UV1=V2(tint.R,tint.G)*.51;
+                v.UV2=V2(tint.B*.51,1.);
+                part.SectionLocalBox+=point;
+            }
+            part.ProcIndexBuffer.Add(base);
+            part.ProcIndexBuffer.Add(base+2);
+            part.ProcIndexBuffer.Add(base+1);
+        };
+        V from=Here-V(0.,0.,90.);
+        double travelled=0.,next=82.;
+        for(const V& to:Route.Line){
+            const double distance=V::Dist2D(from,to);
+            const V dir=(to-from).GetSafeNormal2D(),side(-dir.Y,dir.X,0.);
+            if(distance>=52.){
+                // Count backwards from the bend to hold the paint still.
+                const double first=FMath::Fmod(distance-40.,155.);
+                for(double d=first;d<distance&&travelled+d<=2050.;d+=155.){
+                    if(travelled+d<next)continue;
+                    const V at=from+(to-from)*(d/distance);
+                    const int x=Route.GridX(at.X),y=Route.GridY(at.Y);
+                    if(x<0||x>=Route.W||y<0||y>=Route.H)continue;
+                    const int cell=Route.ID(x,y);
+                    if(!Route.Cost(cell))continue;
+                    next=travelled+d+104.;
+                    V centre=Area.Origin+V(at.X,at.Y,Route.Z(cell)+3.5);
+                    auto arrow=[&](V p,double size,FColor ink){
+                        const V tip=p+dir*size,rear=p-dir*size*.68,notch=p-dir*size*.06;
+                        triangle(tip,rear+side*size,notch,ink);
+                        triangle(tip,notch,rear-side*size,ink);
+                    };
+                    if(Route.Marked(cell)){
+                        for(double sign:{-1.,1.}){
+                            const V p=centre+side*(sign*46.);
+                            if(!Route.OnPath(p-Area.Origin))continue;
+                            arrow(p,24.,FColor(5,89,62));
+                            arrow(p+V(0.,0.,.6),19.,FColor(195,255,221));
+                        }
+                    }else arrow(centre,25.,FColor(26,215,136));
+                }
+            }
+            from=to;travelled+=distance;
+            if(travelled>=2050.)break;
+        }
+        Directions->SetVisibility(!part.ProcIndexBuffer.IsEmpty());
+        if(!part.ProcIndexBuffer.IsEmpty())Directions->SetProcMeshSection(0,part);
+    }
+
     void TravelGuide(const Paint& b)
     {
         if(!PC||!IsGoal||Close||Performing||Test.Phase!=Stage::Entrance)return;

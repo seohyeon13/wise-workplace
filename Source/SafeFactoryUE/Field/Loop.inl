@@ -243,6 +243,7 @@
             inView?Cam->GetActorRotation().Yaw:Compass,Move.Aligned?64*Test.Active()+Chosen:-1,
             Now-MotionStart,Now,Delta,hearing);
         Objective(true);
+        FloorDirections();
         Paint panel(canvas);
         UiScale=panel.S;
         Targets.Reset();

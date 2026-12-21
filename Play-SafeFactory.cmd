@@ -1,6 +1,11 @@
 @echo off
 setlocal
 cd /d "%~dp0" || exit /b 1
+if exist "Web\game-build.txt" if not exist "Python\python.exe" (
+   if not exist "Web\.venv\Scripts\python.exe" goto portable
+   if not exist "Web\client\dist3d\index.html" if not exist "Web\client\dist\index.html" goto portable
+   if not defined SF_WINDOWS_ROOT for /f "usebackq delims=" %%i in ("Web\game-build.txt") do if not exist "Builds\%%i\Windows\SafeFactoryUE\Binaries\Win64\SafeFactoryUE.exe" goto portable
+)
 set "TEMP=%CD%\Web\runtime\temp"
 if exist "Web\game-build.txt" set "TEMP=%CD%\Saved\Tmp"
 if not exist "%TEMP%\" mkdir "%TEMP%"
@@ -76,3 +81,22 @@ if exist "%GAME%\Play-SafeFactory.cmd" (
 cd /d "%GAME%" || exit /b 1
 start "" /wait ".\SafeFactoryUE.exe" -FieldMenu -d3d11 -NoAnalytics -NoSteam -NoEOS -ini:Engine:[HTTP]:bEnableHttp=False %*
 exit /b %errorlevel%
+:portable
+if not exist "SafeFactory\Play-SafeFactory.cmd" goto missing
+for %%F in (
+   "SafeFactory\Game\SafeFactoryUE\Binaries\Win64\SafeFactoryUE.exe"
+   "SafeFactory\Game\SafeFactoryUE\Content\Paks\SafeFactoryUE-Windows.ucas"
+   "SafeFactory\Game\SafeFactoryUE\Content\FieldData\Campus.sfmesh"
+   "SafeFactory\Game\SafeFactoryUE\Content\FieldData\Main.sfmesh"
+   "SafeFactory\Game\SafeFactoryUE\Content\FieldData\Port.sfmesh"
+) do (
+   if not exist %%F goto missing
+   if %%~zF LSS 1024 goto missing
+)
+call ".\SafeFactory\Play-SafeFactory.cmd" %*
+exit /b %errorlevel%
+:missing
+echo SafeFactory is incomplete. Use a Git clone with Git LFS installed.
+echo From the repository root, run: git lfs pull --include="SafeFactory/**"
+if "%~1"=="" pause
+exit /b 1

@@ -523,6 +523,32 @@ struct Site
         Exterior.Add(c->GetPrimitiveSceneId());
         return c;
     }
+    void InstallRollerCells()
+    {
+        // The original park stores each conveyor as a static mesh, and its
+        // arms and workpieces as one separate, looping skeletal actor.
+        // Keep the cooked animation (including the phase of each line) and
+        // use the conveyor's actual transform as its only placement.
+        for(const auto& entry:List(Graph,TEXT("rollerCells"))){
+            const JO cell=entry->AsObject();
+            const FString tag=Str(cell,TEXT("motion"));
+            AActor* arm=Find(tag);
+            auto* bed=Instance(List(cell,TEXT("bed")));
+            if(!arm||!arm->GetRootComponent()||!bed->GetStaticMesh()){
+                UE_LOG(LogTemp,Warning,TEXT("SF_ROLLER_MISSING %s"),*tag);
+                continue;
+            }
+            arm->GetRootComponent()->SetMobility(EComponentMobility::Movable);
+            arm->SetActorTransform(bed->GetComponentTransform(),false,nullptr,ETeleportType::TeleportPhysics);
+            if(!arm->GetActorTransform().Equals(bed->GetComponentTransform(),.01)){
+                UE_LOG(LogTemp,Warning,TEXT("SF_ROLLER_MISALIGNED %s"),*tag);
+                continue;
+            }
+            arm->SetActorTickEnabled(true);
+            arm->SetActorHiddenInGame(false);
+            UE_LOG(LogTemp,Display,TEXT("SF_ROLLER_READY %s at=%s"),*tag,*arm->GetActorLocation().ToString());
+        }
+    }
     AStaticMeshActor* SlidingPart(const V& Location,const Rot& R,const FString& Key,bool bMoving)
     {
         AStaticMeshActor* node=World->SpawnActor<AStaticMeshActor>(Location,R);
@@ -877,6 +903,7 @@ struct Site
                 A->SetActorTickEnabled(false);
             }
         }
+        if(!tile)InstallRollerCells();
         for(auto& S:Model){
             if(!S.Controlled && !S.Far && S.If.Visible(selected,flags))if(!Build(S))UE_LOG(LogTemp,Warning,TEXT("SF_MODEL_FAILED %s"),*S.Key);
         }

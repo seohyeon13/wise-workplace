@@ -214,13 +214,36 @@
         double high=0.,sum=0.;
         WalkGuide check;
         if(!check.Load(V::ZeroVector)){LogState(TEXT("TIMEOUT_GRID"));return;}
+        if(Arg(TEXT("FieldLaneCollisionQA"))){
+            const auto* cap=CastChecked<ACharacter>(P)->GetCapsuleComponent();
+            const float radius=cap->GetScaledCapsuleRadius(),height=cap->GetScaledCapsuleHalfHeight();
+            const auto shape=FCollisionShape::MakeCapsule(radius,height-2.f);
+            FCollisionQueryParams query(SCENE_QUERY_STAT(SFLaneCheck),false,P);
+            TSet<const UPrimitiveComponent*> seen;
+            int tested=0,blocked=0;
+            for(int i=0;i<check.W*check.H;++i){
+                if(!check.Marked(i))continue;
+                ++tested;
+                const V p=check.Center(i)+V(0.,0.,height+1.);
+                FHitResult hit;
+                if(!World->SweepSingleByChannel(hit,p,p+V(0.,0.,.1),FQuat::Identity,ECC_Pawn,shape,query))continue;
+                ++blocked;
+                if(seen.Contains(hit.GetComponent()))continue;
+                seen.Add(hit.GetComponent());
+                const auto* actor=hit.GetActor();
+                const FString label=actor&&!actor->Tags.IsEmpty()?actor->Tags[0].ToString():GetNameSafe(actor);
+                UE_LOG(LogTemp,Display,TEXT("SF_LANE_HIT %s / %s at=%s bounds=%s"),*label,
+                    *GetNameSafe(hit.GetComponent()),*p.ToString(),*hit.GetComponent()->Bounds.BoxExtent.ToString());
+            }
+            UE_LOG(LogTemp,Display,TEXT("SF_LANE_CELLS tested=%d blocked=%d components=%d radius=%.1f"),tested,blocked,seen.Num(),radius);
+        }
         const bool measure=Arg(TEXT("FieldTravelQA"));
         auto inspect=[&](V from,V dest,int source=-1,int target=-1){
             check.Empty();
             // Match the eastern approach used by Objective() for A1.
             if(target==1&&from.X>35.)dest.X=FMath::Abs(dest.X);
             double t=FPlatformTime::Seconds();
-            check.Update(V::ZeroVector,from+V(0,0,90.),dest,30.);
+            check.Update(V::ZeroVector,from+V(0,0,90.),dest,30.,source>=0);
             high=FMath::Max(high,FPlatformTime::Seconds()-t);
             if(check.Line.IsEmpty()){LogState(TEXT("TIMEOUT_ROUTE"));return;}
             ++paths;

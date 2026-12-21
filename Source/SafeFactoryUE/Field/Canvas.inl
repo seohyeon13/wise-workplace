@@ -396,10 +396,10 @@ struct Paint
                 V2 last=player;
                 for(const V& q:route.Line){
                     const V2 step=marker(q);
-                    Line(last.X,last.Y,step.X,step.Y,pass?yellow:frame,pass?4.:7.);
+                    Line(last.X,last.Y,step.X,step.Y,pass?Mint:frame,pass?4.:7.);
                     last=step;
                 }
-                Line(last.X,last.Y,end.X,end.Y,pass?yellow:frame,pass?4.:7.);
+                Line(last.X,last.Y,end.X,end.Y,pass?Mint:frame,pass?4.:7.);
             }
             const double length=route.Line.IsEmpty()?V::Dist2D(p,*goal):route.Length;
             const FString caption=tag+TEXT("  ")+Distance(length);

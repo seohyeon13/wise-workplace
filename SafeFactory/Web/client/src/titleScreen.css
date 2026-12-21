@@ -1,0 +1,131 @@
+.factory-title { position: fixed; inset: 0; overflow: hidden; isolation: isolate; background: #25332f; color: #e9ebec; font-family: var(--game-font); }
+.assembly-scene {
+  position: absolute; left: 75%; top: 50%; z-index: -2; pointer-events: none;
+  width: max(100vw, 177.78vh); aspect-ratio: 16 / 9;
+  transform: translate(-75%, -50%); background: url('/assembly-hall.jpg') center / cover;
+}
+.assembly-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .assembly-video { display: none; } }
+.factory-title::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #09110fd9, #10181288 33%, transparent 74%); }
+.title-content { box-sizing: border-box; height: 100%; overflow-y: auto; padding: 5vh 7vw; display: flex; flex-direction: column; align-items: flex-start; justify-content: safe center; text-shadow: 0 1px 6px #10181088; }
+.title-content h1 { margin: 0 0 min(6vh, 48px); font-size: clamp(52px, 6.4vw, 104px); line-height: 1.18; letter-spacing: -.045em; }
+.title-content h2 { font-size: clamp(32px, 4vw, 60px); margin: 0 0 24px; }
+.title-content nav, .title-options { display: grid; justify-items: start; gap: 8px; }
+.title-options .volume-control { --volume-color: #d0e6d4; font: 600 clamp(15px, 1.3vw, 22px) var(--ui); }
+.title-options .volume-control input { width: clamp(125px, 13vw, 220px); }
+.title-fullscreen-hint { margin: clamp(18px, 3vh, 32px) 0 0; font-size: clamp(14px, 1.2vw, 18px); }
+@media (prefers-reduced-motion: no-preference) {
+  .title-fullscreen-hint { animation: fullscreen-hint-pulse 2.8s ease-in-out infinite; }
+  @keyframes fullscreen-hint-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .5; } }
+}
+.title-content button { position: relative; padding: 4px 0; background: none; border: 0; color: inherit; font: inherit; font-size: clamp(20px, 2.1vw, 34px); text-shadow: inherit; cursor: pointer; }
+.title-content nav button::before { content: '❯'; color: #a5bbac; position: absolute; right: 112%; opacity: 0; }
+.title-content nav:not(:hover):not(:focus-within) button:first-child::before,
+.title-content nav button:is(:hover,:focus-visible)::before { opacity: 1; }
+.title-content button:focus-visible { outline: 2px solid #b7c6bd; outline-offset: 4px; }
+.title-content .title-back { margin-top: 28px; font-size: 18px; }
+.title-content ol { max-height: 40vh; overflow-y: auto; padding-inline-start: 2em; line-height: 2; }
+.title-content .title-options button.on::before { content: '❯'; color: #a5bbac; position: absolute; right: 108%; }
+
+/* 교육과 점검 시작 */
+.title-panel { position: absolute; top: 6vh; bottom: 6vh; right: 4vw; width: min(560px, 44vw); box-sizing: border-box; padding: 28px 28px 22px; display: flex; flex-direction: column; border-radius: 18px; background: #0e1a16c2; border: 1px solid #ffffff22; backdrop-filter: blur(14px); box-shadow: 0 20px 60px #0008; animation: title-panel-in .22s ease-out; }
+@keyframes title-panel-in { from { opacity: 0; transform: translateX(24px); } }
+@media (prefers-reduced-motion: reduce) { .title-panel { animation: none; } }
+.title-panel button { font: inherit; color: inherit; cursor: pointer; }
+.title-panel button:focus-visible, .title-panel input:focus-visible { outline: 2px solid #d9e87a; outline-offset: 2px; }
+.title-panel-close { position: absolute; top: 18px; right: 20px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: none; font-size: 20px !important; color: #cfd8d2 !important; }
+.title-panel-close:hover { background: #ffffff18; }
+.title-panel-tag { font-size: 12px; letter-spacing: .14em; color: #a5bbac; }
+
+/* A02 · 오른쪽 노선. The route scales with the 1280 × 720 stage. */
+.factory-title .title-panel.panel-start {
+  --route-muted: #c9d2d4;
+  --route-done: #8fe3b8;
+  --route-next: #ffd257;
+  inset: 0 0 0 auto;
+  /* A wider shade so the dark area reaches further left behind the text. */
+  width: min(100vw, 50em);
+  padding: 2.125em 2.75em 1.5em 19.125em;
+  background: linear-gradient(90deg, #0b121500, #0b1215b3 22%, #0b1215eb 40%, #0b1215f2 55%);
+  box-shadow: none;
+  border: 0;
+  border-radius: 0;
+  backdrop-filter: none;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  color: #fff;
+  font: 600 clamp(14px, min(1.25vw, 2.22vh), 28px)/1.4 var(--ui, "Malgun Gothic", sans-serif);
+  letter-spacing: -.03em;
+  word-break: keep-all;
+}
+.panel-start .title-panel-close { display: grid; place-items: center; top: .75em; right: .85em; width: 44px; height: 44px; color: white !important; }
+.route-panel { flex: none; }
+.route-panel p { margin: 0; }
+.route-panel .route-kicker { font-size: 1.125em; color: var(--route-done); font-weight: 800; }
+.panel-start .route-panel h2 { margin: .067em 0 .53em; font-size: 1.875em; font-weight: 800; line-height: 1.3; }
+.route-list { list-style: none; margin: 0; padding: 0; position: relative; }
+.route-list::before { content: ""; position: absolute; top: 1.2em; bottom: 1.7em; left: .875em; width: 2px; background: #ffffff4d; }
+.route-list li { display: grid; position: relative; grid-template-columns: 1.875em 1.75em 1fr auto; align-items: center; gap: .875em; min-height: 2.875em; }
+.route-list li:last-child { margin-top: .75em; }
+.route-dot { display: grid; place-items: center; width: 1.875em; height: 1.875em; background: #0b1215; border-radius: 50%; border: 2px solid #ffffffa6; }
+.route-list strong { font-size: 1.0625em; color: var(--route-muted); font-weight: 800; }
+.route-list li>div { font-size: 1.1875em; }
+.route-list .done { color: var(--route-muted); }
+.route-list .done strong { color: white; }
+.route-list .done b { font-size: 1.0625em; color: var(--route-done); }
+.route-list .done .route-dot { background: var(--route-done); border: 0; color: #10251d; }
+.route-list [aria-current] { min-height: 4.5em; align-items: start; padding-top: .25em; }
+.route-list [aria-current] .route-dot { border: .375em solid var(--route-next); }
+.route-list [aria-current] strong { color: var(--route-next); line-height: 1.875em; }
+.route-list [aria-current]>div { grid-column: 3/-1; font-size: 1.375em; font-weight: 800; }
+.route-list small { display: block; margin: .125em 0 .6em; font-size: .7273em; font-weight: 500; color: var(--route-muted); }
+.route-panel .route-rule { margin: .875em 0; color: var(--route-muted); font-weight: 500; line-height: 1.5; }
+.panel-start .route-panel .title-panel-exam { align-items: center; gap: 1em; margin: 0; padding: 0 1.375em; width: 100%; min-height: 3.875em; border: 0; border-radius: .625em; background: var(--route-next); color: #111619 !important; font: inherit; }
+.panel-start .route-panel .title-panel-exam:hover { background: #ffe392; }
+.route-panel .title-panel-exam b { font-size: 1.375em; font-weight: 800; }
+.route-panel .title-panel-exam span { margin-left: auto; white-space: nowrap; font-size: 1.125em; }
+.route-actions { display: flex; gap: .625em; margin-top: .625em; }
+.panel-start .route-actions button { display: flex; justify-content: center; align-items: center; gap: .33em; flex: 1; min-height: 2.78em; padding: .28em; font-size: 1.125em; background: transparent; border: 1.5px solid #ffffff73; border-radius: .5em; }
+.route-actions button:hover { background: #ffffff1a; border-color: white; }
+.route-actions svg { transform: rotate(-90deg); }
+@media(max-height: 590px) {
+  .factory-title .title-panel.panel-start { padding-block: 1.1em; }
+  .route-list li { min-height: 2.45em; }
+  .route-list li:last-child { margin-top: .4em; }
+  .route-list [aria-current] { min-height: 4em; }
+  .route-panel .route-rule { margin-block: .65em; }
+}
+@media(max-width: 900px) {
+  .factory-title .title-panel.panel-start { width: 100%; background: #0b1215ed; padding: 2em 5vw; }
+  .route-panel { width: min(100%, 32em); margin: auto; }
+}
+@media(max-width: 480px) {
+  .panel-start .route-panel h2 { font-size: 1.52em; margin-top: .4em; }
+  .panel-start .route-panel .title-panel-exam { gap: .5em; padding-inline: .9em; }
+  .panel-start .route-actions button { font-size: 1em; }
+  .route-list li { gap: .55em; }
+}
+.title-panel h2 { margin: 4px 0 6px; font-size: 30px; letter-spacing: -.03em; }
+.title-panel-exam { margin-top: 14px; display: flex; justify-content: space-between; padding: 14px 16px; border: 0; border-radius: 10px; background: #d9e87a; color: #16241d !important; font-weight: 700; font-size: 16px; }
+.title-panel-exam:hover { background: #e4f08d; }
+@media (max-width: 900px) {
+  .title-panel { inset: 16px; width: auto; }
+  .factory-title:has(.title-panel) .title-content { visibility: hidden; }
+}
+.title-panel .title-panel-exam{gap:10px;text-align:left}
+.title-panel-exam>span:last-child{white-space:nowrap}
+@media (max-height:640px) {
+  .title-panel h2{margin-top:0;font-size:24px}
+}
+@media(max-width:530px),(min-width:1001px) and (max-width:1080px){
+  .title-panel .title-panel-exam{font-size:14px;padding:13px}
+}
+.route-panel .picked-types{font-size:1.06em;line-height:1.4;color:var(--route-done);margin-bottom:.85em}
+.route-list li:last-child{margin-top:0}
+.route-list .done.low b{color:#ffa397}
+.route-list .low .route-dot{background:#ffa397}
+.route-list .done div{font-size:1.025em}
+.route-list [aria-current]>div{font-size:1.19em}
+@media(max-width:600px){
+ .route-list .done div{font-size:.96em}
+}

@@ -17,13 +17,24 @@ UI/UX 화면 모음은 HTML 파일 하나로 열립니다. [B02에서 사고 순
 
 ## Windows에서 바로 플레이하기
 
-1. 배포용 `SafeFactory-Web.zip`을 받아 별도 폴더에 **모두 압축 풀기**를 선택하세요. GitHub의 소스 ZIP에는 실행 빌드가 들어 있지 않습니다.
-2. `Game`, `Python`, `Web`이 함께 있는 `SafeFactory` 폴더에서 `Play-SafeFactory.cmd`를 더블클릭하세요. 언리얼 엔진을 따로 설치할 필요가 없습니다.
-3. 실행 창을 켜 둔 채 [게임 화면](http://127.0.0.1:8790/)에서 로그인합니다. 처음이라면 관리자는 회사명으로, 교육생은 관리자가 발급한 초대코드로 회원가입합니다.
+Windows PC에 Git과 [Git LFS](https://git-lfs.com/)를 설치한 뒤 처음 한 번만 아래 명령을 실행합니다. 실행에 필요한 게임, Python, 웹 화면은 이 저장소의 `SafeFactory/`에 들어 있습니다. 별도 실행 ZIP이나 Unreal Engine 설치는 필요 없습니다.
 
-## Git에서 처음 실행하기
+```powershell
+git lfs install
+git clone https://github.com/seohyeon13/wise-workplace.git
+cd wise-workplace
+.\Play-SafeFactory.cmd
+```
 
-Windows에서 Git LFS, Unreal Engine 5.9와 호환되는 Visual Studio C++ 도구 및 Windows SDK, Python 3.14, Node.js를 준비합니다. 저장소에는 제작용 원본과 게임 소스, 웹 클라이언트가 들어 있습니다. 실행용 빌드와 개인별 기록은 로컬에 생성됩니다.
+이미 `main`을 받아 둔 경우 실행 중인 게임과 서버를 종료하고 프로젝트 폴더에서 `git pull --ff-only`로 업데이트하세요. 루트의 **Play-SafeFactory.cmd**를 더블클릭하고 창을 열어 둔 채 [게임 화면](http://127.0.0.1:8790/)에서 로그인합니다. 개발 환경이 있는 PC에서도 `SafeFactory\Play-SafeFactory.cmd`를 열면 저장소에 포함된 실행판을 사용합니다.
+
+- GitHub의 **Download ZIP**에는 대용량 파일 대신 포인터만 들어갈 수 있습니다. Git으로 받은 폴더에서 실행 파일이 누락됐다면 `git lfs pull` 후 `.\Play-SafeFactory.cmd --check`로 확인합니다.
+- 계정과 학습 기록은 이 PC의 `SafeFactory\Web\runtime`에 저장하며 Git으로 공유하지 않습니다. 기존 별도 실행 폴더의 기록은 그 폴더에 남습니다.
+- 배포할 때는 새로 빌드한 실행판과 대응하는 소스를 함께 커밋하세요. 소스만 갱신해도 기존 실행 파일이 자동으로 다시 빌드되지는 않습니다. 웹 빌드를 교체한 경우 `git add -f -- SafeFactory/Web/client/dist`로 새 파일도 포함하세요.
+
+## 개발용 빌드 직접 만들기
+
+Windows에서 Git LFS, Unreal Engine 5.9와 호환되는 Visual Studio C++ 도구 및 Windows SDK, Python 3.14, Node.js를 준비합니다. 아래 절차는 소스를 변경하고 직접 빌드할 때 사용합니다.
 
 프로젝트 루트의 PowerShell에서 다음 명령을 실행합니다. 엔진을 다른 경로에 설치했다면 `Tools/Build-Field.ps1`의 `UE` 값과 `Tools/Package-Press.ps1`의 `uat` 경로를 조정하세요.
 
@@ -46,7 +57,7 @@ npm --prefix Web/client run build
 
 [유형별 배정 미리보기](Review/Field-Guide.html)에서 **시험 배정표**를 누르면 유형을 바꿔 보며 출제 예시를 확인할 수 있습니다.
 
-루트의 `Play-SafeFactory.cmd`를 더블클릭하면 이 PC에서 Django와 Vue가 시작됩니다. [메인 화면](http://127.0.0.1:8788/)에서 로그인 후 관리자는 **점검 시작하기 → 새 점검 시작**, 교육생은 **교육 시작하기 → 새 교육 시작**을 누르세요. 진행 중인 기록이 있으면 **점검 이어하기** 또는 **교육 이어하기**에서 다음 사업장과 점수를 볼 수 있습니다. 실행 창은 플레이하는 동안 열어 둡니다.
+실행판은 [8790번 포트](http://127.0.0.1:8790/)에서, 직접 빌드한 개발판은 [8788번 포트](http://127.0.0.1:8788/)에서 열립니다. 로그인 후 관리자는 **점검 시작하기 → 새 점검 시작**, 교육생은 **교육 시작하기 → 새 교육 시작**을 누르세요. 진행 중인 기록이 있으면 **점검 이어하기** 또는 **교육 이어하기**에서 다음 사업장과 점수를 볼 수 있습니다. 실행 창은 플레이하는 동안 열어 둡니다.
 
 - **현장 안내**는 위쪽 한 줄에 목표와 진행도를 표시합니다. 오른쪽 아래에 이동 중에는 Q 포드와 M 지도가, 과제 중에는 Q 포드가 표시됩니다.
 - **이수 기준**은 5건 모두 각각 10점 만점에 6점 이상입니다. 한 건이라도 미달하면 같은 유형으로 5건을 다시 배정받습니다.

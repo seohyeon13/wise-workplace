@@ -1,0 +1,12 @@
+.venv/
+.env
+.env.*
+runtime/
+client/node_modules/
+client/dist/
+client/dist3d/
+client/preview-*/
+__pycache__/
+*.sqlite3*
+*.log
+.pytest_cache/

@@ -3,6 +3,15 @@
 /Saved/
 /Binaries/
 /Builds/
+# The ready-to-run copy lives in SafeFactory/. Avoid duplicate archives.
+/SafeFactory.exe
+/SafeFactory-Web.zip
+/SafeFactory-Web.zip.sha256
+/SafeFactory/Web/runtime/
+/SafeFactory/Game/**/Saved/
+/SafeFactory/Game/**/DerivedDataCache/
+/SafeFactory/Game/**/Intermediate/
+/SafeFactory/**/session-secret
 /.vs/
 *.sln
 *.blend1
@@ -30,5 +39,6 @@ node_modules/
 *.sqlite3*
 *.key
 *.pem
+!/SafeFactory/Python/packages/certifi/cacert.pem
 .env
 .env.*

@@ -477,7 +477,7 @@ struct FFieldShift : TSharedFromThis<FFieldShift>
         if(!route)return;
         if(!IsGoal||Close){Route.Empty();return;}
         if(State==Page::Film||State==Page::Briefing)return;
-        Route.Update(Area.Origin,Here,floor,Now);
+        Route.Update(Area.Origin,Here,floor,Now,Test.Phase==Stage::Entrance);
         if(!Route.Line.IsEmpty())HasVia=Route.Next(Via);
     }
     #include "Film.inl"

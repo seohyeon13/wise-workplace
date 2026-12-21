@@ -24,8 +24,8 @@
     int PaceClock=0;
     double Stride=0.;
     static constexpr double TopRunSpeed=462.,RunCycleCm=308.;
-    // Outdoor through routes only. The speed at machines, landings and
-    // doorways is independent of the longer stride between buildings.
+    // Outdoor through routes and level marked aisles. The speed at machines,
+    // landings and doorways stays independent of the longer travelling stride.
     struct TravelRect {
         double Left=0.,Top=0.,Right=0.,Bottom=0.;
         explicit TravelRect(const JA& rect) {
@@ -149,15 +149,17 @@
         const bool forward=(GoW.Held||GoUp.Held)&&speed>118.&&move->IsMovingOnGround()
             &&V::DotProduct(direction,c->GetActorForwardVector())>.93;
         ForwardSeconds=forward?ForwardSeconds+Delta:0.;
-        const bool clear=forward&&ForwardSeconds>.38&&feet.Z<145.&&!DoorHere()&&!Close
-            &&OnLane(feet)&&OnLane(feet+direction*(Running?196.:102.));
-        OutdoorPace=FMath::Clamp(OutdoorPace+Delta*(clear?1.7:-3.8),0.,1.);
+        const V ahead=feet+direction*(Running?215.:115.);
+        const bool clear=forward&&ForwardSeconds>.24&&feet.Z<145.&&!DoorHere()&&!Close
+            &&((OnLane(feet)&&OnLane(ahead)) ||
+                (Route.Load(Area.Origin)&&Route.OnPath(feet-Area.Origin)&&Route.OnPath(ahead-Area.Origin)));
+        OutdoorPace=FMath::Clamp(OutdoorPace+Delta*(clear?2.25:-4.8),0.,1.);
         if(Running||(forward&&OutdoorPace>0.)){
             // The pawn computes its steering and turn limits each tick, after
             // movement. Retain those limits during a sharp change of heading.
             const double turn=FMath::Clamp(double(move->MaxWalkSpeed)/164.,.18,1.);
-            const double cap=Running?FMath::Lerp(TopRunSpeed,580.,OutdoorPace)
-                                    :FMath::Lerp(164.,202.,OutdoorPace);
+            const double cap=Running?FMath::Lerp(TopRunSpeed,750.,OutdoorPace)
+                                    :FMath::Lerp(164.,310.,OutdoorPace);
             move->MaxWalkSpeed=float(cap*turn);
             move->MaxAcceleration=Running?1485.f:Accel;
             move->BrakingDecelerationWalking=Running?2675.f:Braking;
