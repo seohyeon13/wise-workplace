@@ -226,6 +226,9 @@
         const double x=(b.W-926.)*.5,y=(b.H-678.)*.5;
         s.Panel(x-44.,y,1014.,678.);
         s.Title(x,y+38.,TEXT("현장 수첩  /  도움말"),TEXT("조작과 채점 기준"),837.);
+        const bool guideOver=MenuTarget(EKeys::T,x+607.,y+53.,230.,49.);
+        b.Box(x+607.,y+53.,230.,49.,guideOver?s.White:s.Gold,8.);
+        b.Text(TEXT("T    HUD 튜토리얼"),x+722.,y+65.,19.,s.Ink,208.,.5,true);
         for(int sign:{-1,1}){
             const double spine=x+905.,edge=spine+sign*16.;
             b.Line(spine,y+68.,edge,y+64.,s.White,2.);

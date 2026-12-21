@@ -48,16 +48,24 @@ def uncovered(rect, others):
     return pieces
 
 
-def outlines(lanes, bounds):
+def outlines(lanes, bounds, *, ends=False):
     """Keep a 6 cm side stripe only where the outside of a lane is exposed.
 
-    Open ends have no crossbar. At a corner or a T, a neighbouring footprint
-    blocks only the part of the stripe that it actually meets.
+    A free lane end stays open. A partial join, however, exposes a shoulder
+    between two different widths, or the rest of a turn's outer corner.
     """
     for (start, end, _), rect in zip(lanes, bounds):
         axis = 0 if start[0] == end[0] else 1
+        if ends:
+            axis = 1-axis
+        along = 1-axis
         for side in (-1, 1):
             edge = rect[axis if side < 0 else axis+2]
+            if ends and not any(
+                    other is not rect and other[axis] <= edge <= other[axis+2]
+                    and other[along] < rect[along+2] and rect[along] < other[along+2]
+                    for other in bounds):
+                continue
             stripe = list(rect)
             stripe[axis] = edge + (.5 if side < 0 else -6.5)
             stripe[axis+2] = stripe[axis] + 6
@@ -71,7 +79,6 @@ def outlines(lanes, bounds):
                     cutters.append(cut)
             # A simple cut leaves the two inset lines meeting only at a
             # point. Extend each trimmed end to form a solid corner.
-            along = 1-axis
             for piece in uncovered(tuple(stripe), cutters):
                 joined = list(piece)
                 if piece[along] > stripe[along]:
@@ -98,4 +105,8 @@ def paint(retained, approaches):
             visible = overlap(stripe, patch)
             if visible:
                 white.extend(uncovered(visible, white))
+    # Width transitions can fall entirely on the retained mesh. Unlike its
+    # side stripes, these short returns were never painted on that floor.
+    for shoulder in outlines(lanes, bounds, ends=True):
+        white.extend(uncovered(shoulder, white))
     return green, white

@@ -35,8 +35,8 @@ def actions(mouse=False):
         add('press', 'One', 8)
     add('snap', 'Before')
     if mouse:
-        # With FieldSeed 209 the first S01 correct answer is on the right.
-        add('clickui', 'ReasonRight', x=1067, y=450)
+        # FieldSeed 209 puts the correct S01 answer in the third row.
+        add('clickui', 'ReasonThird', x=640, y=521)
     else:
         add('answer', n=1, delay=4)
         add('snap', 'Wrong')
@@ -101,23 +101,23 @@ def verify(folder, mouse=False):
         return state
 
     def selected(name):
-        # Look for one white ring with the same green inside and outside it.
-        # The shuffled order must not matter.
+        # Check the shaded row and the green disc around its white tick.
         with Image.open(folder / (name + '.png')) as shot:
             frame = shot.convert('RGB')
         sx, sy = frame.width / 1280, frame.height / 720
 
         def pixel(i, dx=0, dy=0):
-            return frame.getpixel((round((i * 1280 / 3 + 68 + dx) * sx),
-                                   round((.39 * 720 + 84 + dy) * sy)))
+            return frame.getpixel((round((1105 + dx) * sx),
+                                   round((325.5 + i * 98 + dy) * sy)))
 
         def green(rgb):
             r, g, b = rgb
             return g > 70 and g > r + 35 and g > b + 12
 
-        matches = [i for i in range(3) if green(pixel(i)) and green(pixel(i, 40))
-                   and all(min(pixel(i, dx, dy)) > 200 for dx, dy in
-                           [(0, 22), (22, 0), (-22, 0), (0, -22)])]
+        matches = [i for i in range(3) if green(pixel(i, -40, -27))
+                   and all(green(pixel(i, 0, dy)) for dy in (-10, 10))
+                   and any(min(pixel(i, dx, dy)) > 200
+                           for dx in range(-5, 6) for dy in range(-5, 6))]
         return matches
 
     marks = 0 if mouse else 1

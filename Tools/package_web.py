@@ -142,7 +142,8 @@ def verify_game(dst):
     # A valid catalogue alone cannot prove that the packaged interaction,
     # meshes and hand tracks are from the same build.
     for name in ('Main.json','Main.sfmesh','Main.hands','Main.shift','Port.json','FloorAudio.json','FloorAudio.pcm',
-                 'Port.sfmesh','Port.hands','Port.shift','Campus.json','Campus.sfmesh','CampusInk.png','TitleMark.png','Campus.walk','Debrief.sfrecap'):
+                 'Port.sfmesh','Port.hands','Port.shift','Campus.json','Campus.sfmesh','CampusInk.png','TitleMark.png','Campus.walk','Debrief.sfrecap',
+                 'HudGuideWorkshop.png','HudGuideMap.png','OperatorMask.bin'):
         assert sha256(data/name)==sha256(ROOT/'Content/FieldData'/name),name
     assert sha256(data/'Manual.json')==sha256(ROOT/'Content/FieldData/Manual.json')
     manual=json.loads((data/'Manual.json').read_text('utf8'))

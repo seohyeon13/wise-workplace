@@ -39,6 +39,25 @@ class PaintedJunctions(unittest.TestCase):
         for layer in (green, white):
             self.assertFalse(any(overlap(a, b) for a, b in combinations(layer, 2)))
 
+    def test_width_change_has_returns_but_no_crossbar(self):
+        old = ((0, -500), (0, 0), 200)
+        new = ((10, 0), (10, 400), 120)
+        for retained, added in (([old], [new]), ([], [old, new])):
+            _, white = paint(retained, added)
+            for x in (-96, -75, -49, 69, 85, 96):
+                self.assertTrue(covers(white, x, -3), x)
+            for x in (-38, 0, 58):
+                self.assertFalse(covers(white, x, -3), x)
+            self.assertFalse(covers(white, 0, 399))
+            self.assertFalse(any(overlap(a, b) for a, b in combinations(white, 2)))
+
+    def test_outer_corner_past_the_end_of_a_strip(self):
+        _, white = paint([], [((-500, 0), (0, 0), 160),
+                              ((0, 80), (0, -500), 160)])
+        for x in (-60, 0, 40, 77):
+            self.assertTrue(covers(white, x, 77), x)
+        self.assertFalse(covers(white, 0, 0))
+
     def test_no_automatic_bridge_and_no_raised_gangway(self):
         left = ((0, 0), (300, 0), 160)
         right = ((305, 0), (600, 0), 160)
@@ -130,11 +149,10 @@ class CampusWalkways(unittest.TestCase):
     def test_connected_static_aisles(self):
         campus = json.loads((DATA/'Campus.json').read_bytes())
         offset = {z['id']: z['at'] for z in campus['zones']}
-        # S03 restores its own markings. P2 is behind the campus fence.
-        separate = {(offset[1][0]-11602, offset[1][1]+653),
-                    (offset[4][0]+12815, offset[4][1]+9107)}
+        # S03 restores its own markings. No static path is exempt.
+        repair = (offset[1][0]-11602, offset[1][1]+653)
         pending = [footprint((a,b,w)) for a,b,w in campus['paths']
-                   if (a[0] == b[0] or a[1] == b[1]) and tuple(a) not in separate]
+                   if (a[0] == b[0] or a[1] == b[1]) and tuple(a) != repair]
         joined = [r for r in pending if covers([r], -740, 6600)]
         self.assertTrue(joined, 'No path from the gate')
         for a in joined:
@@ -147,19 +165,24 @@ class CampusWalkways(unittest.TestCase):
         self.assertFalse(pending, f'Disconnected paint: {pending}')
         # F2 silo steps, B2 aisle, the port seam, P1, S1 and S2.
         for x, y in [(8931, -4190), (offset[1][0]-13010, 534), (996, -12300),
-                     (-4799, -14940), (-4131, -22043), (6544, -21992)]:
+                     (-4799, -14940), (-4131, -22043), (6544, -21992),
+                     (-9254, -1458), (965, -6775), (6136, -210), (7088, -210),
+                     (13036, -19750), (13036, -30500)]:
             self.assertTrue(covers(joined, x, y), (x, y))
+        for x, y in [(-9254, -1220), (965, -5548), (6136, 1192), (7088, 1192),
+                     (13160, -15693), (13215, -12998)]:
+            self.assertFalse(covers(joined, x, y), (x, y))
 
-    def test_approaches_clear_of_colliders(self):
+    def test_all_static_lane_centres_clear_of_colliders(self):
         campus = json.loads((DATA/'Campus.json').read_bytes())
         grid = (DATA/'Campus.walk').read_bytes()
         magic, width, height, x0, y0, step = struct.unpack_from('<4s5i', grid)
         self.assertEqual(magic, b'WALK')
-        # Authored shop aisles come first. Only new campus approaches are
-        # required to be clear all the way to their open ends.
-        lanes = campus['paths']
-        first = next(i for i, (a,b,w) in enumerate(lanes) if a == [-1690, 2490])
-        for a, b, _ in lanes[first:]:
+        mill = campus['zones'][1]['at']
+        repair = [mill[0]-11602, mill[1]+653]
+        for a, b, _ in campus['paths']:
+            if a == repair or (a[0] != b[0] and a[1] != b[1]):
+                continue  # movable S03 exercise and sloped boarding ramp
             count = math.ceil(math.dist(a, b)/(step/2))
             for i in range(count+1):
                 x, y = (round(u+(v-u)*i/count) for u, v in zip(a, b))

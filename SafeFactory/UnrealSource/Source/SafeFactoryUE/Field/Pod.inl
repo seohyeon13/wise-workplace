@@ -22,6 +22,7 @@
             Roll+=(-9.*Steer+3.*FMath::Sin(ElevationPhase)-Roll)*(1.-FMath::Exp(-4.*dt));
         }
     } Swim;
+    static V2 PodScreenOffset(){return V2(-356.,-60.);}
     void MovePod()
     {
         const int index=Num(Area.Graph,TEXT("pod"),-1);
@@ -44,15 +45,15 @@
             PC->GetViewportSize(screenW,screenH);
             const double unit=FMath::Min(screenW/1280.,screenH/720.);
             V point,ray;
-            if(unit>.05&&PC->DeprojectScreenPositionToWorld(float(screenW*.5-348.*unit),
-                    float(screenH*.5-138.*unit),point,ray)){
+            const V2 anchor=V2(screenW*.5,screenH*.5)+PodScreenOffset()*unit;
+            if(unit>.05&&PC->DeprojectScreenPositionToWorld(float(anchor.X),float(anchor.Y),point,ray)){
                 const V eyePos=PC->PlayerCameraManager->GetCameraLocation();
                 const V where=eyePos+ray*47.;
                 const double fov=PC->PlayerCameraManager->GetFOVAngle();
                 const double r=2.*47.*FMath::Tan(FMath::DegreesToRadians(fov*.5))*unit/screenW;
                 Rot face=(eyePos-where).Rotation();
                 face.Yaw+=27.;face.Pitch+=6.;face.Roll=3.*FMath::Sin(Now*1.6);
-                body.Mesh->SetWorldTransform(FTransform(face,where,V(r*3.25)));
+                body.Mesh->SetWorldTransform(FTransform(face,where,V(r*6.05)));
                 if(!body.Mesh->IsVisible())body.Mesh->SetVisibility(true);
                 Swim.Valid=false;Swim.Scale=0.;
                 return;

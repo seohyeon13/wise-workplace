@@ -92,7 +92,7 @@
     void ResetHands()
     {
         Aim=Chosen=PinGoal=ActiveSlot=PendingObject=-1;
-        Slots.Reset();Pointer.Reset();
+        Slots.Reset();Pointer.Reset();LabelTracks.Reset();
         SetPointer(false);
     }
     bool InteractionPanel()const

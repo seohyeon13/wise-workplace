@@ -69,6 +69,7 @@
     }
     void Overlay(const Paint& b)
     {
+        if(State==Page::HudGuide){DrawHudGuide(b);return;}
         if(State==Page::Manual){ExercisePanel(b);return;}
         if(State==Page::Pod){PodLight(b);return;}
         if(State==Page::Film||State==Page::Briefing){
@@ -98,7 +99,12 @@
         }
         if(Quiet)return;
         if(Manipulating()){ObjectStrip(b);return;}
-        DrawTargets(b);
+        if(Test.Active()){
+            b.C->Canvas->Flush_GameThread();
+            PlayerMask.Region=FBox2D(ForceInit);
+            DrawTargets(b);
+            PlayerMask.Composite(b,P,PC);
+        }else DrawTargets(b);
         if(Test.Phase==Stage::Entrance&&!Close)TravelGuide(b);
         FieldObjective(b);
         RouteArt.Keys(b,Test.Phase!=Stage::Task);
@@ -203,6 +209,7 @@
             OnEnter();
             Objective();
         }
+        MaybeShowHudGuide();
         // Keys from PlayerInput and controller remappers may bypass InputKey.
         if(Live && State!=Page::Pod)for(FKey k:{EKeys::Q,EKeys::R,EKeys::E,EKeys::N,EKeys::G,EKeys::M,EKeys::H,EKeys::Tab,EKeys::Escape,EKeys::Enter,
                     EKeys::One,EKeys::Two,EKeys::Three,EKeys::Four,EKeys::Five,EKeys::Six,EKeys::Seven,EKeys::Eight,EKeys::Nine})
@@ -212,7 +219,11 @@
         // LoseInput may clear Keys there. Dispatch a separate, stable batch.
         if(Keys.Num()){
             TArray<FKey> pending=MoveTemp(Keys);
-            for(auto& k:pending)Press(k);
+            for(auto& k:pending){
+                const bool guiding=State==Page::HudGuide;
+                Press(k);
+                if(guiding||State==Page::HudGuide)break;
+            }
         }
         Speed();
         RunQA();

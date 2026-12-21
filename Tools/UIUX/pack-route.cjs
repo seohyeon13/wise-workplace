@@ -11,7 +11,7 @@ const directory = path.join(root,'Content','FieldData')
 const target = path.join(directory,'Route.sfhud')
 const cases = ['Main','Port'].flatMap(d=>JSON.parse(fs.readFileSync(path.join(directory,d+'.json'),'utf8')).stations)
 const titles = [...new Set(cases.map(s=>s.arrival.text.split(' · ')[0].replace(/ +/g,' ')).concat(['공장 출구','G1 승차장','G1 정문 출구','해진조선 정문']))]
-const short = [...'0123456789m','M','지도','Q','포드']
+const short = [...'0123456789m','M','지도','Q','포드','T']
 function hash(t) {
   let h=2166136261
   for(let i=0;i<t.length;i++)h=Math.imul(h^t.charCodeAt(i),16777619)
@@ -23,7 +23,7 @@ async function main(){
   try{
     const page=await browser.newPage({offline:true,viewport:{width:1280,height:720},deviceScaleFactor:1,reducedMotion:'reduce'})
     page.setDefaultTimeout(95000)
-    await page.goto(pathToFileURL(path.join(root,'SafeFactoryUE_UIUX_Candidates.html')).href+'#C01',{waitUntil:'load'})
+    await page.goto(pathToFileURL(process.env.SF_UI_CATALOGUE || path.join(root,'SafeFactoryUE_UIUX_Candidates.html')).href+'#C01',{waitUntil:'load'})
     await page.waitForSelector('[data-hist="C01"]')
     data=await page.evaluate(async ({titles,short})=>{
       const w=384,h=1536
@@ -46,6 +46,7 @@ async function main(){
       if(titles.length>28)throw Error('Check new destinations')
       titles.forEach((t,i)=>label(t,2,44*i,26,28,380))
       short.forEach((t,i)=>label(t,2+48*(i%8),1232+44*Math.floor(i/8),i<11?22:t.length===1?18:19,i<11?28:26,45))
+      label('튜토리얼',2,1456,19,26,180)
       // Keep the legacy seven chevrons in their original atlas slots. The
       // current compass no longer renders the old C01 option in the catalogue.
       const positions=[[640,598,1],[640,528,.8],[639,470,.64],[637,422,.5],[635,384,.39],[633,354,.3],[632,330,.23]]

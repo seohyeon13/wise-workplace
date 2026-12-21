@@ -4,7 +4,7 @@ using namespace SF;
 struct FFieldShift : TSharedFromThis<FFieldShift>
 {
     // Numeric page ids are shared with the web client. Former travel pickers used 2 and 3.
-    enum class Page:uint8 { Game, Notes, Drills=4, Cases, Map, Stop, Reason=9, Result, Sign, Finish=13, Review, Proof, Help=17, Film, Briefing, Exit, Pod=22, Settings, Types, Manual };
+    enum class Page:uint8 { Game, Notes, Drills=4, Cases, Map, Stop, Reason=9, Result, Sign, Finish=13, Review, Proof, Help=17, Film, Briefing, Exit, Pod=22, Settings, Types, Manual, HudGuide };
     TWeakObjectPtr<UWorld> World;
     TStrongObjectPtr<UCanvas> Slate;
     int PressBits=-999;
@@ -151,10 +151,12 @@ struct FFieldShift : TSharedFromThis<FFieldShift>
     }
     void Show(Page next)
     {
-        if(State!=next && (next==Page::Settings||State==Page::Settings) && LinkHome.IsEmpty()){
+        const auto pauses=[](Page page){return page==Page::Settings||page==Page::HudGuide;};
+        if(pauses(State)!=pauses(next)&&LinkHome.IsEmpty()){
             PC->FlushPressedKeys();
-            UGameplayStatics::SetGamePaused(World.Get(),next==Page::Settings);
+            UGameplayStatics::SetGamePaused(World.Get(),pauses(next));
         }
+        if(State==Page::HudGuide&&next!=State){GuideWorkshop.Reset();GuideMap.Reset();}
         if(State==Page::Pod&&next!=Page::Pod)DetachPod();
         if(Speaking&&!IsChat(next)&&next!=Page::Reason)EndConversation();
         if(next!=State)UE_LOG(LogTemp,Verbose,TEXT("SF_PAGE %d"),int(next));
@@ -488,7 +490,9 @@ struct FFieldShift : TSharedFromThis<FFieldShift>
     #include "Notebook.inl"
     #include "Screens.inl"
     #include "Tests.inl"
+    #include "OperatorMask.inl"
     #include "Marker.inl"
     #include "Academy.inl"
+    #include "HudGuide.inl"
     #include "Loop.inl"
 };

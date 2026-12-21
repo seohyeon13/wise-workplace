@@ -124,21 +124,55 @@ struct Paint
         if(!buffer.IsEmpty())Text(buffer,x,y,px,ink,w,0.,strong);
         return y-start+px+gap;
     }
-    void Box(double x,double y,double w,double h,Color fill,double r=7.)const
+    // A positive stroke leaves the centre transparent, including over photographs.
+    void Box(double x,double y,double w,double h,Color fill,double r=7.,double stroke=0.)const
     {
-        // Three unstacked bands. Never darken a translucent HUD twice.
+        if(w<=0.||h<=0.)return;
         r=FMath::Clamp(r,0.,FMath::Min(w,h)*.5);
-        if(r<2.){Rect(x,y,w,h,fill);return;}
-        Rect(x,y+r,w,h-2*r,fill);
-        const int bands=r>9.?7:4;
-        for(int i=0;i<bands;i++){
-            const double a=FMath::RoundToDouble(i*r*S/bands)/S;
-            const double z=FMath::RoundToDouble((i+1)*r*S/bands)/S;
-            if(z<=a)continue;
-            const double cut=r-FMath::Sqrt(FMath::Max(0.,r*r-FMath::Square(r-(a+z)*.5)));
-            Rect(x+cut,y+a,w-2*cut,z-a,fill);
-            Rect(x+cut,y+h-z,w-2*cut,z-a,fill);
+        if(r*S<1.){Rect(x,y,w,h,fill);return;}
+        // One continuous contour. A narrow transparent fringe at device-pixel
+        // scale smooths the edge without stacking translucent corner tiles.
+        const int steps=FMath::Clamp(FMath::CeilToInt(2.*FMath::Sqrt(r*S)),4,20);
+        const bool outline=stroke>0.&&stroke+.7/S<r;
+        const double aa=outline?FMath::Min(.7/S,stroke*.5):.7/S;
+        const V2 mid(x+w*.5,y+h*.5);
+        Color clear=fill;clear.A=0.f;
+        TArray<FCanvasUVTri> faces;
+        faces.Reserve((outline?24:12)*(steps+1));
+        auto emit=[&](V2 a,V2 d,V2 e,Color ca,Color cd,Color ce){
+            auto& tri=faces.AddDefaulted_GetRef();
+            tri.V0_Pos=a*S;tri.V1_Pos=d*S;tri.V2_Pos=e*S;
+            tri.V0_Color=ca;tri.V1_Color=cd;tri.V2_Color=ce;
+            tri.V0_UV=tri.V1_UV=tri.V2_UV=V2(.5,.5);
+        };
+        V2 lastIn=mid,lastOut=mid,lastRim=mid,lastHole=mid;
+        const int count=4*(steps+1);
+        for(int i=0;i<=count;i++){
+            const int quarter=(i%count)/(steps+1);
+            const double theta=(quarter+double(i%(steps+1))/steps)*UE_DOUBLE_HALF_PI;
+            const V2 centre=mid+V2((quarter==0||quarter==3?1.:-1.)*(w*.5-r),
+                                    (quarter<2?1.:-1.)*(h*.5-r));
+            const V2 dir(FMath::Cos(theta),FMath::Sin(theta));
+            const V2 inner=centre+dir*(r-aa),outer=centre+dir*(r+aa);
+            if(outline){
+                const V2 rim=centre+dir*(r-stroke+aa),hole=centre+dir*(r-stroke-aa);
+                if(i){
+                    emit(lastRim,lastIn,inner,fill,fill,fill);
+                    emit(lastRim,inner,rim,fill,fill,fill);
+                    emit(lastHole,lastRim,rim,clear,fill,fill);
+                    emit(lastHole,rim,hole,clear,fill,clear);
+                }
+                lastRim=rim;lastHole=hole;
+            }else if(i)emit(mid,lastIn,inner,fill,fill,fill);
+            if(i){
+                emit(lastIn,lastOut,outer,fill,clear,clear);
+                emit(lastIn,outer,inner,fill,clear,fill);
+            }
+            lastIn=inner;lastOut=outer;
         }
+        FCanvasTriangleItem item(faces,GWhiteTexture);
+        item.BlendMode=SE_BLEND_Translucent;
+        C->DrawItem(item);
     }
     void Cap(const FString& k,double x,double y,double w=28.,bool lit=false)const
     {
@@ -158,7 +192,7 @@ struct Paint
     {
         // One keycap for all interaction prompts. Proximity and hover only
         // affect the surrounding label, never the colour of the E key.
-        Rect(x,y,width,height,(gold||k==TEXT("E"))?Gold:Mint);
+        Box(x,y,width,height,(gold||k==TEXT("E"))?Gold:Mint,5.);
         Center(k,x+width*.5,y+(height-17.)*.46,15.,Color(.004f,.035f,.044f),width-6.);
     }
     void Interaction(const FString& label,double mid,double centerY,double available,Color ink,double px=16.)const
@@ -263,14 +297,7 @@ struct Paint
     }
     void OutlineKey(const FString& key,double x,double y,double width,Color ink)const
     {
-        const double right=x+width,bottom=y+33.;
-        for(double dx:{x,right})Line(dx,y+4.,dx,bottom-4.,ink);
-        for(double dy:{y,bottom})Line(x+4.,dy,right-4.,dy,ink);
-        for(double side:{-1.,1.})for(double up:{-1.,1.}){
-            const double cx=side<0.?x:right,cy=up<0.?y:bottom;
-            Line(cx-side*4.,cy,cx-side,cy-up,ink);
-            Line(cx-side,cy-up,cx,cy-up*4.,ink);
-        }
+        Box(x-.6,y-.6,width+1.2,34.2,ink,5.6,1.2);
         Text(key,x+width*.5,y+5.,16.,ink,width-8.,.5,true);
     }
     void LocationPin(double x,double y,Color ink)const

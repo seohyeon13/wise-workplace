@@ -151,7 +151,7 @@
             const double nw=art?name->Advance/256.:b.Size(caption,23.);
             // Keep the dial and distance slots stable when digits change.
             const double width=FMath::Max(354.,FMath::CeilToDouble(nw+268.));
-            const double left=FMath::RoundToDouble((b.W-width)*.5),y=b.H-48.;
+            const double left=FMath::RoundToDouble(FMath::Min((b.W-width)*.5,b.W-380.-width)),y=b.H-48.;
             const double bar=left+145.,text=bar+26.,distance=left+width-54.;
             Panel(b,left,y,width);
             Dial(b,V2(left+40.,y),degrees,gold,now);
@@ -169,24 +169,36 @@
                 b.Text(range,distance,y-14.,21.,gold,84.,.5,true);
             }
         }
-        void Keys(const Paint& b,bool showMap)const
+        void Keys(const Paint& b,bool showMap)
         {
-            const auto key=[&](double left,const FString& hot,const FString& label){
-                const double top=b.H-62.;
+            Load();
+            // Right-align the separate keys. Q stays put when the map is hidden.
+            double right=b.W-25.;
+            const double top=b.H-72.;
+            const Color keyInk=Color::FromSRGBColor(FColor(18,32,37));
+            const auto key=[&](const FString& hot,const FString& label){
                 const Label* a=Find(hot);
                 const Label* word=Find(label);
+                const double textWidth=word?FMath::CeilToDouble(word->Advance/256.):b.Size(label,19.);
+                const double width=67.+textWidth,left=right-width;
+                right=left-11.;
+                b.Box(left,top+3.,width,48.,Color(.002f,.007f,.009f,.17f),13.);
+                b.Box(left,top,width,47.,Color(.28f,.34f,.35f,.45f),12.);
+                b.Box(left+1.,top+1.,width-2.,45.,Color(.004f,.011f,.014f,.96f),11.);
+                const double cap=left+8.;
+                b.Box(cap,top+9.,32.,31.,Color::FromSRGBColor(FColor(183,197,196)),7.);
+                b.Box(cap,top+7.,32.,31.,Color::FromSRGBColor(FColor(248,251,250)),7.);
                 if(a&&word&&Ready()){
-                    b.Box(left,top,32.,32.,Color::White,7.);
-                    Stamp(b,*a,left+(32.-a->Advance/256.)*.5,top-4.,Color::FromSRGBColor(FColor(16,27,32)));
-                    Stamp(b,*word,left+41.,top-3.,Color(.002f,.004f,.005f,.80f));
-                    Stamp(b,*word,left+41.,top-5.,Color::White);
+                    Stamp(b,*a,cap+(32.-a->Advance/256.)*.5,top+3.,keyInk);
+                    Stamp(b,*word,left+51.,top+4.,Color::White);
                 }else{
-                    b.Keycap(hot,left,top,32.,32.,b.Ink,Color::White);
-                    b.ShadowText(label,left+41.,top+3.,19.,Color::White);
+                    b.Text(hot,cap+16.,top+10.,19.,keyInk,28.,.5,true);
+                    b.Text(label,left+51.,top+11.,19.,Color::White,textWidth,0.,true);
                 }
             };
-            if(showMap)key(b.W-201.,TEXT("M"),TEXT("지도"));
-            key(b.W-106.,TEXT("Q"),TEXT("포드"));
+            key(TEXT("Q"),TEXT("포드"));
+            if(showMap)key(TEXT("M"),TEXT("지도"));
+            key(TEXT("T"),TEXT("튜토리얼"));
         }
     };
     GuideSheet RouteArt;

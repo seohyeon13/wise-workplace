@@ -277,6 +277,7 @@
     }
     void Press(FKey k)
     {
+        if(State==Page::HudGuide){HudGuideKey(k);return;}
         if(ShowingCorrectReason())return;
         if(State==Page::Manual){
             if((k==EKeys::Escape||k==EKeys::BackSpace)&&Manual.ReadyAt<=0.)CancelExercise();
@@ -291,6 +292,9 @@
         if(!Live){
             if(k==EKeys::Escape && Open(false))Show(Page::Settings);
             return;
+        }
+        if(k==EKeys::T&&(CanReadNotes()||State==Page::Help||State==Page::Settings)){
+            OpenHudGuide();return;
         }
         if(k==EKeys::Q&&State==Page::Game){OpenPod();return;}
         if(k==EKeys::Tab&&(State==Page::Game||State==Page::Result)){
@@ -364,7 +368,7 @@
             }
             break;
         }
-        case Page::Manual:break;
+        case Page::Manual:case Page::HudGuide:break;
         case Page::Finish:
             if(CourseRun&&(number==9||k==EKeys::R||k==EKeys::N))break;
             if(Paper().Closed.IsValidIndex(i)){SelectedRow=Detail=i;Show(Page::Review);}
@@ -430,6 +434,10 @@
             return event!=IE_Released;
         }
         if(PointInput(k,event))return true;
+        if(Live&&(State==Page::HudGuide||(k==EKeys::T&&(State==Page::Game||State==Page::Settings||State==Page::Help)))){
+            if(event==IE_Pressed)Keys.AddUnique(k);
+            return event!=IE_Released;
+        }
         if(State==Page::Manual&&ExerciseKey(k,event))return true;
         if(SpeedInput(k,event))return true;
         if(!Live && k!=EKeys::Escape)return false;

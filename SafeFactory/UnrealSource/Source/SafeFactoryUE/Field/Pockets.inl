@@ -23,7 +23,6 @@
             brush.RoundBox(mid,78.,64.,10.,line);
             brush.RoundBox(mid,selected?74.:76.,selected?60.:62.,9.,
                 filled?Color(.019f,.033f,.042f,.95f):Color(.024f,.046f,.06f,.75f));
-            brush.Flush();
             b.Text(Ito(i+1),mid.X-32.,y+4.,11.4,selected?b.Gold:b.Fog);
             if(!item)continue;
             ToolImage(b,Num(item,TEXT("icon"),-1),mid-V2(0.,8.1),37.);
@@ -34,81 +33,218 @@
             }
         }
     }
+    // The object itself and the work to be done use the same type face.
+    // Readiness still controls interaction, independently of marker colour.
+    static FString ActionCaption(const JO& x,int count)
+    {
+        const FString verb=Str(x,TEXT("verb"));
+        if(verb==TEXT("희석제 통 넣기"))
+            return count>1?TEXT("희석제 통 ")+Ito(count)+TEXT("개 보관"):FString(TEXT("희석제 통 보관"));
+        if(verb==TEXT("안전콘 놓기"))return TEXT("안전콘 설치");
+        if(verb==TEXT("난로 앞 울타리 펼치고 양쪽 고정하기"))return TEXT("울타리 설치");
+        return verb.IsEmpty()?Str(x,TEXT("label")):verb;
+    }
     struct LabelBox { V2 World,Title; double Half; };
     TArray<LabelBox,TInlineAllocator<22>> Tags;
-    void DrawObjectMarks(const Paint& b)
+    // Keep the offset from the projected object, never a stale world position.
+    struct LabelTrack {
+        V2 Anchor=V2::ZeroVector,Offset=V2::ZeroVector,Goal=V2::ZeroVector;
+        double Seen=-10.,Blocked=-1.;
+    };
+    TArray<LabelTrack,TInlineAllocator<22>> LabelTracks;
+    void DrawObjectMarks(const Paint& b,const FBox2D& arrow)
     {
         if(!InField()||Performing||State!=Page::Game||Quiet)return;
         MarkerBrush brush{b,PC,Area.Origin,{},MarkerTag};
         const V2 pointer(b.W*.5,b.H*.5);
+        const Color yellow=Color::FromSRGBColor(FColor(255,218,103));
+        const Color dark(.005f,.009f,.012f,.86f);
+        constexpr double font=18.,height=43.,radius=10.;
         bool highlighted=false;
-        TArray<int,TInlineAllocator<22>> sorted;
-        for(int i=0;i<Parts().Num();i++)if(VisibleObject(Object(i)))sorted.Add(i);
-        auto rank=[&](int i){
-            JO x=Object(i);
-            return i==Aim?-99999.:V::Dist2D(Here,Pos(x))+(ReadyFor(x)?0.:940.);
-        };
-        sorted.Sort([&](int i,int k){return rank(i)<rank(k);});
-        for(int i:sorted){
+        // Stable token order prevents aim and distance changes from moving
+        // every other label. Gameplay still selects the nearest usable item.
+        LabelTracks.SetNum(Parts().Num());
+        TArray<int,TInlineAllocator<22>> visible;
+        TArray<V2,TInlineAllocator<22>> pins;
+        for(int i=0;i<Parts().Num();i++){
+            const auto item=Object(i);
+            if(!VisibleObject(item))continue;
+            visible.Add(i);
+            V2 pin;
+            if(V::Dist2D(Here,Pos(item))<=1580.&&brush.Project(Pos(item),pin))pins.Add(pin);
+        }
+        FBox2D prompt(ForceInit);
+        const auto action=NearbyAction();
+        V2 dot;
+        if(!action.Verb.IsEmpty()&&brush.Project(action.Anchor,dot)){
+            const double row=FMath::Min(334.,FMath::Max(b.Size(action.Title,20.),b.Size(action.Verb,32.)+(action.CanPress?54.:0.)));
+            const double left=dot.X+80.+row>b.W-25.?dot.X-80.-row:dot.X+80.;
+            const double y=FMath::Clamp(dot.Y,dot.X>b.W-625.?187.:140.,b.H-202.);
+            prompt=FBox2D(V2(left-6.,y-54.),V2(left+row+6.,y+30.));
+        }
+        // Two cans can share one cabinet. Group only equal actions on the
+        // same fitting, retaining the actual socket when carrying a can.
+        int grouped=0;
+        for(int i:visible){
+            if(grouped&Tile(i))continue;
             const auto x=Object(i);
-            const bool pick=Pick(x),near=CanReach(x),enabled=ReadyFor(x);
-            const V spot=Pos(x);
-            const double distance=V::Dist2D(Here,spot);
-            if(distance>1580.||(!enabled&&!near&&distance>470.))continue;
-            V2 loc;
-            if(!brush.Project(spot,loc)||loc.X<14||loc.X>b.W-14.||loc.Y<14.||loc.Y>b.H-84.)continue;
-            const bool current=i==Aim;
-            const bool packed=Source(x)>=0&&Held(Source(x));
-            const Color tone=!enabled?Color(.44f,.56f,.58f):pick?b.Gold:packed?b.Mint:Color(1.f,.283f,.044f);
-            const double circ=near?13.:current?11.:7.25;
-            const double rad=circ+1.68*FMath::Sin(Now*4.+i*.55);
-            brush.Circle(loc,rad+2.,Color(.002f,.014f,.021f,.66f));
-            brush.Circle(loc,rad,tone);
-            brush.Circle(loc,rad*.75,Color(.005f,.012f,.025f,.84f));
-            if(!pick&&enabled){
-                b.Line(loc.X-rad*.41,loc.Y,loc.X+rad*.41,loc.Y,tone,1.96);
-                b.Line(loc.X,loc.Y-rad*.41,loc.X,loc.Y+rad*.41,tone,1.96);
-            }else brush.Circle(loc,rad*.39,tone);
-            if(distance>963.&&!current)continue;
-            bool covered=false;
-            if(!pick&&!enabled)for(auto& a:Tags)if(V2::DistSquared(a.World,loc)<52.*52.){covered=true;break;}
-            if(covered)continue;
-            FString word=Str(x,TEXT("label"));
-            if(pick)word=TEXT("집기   ")+word;
-            else if(!enabled&&Source(x)>=0&&!packed)word+=TEXT("   ·   ")+Str(x,TEXT("name"));
-            else if(packed)word=Str(x,TEXT("name"))+TEXT("   →   ")+word;
-            const double font=current||near?15.:13.3;
-            const double w=FMath::Clamp(b.Size(word,font)+24.,67.,247.);
-            V2 at=loc-V2(0.,41.);
-            const double gap=22.+w*.5;
-            const V2 offsets[]={V2(0.,-45.),V2(gap,-28.),V2(-gap,-28.),V2(gap,18.),V2(-gap,18.),V2(0.,-88.),V2(0.,49.),
-                               V2(gap,-69.),V2(-gap,-69.),V2(0.,-128.),V2(gap,58.),V2(-gap,58.)};
-            bool ok=false;
-            for(auto d:offsets){
-                V2 p=loc+d;
-                if(p.X<w*.5+9.||p.X>b.W-w*.5-9.||p.Y<23.||p.Y>b.H-109.||
-                   (p.X-w*.5<441.&&p.Y<181.)||(p.X+w*.5>b.W-261.&&p.Y>b.H-246.))continue;
-                if(FMath::Abs(p.X-MarkerTag.X)<w*.5+139.&&p.Y>MarkerTag.Y-52.&&p.Y<MarkerTag.Y+99.)continue;
-                bool hit=false;
-                for(auto& a:Tags){
-                    if(FMath::Abs(p.X-a.Title.X)<w*.5+a.Half+9. && FMath::Abs(p.Y-a.Title.Y)<36.)hit=true;
-                    if(FMath::Abs(p.X-a.World.X)<w*.5+14. && FMath::Abs(p.Y-a.World.Y)<29.)hit=true;
+            const bool pick=Pick(x),near=CanReach(x);
+            bool current=i==Aim;
+            V spot=Pos(x);
+            int count=1;
+            if(!pick&&Source(x)>=0){
+                for(int j:visible){
+                    if(j==i||(grouped&Tile(j)))continue;
+                    const auto other=Object(j);
+                    if(Pick(other)||Source(other)<0||Num(x,TEXT("group"))!=Num(other,TEXT("group"))||
+                       Str(x,TEXT("label"))!=Str(other,TEXT("label"))||Str(x,TEXT("verb"))!=Str(other,TEXT("verb"))||
+                       V::DistSquared(Pos(x),Pos(other))>100.*100.)continue;
+                    grouped|=Tile(j);
+                    ++count;
+                    if(j==Aim){spot=Pos(other);current=true;}
+                    else if(!current)spot+=(Pos(other)-spot)/double(count);
                 }
-                if(!hit){at=p;ok=true;break;}
             }
-            if(!ok&&!near&&!current)continue;
-            if(!ok){
-                at.X=FMath::Clamp(at.X,w*.5+8.,b.W-w*.5-8.);
-                at.Y=FMath::Clamp(at.Y,179.,b.H-109.);
+            const double distance=V::Dist2D(Here,spot);
+            if(distance>1580.)continue;
+            V2 loc;
+            if(!brush.Project(spot,loc)||loc.X<14.||loc.X>b.W-14.||loc.Y<65.||loc.Y>b.H-84.)continue;
+            const Color tone=pick?Color::White:yellow;
+            const bool merged=current&&arrow.bIsValid&&arrow.ExpandBy(radius+2.).IsInside(loc);
+            if(!merged){
+                PlayerMask.Region+=FBox2D(loc-V2(12.,12.),loc+V2(12.,12.));
+                const Color rim(0.f,0.f,0.f);
+                brush.Ring(loc,radius+1.,4.,rim);
+                brush.Ring(loc,radius,2.,tone);
+                brush.Circle(loc,4.8,rim);
+                brush.Circle(loc,3.8,tone);
             }
+            auto& track=LabelTracks[i];
+            const double age=Now-track.Seen;
+            const bool keep=age>=0.&&age<.35&&V2::DistSquared(track.Anchor,loc)<180.*180.;
+            if(distance>(keep?1030.:963.)&&!current)continue;
+            const FString word=pick?Str(x,TEXT("label")):ActionCaption(x,count);
+            const double w=FMath::Clamp(b.Size(word,font)+40.,130.,354.);
+            const double gap=36.+w*.5;
+            const double side=loc.X<b.W*.5?-1.:1.;
+            const V2 offsets[]={V2(side*62.,-122.),V2(-side*62.,-122.),V2(0.,-174.),
+                V2(side*gap,-72.),V2(-side*gap,-72.),V2(side*gap,66.),V2(-side*gap,66.),
+                V2(0.,-67.),V2(0.,96.),V2(side*gap,-164.),V2(-side*gap,-164.),
+                V2(side*gap,0.),V2(-side*gap,0.),V2(0.,-222.),V2(0.,151.)};
+            const V2 border(w*.5+6.,height*.5+5.);
+            // Don't run a new leader through a label already on the screen,
+            // or place a new label across an existing leader.
+            auto crosses=[](V2 start,V2 end,V2 center,double half){
+                const V2 delta=end-start;
+                double lo=0.,hi=1.;
+                auto clip=[&](double origin,double step,double extent){
+                    if(FMath::Abs(step)<.001)return FMath::Abs(origin)<=extent;
+                    const double a=(-extent-origin)/step,c=(extent-origin)/step;
+                    lo=FMath::Max(lo,FMath::Min(a,c));
+                    hi=FMath::Min(hi,FMath::Max(a,c));
+                    return lo<=hi;
+                };
+                return clip(start.X-center.X,delta.X,half+3.)&&clip(start.Y-center.Y,delta.Y,25.);
+            };
+            auto fit=[&](V2 p){
+                return V2(FMath::Clamp(p.X,border.X+4.,b.W-border.X-4.),FMath::Clamp(p.Y,89.,b.H-112.));
+            };
+            auto clear=[&](V2 p){
+                if(FMath::Abs(p.X-loc.X)<border.X+10.&&FMath::Abs(p.Y-loc.Y)<border.Y+10.)return false;
+                if(p.X+border.X>b.W-274.&&p.Y>b.H-150.)return false;
+                if(FMath::Abs(p.X-MarkerTag.X)<w*.5+218.&&FMath::Abs(p.Y-MarkerTag.Y)<71.)return false;
+                const FBox2D bounds(p-border,p+border);
+                if((arrow.bIsValid&&arrow.Intersect(bounds))||(prompt.bIsValid&&prompt.Intersect(bounds)))return false;
+                // Reserve later pins too, so an early label cannot cover a nearby item.
+                for(const V2& pin:pins)
+                    if(FMath::Abs(p.X-pin.X)<w*.5+16.&&FMath::Abs(p.Y-pin.Y)<height*.5+14.)return false;
+                for(const auto& a:Tags){
+                    if((FMath::Abs(p.X-a.Title.X)<w*.5+a.Half+10.&&FMath::Abs(p.Y-a.Title.Y)<height+8.)||
+                       (FMath::Abs(p.X-a.World.X)<w*.5+16.&&FMath::Abs(p.Y-a.World.Y)<height*.5+14.)||
+                       crosses(loc,p,a.Title,a.Half)||crosses(a.World,a.Title,p,w*.5)){
+                        return false;
+                    }
+                }
+                return true;
+            };
+            // A brief contact with another leader should not swap sides.
+            V2 target=fit(loc+track.Goal);
+            if(!keep||clear(target))track.Blocked=-1.;
+            else if(track.Blocked<0.)track.Blocked=Now;
+            if(!keep||(track.Blocked>=0.&&Now-track.Blocked>=.10)){
+                double best=1.e12;
+                auto consider=[&](V2 candidate){
+                    const V2 p=fit(candidate);
+                    if(V2::DistSquared(p,loc)>260.*260.)return;
+                    double cost=keep?V2::DistSquared(p,loc+track.Offset):V2::DistSquared(p,candidate);
+                    if(keep){
+                        const V2 from=loc+track.Offset;
+                        for(const auto& a:Tags)
+                            if(crosses(from,p,a.Title,w*.5+a.Half))cost+=260.*260.;
+                    }
+                    if(cost<best&&clear(p)){target=p;best=cost;}
+                };
+                // Slide a little before trying a different side of the object.
+                if(keep)for(double n:{24.,52.,84.}){
+                    const V2 from=loc+track.Offset;
+                    consider(from+V2(n,0.));consider(from-V2(n,0.));
+                    consider(from+V2(0.,n));consider(from-V2(0.,n));
+                }
+                for(const V2& d:offsets){
+                    consider(loc+d);
+                    if(best==0.)break;
+                }
+                if(best==1.e12){
+                    for(double y:{-106.,-55.,55.,106.,-158.,158.,-209.,209.})
+                        for(double dx:{0.,40.,-40.,86.,-86.,134.,-134.,182.,-182.})
+                            consider(loc+V2(side*dx,y));
+                }
+                if(best==1.e12){
+                    if(!keep||Now-track.Blocked>.28)continue;
+                }else{
+                    track.Goal=target-loc;
+                    track.Blocked=-1.;
+                }
+            }
+            V2 at=target;
+            if(keep){
+                const V2 from=loc+track.Offset;
+                const double dt=FMath::Clamp(age,0.,.05);
+                const V2 change=target-from;
+                const double length=change.Size();
+                if(length>.5)
+                    at=fit(from+change*FMath::Min(1.-FMath::Exp(-16.*dt),440.*dt/length));
+                // Keep text boxes apart while easing past the screen edge.
+                for(const auto& a:Tags){
+                    const V2 delta=at-a.Title;
+                    const double dx=w*.5+a.Half+2.-FMath::Abs(delta.X);
+                    const double dy=height+2.-FMath::Abs(delta.Y);
+                    if(dx<=0.||dy<=0.)continue;
+                    const V2 last=from-a.Title;
+                    if(FMath::Abs(last.X)-w*.5-a.Half>FMath::Abs(last.Y)-height)
+                        at=fit(V2(a.Title.X+(last.X<0.?-1.:1.)*(w*.5+a.Half+2.),at.Y));
+                    else
+                        at=fit(V2(at.X,a.Title.Y+(last.Y<0.?-1.:1.)*(height+2.)));
+                }
+            }
+            track.Anchor=loc;track.Offset=at-loc;track.Seen=Now;
             const double hitRadius=near?(pick?46.:35.):19.;
-            bool hover=V2::Distance(pointer,loc)<hitRadius||(FMath::Abs(pointer.X-at.X)<w*.5&&FMath::Abs(pointer.Y-at.Y)<17.);
-            V2 dir=(at-loc).GetSafeNormal();
-            b.Line(loc.X+dir.X*rad,loc.Y+dir.Y*rad,at.X,at.Y,tone,1.45);
-            brush.CardAt(at,w,30.,hover?b.White:tone,false);
-            b.Center(word,at.X,at.Y-font*.67,font,hover?b.White:tone,w-14.);
+            const bool hover=V2::Distance(pointer,loc)<hitRadius||
+                (FMath::Abs(pointer.X-at.X)<w*.5&&FMath::Abs(pointer.Y-at.Y)<height*.5);
+            const V2 dir=(at-loc).GetSafeNormal();
+            if(!merged&&(FMath::Abs(at.X-loc.X)>border.X+radius||FMath::Abs(at.Y-loc.Y)>border.Y+radius)){
+                const V2 start=loc+dir*(radius+1.);
+                const V2 end=at-dir*(1./FMath::Max(FMath::Abs(dir.X)/(w*.5-5.),FMath::Abs(dir.Y)/(height*.5-5.)));
+                b.Line(start.X,start.Y,end.X,end.Y,tone,1.7);
+            }
+            const double edge=hover?2.5:1.7;
+            brush.RoundBox(at+V2(0.,2.),w+2.,height+2.,11.,Color(0,0,0,.29f));
+            brush.RoundBox(at,w,height,10.,tone);
+            brush.RoundBox(at,w-2.*edge,height-2.*edge,10.-edge,pick?dark:Color(.021f,.017f,.006f,.95f));
+            b.Center(word,at.X,at.Y-font*.67,font,tone,w-20.);
+            PlayerMask.Region+=FBox2D(at-border,at+border);
             Tags.Add({loc,at,w*.5});
-            highlighted |= hover;
+            highlighted|=hover;
         }
         if(!Cursor&&!Tags.IsEmpty()){
             brush.Circle(pointer,4.2,b.Ink);

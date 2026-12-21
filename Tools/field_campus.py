@@ -23,6 +23,9 @@ VERTEX = np.dtype([('p', '<f4', 3), ('other', 'V24')])
 ASSEMBLY = (-11560, -915)
 VIEW_AISLE = ASSEMBLY[0] + 1280
 BAY_ROW = ORIGINS[1][1] - 655 - 195
+# Local quay rows and the outer edge of their last accessible north-south
+# aisle. The original standalone port continues through the campus fence.
+QUAY_ENDS = {11802: 12596, 5319: 13128, -2054: 13128, -5888: 13128, -7482: 12596}
 
 
 def zone(p):
@@ -57,6 +60,17 @@ def quay(source, m, *, backdrop=False):
             y = CUT - m['at'][1]
             v = v[v['p'][:, :, 1].min(1) < y]
             v['p'][:, :, 1] = np.minimum(v['p'][:, :, 1], y)
+            if m['key'] == 'HJ · lanes' and slot == 0:
+                # Shorten just the five green strips and their two borders.
+                # Leave the roadway, pavement and vehicle markings intact.
+                x = v['p'][:, :, 0]
+                rows = np.flatnonzero((x.min(1) == -6810-m['at'][0]) &
+                                      (x.max(1) == 17969-m['at'][0]))
+                assert len(rows) == 3*len(QUAY_ENDS)
+                for i in rows:
+                    mid = v['p'][i,:,1].mean() + m['at'][1]
+                    row = next(r for r in QUAY_ENDS if abs(mid-r) < 87)
+                    x[i] = np.minimum(x[i], QUAY_ENDS[row]-m['at'][0])
         if len(v):
             sections.append((14 if slot == 11 else slot, v))
     assert source.tell() == m['offset'] + m['bytes']
@@ -248,6 +262,10 @@ def layout(main, port):
     for a, b, w in port['paths']:
         if min(a[1], b[1]) > CUT:
             continue
+        if a == [12815, 9107]:
+            continue  # P2 is closed on this map.
+        if a[0] == -6810 and b[0] == 17969:
+            b = [QUAY_ENDS[a[1]], b[1]]
         # Apply the same clip as quay() to the long yard spine.
         if max(a[1], b[1]) > CUT:
             assert a[0] == b[0]
@@ -302,6 +320,32 @@ def assembly_bay():
 def pedestrian_paint():
     """Connect retained aisles to the relocated doors and draw the union."""
     paths = world.d['paths']
+    # Three old straight strips run into a pipe cart or a solid partition.
+    # Only in the shared campus, cover the obsolete part with its floor finish
+    # and trim the same range from the navigation and minimap geometry.
+    def interrupt(start, stop, row, finishes):
+        old = next(p for p in paths if p[0][1] == p[1][1] == row
+                   and p[0][0] <= start < stop < p[1][0])
+        a, b, width = old
+        pieces = [[[stop, row], b, width]]
+        if a[0] < start:
+            pieces.insert(0, [a, [start, row], width])
+        i = paths.index(old)
+        paths[i:i+1] = pieces
+        for end, material in finishes:
+            flat(material, start, row-width/2, end, row+width/2, .99)
+            start = end
+        assert start == stop
+
+    # The original hall shader uses dark epoxy. Match it on the campus deck
+    # material. B2's rebuilt floor already uses the regular campus finish.
+    palette['aisleEpoxy'] = (.030, .099, .078, .03, 13.64)
+    interrupt(-9552, -9000, -1220, [(-9000, 'shopFloor')])
+    interrupt(650, 1120, -5548, [(964.5, 'aisleEpoxy'), (1120, 'concreteDeck')])
+    interrupt(5950, 7300, 1192, [(6136, 'aisleEpoxy'), (7088.5, 'concreteDeck'),
+                                  (7300, 'aisleEpoxy')])
+    # Hide the redundant P2 loading approach on this side of the fence.
+    flat('deck', 12815, -15816, 13215, -15570, .99)
     # The inclined gangway and the S03 exercise have independent surfaces.
     # Neither is a static junction on the pedestrian deck.
     retained = [(a, b, w) for a, b, w in paths
@@ -366,13 +410,22 @@ def pedestrian_paint():
     lane((1680, -5548), (1680, -10120), 110)
     lane((fx, -4540), (-5910, -4540), 176)
     lane((5610, -6070), (doors[16][0], -6070), 160)
-    # Pass north of the pallet stack that interrupts B2's west aisle.
-    for x in (-15930, -15430):
-        lane(move((x,-960),1), move((x,-1270),1), 144)
-    lane(move((-16002,-1198),1), move((-15358,-1198),1), 144)
+    # B2 has one continuous route round the pipe carts. Extend both legs
+    # to the far side of each bend instead of leaving a second blocked lane.
     lane((VIEW_AISLE,2490), (VIEW_AISLE,BAY_ROW-80),160)
-    lane((VIEW_AISLE-80,BAY_ROW), (-9500,BAY_ROW),160)
-    lane((-9500,BAY_ROW+80), (-9500,-1220),160)
+    lane((VIEW_AISLE-80,BAY_ROW), (-9428,BAY_ROW),160)
+    lane((-9500,BAY_ROW+80), (-9500,-1530),144)
+    lane((-9572,-1458), (-8928,-1458),144)
+    lane((-9000,-1530), (-9000,-1148),144)
+
+    # Lead both sides through the existing side openings in A1A and F3.
+    # Preserve the north-south main strip across F3's retired crossing.
+    for left, right, row, opening, half, reach in (
+            (650,1120,-5548,-6775,65,79), (5950,7300,1192,-210,64,78.5)):
+        for x in (left, right):
+            lane((x,row+reach), (x,opening-half), half*2)
+        lane((left-half,opening), (right+half,opening), half*2)
+    lane((6632,1290), (6632,1090),174)
 
     for index, start, end in (
             (11, 2490, 1363), (12, 2490, 1363), (13, -4015, -5404),
@@ -386,8 +439,8 @@ def pedestrian_paint():
     lane((doors[14][0]-80, -4970), (-7370, -4970), 160)
     lane((-7450, -4890), (-7450, -5404), 160)
     lane((doors[16][0]-80, -6070), (doors[17][0]+80, -6070), 160)
-    lane((-6580, doors[15][1]), (-5910, doors[15][1]), 160)
-    lane((-6500, doors[15][1]-80), (-6500, -8729), 160)
+    lane((-6574, doors[15][1]), (-5910, doors[15][1]), 160)
+    lane((-6500.5, doors[15][1]-80), (-6500.5, -8655.5), 147)
     lane(tuple(doors[20]), (cx, doors[20][1]), 160)
 
     # Short perpendicular branches end just past the arrival point. Keep
@@ -415,6 +468,9 @@ def pedestrian_paint():
     lane((-7341, -12511), (-6723.5, -12511), 161)
     lane((-6810, -12430.5), (-6810, -13084.5), 173)
     lane((-6896.5, -12998), (-6810, -12998), 173)
+    # The eastern quay aisle used to stop short of both crosswalks.
+    lane((13036, -19939), (13036, -19394.5), 184)
+    lane((13036, -30331), (13036, -30774.5), 184)
     for x, y, end, stop in ((6544,-23453,-23609,6402), (-4131,-23183,-23266,-4284)):
         lane((x,y), (x,end-72), 144)
         lane((x+72,end), (stop-42,end), 144)
