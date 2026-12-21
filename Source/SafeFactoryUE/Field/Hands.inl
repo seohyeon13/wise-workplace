@@ -1,26 +1,15 @@
     // The live objects and their attachment points share a token in the
     // current room. A camera cut cannot pick up or install an object.
     int Aim=-1,Chosen=-1,PinGoal=-1,ActiveSlot=-1;
-    bool Cursor=false,PointMode=false;
-    V2 AimPoint=V2::ZeroVector;
-    double LastTap=-1.,SelectAt=0.;
-    int LastHit=-1;
+    bool Cursor=false,PanelMouseUsed=false;
+    double FirstPressAt=0.;
+    int PendingObject=-1;
     TWeakObjectPtr<UTexture2D> ToolIcons;
-    struct TargetHot{
-        int Key=-1;
-        V2 World=V2::ZeroVector,Title=V2::ZeroVector;
-        double Half=0.,R=0.;
-        bool InReach=false;
-    };
-    TArray<TargetHot> Tags;
-    V2 SlotOrigin=V2::ZeroVector;
     double UiScale=1.;
-    struct PointerEvent {V2 Pt;bool Down=false,Double=false;double When=0.;};
+    struct PointerEvent {V2 Pt;bool Down=false,Double=false;};
     TArray<PointerEvent> Pointer;
     struct Pocket {int Token=-1;FString Id;int Amount=0;};
     TArray<Pocket> Slots;
-    int Drag=-1;
-    V2 DragOrigin=V2::ZeroVector;
     bool InField()const{return Test.Active()&&Stopped()&&!Test.Done();}
     JO Object(int i)const{return i>=0?Item(Job(),TEXT("objects"),i):JO();}
     const JA& Parts()const{return List(Job(),TEXT("objects"));}
@@ -102,21 +91,24 @@
     }
     void ResetHands()
     {
-        Aim=Chosen=PinGoal=ActiveSlot=Drag=LastHit=-1;
-        PointMode=false;
-        Tags.Reset();Slots.Reset();Pointer.Reset();
-        LastTap=-9.;
+        Aim=Chosen=PinGoal=ActiveSlot=PendingObject=-1;
+        Slots.Reset();Pointer.Reset();
         SetPointer(false);
     }
+    bool InteractionPanel()const
+    {
+        return ChoicePanel()||State==Page::Result||State==Page::Film||State==Page::Briefing;
+    }
+    bool ChoicePanel()const{return IsChat(State)||State==Page::Reason||State==Page::Manual;}
     void SetPointer(bool show)
     {
-        if(!PC||Cursor==show||Speaking)return;
+        if(!PC||Cursor==show)return;
         PC->bShowMouseCursor=Cursor=show;
         if(show){
-            PC->SetInputMode(FInputModeGameAndUI().SetLockMouseToViewportBehavior(EMouseLockMode::LockOnCapture).SetHideCursorDuringCapture(false));
+            const auto mode=InteractionPanel()&&LinkHome.IsEmpty()?EMouseLockMode::LockAlways:EMouseLockMode::LockOnCapture;
+            PC->SetInputMode(FInputModeGameAndUI().SetLockMouseToViewportBehavior(mode).SetHideCursorDuringCapture(false));
         }else{
             PC->SetInputMode(FInputModeGameOnly());
-            Drag=-1;
         }
     }
     void SetTool(int token)
@@ -130,7 +122,7 @@
             if(PinGoal<0||ReadyFor(x))PinGoal=IndexOf(x);
             if(ReadyFor(x))break;
         }
-        LastHit=-1;
+        PendingObject=-1;
     }
     void ObjectObjective(V& floor)
     {
@@ -149,19 +141,20 @@
             const bool pinned=PinGoal==i;
             const double priority=d-(held?76.:0.)-(pinned?99999.:0.);
             if(valid&&priority<d0){d0=priority;best=i;}
-            if(CanReach(x)){
-                const double byHand=priority+(valid?0.:1000.);
-                if(byHand<d1){d1=byHand;nearest=i;}
-            }
+            // A held part may have to wait for another placement (e.g. a cone
+            // before a fence). At its own stand, show that prerequisite instead
+            // of silently picking up an unrelated object next to the player.
+            const bool waiting=pinned&&held&&(Num(x,TEXT("depend"))&~Test.Current.Placed);
+            if((valid||waiting)&&priority<d1&&CanReach(x)){d1=priority;nearest=i;}
         }
-        Aim=best;
-        if(nearest>=0 && (ReadyFor(Object(nearest))||best<0) &&
-           (best!=PinGoal||best<0||(!CanReach(Object(best))&&Pick(Object(nearest)))))Aim=nearest;
+        Aim=nearest>=0?nearest:best;
+        Close=nearest>=0;
+        if(!Close||PendingObject!=Aim)PendingObject=-1;
         if(Aim<0){floor=Pos(Job(),TEXT("report"));Goal=floor;Task=TEXT("설비와 작업자 확인");Close=false;return;}
         JO x=Object(Aim);
-        floor=Pos(x,TEXT("stand"));Goal=Pos(x);Close=CanReach(x);
+        floor=Pos(x,TEXT("stand"));Goal=Pos(x);
         Task=Str(x,TEXT("verb"));
-        if(Pick(x))Foot=Str(x,TEXT("where"))+TEXT("    ·    더블클릭으로 집기");
+        if(Pick(x))Foot=Str(x,TEXT("where"))+TEXT("    ·    E 두 번으로 집기");
         else Foot=Str(x,TEXT("label"))+TEXT("    ·    ")+(Source(x)>=0?Str(x,TEXT("name")):TEXT("직접 조작"));
     }
     void LookAtObject(int token)
@@ -192,54 +185,25 @@
         LookAtObject(Aim);
         return true;
     }
+    bool WaitingForSecondPress()const
+    {
+        return PendingObject>=0&&PendingObject==Aim&&FPlatformTime::Seconds()-FirstPressAt<.73;
+    }
     void UseObject()
     {
-        if(!InField())return;
-        if(!CanReach(Object(Aim)))return;
-        // Keep the view steady for keyboard pickups as well as double clicks.
-        if(LastHit==Aim&&FPlatformTime::Seconds()-LastTap<.73){
-            RequestObject(Aim);LastHit=-1;return;
+        if(!InField()||!CanReach(Object(Aim))){PendingObject=-1;return;}
+        if(WaitingForSecondPress()){
+            PendingObject=-1;
+            RequestObject(Aim);
+            return;
         }
-        LastHit=Aim;LastTap=FPlatformTime::Seconds();
-        if(!Pick(Object(Aim)))LookAtObject(Aim);
+        // Keep the camera free. The second press must still refer to the same prop.
+        PendingObject=Aim;
+        FirstPressAt=FPlatformTime::Seconds();
     }
     bool MouseContext()const
     {
-        return Cursor||Speaking||State==Page::Reason||State==Page::Manual||
-            (InField()&&State==Page::Game&&!Performing);
-    }
-    int Hover(V2 p)const
-    {
-        double near=1.e15;int which=-1;
-        for(auto& a:Tags){
-            V2 d=a.Title-p;
-            const double t=V2::Distance(p,a.World);
-            bool label=FMath::Abs(d.X)<=a.Half+4.&&FMath::Abs(d.Y)<=18.;
-            if(!label&&t>a.R)continue;
-            const double score=label?d.SizeSquared()*.001:t*t+8.;
-            if(score<near){which=a.Key;near=score;}
-        }
-        return which;
-    }
-    int SlotFor(V2 p)const{
-        V2 d=p-SlotOrigin;
-        if(!InField()||d.X<0.||d.Y<0.||d.X>=336.||d.Y>=66.)return -1;
-        int i=int(d.X/84.);
-        return Slots.IsValidIndex(i)?Slots[i].Token:-1;
-    }
-    // In look mode the reticle and a direct double click must agree.
-    // A nearby visible target also remains accessible over the shoulder.
-    int PointTarget(V2 pos)const
-    {
-        const int hit=Hover(pos);
-        if(Cursor||hit>=0||!Close||Aim<0)return hit;
-        return Tags.ContainsByPredicate([&](const TargetHot& tag){return tag.Key==Aim&&tag.InReach;})?Aim:-1;
-    }
-    void SelectPointer(bool enabled)
-    {
-        PointMode=enabled;
-        LastHit=Drag=-1;
-        SetPointer(enabled);
+        return Cursor||Speaking||State==Page::Reason||State==Page::Manual;
     }
     void RequestObject(int token)
     {
@@ -271,14 +235,12 @@
                 PinGoal=Source(x);return;
             }
         }
-        Chosen=token;LastHit=-1;Drag=-1;PinGoal=-1;
+        Chosen=token;PendingObject=-1;PinGoal=-1;
         if(Source(x)>=0)ActiveSlot=Source(x);
         Selected=bit;Alternate=Yes(x,TEXT("alternate"));
         UE_LOG(LogTemp,Display,TEXT("SF_HAND_USE S%02d token=%d take=%d bit=%d label=%s"),Test.Active(),token,Pick(x),bit,*Str(x,TEXT("label")));
-        if(CompleteWith(x)){
-            SetPointer(true);
-            Ask(bit,Alternate);
-        }else BeginObject();
+        if(CompleteWith(x))Ask(bit,Alternate);
+        else BeginObject();
     }
     void Click(const PointerEvent& e)
     {
@@ -297,28 +259,6 @@
             else if(Hot==3)Show(Page::Game);
             return;
         }
-        if(Performing||State!=Page::Game||!InField())return;
-        const int slot=Cursor?SlotFor(e.Pt):-1;
-        const int token=PointTarget(e.Pt);
-        if(e.Down&&slot>=0){
-            SetTool(slot);Drag=slot;DragOrigin=e.Pt;
-            if(e.Double&&ReadyFor(Object(PinGoal))&&CanReach(Object(PinGoal)))RequestObject(PinGoal);
-            return;
-        }
-        if(!e.Down){
-            if(Drag>=0&&slot<0&&token>=0&&V2::DistSquared(DragOrigin,e.Pt)>64.){
-                const auto op=Object(token);
-                if(Source(op)>=0&&Str(Object(Source(op)),TEXT("item"))==Str(Object(Drag),TEXT("item")))RequestObject(token);
-            }
-            Drag=-1;return;
-        }
-        if(token<0){LastHit=-1;return;}
-        if((LastHit==token&&(e.Double||e.When-LastTap<=.48))){
-            LastHit=-1;RequestObject(token);
-        }else{
-            LastTap=e.When;LastHit=token;
-            if(CanReach(Object(token))||ReadyFor(Object(token)))PinGoal=token;
-        }
     }
     void HandlePointer()
     {
@@ -330,17 +270,15 @@
     bool PointInput(FKey key,EInputEvent e)
     {
         if(!PC||!Live||!IsValid(P))return false;
-        if(key==EKeys::RightMouseButton&&InField()&&State==Page::Game){
-            if(e==IE_Pressed||e==IE_DoubleClick)SelectPointer(false);
+        if(key==EKeys::LeftMouseButton&&InteractionPanel()&&!Cursor&&LinkHome.IsEmpty()){
+            if(ChoicePanel()&&e==IE_Pressed)PanelMouseUsed=true;
             return true;
         }
         if(key==EKeys::LeftMouseButton&&MouseContext()){
             bool down=e==IE_Pressed||e==IE_DoubleClick;
             if(down||e==IE_Released){
                 float mx=0.f,my=0.f;
-                const bool ui=Cursor||PC->bShowMouseCursor||Speaking||State!=Page::Game;
-                const V2 pt=ui&&PC->GetMousePosition(mx,my)?V2(mx,my)/UiScale:AimPoint;
-                Pointer.Add({pt,down,e==IE_DoubleClick,FPlatformTime::Seconds()});
+                if(PC->GetMousePosition(mx,my))Pointer.Add({V2(mx,my)/UiScale,down,e==IE_DoubleClick});
             }
             return true;
         }
@@ -348,11 +286,12 @@
     }
     void UpdateCursor()
     {
-        if(Speaking)return;
-        // World markers and inventory are passive. Only an explicit choice
-        // or an actual UI panel may release a captured game mouse.
-        if(State!=Page::Game||!InField()||Quiet||Performing)PointMode=false;
-        SetPointer(!Targets.IsEmpty()||State==Page::Pod||State==Page::Reason||State==Page::Manual||PointMode);
+        // A keyboard interaction should not switch the desktop out of game
+        // capture. The web client keeps its own lock and supplies panel positions.
+        const bool panel=InteractionPanel();
+        if(!ChoicePanel())PanelMouseUsed=false;
+        const bool clickable=!Targets.IsEmpty()||Speaking||State==Page::Pod||State==Page::Reason||State==Page::Manual;
+        SetPointer(clickable&&(!panel||PanelMouseUsed||!LinkHome.IsEmpty()));
     }
     #include "Manual.inl"
     #include "Gesture.inl"

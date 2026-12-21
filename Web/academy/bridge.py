@@ -186,10 +186,15 @@ def still_title():
     physical, free_commit = windows_memory()
     return small_memory_pc(physical) and free_commit < 4 * 1024**3
 
-QUALITY_PRESETS = ('performance', 'balanced', 'clear')
+FIXED_RESOLUTIONS = {'fhd': (1920, 1080), 'qhd': (2560, 1440)}
+QUALITY_PRESETS = ('performance', 'balanced', 'clear', *FIXED_RESOLUTIONS)
 DEFAULT_QUALITY = 'clear'
 
 def stream_flags(server, quality=DEFAULT_QUALITY):
+    # Fixed resolutions inherit the clear preset's device-specific effects.
+    fixed_size = FIXED_RESOLUTIONS.get(quality)
+    if fixed_size:
+        quality = 'clear'
     physical, _ = windows_memory()
     compact = small_memory_pc(physical)
     shared = 0 < physical <= 8 * 1024**3
@@ -266,6 +271,11 @@ def stream_flags(server, quality=DEFAULT_QUALITY):
             opts.update({'r.ScreenPercentage':100,'r.Tonemapper.Sharpen':0.54,'r.MaxAnisotropy':8})
         else:
             opts['r.Tonemapper.Sharpen']=0.54
+    if fixed_size:
+        width, height = fixed_size
+        opts['r.ScreenPercentage'] = 100
+        if compact:
+            opts['r.Streaming.MaxEffectiveScreenSize'] = width
     ini = '-ini:Engine:[HTTP]:bEnableHttp=False'+''.join(
         f',[SystemSettings]:{k}={v}' for k,v in opts.items())
     if shared and compact:
@@ -302,6 +312,9 @@ def stream_flags(server, quality=DEFAULT_QUALITY):
     transport_fps=48
     if quality=='clear':
         start,low,high=(min(21_000_000, b*fps//30) for b in (start,low,high))
+        if fixed_size:
+            # Preserve the 900p preset's bits per pixel on the local stream.
+            start,low,high=(b*width*height//(1600*900) for b in (start,low,high))
     extra.append(f'-FieldVideoRate={fps}')
     return [
         '-d3d11','-RenderOffscreen','-windowed','-ForceRes',f'-ResX={width}',f'-ResY={height}',

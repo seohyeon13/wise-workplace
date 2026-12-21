@@ -95,7 +95,7 @@ def capture():
     for i,name in enumerate(['Lock','Sign','Power','Latch','Tag']):
         do('hand',n=i,delay=12)
         snap(name+'Here')
-        do('tap',n=i,delay=3,fallback=True)
+        do('tap',n=i,delay=3)
         if i>=2:
             snap(name+'Why')
             do('answer',n=0,delay=2)

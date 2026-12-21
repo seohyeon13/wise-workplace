@@ -293,10 +293,11 @@
             return;
         }
         if(k==EKeys::Q&&State==Page::Game){OpenPod();return;}
-        if(k==EKeys::Tab&&State==Page::Game&&InField()&&!Quiet){
-            SelectPointer(!PointMode);return;
+        if(k==EKeys::Tab&&(State==Page::Game||State==Page::Result)){
+            if(CourseRun&&State==Page::Result&&Selected==512&&!Test.Closed.IsEmpty())
+                ReviewingFinalReason=!ReviewingFinalReason;
+            return;
         }
-        if(k==EKeys::Tab&&State==Page::Result){ViewingField=!ViewingField;return;}
         if(CourseRun&&State==Page::Result&&Selected==512){
             if(ok)Next();
             return;
@@ -309,7 +310,7 @@
         if(k==EKeys::M){Show(State==Page::Map?Page::Game:Page::Map);return;}
         switch(State){
         case Page::Game:
-            if(ok)Use();
+            if(k==EKeys::E||(ok&&!(InField()&&Close)))Use();
             else if(InField()&&Slots.IsValidIndex(i))SetTool(Slots[i].Token);
             break;
         case Page::Map:if(ok)Show(Page::Game);break;
@@ -398,6 +399,9 @@
         const bool horizontal=axis==EKeys::MouseX;
         if(!horizontal&&axis!=EKeys::MouseY)return false;
         if(!Live||!IsValid(PC)||!IsValid(P))return false;
+        if(ChoicePanel()&&LinkHome.IsEmpty()&&!WebPaused&&!Cursor&&
+            FMath::IsFinite(raw)&&FMath::Abs(raw)>=2.f&&FMath::Abs(raw)<193.f)
+            PanelMouseUsed=true;
         if(State!=Page::Game||WebPaused||PC->bShowMouseCursor||Cursor||Speaking||
            Move.Aligned||Performing||PC->GetViewTarget()!=P||PC->IsLookInputIgnored())return true;
         if(!FMath::IsFinite(raw)||!FMath::IsFinite(seconds)||FMath::IsNearlyZero(raw))return true;
@@ -430,7 +434,11 @@
         if(SpeedInput(k,event))return true;
         if(!Live && k!=EKeys::Escape)return false;
         if((Speaking&&k==EKeys::LeftMouseButton)||(k==EKeys::R&&(Test.Active()||State==Page::Finish))||Control(k) || (Live && State!=Page::Game && k==EKeys::SpaceBar)){
-            if(event==IE_Pressed)Keys.AddUnique(k);
+            if(event==IE_Pressed){
+                // Preserve two separate key-down events even on a slow frame. Ignore auto-repeat.
+                if(k==EKeys::E&&State==Page::Game&&InField()&&Close)Keys.Add(k);
+                else Keys.AddUnique(k);
+            }
             return true;
         }
         if(Live && (State!=Page::Game||Performing) && event!=IE_Released &&

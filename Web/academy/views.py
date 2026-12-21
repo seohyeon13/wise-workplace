@@ -8,7 +8,7 @@ from django.http import JsonResponse,FileResponse,HttpResponse
 from django.middleware.csrf import get_token
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_safe
-from . import book,engine,report_agent,training
+from . import book,engine,evidence as public_data,report_agent,training
 from .bridge import CASE_MODES, DEFAULT_QUALITY, MODES
 from .models import Profile
 
@@ -57,6 +57,7 @@ def session(request,owner,data):
     if owner is None:
         return dict(base,user=None)
     base.update(user=training.me(owner),nickname=owner.nickname,ai=bool(settings.OPENAI_API_KEY),
+                aiProvider='OpenAI' if settings.OPENAI_API_KEY else '',
                 native=native_status(owner),entries=history(owner))
     if owner.role=='trainee':base['training']=training.trainee_state(owner)
     else:base['types']=book.policy(owner)
@@ -116,6 +117,19 @@ def ledger(request,owner,data):
 @json_api('GET')
 def show(request,owner,data,pk):
     return engine.describe(engine.owned(owner,pk))
+
+@json_api('POST')
+def evidence(request,owner,data,pk):
+    exam=engine.owned(owner,pk)
+    book.require(exam.phase=='finished','점검을 마친 후 근거를 조회할 수 있습니다.',409)
+    ordinal=book.integer(data,'round',0,len(exam.schedule)-1)
+    attempt=exam.attempts.filter(ordinal=ordinal,closed=True).first()
+    book.require(attempt and attempt.number==exam.schedule[ordinal],'완료한 현장을 찾지 못했습니다.',404)
+    step=book.integer(data,'step',0,len(attempt.trail))
+    case=book.CASES[attempt.number]
+    bit=attempt.trail[step] if step<len(attempt.trail) else book.CLOSE
+    refs=book.proof(case,bit,bool(attempt.mask & book.ALT))['refs']
+    return public_data.lookup(case,refs)
 
 @json_api('POST')
 def draft(request,owner,data,pk):

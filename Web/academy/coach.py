@@ -113,7 +113,9 @@ def advise(a,question,*,native=None,env=None):
                client='현장 3D' if native else '웹 실습')
     if native:facts['localDirections']=native.get('directions','')[:620]
     how="작업자 대화 또는 조치 지점을 선택하세요."
-    if native:how='화살표를 따라 이동해 대화할 때는 E, 물건은 더블클릭하세요.'
+    if native:
+        how='방향계를 따라 이동하세요. 대화와 출입은 E 한 번, 물건 집기·설치와 설비 조작은 E 두 번이에요.'
+        facts['controls']=how
     code=f"S{a.number:02d}"
     try:
         result=ask(
