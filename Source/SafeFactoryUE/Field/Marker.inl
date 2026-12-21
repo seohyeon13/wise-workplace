@@ -244,7 +244,7 @@
         const FString label=worker?Str(Interview(NearestWorker),TEXT("host"))+TEXT(" 작업자"):
             chief?TEXT("작업반장"):item?Str(item,TEXT("label")):Str(target,TEXT("label"));
         // Pickups already have a clickable gold label in DrawObjectMarks.
-        if(!Performing&&!take)drawer.Down(apex,Now,yellow,label,chief,worker,nearby);
+        if(!Performing&&!take)drawer.Down(apex,Now,Color::FromSRGBColor(FColor(255,221,51)),label,chief,worker,nearby);
         if(TraceHands&&Arg(TEXT("FieldPointerTrace"))&&Frame%4==0)
             UE_LOG(LogTemp,Display,TEXT("SF_POINTER_TOP S%02d mode=%d token=%d top=%s pin=%s tag=%s"),
                 Test.Active(),chief?2:worker?1:0,Aim,*top.ToString(),*apex.ToString(),*MarkerTag.ToString());
