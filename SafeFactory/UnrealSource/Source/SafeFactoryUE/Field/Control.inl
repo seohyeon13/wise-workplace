@@ -302,6 +302,9 @@
             if(ok)Next();
             return;
         }
+        if(State==Page::Finish&&k==EKeys::Tab&&Paper().Closed.IsValidIndex(SelectedRow)){
+            Detail=SelectedRow;Show(Page::Review);return;
+        }
         if(k==EKeys::Escape || k==EKeys::BackSpace || k==EKeys::Tab){
             if(State!=Page::Game||k==EKeys::Escape)Back();
             return;
@@ -367,7 +370,7 @@
         case Page::Manual:break;
         case Page::Finish:
             if(CourseRun&&(number==9||k==EKeys::R||k==EKeys::N))break;
-            if(Paper().Closed.IsValidIndex(i)){SelectedRow=Detail=i;Show(Page::Review);}
+            if(Paper().Closed.IsValidIndex(i))SelectedRow=i;
             else if(k==EKeys::R&&!Paper().Practice&&Paper().Phase==Stage::Results&&Paper().Closed.IsValidIndex(SelectedRow)){
                 const int practice=Paper().Closed[SelectedRow].Scenario;
                 Start(practice);
