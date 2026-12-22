@@ -275,6 +275,10 @@
         if(K==EKeys::Nine||K==EKeys::NumPadNine)return 9;
         return 0;
     }
+    bool ViewingFinalPaper()const
+    {
+        return State==Page::Finish&&Paper().Phase==Stage::Results&&!Paper().Practice&&!Paper().Closed.IsEmpty();
+    }
     void Press(FKey k)
     {
         if(State==Page::HudGuide){HudGuideKey(k);return;}
@@ -305,6 +309,9 @@
         if(CourseRun&&State==Page::Result&&Selected==512){
             if(ok)Next();
             return;
+        }
+        if(k==EKeys::Tab&&ViewingFinalPaper()&&Paper().Closed.IsValidIndex(SelectedRow)){
+            Detail=SelectedRow;Show(Page::Review);return;
         }
         if(k==EKeys::Escape || k==EKeys::BackSpace || k==EKeys::Tab){
             if(State!=Page::Game||k==EKeys::Escape)Back();
@@ -371,7 +378,11 @@
         case Page::Manual:case Page::HudGuide:break;
         case Page::Finish:
             if(CourseRun&&(number==9||k==EKeys::R||k==EKeys::N))break;
-            if(Paper().Closed.IsValidIndex(i)){SelectedRow=Detail=i;Show(Page::Review);}
+            if(Paper().Closed.IsValidIndex(i)){
+                SelectedRow=i;
+                // Practice and in-progress summaries open the selected record directly.
+                if(!ViewingFinalPaper()){Detail=i;Show(Page::Review);}
+            }
             else if(k==EKeys::R&&!Paper().Practice&&Paper().Phase==Stage::Results&&Paper().Closed.IsValidIndex(SelectedRow)){
                 const int practice=Paper().Closed[SelectedRow].Scenario;
                 Start(practice);

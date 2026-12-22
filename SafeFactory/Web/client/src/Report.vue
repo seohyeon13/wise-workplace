@@ -9,7 +9,7 @@ const pages=['점검 개요 · 조치 기록','집중 검토 사례','작성자 
 const fields=[['feeling','느낀 점'],['reason','조치가 필요했던 이유'],['future','향후 조치']]
 const storage='report.'+props.record.id+'.'+props.record.version
 const data=reactive({author:'',feeling:'',reason:'',future:'',...props.record.answers,...(readPref(storage,null)||{})})
-const editing=ref(!props.record.final),busy=ref(false),error=ref(''),page=ref(0),scale=ref(1),turn=ref('next')
+const editing=ref(!props.record.final||!!readPref(storage,null)),busy=ref(false),error=ref(''),page=ref(0),scale=ref(1),turn=ref('next')
 const issued=ref(props.record.final)
 const draft=computed(()=>props.record.draft)
 const doc=computed(()=>editing.value?draft.value:issued.value)
@@ -37,7 +37,7 @@ function key(e){
   if(e.key==='ArrowRight'||e.key==='PageDown'){go(page.value+1);e.preventDefault()}
   if(e.key==='ArrowLeft'||e.key==='PageUp'){go(page.value-1);e.preventDefault()}
 }
-async function generate(){
+async function generate(forPrint=false){
   if(busy.value)return
   error.value=''
   if(fields.some(([k])=>data[k].split('\n').length>7)){
@@ -50,7 +50,8 @@ async function generate(){
     setPref(storage,null)
     issued.value=r.final
     editing.value=false
-    go(3)
+    if(!forPrint)go(3)
+    return true
   }catch(e){error.value=e.message}finally{busy.value=false}
 }
 async function choose(e){
@@ -60,13 +61,16 @@ async function choose(e){
     issued.value=r.final
   }catch(e){error.value=e.message}finally{busy.value=false}
 }
-function edit(){
-  Object.assign(data,issued.value.answers,{author:issued.value.author})
-  editing.value=true
-  go(2)
+function updateField(key,value){
+  if(!editing.value){
+    Object.assign(data,issued.value.answers,{author:issued.value.author})
+    editing.value=true
+  }
+  data[key]=value
 }
 async function printDoc(){
-  if(editing.value)return
+  if(busy.value)return
+  if(editing.value&&!await generate(true))return
   await nextTick()
   await document.fonts.ready
   window.print()
@@ -82,32 +86,40 @@ onBeforeUnmount(()=>{window.removeEventListener('resize',fit);window.removeEvent
       <div><b>결과 보고서</b><small>{{reviewBy}}</small></div>
       <template v-if="editing">
         <button v-if="record.final" class="report-btn" @click="editing=false" :disabled="busy">발급본 보기</button>
-        <button class="report-btn primary" @click="generate" :disabled="busy">{{busy?'검토 중…':'보고서 발급'}}</button>
+        <button class="report-btn primary" @click="generate()" :disabled="busy">{{busy?'검토 중…':'보고서 발급'}}</button>
       </template>
       <template v-else>
         <select v-if="record.editions.length>1" :value="issued.version" :disabled="busy" @change="choose" aria-label="발급 이력">
           <option v-for="v in record.editions" :value="v.version" :key="v.version">{{timeLabel(v)}}</option>
         </select>
-        <button class="report-btn" @click="edit" :disabled="busy"><Icon name="pen" size="15"/>수정</button>
-        <button class="report-btn primary" @click="printDoc" :disabled="busy"><Icon name="print" size="17"/>인쇄 / PDF 저장</button>
       </template>
+      <button class="report-btn report-print" @click="printDoc" :disabled="busy"><Icon name="print" size="23"/>인쇄 / PDF 저장</button>
     </nav>
     <p class="report-error no-print" v-if="error" role="alert">{{error}}</p>
-    <aside class="report-index no-print" aria-label="보고서 목차">
-    <h2>목차 <small>{{page+1}} / 4쪽</small></h2>
-    <ol class="report-tabs no-print" aria-label="보고서 쪽">
-      <li v-for="(p,i) in pages" :key="i"><button :aria-current="page===i?'page':undefined" @click="go(i)">
-        <span aria-hidden="true">0{{i+1}}</span>{{p}}<i v-if="i===2&&editing" :class="{done:fields.every(([k])=>data[k].trim())}"/>
-      </button></li>
-    </ol>
-    <div class="report-helper no-print">
-      <strong>{{editing?'작성 안내':'발급 완료'}}</strong>
-      <span v-if="editing">1쪽에 이름, 3쪽에 의견을 적고 발급하세요. {{aiProvider?'의견은 '+aiDestination(aiProvider)+' 전송됩니다. 개인정보를 입력하지 마세요.':'점검 기록으로 검토 의견을 작성합니다.'}}</span>
-      <span v-else>제{{issued.version}}판 · 발급이 완료되었습니다. 내 점검 기록에서 다시 열 수 있습니다.</span>
-    </div>
+    <aside class="report-index no-print" aria-label="보고서 안내">
+      <div class="report-helper no-print">
+        <div class="report-helper-heading">
+          <strong>{{editing?'보고서 작성 안내':'보고서 발급 완료'}}</strong>
+          <small v-if="!editing">제{{issued.version}}판</small>
+        </div>
+        <ol>
+          <li><b>작성자 의견</b> 탭에 입력하기</li>
+          <li><b>인쇄 / PDF 저장</b> 누르기</li>
+        </ol>
+        <p v-if="editing">1쪽에서 작성자 이름을 입력할 수 있어요. {{aiProvider?'의견은 '+aiDestination(aiProvider)+' 전송됩니다. 개인정보를 입력하지 마세요.':'점검 기록으로 검토 의견을 작성합니다.'}}</p>
+      </div>
     </aside>
     </div>
     <div class="report-stage">
+      <div class="report-clipboard-clamp no-print" aria-hidden="true"><i/></div>
+      <nav class="folio-index no-print" aria-label="보고서 목차">
+        <button v-for="(label,i) in ['점검 개요','집중 사례','작성자 의견','검토 의견']" :key="label"
+                :aria-label="pages[i]" :title="pages[i]" :aria-current="page===i?'page':undefined" @click="go(i)">
+          <small aria-hidden="true">0{{i+1}}</small>
+          <b><span v-for="word in label.split(' ')" :key="word">{{word}}</span></b>
+          <i v-if="i===2&&editing" :class="{done:fields.every(([k])=>data[k].trim())}" aria-hidden="true"/>
+        </button>
+      </nav>
       <div class="report-frame" :style="{width:794*scale+'px',height:1123*scale+'px'}">
         <div class="report-sheets" :style="{transform:'scale('+scale+')'}">
           <article v-for="(p,i) in pages" :key="i" class="report-sheet" :class="page===i?'current '+turn:''" :aria-hidden="page!==i">
@@ -122,8 +134,9 @@ onBeforeUnmount(()=>{window.removeEventListener('resize',fit);window.removeEvent
               <table class="sheet-info"><tbody>
                 <tr><th>교육 과정</th><td>슬기로운 현장생활 · 현장 안전점검 이수 과정</td><th>작성일</th><td>{{date}}</td></tr>
                 <tr><th>작성자</th><td>
-                 <input v-if="editing" class="sheet-input" aria-label="작성자 이름" maxlength="20" placeholder="이름" v-model="data.author" :readonly="busy">
-                 <template v-else>{{author||'－'}}</template>
+                 <input class="sheet-input no-print" aria-label="작성자 이름" maxlength="20" placeholder="이름"
+                        :value="author" @input="updateField('author',$event.target.value)" :readonly="busy">
+                 <span class="report-print-copy">{{author||'－'}}</span>
                 </td><th>점검 결과</th><td><b>{{doc.total}} / {{doc.max}}점</b> · {{doc.passed?'이수':'미이수'}}</td></tr>
               </tbody></table>
               <section>
@@ -168,8 +181,10 @@ onBeforeUnmount(()=>{window.removeEventListener('resize',fit);window.removeEvent
               <h2>Ⅳ. 작성자 의견</h2>
               <div v-for="([k,title],n) in fields" :key="k" class="sheet-opinion">
                 <h3>{{n+1}}. {{title}}</h3>
-                <textarea v-if="editing" class="sheet-textarea" maxlength="230" :aria-label="title" v-model="data[k]" :placeholder="draft.guide[k]" :readonly="busy"/>
-                <p v-else class="sheet-written">{{doc.answers[k]||'(작성하지 않음)'}}</p>
+                <textarea class="sheet-textarea no-print" maxlength="230" :aria-label="title"
+                          :value="editing?data[k]:doc.answers[k]" @input="updateField(k,$event.target.value)"
+                          :placeholder="draft.guide?.[k]" :readonly="busy"/>
+                <p class="sheet-written report-print-copy">{{(editing?data[k]:doc.answers[k])||'(작성하지 않음)'}}</p>
               </div>
             </section>
             <template v-if="i===3">
@@ -204,10 +219,6 @@ onBeforeUnmount(()=>{window.removeEventListener('resize',fit);window.removeEvent
 .sheet-table{table-layout:fixed}.sheet-table td{word-break:normal;overflow-wrap:anywhere}.sheet-table :is(th,td){padding:1.45mm 1.4mm}
 .sheet-head h1{font-size:19.8pt;letter-spacing:.05em}
 .sheet-seal{border-top:1px solid #b4b4aa;text-align:center;padding:2mm 0;font-size:8.5pt;color:#555;margin-top:32mm}
-@media print{
-  .report-page{min-height:0}
-  .report-sheet{min-height:260mm;box-sizing:border-box}
-  .report-sheet :is(section,.sheet-info){break-inside:auto}
-  .sheet-table :is(th,td){padding:1.4mm}
-}
+.report-print-copy{display:none}
+@media print{.report-print-copy{display:block}}
 </style>
