@@ -277,6 +277,10 @@
     }
     void Press(FKey k)
     {
+        if(State==Page::TrainingIntro){
+            if(k==EKeys::Enter||k==EKeys::E)Show(Page::Game);
+            return;
+        }
         if(State==Page::HudGuide){HudGuideKey(k);return;}
         if(ShowingCorrectReason())return;
         if(State==Page::Manual){
@@ -368,7 +372,7 @@
             }
             break;
         }
-        case Page::Manual:case Page::HudGuide:break;
+        case Page::Manual:case Page::HudGuide:case Page::TrainingIntro:break;
         case Page::Finish:
             if(CourseRun&&(number==9||k==EKeys::R||k==EKeys::N))break;
             if(Paper().Closed.IsValidIndex(i)){SelectedRow=Detail=i;Show(Page::Review);}

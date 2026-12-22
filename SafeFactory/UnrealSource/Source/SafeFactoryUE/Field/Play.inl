@@ -4,9 +4,40 @@ using namespace SF;
 struct FFieldShift : TSharedFromThis<FFieldShift>
 {
     // Numeric page ids are shared with the web client. Former travel pickers used 2 and 3.
-    enum class Page:uint8 { Game, Notes, Drills=4, Cases, Map, Stop, Reason=9, Result, Sign, Finish=13, Review, Proof, Help=17, Film, Briefing, Exit, Pod=22, Settings, Types, Manual, HudGuide };
+    enum class Page:uint8 { Game, Notes, Drills=4, Cases, Map, Stop, Reason=9, Result, Sign, Finish=13, Review, Proof, Help=17, Film, Briefing, Exit, Pod=22, Settings, Types, Manual, HudGuide, TrainingIntro };
     TWeakObjectPtr<UWorld> World;
     TStrongObjectPtr<UCanvas> Slate;
+    // Optional percentages exported by HUD-Size.html and Route-Size.html.
+    struct HudSizes {
+        double Quiz=.64,Result=.64,Pod=.71,PodBot=1.;
+        double TrainingIntro=1.,IncidentReview=.76;
+        double Objective=1.,Route=1.,Shortcuts=1.;
+        double ObjectiveHeight()const{return 58.*Objective;}
+        double YellowBox=.70,YellowText=.70,WhiteBox=.70,WhiteText=.70;
+        void Load(){
+            const FString path=Data(TEXT("HudSizes.json"));
+            if(!IFileManager::Get().FileExists(*path))return;
+            const JO sizes=Json(path);
+            auto scale=[&](const TCHAR* key,double& value,int low=50,int high=150){
+                int32 percent;
+                if(sizes&&sizes->TryGetNumberField(key,percent)&&percent>=low&&percent<=high)
+                    value=percent/100.;
+            };
+            scale(TEXT("quiz"),Quiz,40,115);
+            scale(TEXT("result"),Result,40,115);
+            scale(TEXT("trainingIntro"),TrainingIntro,40,120);
+            scale(TEXT("incidentReview"),IncidentReview,40,120);
+            scale(TEXT("objective"),Objective,40,150);
+            scale(TEXT("route"),Route,40,150);
+            scale(TEXT("shortcuts"),Shortcuts,40,150);
+            scale(TEXT("pod"),Pod,40,110);
+            scale(TEXT("podBot"),PodBot,40,130);
+            scale(TEXT("yellowBox"),YellowBox);
+            scale(TEXT("yellowText"),YellowText);
+            scale(TEXT("whiteBox"),WhiteBox);
+            scale(TEXT("whiteText"),WhiteText);
+        }
+    } Sizes;
     int PressBits=-999;
     void PressState()
     {
@@ -348,7 +379,13 @@ struct FFieldShift : TSharedFromThis<FFieldShift>
                     break;
                 }
             }
-        }else Goto(TEXT("Gate"));
+        }else{
+            Goto(TEXT("Gate"));
+            // A web course may start from a pre-assigned, untouched checkpoint.
+            // The gate card explains the controls. Keep the longer guide on T.
+            GuideChecked=true;
+            Show(Page::TrainingIntro);
+        }
         if(!drill){
             if(!resume||(CourseRun&&Test.Closed.IsEmpty()&&Test.Phase==Stage::Entrance))
                 UE_LOG(LogTemp,Display,TEXT("SF_NEW_ASSESSMENT gate=%s"),*Here.ToString());
@@ -482,6 +519,7 @@ struct FFieldShift : TSharedFromThis<FFieldShift>
         Route.Update(Area.Origin,Here,floor,Now,Test.Phase==Stage::Entrance);
         if(!Route.Line.IsEmpty())HasVia=Route.Next(Via);
     }
+    #include "TrainingCards.inl"
     #include "Film.inl"
     #include "Hands.inl"
     #include "Dialogue.inl"

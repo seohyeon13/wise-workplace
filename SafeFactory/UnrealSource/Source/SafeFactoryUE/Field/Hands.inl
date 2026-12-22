@@ -97,7 +97,7 @@
     }
     bool InteractionPanel()const
     {
-        return ChoicePanel()||State==Page::Result||State==Page::Film||State==Page::Briefing;
+        return ChoicePanel()||State==Page::Result||State==Page::Film;
     }
     bool ChoicePanel()const{return IsChat(State)||State==Page::Reason||State==Page::Manual;}
     void SetPointer(bool show)

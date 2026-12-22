@@ -186,6 +186,7 @@ def compose(e):
     cases=[dict(**{k:f[k] for k in ('scenario','title','type','sif','score','solved','hazard','correct','law',
         'wrong','order','reason','hints')},summary=words['summary_'+f['scenario']]) for f in facts]
     return dict(assessmentId=str(e.pk),source=source,createdAt=timezone.now().isoformat(),
+        provider='GMS' if source=='ai' else '',
         total=overall['total'],max=10*len(facts),legacy=overall['legacy'],minimum=overall['minimum'],passed=overall['passed'],critical=overall['critical'],
         overview=words['overview'],errors=count,hints=help_count,cases=cases,channel=e.channel,
         focus=[dict(**{k:f[k]for k in ('scenario','title','hazard','correct','law')},
@@ -239,7 +240,8 @@ def publish(owner,pk,data):
             r.version+=1
             doc={**r.draft,'title':'현장 안전점검 결과 보고서','writtenAt':timezone.localdate().isoformat(),
                  'author':answers['author'],'answers':{k:answers[k] for k in FIELDS},'review':review,
-                 'reviewSource':source,'version':r.version}
+                 'reviewSource':source,'reviewProvider':'GMS' if source=='ai' else '',
+                 'version':r.version}
             r.final=doc;r.answers=answers;r.save()
             Edition.objects.create(report=r,version=r.version,final=doc)
             return public(r)

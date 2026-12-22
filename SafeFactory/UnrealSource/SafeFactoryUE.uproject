@@ -23,6 +23,18 @@
 			"Enabled": true
 		},
 		{
+			"Name": "AVCodecsCore",
+			"Enabled": true,
+			"PlatformAllowList": [ "Win64" ],
+			"TargetAllowList": [ "Game" ]
+		},
+		{
+			"Name": "PixelCapture",
+			"Enabled": true,
+			"PlatformAllowList": [ "Win64" ],
+			"TargetAllowList": [ "Game" ]
+		},
+		{
 			"Name": "PixelStreaming2",
 			"Enabled": true,
 			"PlatformAllowList": [ "Win64" ],

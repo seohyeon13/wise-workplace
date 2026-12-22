@@ -103,13 +103,13 @@
         // The point is a projection of the physical target. Fit the handle
         // and the title in the available space without ever clamping the point.
         void Down(const V& apex,double t,Color color,const FString& label,
-                  bool chief,bool worker,bool nearTarget)
+                  bool chief,bool worker,bool nearTarget,double headerHeight)
         {
             V2 tip;
             if(!Project(apex,tip)||tip.X<3.||tip.X>B.W-3.||tip.Y<4.||tip.Y>B.H-5.)return;
             const bool action=!worker&&!chief;
             const bool behind=!action&&tip.X<442.;
-            const double freeTop=action?62.:behind&&tip.Y>175.?170.:1.;
+            const double freeTop=behind&&tip.Y>175.?170.:headerHeight+4.;
             const double available=tip.Y-freeTop;
             if(available<5.||(behind&&tip.Y<168.))return;
             V2 cap;
@@ -134,13 +134,13 @@
             const double above=tip.Y-size-11.-height*.5;
             V2 center(FMath::Clamp(tip.X,half+10.,B.W-half-10.),above);
             auto safe=[&](V2 p){
-                return p.X>half+5.&&p.X<B.W-half-5.&&p.Y>height*.5+(action?62.:6.)&&p.Y<B.H-height*.5-17.&&
+                return p.X>half+5.&&p.X<B.W-half-5.&&p.Y>height*.5+headerHeight+4.&&p.Y<B.H-height*.5-17.&&
                     (action||p.X-half>441.||p.Y-height*.5>169.)&&(p.X+half<B.W-260.||p.Y+height*.5<B.H-249.);
             };
             if(!safe(center)){
                 // Near the upper edge the card moves sideways. Only the
                 // label is optional. Never draw a false tip on someone's face.
-                const double y=FMath::Clamp(tip.Y-size*.52,height*.5+(action?65.:9.),B.H-height*.5-24.);
+                const double y=FMath::Clamp(tip.Y-size*.52,height*.5+headerHeight+7.,B.H-height*.5-24.);
                 const double side=tip.X<B.W*.5?1.:-1.;
                 const double dx=side*(r+half+19.);
                 center=V2(tip.X+dx,y);
@@ -244,7 +244,7 @@
         const FString label=worker?Str(Interview(NearestWorker),TEXT("host"))+TEXT(" 작업자"):
             chief?TEXT("작업반장"):item?Str(item,TEXT("label")):Str(target,TEXT("label"));
         // Pickup names are drawn with the other object markers below.
-        if(!Performing&&!take)drawer.Down(apex,Now,chief?yellow:orange,label,chief,worker,nearby);
+        if(!Performing&&!take)drawer.Down(apex,Now,chief?yellow:orange,label,chief,worker,nearby,Sizes.ObjectiveHeight());
         if(drawer.ArrowBounds.bIsValid)PlayerMask.Region+=drawer.ArrowBounds.ExpandBy(2.);
         if(drawer.CardBounds.bIsValid)PlayerMask.Region+=drawer.CardBounds;
         if(TraceHands&&Arg(TEXT("FieldPointerTrace"))&&Frame%4==0)

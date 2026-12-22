@@ -102,7 +102,7 @@
     {
         const V2 centre=V2(b.W*.5,b.H*.5)+PodScreenOffset();
         const Color dark(.003f,.009f,.031f,.64f),glow(.006f,.063f,.105f,.34f);
-        const double r=148.,left=centre.X-r,top=centre.Y-r;
+        const double r=148.*Sizes.PodBot,left=centre.X-r,top=centre.Y-r;
         b.Rect(0,0,b.W,top,dark);
         b.Rect(0,top+2*r,b.W,b.H-top-2*r,dark);
         b.Rect(0,top,left,2*r,dark);
@@ -115,14 +115,16 @@
         };
         auto square=[&](V2 v){return centre+v*(r/FMath::Max(FMath::Abs(v.X),FMath::Abs(v.Y)));};
         for(int i=0;i<count;++i){
-            const V2 u=radial(i),v=radial(i+1),a=centre+u*79.,d=centre+v*79.;
+            const V2 u=radial(i),v=radial(i+1),a=centre+u*(79.*Sizes.PodBot),d=centre+v*(79.*Sizes.PodBot);
             const V2 c=centre+u*r,e=centre+v*r;
             b.Facet(centre,a,d,Color(0,0,0,0),glow,glow);
             b.Facet(a,c,d,glow,dark,glow);b.Facet(c,e,d,dark,dark,glow);
             b.Facet(c,square(u),e,dark,dark,dark);b.Facet(square(u),square(v),e,dark,dark,dark);
         }
         const Color beam(.063f,.46f,.72f,.31f);
-        b.Facet(centre+V2(52.,0.),centre+V2(256.,-120.),centre+V2(256.,120.),Color(0,0,0,0),beam,beam);
+        const V2 panelEdge(b.W*.5+242.-342.*Sizes.Pod,b.H*.5);
+        b.Facet(centre+V2(52.*Sizes.PodBot,0.),panelEdge-V2(0.,180.*Sizes.Pod),
+                panelEdge+V2(0.,60.*Sizes.Pod),Color(0,0,0,0),beam,beam);
     }
     void PodShowQuestions(bool show)
     {
@@ -305,18 +307,24 @@
             return SNew(SBox).HAlign(HAlign_Left).VAlign(VAlign_Top).Padding(FMargin(x,y,0,0))
                 [SNew(SBox).WidthOverride(w).HeightOverride(h)[child]];
         };
-        // Keep the browser's Korean input overlay aligned with the editable
-        // region of the final row (Web/client/src/live.css).
+        // The chat scales around (881,360), independently of the companion.
+        // LiveGame.vue scales the browser's Korean input about that same point.
+        auto chat=SNew(SOverlay)
+            +SOverlay::Slot()[SNew(SBorder).BorderImage(&PodPaperBrush).Padding(0)]
+            +SOverlay::Slot()[position(37,19,609,49,bar)]
+            +SOverlay::Slot()[position(37,76,609,1,PodRule(609,1))]
+            +SOverlay::Slot()[position(37,105,609,353,PodHome.ToSharedRef())]
+            +SOverlay::Slot()[position(37,105,609,353,PodAnswer.ToSharedRef())]
+            +SOverlay::Slot()[position(37,490,609,70,entry)]
+            +SOverlay::Slot()[position(37,572,609,32,footer)];
         const V2 centre=V2(640.,360.)+PodScreenOffset();
+        const float radius=float(148.*Sizes.PodBot),scale=float(Sizes.Pod);
         auto scene=SNew(SOverlay)
-            +SOverlay::Slot()[position(float(centre.X-148.),float(centre.Y-148.),296,296,PodIcon(PodGlyph::Ring,PodIce(),296))]
-            +SOverlay::Slot()[position(539,46,684,628,SNew(SBorder).BorderImage(&PodPaperBrush).Padding(0))]
-            +SOverlay::Slot()[position(576,65,609,49,bar)]
-            +SOverlay::Slot()[position(576,122,609,1,PodRule(609,1))]
-            +SOverlay::Slot()[position(576,151,609,353,PodHome.ToSharedRef())]
-            +SOverlay::Slot()[position(576,151,609,353,PodAnswer.ToSharedRef())]
-            +SOverlay::Slot()[position(576,536,609,70,entry)]
-            +SOverlay::Slot()[position(576,618,609,32,footer)];
+            +SOverlay::Slot()[position(float(centre.X)-radius,float(centre.Y)-radius,2*radius,2*radius,
+                PodIcon(PodGlyph::Ring,PodIce(),2*radius))]
+            +SOverlay::Slot()[position(881-342*scale,360-314*scale,684*scale,628*scale,
+                SNew(SScaleBox).Stretch(EStretch::ScaleToFit)
+                    [SNew(SBox).WidthOverride(684.f).HeightOverride(628.f)[chat]])];
         ShowCost();
         PodPanel=SNew(SScaleBox).Stretch(EStretch::ScaleToFit)
             .HAlign(HAlign_Center).VAlign(VAlign_Center)

@@ -4,8 +4,8 @@ export function pointerMode(view,locked,overlay){
   if(overlay||view.pod||view.finish)return 'browser'
   if(!view.pointer)return 'look'
   if(!locked)return 'browser'
-  // Game, continue, film and briefing use their existing keyboard prompts.
-  return [0,10,18,19].includes(view.page)?'look':'panel'
+  // Both the entrance and incident cards have clickable controls.
+  return [0,10,18].includes(view.page)?'look':'panel'
 }
 
 // The locked Pixel Streaming controller adds movementX/Y and then sends

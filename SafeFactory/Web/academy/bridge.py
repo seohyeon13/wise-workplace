@@ -330,7 +330,7 @@ def stream_flags(server, quality=DEFAULT_QUALITY):
 
 def run_game(windows, link, home, save, server, quality=DEFAULT_QUALITY):
     env = {k:v for k,v in os.environ.items() if not k.upper().startswith(
-        ('OPENAI_', 'DJANGO_', 'SF_', 'AWS_', 'AZURE_'))}
+        ('GMS_', 'GMS키', 'LAW_OC', 'DATA_GO_KR_', 'OPENAI_', 'DJANGO_', 'SF_', 'AWS_', 'AZURE_'))}
     env['SF_TRAINING_LINK'] = link.as_posix()
     env['SF_TRAINING_SAVE'] = save.as_posix()
     startup = subprocess.STARTUPINFO()

@@ -41,7 +41,8 @@ class Draw(TestCase):
 
     def test_routes_use_directed_walks_and_do_not_redraw(self):
         self.assertEqual(len(book.BOOK['tripMm']),25*25)
-        self.assertEqual(book.distance_mm([1,2]),69022+159947)
+        # Review/Travel/Walkways.csv, in mm: gate to S01, then S01 to S02.
+        self.assertEqual(book.distance_mm([1,2]),77434+185614)
         for ids in ([1,2,3,4,5],[24,7,3,13,21],[1,2,14,15,2]):
             order=book.shortest_order(ids)
             self.assertCountEqual(order,ids)

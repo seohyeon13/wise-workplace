@@ -39,7 +39,6 @@
     struct ParkedShaft {int Index;double Shaft,Velocity,DropAt,Last,ExitSpeed;};
     TArray<ParkedShaft> SavedShafts;
     TArray<double> ParkedLines;
-    bool HiddenAtBrief=false;
     bool RollFilm(bool replay=false)
     {
         if(!Test.Active()||!Job()||Performing)return false;
@@ -64,11 +63,8 @@
         Film.Render(Area,PC);
         return true;
     }
-    // B04. Case-specific still on the left, live pre-incident scene on the
-    // right. Loading one indexed entry also works after an immediate skip.
-    TStrongObjectPtr<UTexture2D> Earlier;
-    void PrepareEarlier(){ReadStill(Test.Active(),Earlier,false);}
-    void ReadStill(int32 id,TStrongObjectPtr<UTexture2D>& image,bool summary)
+    // The second half of the recap index contains the notebook thumbnails.
+    void ReadStill(int32 id,TStrongObjectPtr<UTexture2D>& image)
     {
         image.Reset();
         if(id<1||id>24)return;
@@ -77,63 +73,22 @@
         uint32 format=0,count=0,start=0,bytes=0;
         *file<<format<<count;
         if(file->IsError()||format!=0x32524653u||count!=24)return;
-        file->Seek(8+(id-1+(summary?24:0))*8);*file<<start<<bytes;
+        file->Seek(8+(id-1+24)*8);*file<<start<<bytes;
         if(file->IsError()||start<392||!bytes||bytes>(1u<<20)||int64(start)+bytes>file->TotalSize())return;
-        const int32 width=summary?416:1024,height=summary?208:576;
+        const int32 width=416,height=208;
         TArray<uint8> packed,plane;
-        packed.SetNumUninitialized(int32(bytes));plane.SetNumUninitialized(width*height*(summary?3:1));
+        packed.SetNumUninitialized(int32(bytes));plane.SetNumUninitialized(width*height*3);
         file->Seek(start);file->Serialize(packed.GetData(),bytes);
         if(file->IsError()||!FCompression::UncompressMemory(NAME_Zlib,plane.GetData(),plane.Num(),packed.GetData(),bytes))return;
         TArray<FColor> rgba;
         rgba.SetNumUninitialized(width*height);
-        for(int32 i=0;i<rgba.Num();i++){
-            if(summary){
-                rgba[i]=FColor(plane[3*i],plane[3*i+1],plane[3*i+2],255);
-                continue;
-            }
-            const uint8 grey=uint8(FMath::Clamp((int32(plane[i])*61-709)/100,0,148));
-            rgba[i]=FColor(grey,grey,grey,255);
-        }
+        for(int32 i=0;i<rgba.Num();++i)rgba[i]=FColor(plane[3*i],plane[3*i+1],plane[3*i+2],255);
         image.Reset(UTexture2D::CreateTransient(width,height,PF_B8G8R8A8,NAME_None,
             TConstArrayView64<uint8>(reinterpret_cast<const uint8*>(rgba.GetData()),rgba.Num()*sizeof(FColor))));
         if(!image.IsValid())return;
         image->SRGB=true;image->Filter=TF_Bilinear;
         image->AddressX=image->AddressY=TA_Clamp;
         image->NeverStream=true;image->UpdateResource();
-    }
-    void ReviewMoment(const Paint& b)
-    {
-        const double w=b.W,h=b.H,leftTop=w*.43,leftBottom=w*.29;
-        if(Earlier.IsValid()&&Earlier->GetResource()){
-            const double uv=FMath::Min(.94,w/h*9./16.);
-            const double u=.5-.19*uv;
-            b.Facet({0,0},{leftTop,0},{leftBottom,h},Color::White,Color::White,Color::White,
-                    Earlier.Get(),{u,0},{u+.43*uv,0},{u+.29*uv,1});
-            b.Facet({0,0},{leftBottom,h},{0,h},Color::White,Color::White,Color::White,
-                    Earlier.Get(),{u,0},{u+.29*uv,1},{u,1});
-            b.Line(leftTop,0,leftBottom,h,b.White,9.);
-            b.ShadowText(TEXT("사고 재연"),54.,40.,38.,Color(.67f,.70f,.73f));
-            b.ShadowText(TEXT("사고 직전"),leftTop+40.,40.,38.,b.White);
-        }else b.ShadowText(TEXT("사고 직전"),54.,40.,38.,b.White);
-        b.Fade(0,h-300.,w,300.,Color(0,0,0,0),Color(0,0,0,.87f));
-        const double left=w*.35,bx=w-223.,by=h-120.,bw=163.,bh=70.;
-        const bool over=MenuTarget(EKeys::E,bx,by,bw,bh);
-        b.ShadowText(TEXT("사고를 예방해 봅시다"),left,by+6.,44.,b.White,bx-left-30.);
-        const Color edge=over?Color::White:Color(1.f,1.f,1.f,.88f);
-        const Color bg=over?Color(.020f,.048f,.063f):Color(.003f,.007f,.010f,.84f);
-        b.Box(bx,by,bw,bh,bg,6.);
-        // Draw only the perimeter so the scene still shows through the button.
-        const double x0=bx+1.,x1=bx+bw-1.,y0=by+1.,y1=by+bh-1.;
-        for(const double y:{y0,y1})b.Line(x0+4.,y,x1-4.,y,edge,2.);
-        for(const double x:{x0,x1}){
-            const double dx=x==x0?4.:-4.;
-            b.Line(x,y0+4.,x,y1-4.,edge,2.);
-            b.Line(x,y0+4.,x+dx,y0,edge,2.);
-            b.Line(x,y1-4.,x+dx,y1,edge,2.);
-        }
-        b.Keycap(TEXT("E"),bx+23.,by+18.,34.,34.,b.Ink,Color::White);
-        b.Text(TEXT("점검 시작"),bx+68.,by+22.,20.,b.White,79.,0.,true);
-        if(Now-DebriefTime<.34)b.Rect(0,0,w,h,Color(0,0,0,float(1.-Ease((Now-DebriefTime)/.34))));
     }
     void Brief()
     {
@@ -155,28 +110,13 @@
         PressBits=-999;
         Test.Current.Watched=true;
         Test.Save();
-        const auto j=Job();
-        if(!j)return;
-        JO shot=Child(Child(Film.Script,TEXT("before")),TEXT("shot"));
-        if(!shot)shot=Child(Child(Area.Graph,TEXT("cameras")),*(Id(Test.Active())+TEXT("-work")));
         DebriefTime=Now;
         UE_LOG(LogTemp,Display,TEXT("SF_REPLAY_END id=%d time=%.3f recap=%d"),Test.Active(),Film.Clock,was);
-        if(was||!shot){
-            Show(Page::Game);
-            Area.Update(Here,Test.Active(),LiveMask(),Now,Delta,0,true);
-            return;
-        }
-        PrepareEarlier();
-        HiddenAtBrief=P->IsHidden();
-        P->SetActorHiddenInGame(true);
+        PrepareIncidentReview();
         Show(Page::Briefing);
-        Camera(Pos(shot,TEXT("fromPt")),Pos(shot,TEXT("to")),Real(shot,TEXT("fov"),65.));
     }
     void StartChecking()
     {
-        Earlier.Reset();
-        P->SetActorHiddenInGame(HiddenAtBrief);
-        PC->SetViewTarget(P);PC->PlayerCameraManager->SetGameCameraCutThisFrame();
         Show(Page::Game);
         Area.Update(Here,Test.Active(),LiveMask(),Now,Delta,0,true);
         ToastEnd=0.;
@@ -202,7 +142,7 @@
             if(Film.Clock>=Film.Total-.00005)Brief();
         }
         if(State==Page::Briefing){
-            Area.Update(Pos(Job(),TEXT("worker")),Test.Active(),LiveMask(),Now,Delta,0);
+            Area.Update(Here,Test.Active(),LiveMask(),Now,Delta,0);
         }
     }
     void RenderMovie(const Paint& b)

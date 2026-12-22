@@ -130,8 +130,15 @@
             b.Facet(tip,notch,tail-right*16.5,light,light,light);
             b.Facet(tip,tail+right*16.5,notch,light,shade,shade);
         }
-        void Readout(const Paint& b,const FString& caption,double length,double degrees,double now,int site)
+        static constexpr double KeyInset=25.,KeyGap=11.,KeyHeight=47.;
+        double KeyWidth(const Paint& b,const FString& label)const
         {
+            const Label* word=Find(label);
+            return 67.+(word?FMath::CeilToDouble(word->Advance/256.):b.Size(label,19.));
+        }
+        void Readout(const Paint& screen,const FString& caption,double length,double degrees,double now,int site,double scale,double shortcuts)
+        {
+            const Paint b=screen.Scaled(scale);
             if(!Read){
                 Load();
                 if(!Image.IsValid())UE_LOG(LogTemp,Warning,TEXT("SF_ROUTE_ART fallback"));
@@ -151,7 +158,11 @@
             const double nw=art?name->Advance/256.:b.Size(caption,23.);
             // Keep the dial and distance slots stable when digits change.
             const double width=FMath::Max(354.,FMath::CeilToDouble(nw+268.));
-            const double left=FMath::RoundToDouble(FMath::Min((b.W-width)*.5,b.W-380.-width)),y=b.H-48.;
+            // Shift only when the centered route would overlap the travel keys.
+            const double keys=KeyWidth(b,TEXT("튜토리얼"))+KeyWidth(b,TEXT("지도"))+KeyWidth(b,TEXT("포드"))+2.*KeyGap;
+            const double edge=(screen.W-KeyInset-(keys+16.)*shortcuts)/scale;
+            const double left=FMath::RoundToDouble(FMath::Min((b.W-width)*.5,edge-width));
+            const double y=b.H-13./scale-35.;
             const double bar=left+145.,text=bar+26.,distance=left+width-54.;
             Panel(b,left,y,width);
             Dial(b,V2(left+40.,y),degrees,gold,now);
@@ -169,21 +180,21 @@
                 b.Text(range,distance,y-14.,21.,gold,84.,.5,true);
             }
         }
-        void Keys(const Paint& b,bool showMap)
+        void Keys(const Paint& screen,bool showMap,double scale)
         {
             Load();
+            const Paint b=screen.Scaled(scale);
             // Right-align the separate keys. Q stays put when the map is hidden.
-            double right=b.W-25.;
-            const double top=b.H-72.;
+            double right=b.W-KeyInset/scale;
+            const double top=b.H-KeyInset/scale-KeyHeight;
             const Color keyInk=Color::FromSRGBColor(FColor(18,32,37));
             const auto key=[&](const FString& hot,const FString& label){
                 const Label* a=Find(hot);
                 const Label* word=Find(label);
-                const double textWidth=word?FMath::CeilToDouble(word->Advance/256.):b.Size(label,19.);
-                const double width=67.+textWidth,left=right-width;
-                right=left-11.;
+                const double width=KeyWidth(b,label),left=right-width;
+                right=left-KeyGap;
                 b.Box(left,top+3.,width,48.,Color(.002f,.007f,.009f,.17f),13.);
-                b.Box(left,top,width,47.,Color(.28f,.34f,.35f,.45f),12.);
+                b.Box(left,top,width,KeyHeight,Color(.28f,.34f,.35f,.45f),12.);
                 b.Box(left+1.,top+1.,width-2.,45.,Color(.004f,.011f,.014f,.96f),11.);
                 const double cap=left+8.;
                 b.Box(cap,top+9.,32.,31.,Color::FromSRGBColor(FColor(183,197,196)),7.);
@@ -193,7 +204,7 @@
                     Stamp(b,*word,left+51.,top+4.,Color::White);
                 }else{
                     b.Text(hot,cap+16.,top+10.,19.,keyInk,28.,.5,true);
-                    b.Text(label,left+51.,top+11.,19.,Color::White,textWidth,0.,true);
+                    b.Text(label,left+51.,top+11.,19.,Color::White,width-67.,0.,true);
                 }
             };
             key(TEXT("Q"),TEXT("포드"));
@@ -295,5 +306,5 @@
         const int end=title.Find(TEXT(" · "));
         if(end!=INDEX_NONE)title.LeftInline(end);
         title.ReplaceInline(TEXT("  "),TEXT(" "));
-        if(!title.IsEmpty())RouteArt.Readout(b,title,length,turn,Now,Assigned());
+        if(!title.IsEmpty())RouteArt.Readout(b,title,length,turn,Now,Assigned(),Sizes.Route,Sizes.Shortcuts);
     }

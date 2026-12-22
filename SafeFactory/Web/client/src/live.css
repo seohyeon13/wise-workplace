@@ -5,8 +5,8 @@
 .ue-canvas video{width:100%!important;height:100%!important;object-fit:contain;display:block}
 .ue-canvas audio{display:none}
 .ue-panel-pointer{position:absolute;inset:0 auto auto 0;z-index:1;width:22px;height:28px;pointer-events:none;filter:drop-shadow(0 1px 2px #0007)}
-/* PodChat.inl places the text field in a centred 1280 x 720 ScaleToFit panel. */
-/* Match the editable part of the 1280 × 720 Slate input row in PodChat.inl. */
+/* In the 1280 × 720 Slate layout the chat centre is (881,360) and the input starts at (633,544). */
+.ue-compose{transform-origin:calc(248 * var(--unit)) calc(-184 * var(--unit))}
 .ue-compose{position:absolute;z-index:2;box-sizing:border-box;left:calc(50% - 7 * var(--unit));top:calc(50% + 184 * var(--unit));width:calc(422 * var(--unit));height:calc(54 * var(--unit));padding:0 calc(6 * var(--unit));background:#0e2139;color:#f3f8ff;caret-color:#98f0fc;border:0;border-radius:0;font:500 calc(18 * var(--unit)) var(--ui);outline:none;box-shadow:none;user-select:text}
 .ue-compose::placeholder{color:#b8cbe2;opacity:1}
 .ue-compose:focus-visible{outline:none;box-shadow:inset 0 -1px #98f0fc}
@@ -53,6 +53,7 @@
 .ue-pause h2{display:flex;align-items:center;gap:.5em;margin:0 0 4.7cqw;color:#e0e9ea;font:650 clamp(13px,1.875cqw,35px)/1.25 var(--ui);letter-spacing:.03em}
 .ue-pause h2 svg{width:1em;height:1em}
 .ue-pause-main button{font-size:4.65cqw;line-height:1.17;font-weight:750;min-height:7.8125cqw;letter-spacing:-.05em;gap:2.1cqw;white-space:nowrap}
+.ue-pause:not(.expanded) .ue-primary:focus-visible{outline:none}
 .ue-pause-main .ue-primary kbd{padding:.13em .36em .18em;font:650 1.5cqw var(--ui);border-radius:.31em;border:1.7px solid;letter-spacing:0;box-shadow:0 2px currentColor}
 .ue-pause-main .ue-secondary{font-size:2.4cqw;font-weight:580;margin-top:1.5cqw;min-height:4.375cqw}
 .ue-pause-main .ue-notebook svg{width:2.9cqw;height:2.9cqw}

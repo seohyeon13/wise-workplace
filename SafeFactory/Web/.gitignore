@@ -1,6 +1,7 @@
 .venv/
 .env
 .env.*
+!.env.example
 runtime/
 client/node_modules/
 client/dist/

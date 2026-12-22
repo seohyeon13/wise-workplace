@@ -418,6 +418,7 @@ onBeforeUnmount(()=>{
         <path d="M1 1 20 17 12 17 16 25 12 27 8 18 1 24Z" fill="white" stroke="#081721" stroke-width="1.8" stroke-linejoin="round"/>
       </svg>
       <input v-if="view.pod&&!bar&&ready" class="ue-compose" aria-label="포드에게 질문"
+          :style="{transform: 'scale(' + (view.podScale || 1) + ')'}"
         type="text" autocomplete="off" maxlength="500" spellcheck="false" ref="entry"
         :title="view.case&&aiProvider?'질문과 현장 기록이 '+aiDestination(aiProvider)+' 전송될 수 있습니다. 개인정보는 입력하지 마세요.':undefined"
         :value="draft" :readonly="view.waiting" @input="edit"

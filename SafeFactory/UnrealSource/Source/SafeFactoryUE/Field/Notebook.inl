@@ -65,7 +65,7 @@
     TMap<int,TStrongObjectPtr<UTexture2D>> NotebookPhotos;
     void NotebookPhoto(const Paint& b,int id,double x,double y,double w,double h,bool shade=false)
     {
-        if(!NotebookPhotos.Contains(id))ReadStill(id,NotebookPhotos.Add(id),true);
+        if(!NotebookPhotos.Contains(id))ReadStill(id,NotebookPhotos.Add(id));
         const auto& photo=NotebookPhotos.FindChecked(id);
         if(!photo.IsValid()||!photo->GetResource())return;
         const double u=FMath::Min(1.,w/(2.*h)),v=FMath::Min(1.,2.*h/w);

@@ -35,6 +35,13 @@ struct Paint
         const double unit=C->K2_TextSize(F,TEXT("가")).X;
         FontFactor=1./FMath::Max(9.,unit);
     }
+    // Zoom a HUD element while keeping the viewport edges as its anchors.
+    Paint Scaled(double ratio)const
+    {
+        Paint b=*this;
+        b.S*=ratio;b.W/=ratio;b.H/=ratio;
+        return b;
+    }
     void Rect(double x,double y,double w,double h,Color rgb,double tilt=0.) const
     {
         C->K2_DrawTexture(nullptr,{x*S,y*S},{w*S,h*S},{0,0},{1,1},rgb,BLEND_Translucent,float(tilt));

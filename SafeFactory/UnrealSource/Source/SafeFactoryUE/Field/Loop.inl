@@ -1,7 +1,8 @@
     #include "Guide.inl"
     // C02-2. The single top line uses the current assignment, never sample grades.
-    void FieldObjective(const Paint& b)
+    void FieldObjective(const Paint& screen)
     {
+        const Paint b=screen.Scaled(Sizes.Objective);
         const bool exercise=Test.Phase==Stage::Task&&Test.Active();
         const bool visiting=Test.Phase==Stage::Off;
         FString instruction=visiting?Header:Task;
@@ -15,10 +16,21 @@
             TEXT("점검 ")+Ito(FMath::Min(Assessment::Size,Test.Closed.Num()+1))+TEXT(" / 5");
         const double side=FMath::Min(b.W*.305,450.);
         const double start=26.,jobX=start+b.Size(session,19.)+18.;
-        b.Rect(0.,0.,b.W,58.,Color(.003f,.007f,.009f,.84f));
+        screen.Rect(0.,0.,screen.W,Sizes.ObjectiveHeight(),Color(.003f,.007f,.009f,.84f));
         b.Text(session,start,17.,19.,b.White);
-        if(exercise)b.Text(Card(Case()),jobX,17.,19.,b.White,side-jobX-12.);
-        b.Text(instruction,b.W*.5,13.,24.,b.White,b.W-2.*side,.5,true);
+        if(exercise){
+            const FString name=Card(Case());
+            const double room=side-jobX-12.;
+            const double font=19.*room/FMath::Max(room,b.Size(name,19.));
+            b.Text(name,jobX,17.+.63*(19.-font),font,b.White);
+        }
+        // Travel has no case name or score, so a larger instruction can use
+        // those columns. Preserve the original line fit at the default size.
+        const double travelWidth=screen.W-2.*FMath::Min(screen.W*.305,450.);
+        const double gutter=24.*FMath::Max(0.,Sizes.Objective-1.);
+        const double limit=exercise?b.W-2.*(side+gutter):FMath::Min(travelWidth,b.W-2.*jobX);
+        const double font=24.*limit/FMath::Max(limit,b.Size(instruction,24.));
+        b.Text(instruction,b.W*.5,13.+.63*(24.-font),font,b.White,limit,.5,true);
         if(!exercise)return;
         const int current=Count(),total=Test.Count(Test.Active());
         const double edge=b.W-26.;
@@ -40,21 +52,22 @@
         if(Now>=ToastEnd||Toast.IsEmpty())return;
         const Color alert=Color::FromSRGBColor(FColor(255,154,139));
         const Color base(.004f,.009f,.012f,.94f);
+        const double top=Sizes.ObjectiveHeight()+14.;
         if(!PenaltyVisible){
             const double w=FMath::Min(b.W-60.,b.Size(Toast,21.)+56.);
-            b.Box((b.W-w)*.5,72.,w,54.,base,9.);
-            b.Text(Toast,b.W*.5,84.,21.,alert,w-32.,.5,true);
+            b.Box((b.W-w)*.5,top,w,54.,base,9.);
+            b.Text(Toast,b.W*.5,top+12.,21.,alert,w-32.,.5,true);
             return;
         }
         const FString detail=TEXT("순서를 건너뛰어 1점이 줄었습니다.");
         const double slide=12.*(1.-Ease((Now-NoticeAt)/.19));
         const double width=FMath::Min(b.W-60.,FMath::Max(b.Size(Toast,23.),b.Size(detail,19.))+225.);
         const double x=(b.W-width)*.5-slide;
-        b.Fade(x,72.,width*.70,86.,base,Color(.004f,.009f,.012f,.78f),true);
-        b.Fade(x+width*.70,72.,width*.30,86.,Color(.004f,.009f,.012f,.78f),Color(.004f,.009f,.012f,0),true);
-        b.Text(TEXT("−1점"),x+17.,80.,49.,alert,108.,0.,true);
-        b.Text(Toast,x+140.,82.,23.,b.White,width-221.,0.,true);
-        b.ShadowText(detail,x+140.,116.,19.,b.White,width-188.);
+        b.Fade(x,top,width*.70,86.,base,Color(.004f,.009f,.012f,.78f),true);
+        b.Fade(x+width*.70,top,width*.30,86.,Color(.004f,.009f,.012f,.78f),Color(.004f,.009f,.012f,0),true);
+        b.Text(TEXT("−1점"),x+17.,top+8.,49.,alert,108.,0.,true);
+        b.Text(Toast,x+140.,top+10.,23.,b.White,width-221.,0.,true);
+        b.ShadowText(detail,x+140.,top+44.,19.,b.White,width-188.);
     }
     void Proximity(const Paint& b,const V& at,const FString& title,const FString& verb,bool enabled=true)const
     {
@@ -69,6 +82,7 @@
     }
     void Overlay(const Paint& b)
     {
+        if(State==Page::TrainingIntro){TrainingGate(b);return;}
         if(State==Page::HudGuide){DrawHudGuide(b);return;}
         if(State==Page::Manual){ExercisePanel(b);return;}
         if(State==Page::Pod){PodLight(b);return;}
@@ -107,7 +121,7 @@
         }else DrawTargets(b);
         if(Test.Phase==Stage::Entrance&&!Close)TravelGuide(b);
         FieldObjective(b);
-        RouteArt.Keys(b,Test.Phase!=Stage::Task);
+        RouteArt.Keys(b,Test.Phase!=Stage::Task,Sizes.Shortcuts);
         const FieldAction action=NearbyAction();
         if(Performing){
             b.ShadowText(Performing==512?TEXT("인계 중"):TEXT("현장 조치 중"),b.W*.5,b.H-132.,21.,b.White,411.,.5);
@@ -179,6 +193,7 @@
         ++Frame;
         if(Frame<8)return;
         if(Frame==8){
+            Sizes.Load();
             UE_LOG(LogTemp,Display,TEXT("SF_FIELD_VIEWPORT %d %d"),canvas->SizeX,canvas->SizeY);
             if(Arg(TEXT("FieldTrace")))TraceWorld(World.Get());
             InitQA();
@@ -256,6 +271,14 @@
         Objective(true);
         FloorDirections();
         Paint panel(canvas);
+        // Use the same coordinates for the card, hover tests and click targets.
+        const double cardScale=State==Page::Reason?Sizes.Quiz:
+            State==Page::Result&&!ResultShowsSummary()?Sizes.Result:1.;
+        if(cardScale!=1.){
+            panel.S*=cardScale;
+            panel.W/=cardScale;
+            panel.H/=cardScale;
+        }
         UiScale=panel.S;
         Targets.Reset();
         Overlay(panel);

@@ -80,6 +80,10 @@ def main():
             channel_timeout=90,max_request_body_size=256*1024,expose_tracebacks=False,ident='SafeFactory')
     except OSError as e:
         raise SystemExit(f'포트 {args.port}에서 시작하지 못했습니다. 실행 중인 창을 확인해 주세요.') from e
+    keys = [('GMS', settings.GMS_API_KEY), ('법제처', settings.LAW_OC),
+            ('공공데이터포털', settings.DATA_GO_KR_SERVICE_KEY)]
+    print('서버 키 설정  ' + '  ·  '.join(
+        name + (' 설정됨' if value else ' 미설정') for name, value in keys), flush=True)
     print('슬기로운 현장생활',client_url,flush=True)
     if not args.no_browser:
         def open_title():

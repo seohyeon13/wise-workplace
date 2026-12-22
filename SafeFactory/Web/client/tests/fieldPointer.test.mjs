@@ -7,7 +7,8 @@ test('captured game input survives dialogue, reason, exercise and continue',()=>
     pointerMode({page,pointer:page!==0},true,false))
   assert.deepEqual(modes,['look','panel','panel','panel','look','look',
     'look','panel','panel','look','look'])
-  for(const page of [18,19])assert.equal(pointerMode({page,pointer:true},true,false),'look')
+  assert.equal(pointerMode({page:18,pointer:true},true,false),'look')
+  for(const page of [19,27])assert.equal(pointerMode({page,pointer:true},true,false),'panel')
 })
 
 test('the menu, text entry and final web report release a locked pointer',()=>{
@@ -18,7 +19,7 @@ test('the menu, text entry and final web report release a locked pointer',()=>{
 })
 
 test('an uncaptured user can still click options and drag in an exercise',()=>{
-  for(const page of [7,9,10,11,25]){
+  for(const page of [7,9,10,11,19,25,27]){
     assert.equal(pointerMode({page,pointer:true},false,false),'browser')
   }
   assert.equal(pointerMode({page:0,pointer:false},false,false),'look')

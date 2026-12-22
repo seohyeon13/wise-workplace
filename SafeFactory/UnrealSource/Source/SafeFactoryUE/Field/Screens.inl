@@ -32,7 +32,7 @@
         double X,Y,W;
         ActionSheet(const Paint& b,double height):B(b)
         {
-            const double width=FMath::Min(b.W-120.,1078.),left=(b.W-width)*.5;
+            const double width=FMath::Min(b.W-30.,1078.),left=(b.W-width)*.5;
             X=left+51.;Y=(b.H-height)*.5;W=width-95.;
             b.Box(left-3.,Y+6.,width+6.,height+6.,Color(0,0,0,.24f),18.);
             b.Box(left,Y,width,height,Color(.17f,.19f,.18f,.27f),16.);
@@ -334,7 +334,7 @@
         const Round& r=paper.Closed[SelectedRow];
         if(PrintId!=r.Scenario){
             PrintId=r.Scenario;
-            ReadStill(PrintId,CasePrint,true);
+            ReadStill(PrintId,CasePrint);
         }
         b.Rect(side-2.,y+39.,435.,225.,Color(0,0,0,.13f));
         b.Rect(side,y+34.,432.,224.,Color::White);
@@ -455,6 +455,10 @@
         const FKey digits[]={EKeys::One,EKeys::Two,EKeys::Three,EKeys::Four,EKeys::Five,EKeys::Six,EKeys::Seven,EKeys::Eight,EKeys::Nine};
         return n>=1&&n<=9?digits[n-1]:FKey();
     }
+    bool ResultShowsSummary()const
+    {
+        return CourseRun&&Selected==512&&!Test.Closed.IsEmpty()&&!ReviewingFinalReason;
+    }
     void Pages(const Paint& b)
     {
         if(State==Page::Map){
@@ -483,7 +487,7 @@
         b.Shade();
         if(State==Page::Exit){ExitPage(b);return;}
         if(State==Page::Result){
-            if(CourseRun&&Selected==512&&!Test.Closed.IsEmpty()&&!ReviewingFinalReason)SessionSummary(b,Test);
+            if(ResultShowsSummary())SessionSummary(b,Test);
             else Explain(b,Number,Selected,Alternate,b.W*.5,false);
             return;
         }

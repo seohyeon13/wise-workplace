@@ -56,8 +56,8 @@ def session(request,owner,data):
     base=dict(catalogue=book.public_catalogue(),csrf=get_token(request))
     if owner is None:
         return dict(base,user=None)
-    base.update(user=training.me(owner),nickname=owner.nickname,ai=bool(settings.OPENAI_API_KEY),
-                aiProvider='OpenAI' if settings.OPENAI_API_KEY else '',
+    base.update(user=training.me(owner),nickname=owner.nickname,ai=bool(settings.GMS_API_KEY),
+                aiProvider='GMS' if settings.GMS_API_KEY else '',
                 native=native_status(owner),entries=history(owner))
     if owner.role=='trainee':base['training']=training.trainee_state(owner)
     else:base['types']=book.policy(owner)

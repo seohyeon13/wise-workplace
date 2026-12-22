@@ -71,20 +71,22 @@ def local_envs(*references):
         except (ValueError,OSError):
             continue
 
-def provider():
+def gms_config():
+    """Load one SSAFY credential and its matching model. Tests never read local keys."""
     if PUBLIC_DATA_OFFLINE:
         return '', ''
-    for env in local_envs('env-location.txt'):
-        if env.get('OPENAI_API_KEY'):
-            return env['OPENAI_API_KEY'],env.get('OPENAI_REVIEW_MODEL') or 'gpt-4o-mini'
+    def sources():
+        if os.getenv('SF_USE_PROVIDER') == '1':
+            yield os.environ
+        yield from local_envs('env-location.txt')
+    for env in sources():
+        for name in ('GMS_API_KEY', 'GMS_KEY', 'GMS키'):
+            key = (env.get(name) or '').strip()
+            if key:
+                return key, (env.get('GMS_MODEL') or '').strip() or 'gpt-4o-mini'
     return '', 'gpt-4o-mini'
 
-_LOCAL_KEY,_LOCAL_MODEL=provider()
-# A generic key used by other applications is never selected implicitly.
-OPENAI_API_KEY=_LOCAL_KEY
-if _LOCAL_MODEL and os.getenv('SF_USE_PROVIDER')=='1':
-    OPENAI_API_KEY=os.getenv('OPENAI_API_KEY') or _LOCAL_KEY
-OPENAI_REVIEW_MODEL=os.getenv('OPENAI_REVIEW_MODEL') or _LOCAL_MODEL
+GMS_API_KEY, GMS_MODEL = gms_config()
 
 def public_data_keys():
     # A public-data-only reference must never opt the user into AI review.

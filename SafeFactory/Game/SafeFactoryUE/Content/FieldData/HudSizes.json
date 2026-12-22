@@ -1,0 +1,16 @@
+{
+  "quiz": 64,
+  "result": 64,
+  "trainingIntro": 100,
+  "incidentReview": 76,
+  "objective": 89,
+  "route": 83,
+  "shortcuts": 80,
+  "pod": 71,
+  "podBot": 100,
+  "yellowBox": 70,
+  "yellowText": 70,
+  "whiteBox": 70,
+  "whiteText": 70,
+  "linked": false
+}

@@ -44,7 +44,7 @@
         if(verb==TEXT("난로 앞 울타리 펼치고 양쪽 고정하기"))return TEXT("울타리 설치");
         return verb.IsEmpty()?Str(x,TEXT("label")):verb;
     }
-    struct LabelBox { V2 World,Title; double Half; };
+    struct LabelBox { V2 World,Title; double Half,HalfHeight; };
     TArray<LabelBox,TInlineAllocator<22>> Tags;
     // Keep the offset from the projected object, never a stale world position.
     struct LabelTrack {
@@ -59,7 +59,7 @@
         const V2 pointer(b.W*.5,b.H*.5);
         const Color yellow=Color::FromSRGBColor(FColor(255,218,103));
         const Color dark(.005f,.009f,.012f,.86f);
-        constexpr double font=18.,height=43.,radius=10.;
+        constexpr double radius=10.;
         bool highlighted=false;
         // Stable token order prevents aim and distance changes from moving
         // every other label. Gameplay still selects the nearest usable item.
@@ -108,7 +108,7 @@
             const double distance=V::Dist2D(Here,spot);
             if(distance>1580.)continue;
             V2 loc;
-            if(!brush.Project(spot,loc)||loc.X<14.||loc.X>b.W-14.||loc.Y<65.||loc.Y>b.H-84.)continue;
+            if(!brush.Project(spot,loc)||loc.X<14.||loc.X>b.W-14.||loc.Y<Sizes.ObjectiveHeight()+7.||loc.Y>b.H-84.)continue;
             const Color tone=pick?Color::White:yellow;
             const bool merged=current&&arrow.bIsValid&&arrow.ExpandBy(radius+2.).IsInside(loc);
             if(!merged){
@@ -124,7 +124,10 @@
             const bool keep=age>=0.&&age<.35&&V2::DistSquared(track.Anchor,loc)<180.*180.;
             if(distance>(keep?1030.:963.)&&!current)continue;
             const FString word=pick?Str(x,TEXT("label")):ActionCaption(x,count);
-            const double w=FMath::Clamp(b.Size(word,font)+40.,130.,354.);
+            const double box=pick?Sizes.WhiteBox:Sizes.YellowBox;
+            const double font=18.*(pick?Sizes.WhiteText:Sizes.YellowText);
+            const double height=FMath::Max(43.*box,1.35*font+6.*box);
+            const double w=FMath::Clamp(b.Size(word,font)+40.*box,130.*box,354.*FMath::Max(box,font/18.));
             const double gap=36.+w*.5;
             const double side=loc.X<b.W*.5?-1.:1.;
             const V2 offsets[]={V2(side*62.,-122.),V2(-side*62.,-122.),V2(0.,-174.),
@@ -134,7 +137,7 @@
             const V2 border(w*.5+6.,height*.5+5.);
             // Don't run a new leader through a label already on the screen,
             // or place a new label across an existing leader.
-            auto crosses=[](V2 start,V2 end,V2 center,double half){
+            auto crosses=[](V2 start,V2 end,V2 center,double half,double halfHeight){
                 const V2 delta=end-start;
                 double lo=0.,hi=1.;
                 auto clip=[&](double origin,double step,double extent){
@@ -144,24 +147,25 @@
                     hi=FMath::Min(hi,FMath::Max(a,c));
                     return lo<=hi;
                 };
-                return clip(start.X-center.X,delta.X,half+3.)&&clip(start.Y-center.Y,delta.Y,25.);
+                return clip(start.X-center.X,delta.X,half+3.)&&clip(start.Y-center.Y,delta.Y,halfHeight+3.5);
             };
             auto fit=[&](V2 p){
-                return V2(FMath::Clamp(p.X,border.X+4.,b.W-border.X-4.),FMath::Clamp(p.Y,89.,b.H-112.));
+                return V2(FMath::Clamp(p.X,border.X+4.,b.W-border.X-4.),
+                          FMath::Clamp(p.Y,Sizes.ObjectiveHeight()+9.5+height*.5,b.H-90.5-height*.5));
             };
             auto clear=[&](V2 p){
                 if(FMath::Abs(p.X-loc.X)<border.X+10.&&FMath::Abs(p.Y-loc.Y)<border.Y+10.)return false;
-                if(p.X+border.X>b.W-274.&&p.Y>b.H-150.)return false;
-                if(FMath::Abs(p.X-MarkerTag.X)<w*.5+218.&&FMath::Abs(p.Y-MarkerTag.Y)<71.)return false;
+                if(p.X+border.X>b.W-25.-249.*Sizes.Shortcuts&&p.Y+height*.5>b.H-128.5)return false;
+                if(FMath::Abs(p.X-MarkerTag.X)<w*.5+218.&&FMath::Abs(p.Y-MarkerTag.Y)<height*.5+49.5)return false;
                 const FBox2D bounds(p-border,p+border);
                 if((arrow.bIsValid&&arrow.Intersect(bounds))||(prompt.bIsValid&&prompt.Intersect(bounds)))return false;
                 // Reserve later pins too, so an early label cannot cover a nearby item.
                 for(const V2& pin:pins)
                     if(FMath::Abs(p.X-pin.X)<w*.5+16.&&FMath::Abs(p.Y-pin.Y)<height*.5+14.)return false;
                 for(const auto& a:Tags){
-                    if((FMath::Abs(p.X-a.Title.X)<w*.5+a.Half+10.&&FMath::Abs(p.Y-a.Title.Y)<height+8.)||
+                    if((FMath::Abs(p.X-a.Title.X)<w*.5+a.Half+10.&&FMath::Abs(p.Y-a.Title.Y)<height*.5+a.HalfHeight+8.)||
                        (FMath::Abs(p.X-a.World.X)<w*.5+16.&&FMath::Abs(p.Y-a.World.Y)<height*.5+14.)||
-                       crosses(loc,p,a.Title,a.Half)||crosses(a.World,a.Title,p,w*.5)){
+                       crosses(loc,p,a.Title,a.Half,a.HalfHeight)||crosses(a.World,a.Title,p,w*.5,height*.5)){
                         return false;
                     }
                 }
@@ -180,7 +184,7 @@
                     if(keep){
                         const V2 from=loc+track.Offset;
                         for(const auto& a:Tags)
-                            if(crosses(from,p,a.Title,w*.5+a.Half))cost+=260.*260.;
+                            if(crosses(from,p,a.Title,w*.5+a.Half,a.HalfHeight))cost+=260.*260.;
                     }
                     if(cost<best&&clear(p)){target=p;best=cost;}
                 };
@@ -218,13 +222,14 @@
                 for(const auto& a:Tags){
                     const V2 delta=at-a.Title;
                     const double dx=w*.5+a.Half+2.-FMath::Abs(delta.X);
-                    const double dy=height+2.-FMath::Abs(delta.Y);
+                    const double separation=height*.5+a.HalfHeight;
+                    const double dy=separation+2.-FMath::Abs(delta.Y);
                     if(dx<=0.||dy<=0.)continue;
                     const V2 last=from-a.Title;
-                    if(FMath::Abs(last.X)-w*.5-a.Half>FMath::Abs(last.Y)-height)
+                    if(FMath::Abs(last.X)-w*.5-a.Half>FMath::Abs(last.Y)-separation)
                         at=fit(V2(a.Title.X+(last.X<0.?-1.:1.)*(w*.5+a.Half+2.),at.Y));
                     else
-                        at=fit(V2(at.X,a.Title.Y+(last.Y<0.?-1.:1.)*(height+2.)));
+                        at=fit(V2(at.X,a.Title.Y+(last.Y<0.?-1.:1.)*(separation+2.)));
                 }
             }
             track.Anchor=loc;track.Offset=at-loc;track.Seen=Now;
@@ -238,12 +243,12 @@
                 b.Line(start.X,start.Y,end.X,end.Y,tone,1.7);
             }
             const double edge=hover?2.5:1.7;
-            brush.RoundBox(at+V2(0.,2.),w+2.,height+2.,11.,Color(0,0,0,.29f));
-            brush.RoundBox(at,w,height,10.,tone);
-            brush.RoundBox(at,w-2.*edge,height-2.*edge,10.-edge,pick?dark:Color(.021f,.017f,.006f,.95f));
-            b.Center(word,at.X,at.Y-font*.67,font,tone,w-20.);
+            brush.RoundBox(at+V2(0.,2.),w+2.,height+2.,10.*box+1.,Color(0,0,0,.29f));
+            brush.RoundBox(at,w,height,10.*box,tone);
+            brush.RoundBox(at,w-2.*edge,height-2.*edge,10.*box-edge,pick?dark:Color(.021f,.017f,.006f,.95f));
+            b.Center(word,at.X,at.Y-font*.67,font,tone,w-20.*box);
             PlayerMask.Region+=FBox2D(at-border,at+border);
-            Tags.Add({loc,at,w*.5});
+            Tags.Add({loc,at,w*.5,height*.5});
             highlighted|=hover;
         }
         if(!Cursor&&!Tags.IsEmpty()){

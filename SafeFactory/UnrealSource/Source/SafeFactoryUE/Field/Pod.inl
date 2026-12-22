@@ -53,7 +53,7 @@
                 const double r=2.*47.*FMath::Tan(FMath::DegreesToRadians(fov*.5))*unit/screenW;
                 Rot face=(eyePos-where).Rotation();
                 face.Yaw+=27.;face.Pitch+=6.;face.Roll=3.*FMath::Sin(Now*1.6);
-                body.Mesh->SetWorldTransform(FTransform(face,where,V(r*6.05)));
+                body.Mesh->SetWorldTransform(FTransform(face,where,V(r*6.05*Sizes.PodBot)));
                 if(!body.Mesh->IsVisible())body.Mesh->SetVisibility(true);
                 Swim.Valid=false;Swim.Scale=0.;
                 return;

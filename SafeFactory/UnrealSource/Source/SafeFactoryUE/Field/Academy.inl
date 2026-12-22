@@ -170,6 +170,7 @@
             m->SetNumberField(TEXT("step"),Manual.Step);
         }
         m->SetBoolField(TEXT("pod"),pod);
+        if(pod)m->SetNumberField(TEXT("podScale"),Sizes.Pod);
         m->SetBoolField(TEXT("notebook"),CanReadNotes());
         if(State==Page::Notes&&!Home){
             JO notes=MakeShared<FJsonObject>();
@@ -178,7 +179,8 @@
             notes->SetBoolField(TEXT("saved"),OnShelf);
             m->SetObjectField(TEXT("notes"),notes);
         }
-        m->SetBoolField(TEXT("menuKey"),State==Page::Game||State==Page::Film||State==Page::Briefing||State==Page::Finish);
+        m->SetBoolField(TEXT("menuKey"),State==Page::Game||State==Page::Film||State==Page::Briefing||
+            State==Page::TrainingIntro||State==Page::Finish);
         m->SetBoolField(TEXT("finish"),sheet);
         m->SetBoolField(TEXT("practice"),Test.Practice);
         m->SetBoolField(TEXT("course"),CourseRun);
