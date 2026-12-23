@@ -15,10 +15,19 @@ const large=ref(!!document.fullscreenElement)
 function resizeMode(){large.value=!!document.fullscreenElement}
 const state=ref(props.game),view=computed(()=>state.value.view||{})
 const focus=ref(false),videoReady=ref(false),connected=ref(false),rejected=ref(false)
-const streamProblem=ref(''),bar=ref(false),ending=ref(false),draft=ref('')
+const streamProblem=ref(''),bar=ref(false),ending=ref(''),draft=ref('')
 const error=computed(()=>state.value.error||streamProblem.value)
+// The last case can be saved before the player closes its explanation.
+const finalResult=computed(()=>view.value.finish&&!view.value.practice)
+const practiceResult=computed(()=>view.value.finish&&view.value.practice&&state.value.assessment)
+const loadingTitle=computed(()=>{
+  if(ending.value==='home')return '시작 화면으로 돌아갑니다'
+  if(error.value)return '연결이 끊겼습니다'
+  if(ending.value==='result'||finalResult.value)return '점검 결과를 불러옵니다'
+  return props.loadingLabel
+})
 const showing=ref(false)
-const canPresent=computed(()=>!!(view.value.ready&&videoReady.value&&connected.value&&!ending.value))
+const canPresent=computed(()=>!!(view.value.ready&&videoReady.value&&connected.value&&!ending.value&&!finalResult.value))
 const ready=computed(()=>canPresent.value&&showing.value)
 const meter=ref(readPref('meter',false)===true),fps=ref(null),visible=ref(!document.hidden)
 const measuring=computed(()=>meter.value&&ready.value&&visible.value&&!bar.value&&!error.value)
@@ -116,7 +125,8 @@ async function control(mode,fields={}){
     if(!closed&&s.id===props.game.id&&n>applied){
       applied=n
       state.value=s
-      if(!s.running&&!ending.value&&!s.error)leave()
+      if(finalResult.value&&s.assessment)result()
+      else if(!s.running&&!ending.value&&!s.error)leave()
     }
     dropCount=0
     return s
@@ -299,7 +309,11 @@ function key(e){
     return
   }
   if(bar.value||opening.value)return
-  if(e.code==='KeyB'&&view.value.finish&&state.value.assessment){
+  // On the last confirmation, a saved exam can open directly without
+  // asking older game builds to render their notebook first.
+  const confirm=!e.repeat&&view.value.page===10&&!view.value.practice&&state.value.assessment&&
+    (e.code==='KeyE'||e.key==='Enter'||e.code==='Space')
+  if(confirm||(e.code==='KeyB'&&practiceResult.value)){
     e.preventDefault();e.stopImmediatePropagation();result();return
   }
   if(!e.repeat)applySound()
@@ -347,7 +361,7 @@ function reload(){window.location.reload()}
 function result(){if(state.value.assessment)leave(state.value.assessment)}
 async function leave(id=''){
   if(ending.value)return
-  ending.value=true
+  ending.value=id?'result':'home'
   release()
   clearTimeout(tick)
   try{await call('end')}catch{}
@@ -425,13 +439,13 @@ onBeforeUnmount(()=>{
         @compositionstart="composing=true" @compositionend="e=>{composing=false;edit(e)}"
         @keydown.enter="submit"
         :placeholder="view.waiting?'포드가 확인 중이에요…':view.case?'현장에 대해 질문하세요':'길 찾기나 탐방 방법을 물어보세요'">
-      <button v-if="ready&&view.finish&&state.assessment&&!bar" class="ue-finish" :class="{exam:!view.practice}" @click="result">
-        <kbd>B</kbd> {{view.course?'교육 결과와 보고서':view.practice?'연습 결과':'점검 결과와 보고서'}} <Icon name="arrow" size="18"/>
+      <button v-if="ready&&practiceResult&&!bar" class="ue-finish" @click="result">
+        <kbd>B</kbd> 연습 결과 <Icon name="arrow" size="18"/>
       </button>
     </div>
     <aside v-if="!ready||ending||error" class="ue-load" :class="{commuting:!ending&&!error}" role="status" aria-live="polite">
       <div class="ue-journey">
-        <h2>{{ending?'시작 화면으로 돌아갑니다':error?'연결이 끊겼습니다':loadingLabel}}</h2>
+        <h2>{{loadingTitle}}</h2>
         <p v-if="error">{{error}}</p>
         <div v-else-if="!ending" class="ue-line" aria-hidden="true"><i :style="{width:(stage*32)+'%'}"/></div>
         <button v-if="!ending&&(rejected||error)" class="ue-retry" @click="error?reload():play()">{{error?'다시 연결':'화면 재생'}}</button>

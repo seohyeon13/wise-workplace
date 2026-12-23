@@ -22,9 +22,6 @@
 .ue-menu-trigger span,.ue-finish kbd{font:500 12px var(--ui);padding:2px 4px;border:1px solid #b5cac986;border-radius:3px}
 .ue-finish{position:absolute;bottom:1.5%;left:50%;transform:translateX(-50%);background:var(--lime);color:#0b2921;white-space:nowrap;padding:.63cqw 1.2cqw;font-size:clamp(11px,1.2cqw,20px)}
 .ue-finish kbd{border-color:#1638317a}
-.ue-finish.exam{left:auto;right:3.43%;bottom:1.55%;transform:none;width:33.75%;color:white;background:#1d2025;border:0;border-radius:0;height:6.7%;font:700 1.42cqw var(--game-font)}
-.ue-finish.exam:hover{background:#323b43}
-.ue-finish.exam kbd{border-color:#f2f2f2a2}
 .ue-fps{position:absolute;top:12px;right:116px;pointer-events:none;color:#dbf2e7;background:#071c19d9;border-radius:5px;padding:5px 9px;font:600 14px/1.4 var(--ui);font-variant-numeric:tabular-nums}
 .ue-load,.ue-pause{position:absolute;inset:0;display:grid;place-items:center;z-index:4;--focus:#ffda60;word-break:keep-all}
 .ue-load{background:#0c1013;overflow:auto;text-align:center;grid-template-rows:1fr auto;padding:6svh 5vw 5svh}

@@ -274,120 +274,6 @@
         }
         b.Center(TEXT("연습 점수는 종합 점검에 반영되지 않습니다."),cx,y+593.,15.,b.Grey,455.);
     }
-    // G04. Use the same closed rounds and review keys as the record book.
-    // The web report is opened separately after the bridge commits the result.
-    int SelectedRow=-1,PrintId=0;
-    TStrongObjectPtr<UTexture2D> CasePrint;
-    void FinalPaper(const Paint& b,const Assessment& paper)
-    {
-        if(paper.Closed.IsEmpty())return;
-        const double x=(b.W-1280.)*.5,y=(b.H-720.)*.5;
-        const double left=x+84.,right=x+688.,width=508.;
-        const Color ink(.025f,.055f,.048f),sub(.19f,.25f,.23f),green(.035f,.22f,.16f);
-        const Color red(.53f,.065f,.035f),line(.71f,.74f,.67f),white(.985f,.98f,.947f);
-        const Color selected(.84f,.91f,.79f),soft(.925f,.935f,.88f),desk(.69f,.74f,.70f);
-        b.Rect(0,0,b.W,b.H,desk);
-        b.Box(x+47.,y+40.,1196.,651.,Color(0,0,0,.12f),15.);
-        b.Box(x+40.,y+28.,1200.,652.,green,14.);
-        // Stacked page edges and two warm paper leaves around a shaded gutter.
-        b.Box(x+49.,y+36.,1182.,635.,Color(.77f,.79f,.71f),9.);
-        b.Box(x+50.,y+32.,581.,632.,white,8.);
-        b.Box(x+649.,y+32.,581.,632.,white,8.);
-        b.Fade(x+604.,y+40.,27.,616.,Color(0,0,0,0),Color(0,0,0,.10f),true);
-        b.Fade(x+649.,y+40.,27.,616.,Color(0,0,0,.10f),Color(0,0,0,0),true);
-        // Eleven metal rings, with punched holes and offset contact shadows.
-        for(int ring=0;ring<11;++ring){
-            const double cy=y+82.+52.*ring;
-            b.Disc(V2(x+622.,cy+2.),4.5,ink);
-            b.Disc(V2(x+658.,cy+2.),4.5,ink);
-            for(int k=0;k<24;++k){
-                const double a=2.*PI*k/24.,c=2.*PI*(k+1)/24.;
-                const double ax=x+640.+18.*FMath::Cos(a),ay=cy+8.*FMath::Sin(a);
-                const double bx=x+640.+18.*FMath::Cos(c),by=cy+8.*FMath::Sin(c);
-                b.Line(ax,ay+2.,bx,by+2.,Color(0,0,0,.20f),4.5);
-                b.Line(ax,ay,bx,by,Color(.21f,.26f,.25f),3.6);
-                b.Line(ax,ay-1.,bx,by-1.,Color(.77f,.82f,.80f),1.6);
-            }
-        }
-        b.Text(TEXT("점검 리뷰 노트"),left,y+61.,14.,green,width,0.,true);
-        b.Text(TEXT("현장 안전점검 결과"),left,y+88.,29.,ink,width,0.,true);
-        b.Text(TEXT("제 ")+Ito(paper.Sheet+1)+(paper.Legacy?TEXT("회 · 이전 평가"):TEXT("회 · 5개 현장 점검 완료")),left,y+133.,15.,sub,width);
-        b.Box(left,y+169.,width,65.,soft,8.);
-        b.Text(TEXT("종합 점수"),left+18.,y+181.,14.,sub);
-        b.Text(Ito(paper.Score())+TEXT("점"),left+18.,y+201.,24.,ink,180.,0.,true);
-        b.Text(paper.Legacy?TEXT("이전 평가"):TEXT("50점 만점"),left+139.,y+210.,13.,sub,140.);
-        b.Box(left+width-115.,y+187.,97.,31.,paper.Passed()?green:red,15.);
-        b.Center(paper.Passed()?TEXT("이수 완료"):TEXT("재시험"),left+width-66.5,y+194.,15.,Color::White,79.);
-        b.Text(TEXT("점검 현장"),left,y+250.,15.,ink,220.,0.,true);
-        b.End(TEXT("클릭 또는 1–5 키로 선택"),left+width,y+252.,12.,sub,250.);
-        if(!paper.Closed.IsValidIndex(SelectedRow)){
-            SelectedRow=0;
-            for(int i=0;i<paper.Closed.Num();++i)if(paper.Failed(paper.Closed[i])){SelectedRow=i;break;}
-        }
-        const double rowH=300./paper.Closed.Num();
-        for(int i=0;i<paper.Closed.Num();++i){
-            const Round& row=paper.Closed[i];
-            const double top=y+280.+rowH*i;
-            const bool hover=MenuTarget(NumberKey(i+1),left,top,width,rowH-6.);
-            const bool active=i==SelectedRow;
-            b.Box(left,top,width,rowH-6.,active?selected:hover?soft:Color(.958f,.96f,.925f),7.);
-            if(active)b.Box(left,top+9.,4.,rowH-24.,green,2.);
-            b.Box(left+14.,top+13.,27.,27.,active?green:soft,7.);
-            b.Center(Ito(i+1),left+27.5,top+19.,13.,active?Color::White:sub,23.);
-            b.Text(Card(paper.Case(row.Scenario)),left+54.,top+8.,17.,ink,width-162.,0.,active);
-            b.Text(Str(paper.Floor(row.Floor),TEXT("title")),left+54.,top+32.,12.,sub,width-170.);
-            b.End(Ito(row.Points())+TEXT("점"),left+width-37.,top+10.,20.,paper.Failed(row)?red:green,65.);
-            b.End(paper.Failed(row)?TEXT("과락"):TEXT("/ 10"),left+width-37.,top+35.,11.,paper.Failed(row)?red:sub,65.);
-            if(active)b.Check(left+width-18.,top+27.,green,.65);
-        }
-        b.Text(paper.Legacy?TEXT("이전 기준 · 총 40점 이상, 중대 위험 현장별 1점 이상"):TEXT("이수 기준 · 5개 현장 모두 각각 6점 이상"),left,y+592.,13.,sub,width);
-        if(!paper.Passed())b.Text(TEXT("재시험에서는 5개 현장을 새로 배정합니다."),left,y+614.,12.,red,width);
-        const bool back=MenuTarget(EKeys::E,left,y+635.,180.,28.);
-        b.Text((Home||OnShelf)?TEXT("E  수첩으로"):TEXT("E  현장 복귀"),left,y+640.,13.,back?green:sub,180.);
-        if(!CourseRun){
-            const bool again=MenuTarget(EKeys::Nine,left+width-180.,y+635.,180.,28.);
-            b.End(paper.Passed()?TEXT("9  새 점검 시작"):TEXT("9  재시험 시작"),left+width,y+640.,13.,again?green:sub,180.);
-        }
-        const Round& r=paper.Closed[SelectedRow];
-        if(PrintId!=r.Scenario){PrintId=r.Scenario;ReadStill(PrintId,CasePrint,true);}
-        b.Text(TEXT("선택한 현장 기록"),right,y+61.,14.,green,width,0.,true);
-        b.End(Ito(SelectedRow+1)+TEXT(" / ")+Ito(paper.Closed.Num()),right+width,y+61.,14.,sub,70.);
-        b.Box(right,y+91.,width,198.,soft,8.);
-        if(CasePrint.IsValid()&&CasePrint->GetResource()){
-            // Preserve the recap's 2:1 proportions when filling the wider photo.
-            b.C->K2_DrawTexture(CasePrint.Get(),V2(right+6.,y+97.)*b.S,V2(width-12.,186.)*b.S,
-                V2(0.,.125),V2(1.,.75),Color::White,BLEND_Opaque);
-        }
-        else b.Center(TEXT("현장 이미지 · ")+Id(PrintId),right+width*.5,y+175.,22.,sub,width-30.);
-        b.Text(Card(paper.Case(PrintId)),right,y+305.,26.,ink,width,0.,true);
-        b.Text(Str(paper.Floor(r.Floor),TEXT("title"))+TEXT("  ·  ")+Ito(r.Points())+TEXT(" / 10점"),right,y+345.,14.,sub,width);
-        const TCHAR* const labels[]={TEXT("행동 오류"),TEXT("순서 오류"),TEXT("이유 오답"),TEXT("힌트 사용")};
-        const int values[]={r.Actions,r.Premature,r.Reasons,r.Hints.Num()};
-        for(int i=0;i<4;++i){
-            const double sx=right+i*129.;
-            b.Box(sx,y+375.,121.,57.,soft,6.);
-            b.Center(labels[i],sx+60.5,y+384.,12.,sub,109.);
-            b.Center(Ito(values[i])+TEXT("회"),sx+60.5,y+405.,17.,values[i]?red:green,109.);
-        }
-        b.Text(TEXT("수행한 조치 순서"),right,y+450.,15.,ink,width,0.,true);
-        b.Rect(right,y+478.,width,1.,line);
-        FString actions;
-        for(int bit:r.Trail){
-            if(!actions.IsEmpty())actions+=TEXT("  →  ");
-            actions+=Label(PrintId,bit,(r.Mask&ALT)!=0);
-        }
-        b.Wrap(actions.IsEmpty()?TEXT("저장된 조치 기록이 없습니다."):actions,right,y+491.,width,15.,sub,4,7.);
-        b.Text(TEXT("상세 기록에서 조치 이유와 안전 근거를 확인하세요."),right,y+591.,12.,sub,width);
-        const bool review=MenuTarget(EKeys::Tab,right+226.,y+615.,282.,39.);
-        b.Box(right+226.,y+615.,282.,39.,review?selected:green,7.);
-        b.Center(TEXT("Tab  조치 기록 · 근거 보기"),right+367.,y+626.,15.,review?ink:Color::White,258.);
-        if(!CourseRun){
-            const bool practise=MenuTarget(EKeys::R,right,y+615.,210.,39.);
-            b.Box(right,y+615.,210.,39.,practise?selected:soft,7.);
-            b.Center(TEXT("R  이 현장 다시 연습"),right+105.,y+626.,14.,green,190.);
-        }
-    }
-
     // D03 · D04. A centred card: action title, three numbered answer rows and
     // a result line. The answer order belongs to the assessment and stays
     // fixed after a wrong choice. Rows are hit targets for keys 1-3.
@@ -498,8 +384,9 @@
         if(Home&&State==Page::Notes){TitlePage(b);return;}
         if(IsChat(State)){DialogPage(b);return;}
         if(State==Page::Reason){Decisions(b);return;}
-        if(ViewingFinalPaper()){
-            FinalPaper(b,Paper());return;
+        if(OpeningWebResult()){
+            b.Rect(0.,0.,b.W,b.H,Color(.004f,.005f,.006f));
+            return;
         }
         if(State==Page::Finish&&Paper().Phase==Stage::Results&&Paper().Practice&&!Paper().Closed.IsEmpty()){
             SessionSummary(b,Paper());return;

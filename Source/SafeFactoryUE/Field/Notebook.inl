@@ -285,7 +285,8 @@
         s.Panel(x-44.,y,960.,h);
         s.Title(x,y+39.,paper.Practice?TEXT("개별 연습  /  조치 기록"):TEXT("현장 평가  /  제 ")+Ito(paper.Sheet+1)+TEXT("회"),
             !full?TEXT("진행 중인 점검"):paper.Practice?TEXT("현장 연습 완료"):paper.Passed()?TEXT("평가 통과"):TEXT("다시 확인이 필요합니다"),680.);
-        s.Pill(x+872.,y+61.,Ito(count)+TEXT(" / ")+Ito(total)+TEXT("건 완료"));
+        s.Pill(x+872.,y+61.,full&&!paper.Practice?Ito(paper.Score())+TEXT(" / ")+Ito(total*10)+TEXT("점"):
+            Ito(count)+TEXT(" / ")+Ito(total)+TEXT("건 완료"));
         b.Text(TEXT("점검 진행도"),x,y+147.,17.,s.White,100.,0.,true);
         const double segment=361./total;
         for(int j=0;j<total;++j){
@@ -380,4 +381,9 @@
         b.Text(Str(c,TEXT("caseTitle")),x+97.,y+h-144.,18.,s.White,716.,0.,true);
         b.Text(TEXT("자료 번호   ")+Str(c,TEXT("reference")),x,y+h-112.,14.,s.Sub,818.);
         NotebookBack(s,x,y+h-76.,818.,TEXT("기록 번호를 눌러 조치별 근거를 확인하세요."));
+        if(CanRepeatCase()){
+            const bool over=MenuTarget(EKeys::R,x+139.,y+h-67.,208.,50.);
+            s.Key(TEXT("R"),x+145.,y+h-58.,32.,over);
+            b.Text(TEXT("이 현장 다시 연습"),x+187.,y+h-54.,16.,over?s.Gold:s.White);
+        }
     }

@@ -275,12 +275,18 @@
         if(K==EKeys::Nine||K==EKeys::NumPadNine)return 9;
         return 0;
     }
-    bool ViewingFinalPaper()const
+    // The browser opens the saved assessment as soon as WebStatus posts finish.
+    bool OpeningWebResult()const
     {
-        return State==Page::Finish&&Paper().Phase==Stage::Results&&!Paper().Practice&&!Paper().Closed.IsEmpty();
+        return !LinkHome.IsEmpty()&&State==Page::Finish&&Test.Phase==Stage::Results&&!OnShelf&&!Test.Practice;
+    }
+    bool CanRepeatCase()const
+    {
+        return State==Page::Review&&!CourseRun&&!Paper().Practice&&Paper().Phase==Stage::Results&&Paper().Closed.IsValidIndex(Detail);
     }
     void Press(FKey k)
     {
+        if(OpeningWebResult())return;
         if(State==Page::HudGuide){HudGuideKey(k);return;}
         if(ShowingCorrectReason())return;
         if(State==Page::Manual){
@@ -309,9 +315,6 @@
         if(CourseRun&&State==Page::Result&&Selected==512){
             if(ok)Next();
             return;
-        }
-        if(k==EKeys::Tab&&ViewingFinalPaper()&&Paper().Closed.IsValidIndex(SelectedRow)){
-            Detail=SelectedRow;Show(Page::Review);return;
         }
         if(k==EKeys::Escape || k==EKeys::BackSpace || k==EKeys::Tab){
             if(State!=Page::Game||k==EKeys::Escape)Back();
@@ -378,20 +381,13 @@
         case Page::Manual:case Page::HudGuide:break;
         case Page::Finish:
             if(CourseRun&&(number==9||k==EKeys::R||k==EKeys::N))break;
-            if(Paper().Closed.IsValidIndex(i)){
-                SelectedRow=i;
-                // Practice and in-progress summaries open the selected record directly.
-                if(!ViewingFinalPaper()){Detail=i;Show(Page::Review);}
-            }
-            else if(k==EKeys::R&&!Paper().Practice&&Paper().Phase==Stage::Results&&Paper().Closed.IsValidIndex(SelectedRow)){
-                const int practice=Paper().Closed[SelectedRow].Scenario;
-                Start(practice);
-            }
+            if(Paper().Closed.IsValidIndex(i)){Detail=i;Show(Page::Review);}
             else if(ok)Back();
             else if(number==9&&!Paper().Practice)Start(0,false,Paper().Types);
             else if(k==EKeys::N&&Paper().Practice&&Paper().Phase==Stage::Results)Start();
             break;
         case Page::Review:
+            if(k==EKeys::R&&CanRepeatCase()){Start(Paper().Closed[Detail].Scenario);break;}
             if(Paper().Closed.IsValidIndex(Detail) && i>=0){
                 const auto& r=Paper().Closed[Detail];
                 if(i<=r.Trail.Num()){Proof=i==r.Trail.Num()?512:r.Trail[i];Show(Page::Proof);}
@@ -452,7 +448,7 @@
         if(State==Page::Manual&&ExerciseKey(k,event))return true;
         if(SpeedInput(k,event))return true;
         if(!Live && k!=EKeys::Escape)return false;
-        if((Speaking&&k==EKeys::LeftMouseButton)||(k==EKeys::R&&(Test.Active()||State==Page::Finish))||Control(k) || (Live && State!=Page::Game && k==EKeys::SpaceBar)){
+        if((Speaking&&k==EKeys::LeftMouseButton)||(k==EKeys::R&&(Test.Active()||CanRepeatCase()))||Control(k) || (Live && State!=Page::Game && k==EKeys::SpaceBar)){
             if(event==IE_Pressed){
                 // Preserve two separate key-down events even on a slow frame. Ignore auto-repeat.
                 if(k==EKeys::E&&State==Page::Game&&InField()&&Close)Keys.Add(k);

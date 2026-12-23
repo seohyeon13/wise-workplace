@@ -28,11 +28,21 @@ try{
     exam.passed=passed
     exam.cases[0].points=passed?9:4
     exam.total=passed?45:40
+    const game={id:'test',url:'ws://127.0.0.1:8788/stream',running:true,
+      view:{page:10,phase:5,course:true,practice:false,finish:false},assessment:null}
+    let ends=0,ticks=0
+    await page.routeWebSocket(game.url,()=>{})
     await page.route('**/*',async route=>{
       const url=new URL(route.request().url())
       if(url.origin!==origin)return route.abort()
       if(url.pathname==='/api/session')return route.fulfill({json:session})
-      if(url.pathname==='/api/history')return route.fulfill({json:{entries:[]}})
+      if(url.pathname==='/api/history')return route.fulfill({json:{entries:[],native:game}})
+      if(url.pathname==='/api/native'){
+        const {mode}=route.request().postDataJSON()
+        if(mode==='end'){ends++;game.running=false}
+        if(mode==='tick')ticks++
+        return route.fulfill({json:game})
+      }
       if(url.pathname==='/api/course')return route.fulfill({json:training})
       if(url.pathname==='/api/exam/'+id)return route.fulfill({json:exam})
       if(/^\/media\/stills\/S\d{2}-\d+\.webp$/.test(url.pathname)){
@@ -42,8 +52,25 @@ try{
       if(!path.startsWith(dist+sep)||!mime[extname(path)])return route.abort()
       return route.fulfill({path,contentType:mime[extname(path)]})
     })
-    await page.goto(origin+'/#/exam/'+id)
+    if(name==='Desktop'){
+      // The final screen may arrive before the assessment has been imported.
+      game.view={...game.view,page:13,finish:true}
+      await page.goto(origin+'/#/play')
+      await page.getByRole('heading',{name:'점검 결과를 불러옵니다'}).waitFor()
+      assert.equal(ends,0)
+      assert.equal(await page.locator('.ue-finish').count(),0)
+      game.assessment=id
+    }else if(name==='Retry'){
+      // A saved result must not interrupt the explanation of the last case.
+      game.assessment=id
+      await page.goto(origin+'/#/play')
+      await page.waitForResponse(r=>r.url().endsWith('/api/native')&&ticks>=2)
+      assert.equal(ends,0)
+      game.view={...game.view,page:13,finish:true}
+    }else await page.goto(origin+'/#/exam/'+id)
     await page.getByRole('heading',{name:'교육 평가 결과'}).waitFor()
+    assert.equal(ends,name==='Portrait'?0:1)
+    assert.equal(new URL(page.url()).hash,'#/exam/'+id)
     await page.evaluate(()=>document.fonts.ready)
     assert.equal(await page.locator('.case-tabs button').count(),5)
     await page.locator('.case-tabs button').last().click()
